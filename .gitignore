@@ -1,0 +1,9 @@
+brain.db
+brain.db-wal
+brain.db-shm
+.env
+*.key
+.venv/
+__pycache__/
+*.pyc
+data/cache/
