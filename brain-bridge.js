@@ -1,10 +1,13 @@
 (function () {
   const CONFIG = {
     sources: [
+      'https://ipfs.filebase.io/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
       'https://ipfs.io/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
       'https://dweb.link/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
-      './engine/brain.json',
+      'https://ipfs.filebase.io/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
+      'https://ipfs.io/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
       './brain.json',
+      './engine/brain.json',
     ],
     timeout: 8000,
     dbWeight: 0.35,
