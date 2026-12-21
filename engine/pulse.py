@@ -266,11 +266,17 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
             )
         ],
     }
-    p = Path(__file__).with_name("brain.json")
-    p.write_text(_json.dumps(out, ensure_ascii=False, indent=2))
+    payload = _json.dumps(out, ensure_ascii=False, indent=2)
+    p_engine = Path(__file__).with_name("brain.json")
+    p_root = Path(__file__).parent.parent / "brain.json"
+    p_engine.write_text(payload)
+    try:
+        p_root.write_text(payload)
+    except Exception:
+        pass
     print(f"[pulse] brain.json: {len(out['axioms'])} axioms, "
           f"{len(out['resonance'])} centroides")
-    return p
+    return p_engine
 
 
 def filebase_add(path, token):
