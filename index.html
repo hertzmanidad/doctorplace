@@ -136,7 +136,7 @@
   </div>
   <div id="messages"></div>
   <div id="input-row">
-    <textarea id="ta" rows="1" placeholder="¿Cómo te encuentras?" autocomplete="off"></textarea>
+    <textarea id="ta" rows="1" placeholder="¿Cómo vienes hoy?" autocomplete="off"></textarea>
     <button id="send-btn">↑</button>
   </div>
 </div>
@@ -625,7 +625,7 @@ function drawParticles() {
 function renderMessages() {
   const el = document.getElementById("messages");
   if (!conversation.length) {
-    el.innerHTML = `<div class="empty-msg">Aquí se refleja lo que traes…</div>`;
+    el.innerHTML = `<div class="empty-msg">Cuando uno Es y Está, el sendero se teje al explorar...</div>`;
     return;
   }
   el.innerHTML = conversation.map(m => {
