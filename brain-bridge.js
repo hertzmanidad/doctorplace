@@ -6,21 +6,17 @@
   const CONFIG = {
     sources: [
       `./brain.json?v=${BUST}`,
-      `./engine/brain.json?v=${BUST}`,
       `https://cdn.jsdelivr.net/gh/hertzmanidad/doctorplace@main/brain.json?t=${BUST}`,
-      `https://cdn.jsdelivr.net/gh/hertzmanidad/doctorplace@main/engine/brain.json?t=${BUST}`,
       `https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/brain.json?t=${BUST}`,
-      `https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/engine/brain.json?t=${BUST}`,
-      `https://${IPNS}.ipns.dweb.link/`,
-      `https://${IPNS}.ipns.4everland.io/`,
-      `https://ipfs.filebase.io/ipns/${IPNS}`,
+      `./engine/brain.json?v=${BUST}`,
       `https://ipfs.filebase.io/ipfs/${CID}`,
-      `https://corsproxy.io/?url=${encodeURIComponent(`https://ipfs.filebase.io/ipns/${IPNS}`)}`,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://ipfs.filebase.io/ipfs/${CID}`)}`
+      `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(`https://ipfs.filebase.io/ipfs/${CID}`)}`,
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://ipfs.filebase.io/ipfs/${CID}`)}`,
+      `https://ipfs.filebase.io/ipns/${IPNS}`
     ],
-    timeout: 4500,
+    timeout: 5000,
     dbWeight: 0.45,
-    cacheKey: 'doctorplace.brain.v2',
+    cacheKey: 'doctorplace.brain.v3',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -108,7 +104,7 @@
               resolve(res);
             }
           })
-          .catch(err => {
+          .catch(() => {
             pending--;
             if (pending === 0 && !resolved) resolve(null);
           });
