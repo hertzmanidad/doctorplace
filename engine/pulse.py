@@ -54,14 +54,18 @@ PROTOTYPES = {
 def open_db(path=DB):
     conn = sqlite3.connect(path)
     conn.enable_load_extension(True)
-    for name, loader in (
-        ("sqlite_vec", lambda c: __import__("sqlite_vec").load(c)),
-        ("crsqlite", lambda c: __import__("crsqlite").load(c)),
-    ):
-        try:
-            loader(conn)
-        except Exception as e:
-            print(f"[warn] {name}: {e}")
+
+    try:
+        __import__("sqlite_vec").load(conn)
+    except Exception as e:
+        print(f"[warn] sqlite_vec: {e}")
+
+    try:
+        crsqlite_path = Path(__file__).with_name("crsqlite.so")
+        conn.load_extension(str(crsqlite_path))
+    except Exception as e:
+        print(f"[warn] crsqlite: {e}")
+
     conn.enable_load_extension(False)
     conn.row_factory = sqlite3.Row
     return conn
