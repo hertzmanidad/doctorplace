@@ -9,8 +9,9 @@ import numpy as np
 import requests
 
 DIM = 384
-DB = Path(__file__).with_name("brain.db")
-SCHEMA = Path(__file__).with_name("schema.sql").read_text()
+HERE = Path(__file__).resolve().parent
+DB = HERE / "brain.db"
+SCHEMA = (HERE / "schema.sql").read_text()
 HAS_CRSQLITE = False
 
 PROTOTYPES = {
@@ -64,10 +65,7 @@ def open_db(path=DB):
         print(f"[warn] sqlite_vec: {e}")
 
     HAS_CRSQLITE = False
-    for candidate in (
-        Path(__file__).with_name("crsqlite"),
-        Path(__file__).with_name("crsqlite.so"),
-    ):
+    for candidate in (HERE / "crsqlite", HERE / "crsqlite.so"):
         try:
             conn.load_extension(str(candidate))
             HAS_CRSQLITE = True
@@ -117,9 +115,7 @@ def _norm(t):
 def _embed_hash(texts):
     out = np.zeros((len(texts), DIM), dtype=np.float32)
     for i, t in enumerate(texts):
-        seed = int.from_bytes(
-            hashlib.sha256(_norm(t).encode()).digest()[:4], "big"
-        )
+        seed = int.from_bytes(hashlib.sha256(_norm(t).encode()).digest()[:4], "big")
         v = np.random.default_rng(seed).standard_normal(DIM).astype(np.float32)
         out[i] = v / (np.linalg.norm(v) + 1e-9)
     return out
@@ -131,9 +127,7 @@ def cosine(a, b):
 
 def load_centroids(conn):
     out = {}
-    for r in conn.execute(
-        "SELECT chakra,hz,eje,modalidad,centroid FROM resonance"
-    ):
+    for r in conn.execute("SELECT chakra,hz,eje,modalidad,centroid FROM resonance"):
         out[r["chakra"]] = {
             "hz": r["hz"],
             "eje": r["eje"],
@@ -168,8 +162,7 @@ def bootstrap_centroids(conn, backend="gemini"):
         v = vecs.mean(axis=0)
         v /= np.linalg.norm(v) + 1e-9
         conn.execute(
-            "INSERT INTO resonance"
-            "(chakra,hz,nota,eje,modalidad,fn,centroid,ts) "
+            "INSERT INTO resonance(chakra,hz,nota,eje,modalidad,fn,centroid,ts) "
             "VALUES(?,?,?,?,?,?,?,?)",
             (chakra, hz, nota, eje, mod, fn,
              v.astype(np.float32).tobytes(), int(time.time())),
@@ -198,9 +191,7 @@ def sandbox(ax):
 
 def state_hash(conn):
     h = hashlib.sha256()
-    for r in conn.execute(
-        "SELECT id,text,chakra,coherencia FROM axioms ORDER BY id"
-    ):
+    for r in conn.execute("SELECT id,text,chakra,coherencia FROM axioms ORDER BY id"):
         h.update(("|".join(map(str, r)) + "\n").encode())
     for r in conn.execute("SELECT k,v FROM genome ORDER BY k"):
         h.update(("|".join(map(str, r)) + "\n").encode())
@@ -210,8 +201,7 @@ def state_hash(conn):
 def append_merkle(conn, cid, parent):
     gen = conn.execute("SELECT COALESCE(MAX(gen),0) FROM merkle").fetchone()[0] + 1
     conn.execute(
-        "INSERT INTO merkle"
-        "(gen,cid,parent_cid,state_hash,n_axioms,n_vectors,ts) "
+        "INSERT INTO merkle(gen,cid,parent_cid,state_hash,n_axioms,n_vectors,ts) "
         "VALUES(?,?,?,?,?,?,?)",
         (
             gen,
@@ -261,21 +251,15 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
         "resonance": [
             {"chakra": r["chakra"], "hz": r["hz"], "nota": r["nota"],
              "eje": r["eje"], "modalidad": r["modalidad"], "fn": r["fn"]}
-            for r in conn.execute(
-                "SELECT chakra,hz,nota,eje,modalidad,fn FROM resonance"
-            )
+            for r in conn.execute("SELECT chakra,hz,nota,eje,modalidad,fn FROM resonance")
         ],
     }
     payload = _json.dumps(out, ensure_ascii=False, indent=2)
-    p_engine = Path(__file__).with_name("brain.json")
-    p_root = Path(__file__).parent.parent / "brain.json"
+    p_engine = HERE / "brain.json"
+    p_root = HERE.parent / "brain.json"
     p_engine.write_text(payload)
-    try:
-        p_root.write_text(payload)
-    except Exception:
-        pass
-    print(f"[pulse] brain.json: {len(out['axioms'])} axioms, "
-          f"{len(out['resonance'])} centroides")
+    p_root.write_text(payload)
+    print(f"[pulse] brain.json: {len(out['axioms'])} axioms, {len(out['resonance'])} centroides")
     return p_engine
 
 
@@ -283,12 +267,7 @@ def filebase_add(path, token):
     url = "https://rpc.filebase.io/api/v0/add?pin=true"
     headers = {"Authorization": f"Bearer {token}"}
     with open(path, "rb") as f:
-        r = requests.post(
-            url,
-            headers=headers,
-            files={"file": (path.name, f)},
-            timeout=60,
-        )
+        r = requests.post(url, headers=headers, files={"file": (path.name, f)}, timeout=60)
     r.raise_for_status()
     return r.json()["Hash"]
 
@@ -300,10 +279,7 @@ def filebase_ensure_key(token, key_name):
 
 
 def filebase_publish_ipns(token, key_name, cid):
-    url = (
-        "https://rpc.filebase.io/api/v0/name/publish"
-        f"?arg={cid}&key={key_name}&allow-offline=true"
-    )
+    url = f"https://rpc.filebase.io/api/v0/name/publish?arg={cid}&key={key_name}&allow-offline=true"
     headers = {"Authorization": f"Bearer {token}"}
     r = requests.post(url, headers=headers, timeout=60)
     r.raise_for_status()
@@ -313,7 +289,6 @@ def filebase_publish_ipns(token, key_name, cid):
 def publish_ipfs(conn, gen, state_cid):
     token = os.environ.get("FILEBASE_IPFS_TOKEN")
     key_name = os.environ.get("IPNS_KEY", "doctorplace")
-
     db_cid = None
     ipns_name = None
 
@@ -326,9 +301,7 @@ def publish_ipfs(conn, gen, state_cid):
     else:
         print("[ipfs] sin FILEBASE_IPFS_TOKEN — pin omitido")
 
-    json_path = write_brain_json(
-        conn, gen, state_cid, db_cid=db_cid, ipns_name=None
-    )
+    json_path = write_brain_json(conn, gen, state_cid, db_cid=db_cid, ipns_name=None)
 
     if token:
         try:
@@ -338,9 +311,7 @@ def publish_ipfs(conn, gen, state_cid):
             ipns_name = filebase_publish_ipns(token, key_name, json_cid)
             print(f"[ipns] {key_name} -> /ipfs/{json_cid}")
             print(f"[ipns] name = {ipns_name}")
-            write_brain_json(
-                conn, gen, state_cid, db_cid=db_cid, ipns_name=ipns_name
-            )
+            write_brain_json(conn, gen, state_cid, db_cid=db_cid, ipns_name=ipns_name)
         except Exception as e:
             print(f"[warn] filebase ipns: {e}")
 
@@ -351,10 +322,7 @@ def pulse():
     conn = open_db()
     schema_sql = SCHEMA
     if not HAS_CRSQLITE:
-        schema_sql = "\n".join(
-            line for line in SCHEMA.splitlines()
-            if "crsql_as_crr" not in line
-        )
+        schema_sql = "\n".join(line for line in SCHEMA.splitlines() if "crsql_as_crr" not in line)
     conn.executescript(schema_sql)
 
     probe, backend = embed(["probe"])
@@ -373,41 +341,22 @@ def pulse():
         if not ok or not sandbox(ax):
             desc.append((it["text"][:42], motivo))
             conn.execute(
-                "INSERT OR REPLACE INTO episodes"
-                "(id,text,source,chakra,coherencia,ts) "
+                "INSERT OR REPLACE INTO episodes(id,text,source,chakra,coherencia,ts) "
                 "VALUES(?,?,?,?,?,?)",
-                (
-                    hashlib.sha1(it["text"].encode()).hexdigest()[:16],
-                    it["text"],
-                    it["source"],
-                    ax["chakra"],
-                    ax["coherencia"],
-                    int(time.time()),
-                ),
+                (hashlib.sha1(it["text"].encode()).hexdigest()[:16], it["text"], it["source"],
+                 ax["chakra"], ax["coherencia"], int(time.time())),
             )
             continue
         val.append((it, ax, vec))
 
-    gen_actual = int(
-        conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0]
-    )
+    gen_actual = int(conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0])
     for it, ax, vec in val:
         aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
         conn.execute(
-            "INSERT OR REPLACE INTO axioms"
-            "(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
+            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
             "VALUES(?,?,?,?,?,?,?,?,?)",
-            (
-                aid,
-                it["text"],
-                ax["chakra"],
-                ax["hz"],
-                ax["eje"],
-                ax["modalidad"],
-                ax["coherencia"],
-                gen_actual,
-                int(time.time()),
-            ),
+            (aid, it["text"], ax["chakra"], ax["hz"], ax["eje"], ax["modalidad"],
+             ax["coherencia"], gen_actual, int(time.time())),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
@@ -416,11 +365,8 @@ def pulse():
     conn.commit()
 
     cid = state_hash(conn)[:32]
-    parent = conn.execute(
-        "SELECT cid FROM merkle ORDER BY gen DESC LIMIT 1"
-    ).fetchone()
+    parent = conn.execute("SELECT cid FROM merkle ORDER BY gen DESC LIMIT 1").fetchone()
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
-
     publish_ipfs(conn, gen, cid)
 
     print(f"[pulse] backend={backend} gen={gen} cid={cid}")
@@ -428,10 +374,7 @@ def pulse():
     for text, motivo in desc:
         print(f"   ↓ {text!r:45s} {motivo}")
     print("[distribución axioms]")
-    for r in conn.execute(
-        "SELECT chakra,hz,modalidad,COUNT(*) n FROM axioms "
-        "GROUP BY 1,2,3 ORDER BY 2"
-    ):
+    for r in conn.execute("SELECT chakra,hz,modalidad,COUNT(*) n FROM axioms GROUP BY 1,2,3 ORDER BY 2"):
         print(f"   {r['chakra']:9s} {r['hz']:3d}Hz  {r['modalidad']:7s}  {r['n']}")
     return 0
 
