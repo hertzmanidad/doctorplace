@@ -26,7 +26,6 @@
   #c{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;z-index:1}
   #c:active{cursor:grabbing}
 
-  /* Textos del ritual: siempre abajo, nunca sobre el centro del 3D */
   #center{
     position:fixed;left:0;right:0;bottom:0;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
@@ -527,7 +526,6 @@ function resize() {
   DPR = devicePixelRatio || 1;
   W = c.width = c.clientWidth * DPR;
   H = c.height = c.clientHeight * DPR;
-  // Limita el zoom en pantallas bajas para dejar espacio a la franja inferior.
   sceneScale = compactScene.matches ? Math.min(W / 760, H / 1150) : Math.min(W, H) / 1250;
 }
 addEventListener("resize", resize); resize();
@@ -562,7 +560,6 @@ function rotate(p) {
   const z = p[1] * sx + z1 * cx;
   return [x, y, z];
 }
-/* El 3D se eleva suavemente cuando los textos están abajo */
 let viewCenterY = 0.42;
 function cyPx() { return H * viewCenterY; }
 function project(p) {
@@ -820,7 +817,6 @@ function drawOrbit() {
   for (let i = 0; i <= 120; i++) {
     const pr = project(rotate(torusPoint(i / 120 * 2 * Math.PI, 0)));
     if (!pr) { started = false; continue; }
-    // La sombra toma el ancho y el centro de la orbita ya proyectada.
     if (trackShadow) {
       left = Math.min(left, pr[0]);
       right = Math.max(right, pr[0]);
