@@ -1,8 +1,8 @@
 (function () {
   const CONFIG = {
     sources: [
-      'https://ipfs.io/ipns/k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx',
-      'https://dweb.link/ipns/k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx',
+      'https://ipfs.io/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
+      'https://dweb.link/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
       './engine/brain.json',
       './brain.json',
     ],
