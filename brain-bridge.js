@@ -2,10 +2,12 @@
   const CONFIG = {
     sources: [
       'https://ipfs.filebase.io/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
-      'https://ipfs.io/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
-      'https://dweb.link/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
+      'https://w3s.link/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
+      'https://nftstorage.link/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
+      'https://gateway.pinata.cloud/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
       'https://ipfs.filebase.io/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
-      'https://ipfs.io/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
+      'https://w3s.link/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
+      'https://nftstorage.link/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
       './brain.json',
       './engine/brain.json',
     ],
@@ -59,7 +61,11 @@
     const ctrl = new AbortController();
     const to = setTimeout(() => ctrl.abort(), CONFIG.timeout);
     try {
-      const r = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      const r = await fetch(url, {
+        signal: ctrl.signal,
+        cache: 'no-store',
+        mode: 'cors',
+      });
       clearTimeout(to);
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return await r.json();
@@ -108,11 +114,11 @@
     window.__brainHooked = true;
 
     try {
-      for (const ax of BRAIN.axioms) {
-        if (ax.modalidad === 'ser' &&
-            Array.isArray(window.IDENTITY_RESPONSES) &&
-            !IDENTITY_RESPONSES.includes(ax.text)) {
-          IDENTITY_RESPONSES.push(ax.text);
+      if (typeof IDENTITY_RESPONSES !== 'undefined' && Array.isArray(IDENTITY_RESPONSES)) {
+        for (const ax of BRAIN.axioms) {
+          if (ax.modalidad === 'ser' && !IDENTITY_RESPONSES.includes(ax.text)) {
+            IDENTITY_RESPONSES.push(ax.text);
+          }
         }
       }
     } catch (e) { console.warn('[brain] identity merge:', e.message); }
