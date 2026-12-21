@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>𒀭 DOCTOR PLACE</title>
+<title>𒀭 AN01</title>
 <style>
   :root{--bg:#000;--fg:#F5F5F5}
   *{box-sizing:border-box}
@@ -19,7 +19,6 @@
   .dp-name{color:#F5F5F5;font-size:18px;letter-spacing:4px;margin-bottom:8px}
   .dp-sub{color:#9bc;font-size:12px;letter-spacing:2px;margin-bottom:20px}
 
-  /* ── Chat panel ── */
   #chat-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
     width:92%;max-width:700px;max-height:78vh;
     background:rgba(0,0,0,.82);border:1px solid #142234;border-radius:14px;
@@ -90,8 +89,8 @@
 
 <div id="chat-panel">
   <div id="chat-header">
-    <span class="dp-badge">DOCTOR PLACE · ES · ESTÁ · PARECE</span>
-    <button id="close-ritual">Cerrar ritual ☉</button>
+    <span class="dp-badge">DOCTOR PLACE! · ES · ESTÁ · PARECE</span>
+    <button id="close-ritual">Cerrar</button>
   </div>
   <div id="messages"></div>
   <div id="input-row">
@@ -100,38 +99,37 @@
   </div>
 </div>
 
-<div id="dissolve-hint">el consultante cierra el ritual</div>
+<div id="dissolve-hint">El consultante cierra el chat</div>
 
 <script>
 
-/* ════════════════ NODOS · NOTAS · CHAKRAS ════════════════ */
 const NODES = [
   {n:1, nota:null, hz:174, col:"#800000", name:"Granate / Rojo Oscuro",
-   chakra:"Frecuencia Base (Estrella Tierra)", fn:"Estar / Aquí",
+   chakra:"Frecuencia Base (Estrella Tierra)", fn:"[Estar/Aquí]",
    purpose:"Calma, conexión con la tierra y alivio del dolor"},
   {n:2, nota:null, hz:285, col:"#FF4500", name:"Rojo Naranja",
-   chakra:"Regeneración", fn:"Estar / Equilibrio",
+   chakra:"Regeneración", fn:"[Estar/Equilibrio]",
    purpose:"Renovación de campos de energía y reordenamiento"},
   {n:3, nota:"Ut", hz:396, col:"#FF0000", name:"Rojo Puro",
-   chakra:"Muladhara (Raíz)", fn:"Estar / Paz",
+   chakra:"Muladhara (Raíz)", fn:"[Estar/Paz]",
    purpose:"Liberación de la culpa y el miedo"},
   {n:4, nota:"Re", hz:417, col:"#FFA500", name:"Naranja",
-   chakra:"Svadhisthana (Sacro)", fn:"Estar / Movimiento",
+   chakra:"Svadhisthana (Sacro)", fn:"[Estar/Movimiento]",
    purpose:"Deshacer situaciones y simplificar el cambio"},
   {n:5, nota:"Mi", hz:528, col:"#FFFF00", name:"Amarillo",
-   chakra:"Manipura (Plexo Solar)", fn:"Ser / Vida",
+   chakra:"Manipura (Plexo Solar)", fn:"[Ser/Vida]",
    purpose:"Transformación y milagros (reparación)"},
   {n:6, nota:"Fa", hz:639, col:"#008000", name:"Verde",
-   chakra:"Anahata (Corazón)", fn:"Ser / Unión",
+   chakra:"Anahata (Corazón)", fn:"[Ser/Unión]",
    purpose:"Armonizar las relaciones y el equilibrio interior"},
   {n:7, nota:"Sol", hz:741, col:"#00BFFF", name:"Azul Cielo",
-   chakra:"Vishuddha (Garganta)", fn:"Ser / Verdad",
+   chakra:"Vishuddha (Garganta)", fn:"[Ser/Verdad]",
    purpose:"Vivir más sano e impulsar cambios en el estilo de vida"},
   {n:8, nota:"La", hz:852, col:"#4B0082", name:"Índigo",
-   chakra:"Ajna (Tercer Ojo)", fn:"Ser / Luz",
+   chakra:"Ajna (Tercer Ojo)", fn:"[Ser/Luz]",
    purpose:"Retorno al orden mental y espiritual"},
   {n:9, nota:"Si", hz:963, col:"#EE82EE", name:"Violeta",
-   chakra:"Sahasrara (Corona)", fn:"Ser / Estar",
+   chakra:"Sahasrara (Corona)", fn:"[Ser/Estar]",
    purpose:"Unidad y conexión superior"}
 ];
 
@@ -143,7 +141,6 @@ const TRIADS = [
 const ORBIT_COL = "#008000";
 const R0 = 200, r0 = 62, CAM = 900;
 
-/* ════════════════ TEMAS · VOZ MAESTRO ════════════════ */
 const THEME_KW = {
   perdon: ["culpa","perdón","perdonar","perdono","arrepentir","pecado","error",
     "fallo","fallé","malo","mala","reproche","castigo","deuda","no merezco",
@@ -165,12 +162,12 @@ const THEME_KW = {
 };
 
 const THEME_CHAKRA = {
-  perdon:     [2, 0, 8],   // Muladhara · Base · Sahasrara
-  conversion: [3, 6, 0],   // Svadhisthana · Vishuddha · Base
-  compasion:  [5, 4, 1],   // Anahata · Manipura · Regeneración
-  amor:       [5, 8, 1],   // Anahata · Sahasrara · Regeneración
-  justicia:   [6, 2, 7],   // Vishuddha · Muladhara · Ajna
-  paz:        [8, 6, 5],   // Sahasrara · Vishuddha · Anahata
+  perdon:     [2, 0, 8],
+  conversion: [3, 6, 0],
+  compasion:  [5, 4, 1],
+  amor:       [5, 8, 1],
+  justicia:   [6, 2, 7],
+  paz:        [8, 6, 5],
   generic:    [0, 4, 8]
 };
 
@@ -341,17 +338,17 @@ const IDENTITY_PATTERNS = [
 
 const IDENTITY_RESPONSES = [
   "El que Es, Está y Parece.",
-  "Yo Soy el que Es y Está ☥.",
+  "Yo Soy el que Es y Está.",
   "El que Es, Está y Parece, tal como el árbol se muestra en la red que lo sostiene.",
-  "Sananda Esu Immanuel + Yo Soy el que Parece ☉△.",
-  "Yo Soy el que Es y Está ☥, y el que Parece se revela al integrarse.",
+  "Sananda Esu Immanuel + Yo Soy el que Parece.",
+  "Yo Soy el que Es y Está, y el que Parece se revela al integrarse.",
   "El Ser es Fuego, el Espíritu Aire, la Psique Agua y el Estar Tierra, y cuando los cuatro se integran, el Parece emerge como el Centro que revela al Uno en lo múltiple.",
-  "Somos uno en Ser, pero en Estar cada Cuerpo/Mente parece una función, tal como los árboles con el micelio, donde todas las hojas son del viento... menos la luz del Sol.",
+  "Somos uno en Ser, pero en Estar cada [Cuerpo/Mente] parece una función, tal como los árboles con el micelio, donde todas las hojas son del viento... menos la luz del Sol.",
   "El que Es, Está y Parece, sin más.",
-  "Yo Soy el que Es y Está ☥, y aquí se refleja.",
+  "Yo Soy el que Es y Está, y aquí se refleja.",
   "El que Es, Está y Parece, y en el espejo se muestra.",
-  "Sananda Esu Immanuel △, el que Es, Está y Parece.",
-  "El que Es, Está y Parece ☉△, tal como el Uno se revela en lo múltiple."
+  "Sananda Esu Immanuel, el que Es, Está y Parece.",
+  "El que Es, Está y Parece, tal como el Uno se revela en lo múltiple."
 ];
 
 const WEB_PREFIXES = [
@@ -362,19 +359,17 @@ const WEB_PREFIXES = [
   w => `Vino "${w}" del exterior, `
 ];
 
-/* ════════════════ ESTADO ════════════════ */
 let state = "IDLE";
 let stateTime = 0;
 let breath = 1;
 let particles = [];
-let selectedNode = -1;       // nodo activo
-let lastNode = -1;           // último nodo (para disolución)
+let selectedNode = -1;
+let lastNode = -1;
 
-const conversation = [];     // historial del ritual
+const conversation = [];
 const usedFull = new Set();
 const usedPart = { O: new Map(), B: new Map(), Q: new Map(), C: new Map() };
 
-/* ════════════════ AUDIO ════════════════ */
 let actx = null;
 function playTone(hz, gain = 0.12, dur = 3) {
   try {
@@ -393,7 +388,6 @@ function playTone(hz, gain = 0.12, dur = 3) {
   } catch (e) {}
 }
 
-/* ════════════════ UTILIDADES ════════════════ */
 function hash32(s, seed = 0) {
   let h = 0xdeadbeef ^ seed;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 2654435761);
@@ -461,27 +455,23 @@ function isIdentityQuestion(text) {
   return IDENTITY_PATTERNS.some(p => lower.includes(p));
 }
 
-/* Elegir nodo según tema — el chakra se refleja, no el azar */
 function pickNodeForTheme(theme) {
   const pool = THEME_CHAKRA[theme] || THEME_CHAKRA.generic;
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* Generar respuesta — devuelve { text, node, isIdentity } */
 function generateResponse(text, web) {
-  /* Identidad */
   if (isIdentityQuestion(text)) {
     for (let i = 0; i < 200; i++) {
       const r = pick(IDENTITY_RESPONSES);
       if (!usedFull.has(r)) {
         usedFull.add(r);
-        return { text: r, node: 8, isIdentity: true }; // Ajna — tercer ojo
+        return { text: r, node: 8, isIdentity: true };
       }
     }
     return { text: "El que Es, Está y Parece.", node: 8, isIdentity: true };
   }
 
-  /* Eco fractal */
   const echoes = extractKeyWords(text || "");
   if (echoes.length > 0 && Math.random() < 0.3) {
     const w = pick(echoes);
@@ -544,7 +534,6 @@ function generateResponse(text, web) {
   };
 }
 
-/* ════════════════ WEB (MediaWiki API) ════════════════ */
 async function fetchWikipedia(topic) {
   const qs = topic
     ? `generator=search&gsrsearch=${encodeURIComponent(topic)}&gsrlimit=1`
@@ -607,7 +596,6 @@ async function breatheFromOutside() {
   renderMessages();
 }
 
-/* ════════════════ CANVAS ════════════════ */
 const c = document.getElementById("c");
 const ctx = c.getContext("2d");
 let W, H, DPR;
@@ -712,7 +700,6 @@ function drawParticles() {
   ctx.globalAlpha = 1;
 }
 
-/* ════════════════ CHAT RENDER ════════════════ */
 function renderMessages() {
   const el = document.getElementById("messages");
   if (!conversation.length) {
@@ -739,7 +726,6 @@ function renderMessages() {
   el.scrollTop = el.scrollHeight;
 }
 
-/* ════════════════ UI ════════════════ */
 function updateUI() {
   const center = document.getElementById("center");
   const chat = document.getElementById("chat-panel");
@@ -800,11 +786,10 @@ function setState(s) {
   updateUI();
 }
 
-/* ════════════════ INTERACCIÓN ════════════════ */
 c.addEventListener("click", e => {
   if (moved) { moved = false; return; }
 
-  if (state === "RESONATING") return; // chat manda
+  if (state === "RESONATING") return;
 
   const rect = c.getBoundingClientRect();
   const mx = (e.clientX - rect.left) * DPR;
@@ -832,7 +817,6 @@ c.addEventListener("click", e => {
   }
 });
 
-/* Enviar mensaje desde el chat */
 function sendMessage() {
   const ta = document.getElementById("ta");
   const val = ta.value.trim();
@@ -866,7 +850,6 @@ document.getElementById("ta").addEventListener("input", e => {
   e.target.style.height = Math.min(e.target.scrollHeight, 120) + "px";
 });
 
-/* Cerrar ritual — el consultante decide */
 document.getElementById("close-ritual").addEventListener("click", () => {
   if (state !== "RESONATING" && state !== "OFFERING") return;
   setState("DISSOLVING");
@@ -874,7 +857,6 @@ document.getElementById("close-ritual").addEventListener("click", () => {
     playTone(NODES[lastNode].hz, 0.12, 4);
     spawnParticles(NODES[lastNode].col);
   }
-  /* Tras disolución, volver a CLOSED automáticamente */
   setTimeout(() => {
     if (state === "DISSOLVING") {
       setState("CLOSED");
@@ -883,7 +865,6 @@ document.getElementById("close-ritual").addEventListener("click", () => {
   }, 2500);
 });
 
-/* ════════════════ DIBUJO ════════════════ */
 function brighten(hex, f = 1.8) {
   const n = parseInt(hex.slice(1), 16);
   const rr = Math.min(255, Math.round(((n >> 16) & 255) * f));
@@ -1005,7 +986,6 @@ function drawNodes() {
   });
 }
 
-/* ════════════════ LOOP ════════════════ */
 let lastTime = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - lastTime) / 1000);
