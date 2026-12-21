@@ -27,9 +27,13 @@ jobs:
         run: python pulse.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FILEBASE_IPFS_TOKEN: ${{ secrets.FILEBASE_IPFS_TOKEN }}
+          IPNS_KEY: ${{ secrets.IPNS_KEY }}
 
       - uses: actions/upload-artifact@v4
         with:
           name: brain-db-${{ github.run_number }}
-          path: engine/brain.db
+          path: |
+            engine/brain.db
+            engine/brain.json
           retention-days: 30
