@@ -6,10 +6,12 @@ import time
 import sqlite3
 from pathlib import Path
 import numpy as np
+import requests
 
 DIM = 384
 DB = Path(__file__).with_name("brain.db")
 SCHEMA = Path(__file__).with_name("schema.sql").read_text()
+HAS_CRSQLITE = False
 
 PROTOTYPES = {
     "base": (174, None, "el", "estar", "Estar / Aquí", [
@@ -52,6 +54,7 @@ PROTOTYPES = {
 
 
 def open_db(path=DB):
+    global HAS_CRSQLITE
     conn = sqlite3.connect(path)
     conn.enable_load_extension(True)
 
@@ -60,11 +63,20 @@ def open_db(path=DB):
     except Exception as e:
         print(f"[warn] sqlite_vec: {e}")
 
-    try:
-        crsqlite_path = Path(__file__).with_name("crsqlite.so")
-        conn.load_extension(str(crsqlite_path))
-    except Exception as e:
-        print(f"[warn] crsqlite: {e}")
+    HAS_CRSQLITE = False
+    for candidate in (
+        Path(__file__).with_name("crsqlite"),
+        Path(__file__).with_name("crsqlite.so"),
+    ):
+        try:
+            conn.load_extension(str(candidate))
+            HAS_CRSQLITE = True
+            break
+        except Exception:
+            continue
+
+    if not HAS_CRSQLITE:
+        print("[warn] crsqlite no disponible — continuando sin CRR")
 
     conn.enable_load_extension(False)
     conn.row_factory = sqlite3.Row
@@ -81,7 +93,6 @@ def embed(texts):
 
 
 def _embed_gemini(texts):
-    import requests
     key = os.environ["GEMINI_API_KEY"]
     url = (
         "https://generativelanguage.googleapis.com/v1beta/"
@@ -229,11 +240,13 @@ def ingest(conn):
     return [{"text": t, "source": s} for t, s in seeds]
 
 
-def write_brain_json(conn, gen, cid):
+def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
     import json as _json
     out = {
         "gen": gen,
         "cid": cid,
+        "db_cid": db_cid,
+        "ipns": ipns_name,
         "ts": int(time.time()),
         "dim": DIM,
         "axioms": [
@@ -257,11 +270,86 @@ def write_brain_json(conn, gen, cid):
     p.write_text(_json.dumps(out, ensure_ascii=False, indent=2))
     print(f"[pulse] brain.json: {len(out['axioms'])} axioms, "
           f"{len(out['resonance'])} centroides")
+    return p
+
+
+def filebase_add(path, token):
+    url = "https://rpc.filebase.io/api/v0/add?pin=true"
+    headers = {"Authorization": f"Bearer {token}"}
+    with open(path, "rb") as f:
+        r = requests.post(
+            url,
+            headers=headers,
+            files={"file": (path.name, f)},
+            timeout=60,
+        )
+    r.raise_for_status()
+    return r.json()["Hash"]
+
+
+def filebase_ensure_key(token, key_name):
+    url = f"https://rpc.filebase.io/api/v0/key/gen?arg={key_name}"
+    headers = {"Authorization": f"Bearer {token}"}
+    requests.post(url, headers=headers, timeout=30)
+
+
+def filebase_publish_ipns(token, key_name, cid):
+    url = (
+        "https://rpc.filebase.io/api/v0/name/publish"
+        f"?arg={cid}&key={key_name}&allow-offline=true"
+    )
+    headers = {"Authorization": f"Bearer {token}"}
+    r = requests.post(url, headers=headers, timeout=60)
+    r.raise_for_status()
+    return r.json()["Name"]
+
+
+def publish_ipfs(conn, gen, state_cid):
+    token = os.environ.get("FILEBASE_IPFS_TOKEN")
+    key_name = os.environ.get("IPNS_KEY", "doctorplace")
+
+    db_cid = None
+    ipns_name = None
+
+    if token:
+        try:
+            db_cid = filebase_add(DB, token)
+            print(f"[ipfs] brain.db pin -> {db_cid}")
+        except Exception as e:
+            print(f"[warn] filebase db: {e}")
+    else:
+        print("[ipfs] sin FILEBASE_IPFS_TOKEN — pin omitido")
+
+    json_path = write_brain_json(
+        conn, gen, state_cid, db_cid=db_cid, ipns_name=None
+    )
+
+    if token:
+        try:
+            json_cid = filebase_add(json_path, token)
+            print(f"[ipfs] brain.json pin -> {json_cid}")
+            filebase_ensure_key(token, key_name)
+            ipns_name = filebase_publish_ipns(token, key_name, json_cid)
+            print(f"[ipns] {key_name} -> /ipfs/{json_cid}")
+            print(f"[ipns] name = {ipns_name}")
+            write_brain_json(
+                conn, gen, state_cid, db_cid=db_cid, ipns_name=ipns_name
+            )
+        except Exception as e:
+            print(f"[warn] filebase ipns: {e}")
+
+    return db_cid, ipns_name
 
 
 def pulse():
     conn = open_db()
-    conn.executescript(SCHEMA)
+    schema_sql = SCHEMA
+    if not HAS_CRSQLITE:
+        schema_sql = "\n".join(
+            line for line in SCHEMA.splitlines()
+            if "crsql_as_crr" not in line
+        )
+    conn.executescript(schema_sql)
 
     probe, backend = embed(["probe"])
     bootstrap_centroids(conn, backend)
@@ -327,7 +415,7 @@ def pulse():
     ).fetchone()
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
 
-    write_brain_json(conn, gen, cid)
+    publish_ipfs(conn, gen, cid)
 
     print(f"[pulse] backend={backend} gen={gen} cid={cid}")
     print(f"[pulse] validados={len(val)} descartados={len(desc)}")
