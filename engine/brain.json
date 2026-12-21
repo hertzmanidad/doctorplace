@@ -1,0 +1,7 @@
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brain-db-${{ github.run_number }}
+          path: |
+            engine/brain.db
+            engine/brain.json
+          retention-days: 30
