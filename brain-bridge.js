@@ -1,13 +1,11 @@
 (function () {
   const CONFIG = {
     sources: [
-      'https://ipfs.filebase.io/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
-      'https://w3s.link/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
-      'https://nftstorage.link/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
-      'https://gateway.pinata.cloud/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
-      'https://ipfs.filebase.io/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
-      'https://w3s.link/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
-      'https://nftstorage.link/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
+      'https://k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx.ipns.4everland.io/',
+      'https://QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8.ipfs.4everland.io/',
+      'https://cors.isomorphic-git.org/https://ipfs.filebase.io/ipns/k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx',
+      'https://cors.isomorphic-git.org/https://ipfs.filebase.io/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
+      'https://api.allorigins.win/raw?url=https://ipfs.io/ipfs/QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8',
       './brain.json',
       './engine/brain.json',
     ],
