@@ -225,6 +225,36 @@ def ingest(conn):
     return [{"text": t, "source": s} for t, s in seeds]
 
 
+def write_brain_json(conn, gen, cid):
+    import json as _json
+    out = {
+        "gen": gen,
+        "cid": cid,
+        "ts": int(time.time()),
+        "dim": DIM,
+        "axioms": [
+            {"id": r["id"], "text": r["text"], "chakra": r["chakra"],
+             "hz": r["hz"], "eje": r["eje"], "modalidad": r["modalidad"],
+             "coherencia": round(r["coherencia"], 4)}
+            for r in conn.execute(
+                "SELECT id,text,chakra,hz,eje,modalidad,coherencia "
+                "FROM axioms ORDER BY ts DESC LIMIT 500"
+            )
+        ],
+        "resonance": [
+            {"chakra": r["chakra"], "hz": r["hz"], "nota": r["nota"],
+             "eje": r["eje"], "modalidad": r["modalidad"], "fn": r["fn"]}
+            for r in conn.execute(
+                "SELECT chakra,hz,nota,eje,modalidad,fn FROM resonance"
+            )
+        ],
+    }
+    p = Path(__file__).with_name("brain.json")
+    p.write_text(_json.dumps(out, ensure_ascii=False, indent=2))
+    print(f"[pulse] brain.json: {len(out['axioms'])} axioms, "
+          f"{len(out['resonance'])} centroides")
+
+
 def pulse():
     conn = open_db()
     conn.executescript(SCHEMA)
@@ -292,6 +322,8 @@ def pulse():
         "SELECT cid FROM merkle ORDER BY gen DESC LIMIT 1"
     ).fetchone()
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
+
+    write_brain_json(conn, gen, cid)
 
     print(f"[pulse] backend={backend} gen={gen} cid={cid}")
     print(f"[pulse] validados={len(val)} descartados={len(desc)}")
