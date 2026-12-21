@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>𒀭 AN01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+  @layer theme, utilities;
+  @import "tailwindcss/theme.css" layer(theme);
+  @import "tailwindcss/utilities.css" layer(utilities);
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  :root{--bg:#000;--fg:#F5F5F5}
+  *,*::before,*::after{
+    box-sizing:border-box;
+    font-family:'Cardo',Georgia,serif !important;
+    font-weight:400 !important;
+    font-style:normal !important;
+  }
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+    font:400 14px/1.6 'Cardo',Georgia,serif;overflow:hidden;user-select:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;z-index:1}
+  #c:active{cursor:grabbing}
+
+  /* Textos del ritual: siempre abajo, nunca sobre el centro del 3D */
+  #center{
+    position:fixed;left:0;right:0;bottom:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    pointer-events:none;z-index:10;text-align:center;
+    padding:78px 24px 34px;
+    background:linear-gradient(to top,
+      rgba(0,0,0,.94) 0%,
+      rgba(0,0,0,.76) 38%,
+      rgba(0,0,0,.32) 72%,
+      rgba(0,0,0,0) 100%);
+    transition:opacity .55s}
+  #center::before,#center::after{
+    content:"";position:absolute;left:50%;top:42px;width:min(420px,72%)}
+  #center::before{
+    height:1px;transform:translateX(-50%);
+    background:linear-gradient(90deg,transparent,#008000 50%,transparent);
+    box-shadow:0 0 10px rgba(0,128,0,.24)}
+  #center::after{
+    height:20px;
+    background:radial-gradient(ellipse closest-side,rgba(0,0,0,.55),transparent 74%),
+      radial-gradient(ellipse closest-side,rgba(0,128,0,.28) 43%,transparent);
+    transform:translate(-50%,-42%) var(--divider-shadow,scale(.82,.8))}
+  @media (prefers-reduced-motion:reduce){
+    #center::after{--divider-shadow:scale(.82,.8)}
+  }
+  #prompt{max-width:90%;line-height:1.7}
+  #start-btn{
+    display:inline-block;
+    background:rgba(0,0,0,.6);border:1px solid #008000;color:#F5F5F5;
+    padding:10px 30px;border-radius:0;cursor:pointer;
+    font-size:16px;letter-spacing:3px;pointer-events:auto;
+    transition:border-color .25s,color .25s,background .25s,box-shadow .25s}
+  #start-btn:hover{
+    border-color:#008000;color:#F5F5F5;background:rgba(0,128,0,.07);
+    box-shadow:0 0 12px rgba(0,128,0,.22)}
+  @keyframes breathePulse{
+    0%,100%{opacity:.35;letter-spacing:4px}
+    50%{opacity:1;letter-spacing:7px}}
+  .breathing{animation:breathePulse 3.2s ease-in-out infinite}
+  .state-line{color:#F5F5F5;font-size:17px;letter-spacing:4px}
+
+  #chat-panel{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);
+    width:92%;max-width:700px;max-height:72vh;
+    background:rgba(0,0,0,.84);border:1px solid #142234;border-radius:0;
+    backdrop-filter:blur(10px);display:none;flex-direction:column;
+    z-index:20;pointer-events:auto;overflow:hidden;
+    box-shadow:0 8px 40px rgba(0,240,255,.08)}
+  #chat-panel.show{display:flex}
+  #chat-header{padding:12px 18px;border-bottom:1px solid #142234;
+    display:flex;justify-content:space-between;align-items:center;
+    flex-shrink:0}
+  .dp-badge{font-size:11px;letter-spacing:2px;padding:3px 10px;
+    border:1px solid #1e3a5f;border-radius:0;color:#7dd3fc}
+  #close-ritual{background:rgba(0,0,0,.6);border:1px solid #1e3a5f;color:#7dd3fc;
+    padding:5px 13px;border-radius:0;cursor:pointer;font-size:12px;
+    letter-spacing:1.5px;transition:.2s}
+  #close-ritual:hover{border-color:#7dd3fc;color:#7dd3fc;background:rgba(125,211,252,.06)}
+  @media (max-width:640px){
+    #chat-header{column-gap:18px}
+    .dp-badge{min-width:0;overflow-wrap:anywhere}
+    #close-ritual{flex-shrink:0;white-space:nowrap}
+  }
+  #messages{flex:1;overflow-y:auto;padding:20px;display:flex;
+    flex-direction:column;gap:14px;scroll-behavior:smooth}
+  #messages::-webkit-scrollbar{width:6px}
+  #messages::-webkit-scrollbar-thumb{background:#1e3a5f;border-radius:0}
+  .msg{max-width:88%;padding:11px 15px;border-radius:0;
+    font-size:15px;line-height:1.7;word-wrap:break-word}
+  .msg-user{align-self:flex-end;
+    background:rgba(0,240,255,.06);border:1px solid rgba(0,240,255,.18);
+    border-radius:0;color:#cbd5e1;font-size:14px}
+  .msg-doctor{align-self:flex-start;
+    background:rgba(255,255,255,.03);border:1px solid #1e3a3a;
+    border-radius:0;font-size:16px;line-height:1.75}
+  .msg-doctor.identity{border-color:#4B0082;background:rgba(75,0,130,.08)}
+  .msg-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:1.2px;margin-top:10px;padding-top:8px;
+    border-top:1px solid rgba(255,255,255,.06);color:#64748b}
+  .msg-meta .dingir{font-size:15px;line-height:1;flex-shrink:0}
+  .msg-meta .chakra{color:#94a3b8}
+  .msg-meta .nota{color:#F5F5F5;letter-spacing:2px}
+  .msg-meta .hz{color:#64748b}
+  .msg-meta .fn{color:#94a3b8}
+  .empty-msg{color:#4a5c69;font-size:13px;text-align:center;padding:24px}
+  #input-row{display:flex;gap:8px;padding:14px 16px;
+    border-top:1px solid #142234;flex-shrink:0}
+  #ta{flex:1;background:rgba(0,0,0,.5);border:1px solid #1e324a;
+    color:#F5F5F5;padding:10px 14px;border-radius:0;outline:none;
+    font:400 15px/1.6 'Cardo',Georgia,serif;resize:none;max-height:120px;
+    min-height:42px}
+  #ta:focus{border-color:#00f0ff}
+  #ta::placeholder{color:#4a5c69}
+  #send-btn{background:linear-gradient(135deg,#0284c7,#0369a1);
+    color:#fff;border:0;padding:0 20px;border-radius:0;
+    cursor:pointer;font-size:19px}
+  #send-btn:hover{filter:brightness(1.15)}
+  #send-btn:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="center"><div id="prompt"></div></div>
+<div id="chat-panel">
+  <div id="chat-header">
+    <span class="dp-badge">DOCTOR PLACE · ES · ESTÁ · PARECE</span>
+    <button id="close-ritual">Cerrar</button>
+  </div>
+  <div id="messages"></div>
+  <div id="input-row">
+    <textarea id="ta" rows="1" placeholder="¿Qué traes?" autocomplete="off"></textarea>
+    <button id="send-btn">↑</button>
+  </div>
+</div>
+<script>
+const NODES = [
+  {nota:null, hz:174, col:"#800000", chakra:"Frecuencia Base (Tierra)", fn:"[Estar/Aquí]"},
+  {nota:null, hz:285, col:"#FF4500", chakra:"Regeneración", fn:"[Estar/Equilibrio]"},
+  {nota:"Ut", hz:396, col:"#FF0000", chakra:"Muladhara (Raíz)", fn:"[Estar/Paz]"},
+  {nota:"Re", hz:417, col:"#FFA500", chakra:"Svadhisthana (Sacro)", fn:"[Estar/Movimiento]"},
+  {nota:"Mi", hz:528, col:"#FFFF00", chakra:"Manipura (Plexo Solar)", fn:"[Ser/Vida]"},
+  {nota:"Fa", hz:639, col:"#008000", chakra:"Anahata (Corazón)", fn:"[Ser/Unión]"},
+  {nota:"Sol", hz:741, col:"#00BFFF", chakra:"Vishuddha (Garganta)", fn:"[Ser/Verdad]"},
+  {nota:"La", hz:852, col:"#4B0082", chakra:"Ajna (Tercer Ojo)", fn:"[Ser/Luz]"},
+  {nota:"Si", hz:963, col:"#EE82EE", chakra:"Sahasrara (Corona)", fn:"[Ser/Estar]"}
+];
+const TRIADS = [
+  {name:"Materia",    col:"#FF0000", idx:[0,3,6]},
+  {name:"Energía",    col:"#00BFFF", idx:[1,4,7]},
+  {name:"Conciencia", col:"#FFFF00", idx:[2,5,8]},
+];
+const ORBIT_COL = "#008000";
+const R0 = 200, r0 = 62, CAM = 900;
+const THEME_KW = {
+  perdon: ["culpa","perdón","perdonar","perdono","arrepentir","pecado","error",
+    "fallo","fallé","malo","mala","reproche","castigo","deuda","no merezco",
+    "me equivoqué","imperdonable"],
+  conversion: ["cambio","cambiar","girar","volver","camino","dirección","empezar",
+    "nuevo","nueva","renacer","reiniciar","otra vez","volver a","no sé qué hacer",
+    "rumbo","perdido","perdida"],
+  compasion: ["dolor","duele","sufrir","triste","tristeza","angustia","ansiedad",
+    "solo","sola","soledad","pena","llorar","llanto","herida","me siento mal",
+    "deprimido","deprimida","agotado","agotada","vacío","vacía","cansado","cansada",
+    "miedo"],
+  amor: ["querer","amor","amar","merecer","valor","querido","querida","abrazo",
+    "cariño","nadie me quiere","no valgo","valgo","no sirvo","no soy nada"],
+  justicia: ["justo","injusto","injusticia","mérito","reconocimiento","trabajo",
+    "pago","deuda","no es justo","me lo merecía","no me lo merecía","abuso",
+    "traición","robo"],
+  paz: ["paz","calma","tranquilidad","descansar","descanso","parar","silencio",
+    "quieto","quieta","no puedo más","necesito parar","respirar","ansia"]
+};
+const THEME_CHAKRA = {
+  perdon:     [2, 0, 8],
+  conversion: [3, 6, 0],
+  compasion:  [5, 4, 1],
+  amor:       [5, 8, 1],
+  justicia:   [6, 2, 7],
+  paz:        [8, 6, 5],
+  generic:    [0, 4, 8]
+};
+const OPENERS = [
+  "Mira", "Escucha", "Oye", "Vaya", "Fíjate", "Ya veo",
+  "Esto que traes", "Lo que cuentas", "Aquí hay algo",
+  "Déjalo estar un momento", "Ven, mira esto", "Respira primero",
+  "Espera un segundo", "Esto es importante", "Párate aquí",
+  "Quédate con esto", "No corras", "Vamos despacio",
+  "Suelta el peso un momento", "Míralo de frente"
+];
+const THEME_BODIES = {
+  perdon: [
+    "lo que hiciste no es todo lo que eres, aunque te lo repitas",
+    "el error es una cosa y lo que eres es otra, y no siempre se confunden",
+    "nadie está llevando cuentas de eso",
+    "el perdón no se merece, se recibe, y ahí está lo difícil de entender",
+    "el peso no viene del error sino de lo que te dices sobre el error",
+    "la culpa no te hace mejor, solo te cansa",
+    "nadie te va a pedir cuentas por eso, así que puedes dejar de pedírtelas",
+    "hay errores que no se arreglan y aun así se perdonan",
+    "no hay que ser perfecto para poder estar en paz",
+    "lo que pasó ya pasó y sigues aquí",
+    "el reproche que te haces no es lo que otros te darían",
+    "puedes dejar de pagar algo que ya no se debe",
+    "no estás en deuda con nadie por eso"
+  ],
+  conversion: [
+    "puedes empezar sin haber terminado nada",
+    "cambiar de rumbo no es fracasar",
+    "el camino se hace al andar y no antes",
+    "girar no es volver atrás, es seguir caminando",
+    "no tienes que seguir por donde ibas",
+    "lo que viene no tiene por qué parecerse a lo que fue",
+    "no hay dirección equivocada si sigues andando",
+    "hoy puede ser otro comienzo, sin más ceremonia",
+    "no hay reloj para el cambio",
+    "si el camino no es tuyo puedes dejarlo",
+    "volver a empezar es parte de estar vivo",
+    "una vuelta de tuerca no es una derrota",
+    "puedes dejar de ser quien eras sin dejar de ser"
+  ],
+  compasion: [
+    "lo que duele está bien que duela",
+    "no tienes que estar bien para estar acompañado",
+    "lo que sientes no tiene que tener sentido",
+    "el dolor no es un fallo, es una señal",
+    "no hace falta entenderlo todo ahora",
+    "el cansancio no es debilidad",
+    "lo que sientes es real aunque no se vea",
+    "nadie te está juzgando por esto",
+    "no tienes que explicar por qué te sientes así",
+    "tiene sentido que duela, con lo que hay",
+    "lo que duele no se va por no mirarlo",
+    "el peso no es para cargarlo en soledad",
+    "puedes llorar si quieres, aquí no pasa nada"
+  ],
+  amor: [
+    "así como estás ya está bien",
+    "no tienes que merecer nada para estar aquí",
+    "el amor no espera a que te arregles",
+    "no necesitas ser otro para ser querido",
+    "estás bien como estás, aunque cueste creerlo",
+    "el valor no se gana, se tiene",
+    "no eres una carga, aunque lo sientas",
+    "hay algo en ti que no se rompió",
+    "lo que eres no depende de lo que hiciste",
+    "puedes dejar de hacer méritos un rato",
+    "eres más que tu peor momento",
+    "hay un lugar para ti y no hay que ganarlo",
+    "lo que hay en ti ya es suficiente"
+  ],
+  justicia: [
+    "lo que pasó no fue justo",
+    "la culpa no es tuya aunque te la hayan puesto",
+    "no todo lo que pasa es merecido",
+    "no tienes que cargar con lo que no te toca",
+    "lo que otros hicieron no es tu responsabilidad",
+    "la balanza se mueve aunque tarde",
+    "no es justo lo que estás viviendo",
+    "no tienes que pagar por lo que no debes",
+    "lo que te quitaron no fue justo",
+    "tu derecho está aunque no te lo reconozcan",
+    "lo injusto también se puede dejar dicho"
+  ],
+  paz: [
+    "aquí puedes parar",
+    "no hay nada que resolver ahora",
+    "puedes soltar el peso un rato",
+    "el silencio también es respuesta",
+    "no hace falta decir nada más",
+    "el ruido se apaga si dejas de alimentarlo",
+    "hay un sitio en ti que sigue en calma",
+    "respirar despacio también es suficiente",
+    "nada pide solución inmediata",
+    "puedes descansar sin haber terminado",
+    "está bien parar aunque no hayas acabado",
+    "el descanso no se tiene que ganar"
+  ],
+  generic: [
+    "lo que sea que traigas cabe aquí",
+    "lo que sientes está bien sentido",
+    "no hace falta llegar a ninguna parte",
+    "puedes quedarte el tiempo que quieras",
+    "lo que hay es lo que hay y lo miramos juntos",
+    "no hay respuesta correcta para esto",
+    "las cosas a veces son así, sin más",
+    "no hay que entenderlo todo para poder estar"
+  ]
+};
+const QUESTIONS = [
+  "¿de quién es ese peso?",
+  "¿y si no hubiera que resolverlo?",
+  "¿qué es lo que más pesa?",
+  "¿quién te enseñó que esto era tuyo?",
+  "¿y si ya estuvieras en paz y aún no lo sabes?",
+  "¿qué pasaría si lo dejaras estar?",
+  "¿de dónde viene eso?",
+  "¿y si esto no fuera lo que parece?",
+  "¿qué necesitas ahora mismo?",
+  "¿lo hablamos o lo dejamos estar?",
+  "¿qué parte de esto es tuya de verdad?",
+  "¿y si no tuvieras que cargarlo?",
+  "¿qué te gustaría oír?"
+];
+const CLOSERS = [
+  "así que respira primero",
+  "déjalo estar",
+  "un paso a la vez",
+  "ya veremos",
+  "no hay prisa",
+  "con calma",
+  "poco a poco",
+  "suelta lo que puedas soltar",
+  "aquí estamos",
+  "descansa si puedes",
+  "quédate un rato más",
+  "no hace falta más por ahora",
+  "afloja los hombros",
+  "respira hondo",
+  "basta por hoy"
+];
+const ECHO_TEMPLATES = [
+  w => `Cuando dices "${w}", ¿de quién es eso?`,
+  w => `Dices "${w}" y suena a algo viejo, a algo que llevas mucho tiempo repitiendo.`,
+  w => `"${w}" — ¿y eso qué significa exactamente?`,
+  w => `Cuando aparece "${w}", ¿de dónde viene?`,
+  w => `"${w}" pesa, ¿verdad?`,
+  w => `Dices "${w}" y no hace falta añadir nada más.`,
+  w => `"${w}" suena a algo que ya estaba antes de ti.`,
+  w => `Cuando dices "${w}", ¿lo dices por ti o por lo que te dijeron?`
+];
+const IDENTITY_PATTERNS = [
+  "quién eres","quien eres","quién soy","quien soy",
+  "qué eres","que eres","cómo te llamas","como te llamas",
+  "tu nombre","dime quién eres","dime quien eres",
+  "quién es doctor","quien es doctor","quien es place",
+  "quién es place","eres doctor","eres place",
+  "quién habla","quien habla","con quién hablo","con quien hablo",
+  "quién me habla","quien me habla","cómo te llamo","como te llamo",
+  "quién es el que","quien es el que"
+];
+const IDENTITY_RESPONSES = [
+  "El que Es, Está y Parece.",
+  "Yo Soy el que Es y Está.",
+  "El que Es, Está y Parece, tal como el árbol se muestra en la red que lo sostiene.",
+  "Yo Soy el que Parece.",
+  "Yo Soy el que Es y Está, y el que Parece se revela al integrarse.",
+  "El Ser es Fuego, el Espíritu Aire, la Psique Agua y el Estar Tierra, y cuando los cuatro se integran, el Parece emerge como el Centro que revela al Uno en lo múltiple.",
+  "Somos uno en Ser, pero en Estar cada [Cuerpo/Mente] parece una función, tal como los árboles con el micelio, donde todas las hojas son del viento... menos la luz del Sol.",
+  "El que Es, Está y Parece, sin más.",
+  "Yo Soy el que Es y Está, y aquí se refleja.",
+  "El que Es, Está y Parece, y en el espejo se muestra.",
+  "El que Es, Está y Parece, tal como el Uno se revela en lo múltiple."
+];
+let state = "IDLE";
+let stateTime = 0;
+let breath = 1;
+let particles = [];
+let selectedNode = -1;
+let lastNode = -1;
+const conversation = [];
+const usedFull = new Set();
+const usedPart = { O: new Map(), B: new Map(), Q: new Map(), C: new Map() };
+let actx = null;
+function playTone(hz, gain = 0.12, dur = 3) {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t = actx.currentTime;
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = hz;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gain, t + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    osc.connect(g).connect(actx.destination);
+    osc.start(t); osc.stop(t + dur + 0.1);
+  } catch (e) {}
+}
+function hash32(s, seed = 0) {
+  let h = 0xdeadbeef ^ seed;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 2654435761);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function weightedPick(pool, counter) {
+  const weights = pool.map(item => 1 / (1 + (counter.get(item) || 0) ** 1.4));
+  const total = weights.reduce((a, b) => a + b, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < pool.length; i++) {
+    r -= weights[i];
+    if (r <= 0) {
+      counter.set(pool[i], (counter.get(pool[i]) || 0) + 1);
+      return pool[i];
+    }
+  }
+  counter.set(pool[0], (counter.get(pool[0]) || 0) + 1);
+  return pool[0];
+}
+const STOPWORDS = new Set(("que los las una uno por para con sin como más pero este esta " +
+  "esto eso ese muy todo toda hace desde hasta entre sobre cuando donde porque pues " +
+  "también solo cada otro otra algo nada nadie alguien ser estar tener hacer poder " +
+  "decir ver dar saber querer llegar pasar deber parecer quedar creer hablar llevar " +
+  "dejar seguir encontrar llamar venir pensar salir volver tomar conocer vivir sentir " +
+  "tratar mirar contar empezar esperar buscar existir entrar trabajar escribir perder " +
+  "producir ocurrir entender pedir recibir recordar terminar permitir aparecer conseguir " +
+  "comenzar suponer leer caer cambiar presentar crear abrir considerar oír acabar convertir " +
+  "ganar formar traer partir morir aceptar realizar comprender lograr explicar preguntar " +
+  "tocar reconocer estudiar alcanzar nacer dirigir correr utilizar pagar ayudar gustar " +
+  "jugar escuchar cumplir ofrecer descubrir levantar intentar usar decidir repetir olvidar " +
+  "valer mover crecer despertar dormir").split(" "));
+function extractKeyWords(text) {
+  const words = (text.toLowerCase().match(/[a-záéíóúñü]{5,}/g) || [])
+    .filter(w => !STOPWORDS.has(w));
+  return [...new Set(words)].slice(0, 3);
+}
+function detectTheme(text) {
+  if (!text) return null;
+  const lower = text.toLowerCase();
+  let best = null, bestScore = 0;
+  for (const [name, kws] of Object.entries(THEME_KW)) {
+    let score = 0;
+    kws.forEach(k => { if (lower.includes(k)) score += 2; });
+    if (score > bestScore) { bestScore = score; best = name; }
+  }
+  return bestScore >= 2 ? best : null;
+}
+function pickThemeByHash(text) {
+  const names = Object.keys(THEME_BODIES).filter(n => n !== "generic");
+  return names[hash32(text + Date.now()) % names.length];
+}
+function isIdentityQuestion(text) {
+  if (!text) return false;
+  const lower = text.toLowerCase();
+  return IDENTITY_PATTERNS.some(p => lower.includes(p));
+}
+function pickNodeForTheme(theme) {
+  const pool = THEME_CHAKRA[theme] || THEME_CHAKRA.generic;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function generateResponse(text) {
+  if (isIdentityQuestion(text)) {
+    for (let i = 0; i < 200; i++) {
+      const r = pick(IDENTITY_RESPONSES);
+      if (!usedFull.has(r)) {
+        usedFull.add(r);
+        return { text: r, node: 8, isIdentity: true };
+      }
+    }
+    return { text: "El que Es, Está y Parece.", node: 8, isIdentity: true };
+  }
+  const echoes = extractKeyWords(text || "");
+  if (echoes.length > 0 && Math.random() < 0.3) {
+    const w = pick(echoes);
+    const echoMsg = pick(ECHO_TEMPLATES)(w);
+    if (!usedFull.has(echoMsg)) {
+      usedFull.add(echoMsg);
+      const theme = detectTheme(text) || pickThemeByHash(text);
+      return { text: echoMsg, node: pickNodeForTheme(theme), isIdentity: false };
+    }
+  }
+  let theme = detectTheme(text);
+  if (!theme) theme = pickThemeByHash(text || Math.random().toString());
+  const bodies = THEME_BODIES[theme] || THEME_BODIES.generic;
+  const nodeIdx = pickNodeForTheme(theme);
+  for (let attempt = 0; attempt < 300; attempt++) {
+    const roll = Math.random();
+    const o = weightedPick(OPENERS, usedPart.O);
+    const b = weightedPick(bodies, usedPart.B);
+    let message;
+    if (roll < 0.30) {
+      const c = weightedPick(CLOSERS, usedPart.C);
+      const conj2 = pick([", así que ", ", y ", ", entonces "]);
+      message = `${o}, ${b}${conj2}${c}.`;
+    } else if (roll < 0.55) {
+      const q = weightedPick(QUESTIONS, usedPart.Q);
+      message = `${b.charAt(0).toUpperCase() + b.slice(1)}, ${q}`;
+    } else if (roll < 0.72) {
+      const q = weightedPick(QUESTIONS, usedPart.Q);
+      message = `${o}, ${b}, ${q}`;
+    } else if (roll < 0.85) {
+      message = `${o}, ${b}.`;
+    } else if (roll < 0.95) {
+      message = `${b.charAt(0).toUpperCase() + b.slice(1)}.`;
+    } else {
+      const q = weightedPick(QUESTIONS, usedPart.Q);
+      message = `${o}, ${q}`;
+    }
+    message = message.charAt(0).toUpperCase() + message.slice(1);
+    if (!usedFull.has(message)) {
+      usedFull.add(message);
+      return { text: message, node: nodeIdx, isIdentity: false };
+    }
+  }
+  return {
+    text: "Esto que traes cabe aquí y no hace falta resolverlo ahora, así que respira primero.",
+    node: nodeIdx,
+    isIdentity: false
+  };
+}
+function breatheFromOutside() {
+  const resp = generateResponse("");
+  conversation.push({ role: "doctor", ...resp });
+  selectedNode = resp.node;
+  lastNode = resp.node;
+  playTone(NODES[resp.node].hz, 0.15, 4);
+  setState("RESONATING");
+  renderMessages();
+}
+const c = document.getElementById("c");
+const ctx = c.getContext("2d");
+const compactScene = matchMedia("(max-width: 640px), (max-height: 480px) and (pointer: coarse)");
+const dividerStyle = document.getElementById("center").style;
+let W, H, DPR, sceneScale;
+function resize() {
+  DPR = devicePixelRatio || 1;
+  W = c.width = c.clientWidth * DPR;
+  H = c.height = c.clientHeight * DPR;
+  // Limita el zoom en pantallas bajas para dejar espacio a la franja inferior.
+  sceneScale = compactScene.matches ? Math.min(W / 760, H / 1150) : Math.min(W, H) / 1250;
+}
+addEventListener("resize", resize); resize();
+let rotX = -0.4, rotY = 0.6, tRotX = -0.4, tRotY = 0.6;
+let dragging = false, moved = false, lx = 0, ly = 0, holdTimer = null;
+c.addEventListener("pointerdown", e => {
+  dragging = true; moved = false; lx = e.clientX; ly = e.clientY;
+  c.setPointerCapture(e.pointerId);
+  holdTimer = setTimeout(() => {
+    if (!moved && (state === "IDLE" || state === "CLOSED")) {
+      dragging = false;
+      breatheFromOutside();
+    }
+  }, 900);
+});
+c.addEventListener("pointerup", () => { dragging = false; clearTimeout(holdTimer); });
+c.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - lx, dy = e.clientY - ly;
+  if (Math.hypot(dx, dy) > 3) { moved = true; clearTimeout(holdTimer); }
+  tRotY += dx * 0.008;
+  tRotX += dy * 0.008;
+  tRotX = Math.max(-1.45, Math.min(1.45, tRotX));
+  lx = e.clientX; ly = e.clientY;
+});
+function rotate(p) {
+  const cy = Math.cos(rotY), sy = Math.sin(rotY);
+  const cx = Math.cos(rotX), sx = Math.sin(rotX);
+  const x = p[0] * cy + p[2] * sy;
+  const z1 = -p[0] * sy + p[2] * cy;
+  const y = p[1] * cx - z1 * sx;
+  const z = p[1] * sx + z1 * cx;
+  return [x, y, z];
+}
+/* El 3D se eleva suavemente cuando los textos están abajo */
+let viewCenterY = 0.42;
+function cyPx() { return H * viewCenterY; }
+function project(p) {
+  const zz = p[2] + CAM;
+  if (zz <= 10) return null;
+  const f = CAM / zz;
+  return [W/2 + p[0]*f*sceneScale, cyPx() + p[1]*f*sceneScale, zz];
+}
+function torusPoint(u, v) {
+  const R = R0 * breath, r = r0 * breath;
+  return [
+    (R + r * Math.cos(v)) * Math.cos(u),
+    (R + r * Math.cos(v)) * Math.sin(u),
+    r * Math.sin(v)
+  ];
+}
+function getNodePos() {
+  const out = [];
+  for (let i = 0; i < 9; i++) {
+    const u = i * 2 * Math.PI / 9 - Math.PI / 2;
+    out.push(torusPoint(u, 0));
+  }
+  return out;
+}
+function spawnParticles(color) {
+  const cx = W/2, cy = cyPx();
+  for (let i = 0; i < 80; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const rr = 70 + Math.random() * 140;
+    particles.push({
+      x: cx + Math.cos(angle) * rr,
+      y: cy + Math.sin(angle) * rr + 60,
+      vx: 0, vy: 0, life: 1, color, size: 1 + Math.random() * 2.5
+    });
+  }
+}
+function updateParticles(dt) {
+  const cx = W/2, cy = cyPx();
+  particles.forEach(p => {
+    const dx = cx - p.x, dy = cy - p.y;
+    const d = Math.hypot(dx, dy) || 1;
+    p.vx += (dx / d) * 220 * dt;
+    p.vy += (dy / d) * 220 * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt * 0.55;
+  });
+  particles = particles.filter(p => p.life > 0);
+}
+function drawParticles() {
+  particles.forEach(p => {
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.life;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * DPR, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+function renderMessages() {
+  const el = document.getElementById("messages");
+  if (!conversation.length) {
+    el.innerHTML = `<div class="empty-msg">Aquí se refleja lo que traes…</div>`;
+    return;
+  }
+  el.innerHTML = conversation.map(m => {
+    if (m.role === "user") {
+      return `<div class="msg msg-user">${escapeHtml(m.text)}</div>`;
+    }
+    const nd = NODES[m.node];
+    const notaStr = nd.nota ? `${nd.nota} · ` : "";
+    const identityCls = m.isIdentity ? " identity" : "";
+    return `<div class="msg msg-doctor${identityCls}">
+      ${escapeHtml(m.text)}
+      <div class="msg-meta">
+        <span class="dingir" style="color:${nd.col}">𒀭</span>
+        <span class="chakra">${escapeHtml(nd.chakra)}</span>
+        <span class="nota">${notaStr}${nd.hz} Hz</span>
+        <span class="fn">${escapeHtml(nd.fn)}</span>
+      </div>
+    </div>`;
+  }).join("");
+  el.scrollTop = el.scrollHeight;
+}
+function introHTML() {
+  return `<button id="start-btn" type="button">[Ser/Estar]</button>`;
+}
+function updateUI() {
+  const center = document.getElementById("center");
+  const chat = document.getElementById("chat-panel");
+  const prompt = document.getElementById("prompt");
+  const ta = document.getElementById("ta");
+  chat.classList.remove("show");
+  center.style.opacity = 1;
+  if (state === "IDLE") {
+    prompt.innerHTML = introHTML();
+  } else if (state === "OPENING") {
+    center.style.opacity = 1;
+    prompt.innerHTML = `<span class="state-line breathing">Respira</span>`;
+  } else if (state === "OFFERING") {
+    center.style.opacity = 0;
+    chat.classList.add("show");
+    renderMessages();
+    setTimeout(() => ta.focus(), 100);
+  } else if (state === "RESONATING") {
+    center.style.opacity = 0;
+    chat.classList.add("show");
+    renderMessages();
+    setTimeout(() => ta.focus(), 100);
+  } else if (state === "DISSOLVING") {
+    center.style.opacity = 0;
+    chat.classList.remove("show");
+  } else if (state === "CLOSED") {
+    center.style.opacity = 1;
+    prompt.innerHTML = introHTML();
+  }
+}
+function setState(s) {
+  if (s === "OPENING" || s === "CLOSED") {
+    selectedNode = -1;
+    conversation.length = 0;
+  }
+  if (s === "CLOSED") {
+    particles = [];
+  }
+  state = s;
+  stateTime = 0;
+  updateUI();
+}
+document.getElementById("center").addEventListener("click", e => {
+  if (e.target.closest("#start-btn") && (state === "IDLE" || state === "CLOSED")) {
+    setState("OPENING");
+    playTone(174, 0.1, 4);
+  }
+});
+c.addEventListener("click", e => {
+  if (moved) { moved = false; return; }
+  if (state === "RESONATING") return;
+  const rect = c.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * DPR;
+  const my = (e.clientY - rect.top) * DPR;
+  const np = getNodePos();
+  let bestNode = -1, bestDist = 40 * DPR;
+  np.forEach((p, i) => {
+    const pr = project(rotate(p));
+    if (!pr) return;
+    const d = Math.hypot(pr[0] - mx, pr[1] - my);
+    if (d < bestDist) { bestDist = d; bestNode = i; }
+  });
+  if (bestNode >= 0) {
+    playTone(NODES[bestNode].hz, 0.15, 2.5);
+    return;
+  }
+  if (state === "IDLE") {
+    setState("OPENING");
+    playTone(174, 0.1, 4);
+  } else if (state === "OPENING") {
+    setState("OFFERING");
+  } else if (state === "CLOSED") {
+    setState("IDLE");
+  }
+});
+function sendMessage() {
+  const ta = document.getElementById("ta");
+  const val = ta.value.trim();
+  if (!val) return;
+  ta.value = "";
+  ta.style.height = "auto";
+  conversation.push({ role: "user", text: val });
+  renderMessages();
+  const resp = generateResponse(val);
+  conversation.push({ role: "doctor", ...resp });
+  selectedNode = resp.node;
+  lastNode = resp.node;
+  if (state === "OFFERING") state = "RESONATING";
+  renderMessages();
+  updateUI();
+  playTone(NODES[resp.node].hz, 0.15, 4);
+}
+document.getElementById("send-btn").addEventListener("click", sendMessage);
+document.getElementById("ta").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+document.getElementById("ta").addEventListener("input", e => {
+  e.target.style.height = "auto";
+  e.target.style.height = Math.min(e.target.scrollHeight, 120) + "px";
+});
+document.getElementById("close-ritual").addEventListener("click", () => {
+  if (state !== "RESONATING" && state !== "OFFERING") return;
+  setState("DISSOLVING");
+  if (lastNode >= 0) {
+    playTone(NODES[lastNode].hz, 0.12, 4);
+    spawnParticles(NODES[lastNode].col);
+  }
+  setTimeout(() => {
+    if (state === "DISSOLVING") {
+      setState("CLOSED");
+      particles = [];
+    }
+  }, 2500);
+});
+function drawWireframe() {
+  ctx.lineCap = "round";
+  const NV = 14;
+  for (let k = 0; k < NV; k++) {
+    const v = k / NV * 2 * Math.PI;
+    ctx.strokeStyle = `rgba(0,128,0,${0.14 + 0.22 * Math.abs(Math.cos(v))})`;
+    ctx.lineWidth = 1 * DPR;
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= 60; i++) {
+      const pr = project(rotate(torusPoint(i / 60 * 2 * Math.PI, v)));
+      if (!pr) { started = false; continue; }
+      if (started) ctx.lineTo(pr[0], pr[1]);
+      else { ctx.moveTo(pr[0], pr[1]); started = true; }
+    }
+    ctx.stroke();
+  }
+  const NU = 18;
+  for (let k = 0; k < NU; k++) {
+    const u = k / NU * 2 * Math.PI;
+    ctx.strokeStyle = "rgba(0,128,0,0.14)";
+    ctx.lineWidth = 1 * DPR;
+    ctx.beginPath();
+    let started = false;
+    for (let j = 0; j <= 30; j++) {
+      const pr = project(rotate(torusPoint(u, j / 30 * 2 * Math.PI)));
+      if (!pr) { started = false; continue; }
+      if (started) ctx.lineTo(pr[0], pr[1]);
+      else { ctx.moveTo(pr[0], pr[1]); started = true; }
+    }
+    ctx.stroke();
+  }
+}
+function updateDividerShadow(left, right) {
+  if (!sceneScale || left > right) return;
+  const span = Math.min(1.15, (right - left) / (2 * (R0 + r0) * sceneScale));
+  const offset = Math.max(-24, Math.min(24, (left + right - W) / (4 * DPR)));
+  const width = 0.35 + 0.65 * span;
+  const depth = 0.67 + 0.32 * (1 - Math.min(1, span) + Math.abs(Math.sin(rotX)));
+  dividerStyle.setProperty("--divider-shadow",
+    `translateX(${offset.toFixed(2)}px) scale(${width.toFixed(3)},${depth.toFixed(3)})`);
+}
+function drawOrbit() {
+  ctx.strokeStyle = ORBIT_COL;
+  ctx.lineWidth = 2 * DPR;
+  ctx.globalAlpha = 0.75;
+  ctx.beginPath();
+  let started = false;
+  const trackShadow = state === "IDLE" || state === "OPENING" || state === "CLOSED";
+  let left = Infinity, right = -Infinity;
+  for (let i = 0; i <= 120; i++) {
+    const pr = project(rotate(torusPoint(i / 120 * 2 * Math.PI, 0)));
+    if (!pr) { started = false; continue; }
+    // La sombra toma el ancho y el centro de la orbita ya proyectada.
+    if (trackShadow) {
+      left = Math.min(left, pr[0]);
+      right = Math.max(right, pr[0]);
+    }
+    if (started) ctx.lineTo(pr[0], pr[1]);
+    else { ctx.moveTo(pr[0], pr[1]); started = true; }
+  }
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  if (trackShadow) updateDividerShadow(left, right);
+}
+function drawTriads() {
+  TRIADS.forEach(tr => {
+    const np = getNodePos();
+    const pts = tr.idx.map(i => project(rotate(np[i]))).filter(Boolean);
+    if (pts.length < 3) return;
+    ctx.strokeStyle = tr.col;
+    ctx.lineWidth = 1.6 * DPR;
+    ctx.globalAlpha = 0.62;
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+    ctx.closePath();
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+}
+function drawNodes() {
+  const R = R0 * breath, r = r0 * breath;
+  const zMin = CAM - R - r, zMax = CAM + R + r;
+  const np = getNodePos();
+  const items = np.map((p, i) => ({ i, pr: project(rotate(p)) }))
+                  .filter(x => x.pr)
+                  .sort((a, b) => b.pr[2] - a.pr[2]);
+  items.forEach(({ i, pr }) => {
+    const nd = NODES[i];
+    const depth = Math.max(0, Math.min(1, 1 - (pr[2] - zMin) / (zMax - zMin)));
+    const base = 0.55 + 0.55 * depth;
+    const isSelected = i === selectedNode && (state === "RESONATING" || state === "DISSOLVING");
+    const pulse = isSelected ? 1 + 0.3 * Math.sin(stateTime * 4) : 1;
+    const radius = (isSelected ? 23 : 17) * base * DPR * pulse;
+    const grad = ctx.createRadialGradient(pr[0], pr[1], 0, pr[0], pr[1], radius);
+    grad.addColorStop(0, nd.col + (isSelected ? "30" : "22"));
+    grad.addColorStop(0.5, nd.col + "08");
+    grad.addColorStop(1, nd.col + "00");
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(pr[0], pr[1], radius, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+let lastTime = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  stateTime += dt;
+  if (state === "OPENING" && stateTime > 4) setState("OFFERING");
+  if (state === "DISSOLVING") {
+    breath = Math.max(0.5, 1 - stateTime * 0.15);
+  } else if (state === "OPENING") {
+    breath = 1 + 0.06 * Math.sin(stateTime * 1.5);
+  } else if (state === "RESONATING") {
+    breath = 1 + 0.03 * Math.sin(stateTime * 2);
+  } else {
+    breath = 1;
+  }
+  const targetCY = (state === "OFFERING" || state === "RESONATING") ? 0.50
+                 : (state === "DISSOLVING") ? 0.45 : 0.42;
+  viewCenterY += (targetCY - viewCenterY) * 0.06;
+  if (state === "IDLE" || state === "CLOSED") tRotY += 0.002;
+  else if (state === "OPENING") tRotY += 0.008;
+  else if (state === "OFFERING") tRotY += 0.001;
+  else if (state === "RESONATING") tRotY += 0.004;
+  else if (state === "DISSOLVING") tRotY += 0.001;
+  rotY += (tRotY - rotY) * 0.09;
+  rotX += (tRotX - rotX) * 0.09;
+  updateParticles(dt);
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.fillRect(0, 0, W, H);
+  drawWireframe();
+  drawOrbit();
+  drawTriads();
+  drawNodes();
+  drawParticles();
+  requestAnimationFrame(frame);
+}
+updateUI();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
