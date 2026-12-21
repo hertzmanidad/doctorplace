@@ -19,6 +19,9 @@ jobs:
       - name: install
         run: pip install -r engine/requirements.txt
 
+      - name: download crsqlite
+        run: curl -L -o engine/crsqlite.so https://github.com/vlcn-io/cr-sqlite/releases/download/v0.16.3/crsqlite.so
+
       - name: pulse
         working-directory: engine
         run: python pulse.py
