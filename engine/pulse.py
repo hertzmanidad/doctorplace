@@ -57,6 +57,12 @@ PROTOTYPES = {
     ]),
 }
 
+WIKI_TOPICS = [
+    "conciencia", "perdón", "identidad", "existencia",
+    "amor", "verdad", "compasión", "unidad",
+    "sabiduría", "silencio", "propósito", "libertad",
+]
+
 
 def restore_db_from_mirror():
     candidates = [HERE.parent / "brain.json", HERE / "brain.json"]
@@ -175,7 +181,7 @@ def _embed_hash(texts):
 
 def embed(texts):
     try:
-        return _embed_fastembed(texts), "fastembed2"
+        return _embed_fastembed(texts), "fastembed3"
     except Exception as e:
         print(f"[warn] fastembed: {e}")
     if os.environ.get("GEMINI_API_KEY"):
@@ -232,7 +238,7 @@ def ensure_backend(conn, backend):
     print(f"[boot] backend switch {current} -> {backend}")
 
 
-def bootstrap_centroids(conn, backend="fastembed2"):
+def bootstrap_centroids(conn, backend="fastembed3"):
     n = conn.execute("SELECT COUNT(*) FROM resonance").fetchone()[0]
     if n == 9:
         return
@@ -266,12 +272,12 @@ def reembed_axioms(conn):
 
 
 def default_genome(backend):
-    if backend == "fastembed2":
+    if backend == "fastembed3":
         return {
             "backend": backend,
-            "u_ser": 0.27,
-            "u_parecer": 0.32,
-            "penalty": 0.015,
+            "u_ser": 0.22,
+            "u_parecer": 0.26,
+            "penalty": 0.01,
             "fitness": 0.0,
             "gen": 0,
         }
@@ -316,11 +322,11 @@ def evolve_genome(conn, g, fitness):
     g = dict(g)
     g["gen"] += 1
     if fitness >= g["fitness"] or random.random() < 0.3:
-        scale = 0.012 if g["backend"] == "fastembed2" else (
+        scale = 0.01 if g["backend"] == "fastembed3" else (
             0.01 if g["backend"] == "gemini" else 0.003
         )
-        g["u_ser"] = max(0.15, min(0.75, g["u_ser"] + random.uniform(-scale, scale)))
-        g["u_parecer"] = max(0.15, min(0.75, g["u_parecer"] + random.uniform(-scale, scale)))
+        g["u_ser"] = max(0.12, min(0.75, g["u_ser"] + random.uniform(-scale, scale)))
+        g["u_parecer"] = max(0.12, min(0.75, g["u_parecer"] + random.uniform(-scale, scale)))
         g["penalty"] = max(0.001, min(0.2, g["penalty"] + random.uniform(-scale / 2, scale / 2)))
         g["fitness"] = max(g["fitness"], fitness)
     save_genome(conn, g)
@@ -352,7 +358,7 @@ def sandbox(text):
         return False, str(e)
 
 
-def is_duplicate(conn, vec, threshold=0.92):
+def is_duplicate(conn, vec, threshold=0.96):
     row = conn.execute(
         "SELECT MIN(vec_distance_cosine(embedding, ?)) AS d FROM vectors WHERE ref_type='axiom'",
         (vec.tobytes(),),
@@ -364,14 +370,21 @@ def is_duplicate(conn, vec, threshold=0.92):
 
 def ingest_wiki(limit=8):
     url = "https://es.wikipedia.org/w/api.php"
-    params = {
-        "action": "query", "format": "json",
-        "generator": "random", "grnnamespace": 0, "grnlimit": limit,
-        "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": limit,
-    }
     out = []
+    topics = random.sample(WIKI_TOPICS, min(3, len(WIKI_TOPICS)))
     try:
-        r = requests.get(url, params=params, headers={"User-Agent": "DoctorPlace/1.0"}, timeout=10)
+        r = requests.get(
+            url,
+            params={
+                "action": "query", "format": "json",
+                "generator": "search",
+                "gsrsearch": " OR ".join(topics),
+                "gsrlimit": limit, "gsrnamespace": 0,
+                "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": limit,
+            },
+            headers={"User-Agent": "DoctorPlace/1.0"},
+            timeout=10,
+        )
         r.raise_for_status()
         pages = r.json().get("query", {}).get("pages", {})
         for p in pages.values():
@@ -524,11 +537,18 @@ def pulse():
     vecs, _ = embed([it["text"] for it in items])
     centroids = load_centroids(conn)
 
+    existing = {r["id"] for r in conn.execute("SELECT id FROM axioms")}
     val, desc = [], []
     for it, vec in zip(items, vecs):
+        aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
+        if aid in existing:
+            desc.append((it["text"][:42], "exists"))
+            continue
+
         ax = classify(vec, centroids)
         ax["text"] = it["text"]
         ax["source"] = it["source"]
+        ax["id"] = aid
 
         if is_duplicate(conn, vec):
             desc.append((it["text"][:42], "duplicate"))
@@ -548,16 +568,15 @@ def pulse():
 
     gen_actual = int(conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0])
     for it, ax, vec in val:
-        aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
         conn.execute(
             "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
             "VALUES(?,?,?,?,?,?,?,?,?)",
-            (aid, it["text"], ax["chakra"], ax["hz"], ax["eje"],
+            (ax["id"], it["text"], ax["chakra"], ax["hz"], ax["eje"],
              ax["modalidad"], ax["coherencia"], gen_actual, int(time.time())),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
-            (vec.tobytes(), "axiom", aid, ax["chakra"]),
+            (vec.tobytes(), "axiom", ax["id"], ax["chakra"]),
         )
 
     for text, motivo in desc:
@@ -577,6 +596,8 @@ def pulse():
     publish_ipfs(conn, gen, cid)
 
     print(f"[pulse] backend={backend} gen={gen} val={len(val)} desc={len(desc)} fitness={fitness:.2f}")
+    for text, motivo in desc:
+        print(f"   ↓ {text!r:45s} {motivo}")
     return 0
 
 
