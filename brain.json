@@ -1,11 +1,75 @@
 {
   "gen": 1,
-  "cid": "3688a9307ba6d6c3e3dc390975ecf4e0",
+  "cid": "f8cfa1f5403cc65b7e868fdbdc7cc270",
   "db_cid": "QmeuVBnPoJnGriXSGcWTT4mEUHvmY3gpgCFF3vbz1seVZK",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1797963698,
+  "ts": 1797963972,
   "dim": 384,
-  "axioms": [],
+  "axioms": [
+    {
+      "id": "4eea2edc6418632b",
+      "text": "× Aspodonia abreviado Aspd​ es un híbrido intergenérico entre los géneros de orquídeas Aspasia × Miltonia × Odontoglossum",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.0533
+    },
+    {
+      "id": "ca18a311a9ef4ae6",
+      "text": "Rocket Monkeys es una serie de televisión animada canadiense transmitida por el canal de televisión infantil Teletoon, estrenada originalmente el 10 de enero de 2013.​ El show es creado por Dan Abdo y Jason Patterson y desarrollado por Mark Evestaff y Alex Galatis",
+      "chakra": "plexo",
+      "hz": 528,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.0965
+    },
+    {
+      "id": "617004cffdd7cfb5",
+      "text": "Olga Mikhajlovna Genkina en ruso: О́льга Миха́йловна Ге́нкина; 22 de octubre de 1881, Kaluga-16 de noviembre de 1905, Ivánovo, fue una militante revolucionaria rusa, miembro del Partido Obrero Socialdemócrata de Rusia conocida por su participación en la Revolución de 1905 y como ",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.0369
+    },
+    {
+      "id": "bb33a7c4ff9c7d64",
+      "text": "¿de quién es la culpa?",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.1626
+    },
+    {
+      "id": "ea046638024442da",
+      "text": "El que Es, Está y Parece.",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.4065
+    },
+    {
+      "id": "10a282b36d3daaaf",
+      "text": "la culpa no te hace mejor, solo te cansa",
+      "chakra": "corazon",
+      "hz": 639,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.0604
+    },
+    {
+      "id": "ff2f0a608db76b2f",
+      "text": "el error es una cosa y lo que eres es otra",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.0686
+    }
+  ],
   "resonance": [
     {
       "chakra": "base",
