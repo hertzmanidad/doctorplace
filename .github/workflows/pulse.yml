@@ -24,7 +24,7 @@ jobs:
           path: |
             ~/.cache/fastembed
             ~/.cache/huggingface
-          key: fastembed-multilingual-e5-small-v1
+          key: fastembed-multilingual-minilm-v1
 
       - name: pulse
         working-directory: engine
