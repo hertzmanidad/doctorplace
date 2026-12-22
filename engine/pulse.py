@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 import os
 import sys
+import json
+import random
 import hashlib
 import time
 import sqlite3
+import subprocess
 from pathlib import Path
 import numpy as np
 import requests
@@ -58,12 +61,10 @@ def open_db(path=DB):
     global HAS_CRSQLITE
     conn = sqlite3.connect(path)
     conn.enable_load_extension(True)
-
     try:
         __import__("sqlite_vec").load(conn)
     except Exception as e:
         print(f"[warn] sqlite_vec: {e}")
-
     HAS_CRSQLITE = False
     for candidate in (HERE / "crsqlite", HERE / "crsqlite.so"):
         try:
@@ -72,10 +73,8 @@ def open_db(path=DB):
             break
         except Exception:
             continue
-
     if not HAS_CRSQLITE:
-        print("[warn] crsqlite no disponible — continuando sin CRR")
-
+        print("[warn] crsqlite no disponible")
     conn.enable_load_extension(False)
     conn.row_factory = sqlite3.Row
     return conn
@@ -155,7 +154,7 @@ def bootstrap_centroids(conn, backend="gemini"):
     n = conn.execute("SELECT COUNT(*) FROM resonance").fetchone()[0]
     if n == 9:
         return
-    print(f"[boot] inicializando 9 centroides (embed={backend})…")
+    print(f"[boot] centroides embed={backend}")
     conn.execute("DELETE FROM resonance")
     for chakra, (hz, nota, eje, mod, fn, texts) in PROTOTYPES.items():
         vecs, _ = embed(texts)
@@ -170,23 +169,111 @@ def bootstrap_centroids(conn, backend="gemini"):
     conn.commit()
 
 
-def gate(ax, backend):
-    u_ser, u_parecer, pen = (
-        (0.55, 0.65, 0.10) if backend == "gemini" else (0.30, 0.40, 0.08)
+def load_genome(conn):
+    row = conn.execute("SELECT v FROM genome WHERE k='params'").fetchone()
+    if row:
+        return json.loads(row["v"])
+    return {
+        "u_ser": 0.50,
+        "u_parecer": 0.60,
+        "penalty": 0.08,
+        "fitness": 0.0,
+        "gen": 0,
+    }
+
+
+def save_genome(conn, g):
+    conn.execute(
+        "INSERT OR REPLACE INTO genome(k,v,fitness,gen,ts) VALUES('params',?,?,?,?)",
+        (json.dumps(g), g["fitness"], g["gen"], int(time.time())),
     )
+    conn.commit()
+
+
+def evolve_genome(conn, g, fitness):
+    g = dict(g)
+    g["gen"] += 1
+    if fitness > g["fitness"] or random.random() < 0.2:
+        g["u_ser"] = max(0.2, min(0.8, g["u_ser"] + random.uniform(-0.03, 0.03)))
+        g["u_parecer"] = max(0.3, min(0.8, g["u_parecer"] + random.uniform(-0.03, 0.03)))
+        g["penalty"] = max(0.02, min(0.2, g["penalty"] + random.uniform(-0.02, 0.02)))
+        g["fitness"] = max(g["fitness"], fitness)
+    save_genome(conn, g)
+    return g
+
+
+def gate(ax, g):
     m = ax["modalidad"]
     if m == "estar":
-        return False, "estar→episódico"
+        return False, "estar"
     if m == "parecer":
-        ax["coherencia"] -= pen
-        return ax["coherencia"] >= u_parecer, f"parecer({ax['coherencia']:.2f})"
+        ax["coherencia"] -= g["penalty"]
+        return ax["coherencia"] >= g["u_parecer"], f"parecer({ax['coherencia']:.2f})"
     if m == "ser":
-        return ax["coherencia"] >= u_ser, f"ser({ax['coherencia']:.2f})"
+        return ax["coherencia"] >= g["u_ser"], f"ser({ax['coherencia']:.2f})"
     return False, "?"
 
 
-def sandbox(ax):
-    return True
+def sandbox(text):
+    try:
+        r = subprocess.run(
+            [sys.executable, str(HERE / "sandbox.py"), text],
+            capture_output=True, text=True, timeout=3,
+        )
+        if r.returncode != 0:
+            return False, (r.stdout or r.stderr or "sandbox").strip()
+        return True, "ok"
+    except Exception as e:
+        return False, str(e)
+
+
+def is_duplicate(conn, vec, threshold=0.92):
+    row = conn.execute(
+        "SELECT MIN(vec_distance_cosine(embedding, ?)) AS d FROM vectors WHERE ref_type='axiom'",
+        (vec.tobytes(),),
+    ).fetchone()
+    if not row or row["d"] is None:
+        return False
+    return row["d"] < (1.0 - threshold)
+
+
+def ingest_wiki(limit=8):
+    url = "https://es.wikipedia.org/w/api.php"
+    params = {
+        "action": "query", "format": "json",
+        "generator": "random", "grnnamespace": 0, "grnlimit": limit,
+        "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": limit,
+    }
+    try:
+        r = requests.get(url, params=params, headers={"User-Agent": "DoctorPlace/1.0"}, timeout=10)
+        r.raise_for_status()
+        pages = r.json().get("query", {}).get("pages", {})
+        out = []
+        for p in pages.values():
+            ext = (p.get("extract") or "").strip()
+            if not ext:
+                continue
+            sent = ext.split(". ")[0]
+            if len(sent) < 20:
+                sent = ext[:200]
+            out.append(sent[:280])
+        return out
+    except Exception as e:
+        print(f"[warn] wiki: {e}")
+        return []
+
+
+def ingest(conn):
+    items = ingest_wiki(8)
+    seeds = [
+        "me siento culpable",
+        "¿de quién es la culpa?",
+        "quién eres",
+        "El que Es, Está y Parece.",
+    ]
+    items.extend(seeds)
+    return [{"text": t, "source": "wiki" if i < len(items) - len(seeds) else "user"}
+            for i, t in enumerate(items)]
 
 
 def state_hash(conn):
@@ -203,42 +290,20 @@ def append_merkle(conn, cid, parent):
     conn.execute(
         "INSERT INTO merkle(gen,cid,parent_cid,state_hash,n_axioms,n_vectors,ts) "
         "VALUES(?,?,?,?,?,?,?)",
-        (
-            gen,
-            cid,
-            parent,
-            state_hash(conn),
-            conn.execute("SELECT COUNT(*) FROM axioms").fetchone()[0],
-            conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0],
-            int(time.time()),
-        ),
+        (gen, cid, parent, state_hash(conn),
+         conn.execute("SELECT COUNT(*) FROM axioms").fetchone()[0],
+         conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0],
+         int(time.time())),
     )
     conn.execute("UPDATE meta SET v=? WHERE k='generation'", (str(gen),))
     conn.commit()
     return gen
 
 
-def ingest(conn):
-    seeds = [
-        ("me siento culpable", "user"),
-        ("¿de quién es la culpa?", "user"),
-        ("quién eres", "user"),
-        ("El que Es, Está y Parece.", "user"),
-        ("la culpa no te hace mejor, solo te cansa", "user"),
-        ("el error es una cosa y lo que eres es otra", "user"),
-    ]
-    return [{"text": t, "source": s} for t, s in seeds]
-
-
 def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
-    import json as _json
     out = {
-        "gen": gen,
-        "cid": cid,
-        "db_cid": db_cid,
-        "ipns": ipns_name,
-        "ts": int(time.time()),
-        "dim": DIM,
+        "gen": gen, "cid": cid, "db_cid": db_cid, "ipns": ipns_name,
+        "ts": int(time.time()), "dim": DIM,
         "axioms": [
             {"id": r["id"], "text": r["text"], "chakra": r["chakra"],
              "hz": r["hz"], "eje": r["eje"], "modalidad": r["modalidad"],
@@ -254,34 +319,31 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
             for r in conn.execute("SELECT chakra,hz,nota,eje,modalidad,fn FROM resonance")
         ],
     }
-    payload = _json.dumps(out, ensure_ascii=False, indent=2)
-    p_engine = HERE / "brain.json"
-    p_root = HERE.parent / "brain.json"
-    p_engine.write_text(payload)
-    p_root.write_text(payload)
-    print(f"[pulse] brain.json: {len(out['axioms'])} axioms, {len(out['resonance'])} centroides")
-    return p_engine
+    payload = json.dumps(out, ensure_ascii=False, indent=2)
+    (HERE / "brain.json").write_text(payload)
+    (HERE.parent / "brain.json").write_text(payload)
+    return HERE / "brain.json"
 
 
 def filebase_add(path, token):
     url = "https://rpc.filebase.io/api/v0/add?pin=true"
-    headers = {"Authorization": f"Bearer {token}"}
     with open(path, "rb") as f:
-        r = requests.post(url, headers=headers, files={"file": (path.name, f)}, timeout=60)
+        r = requests.post(url, headers={"Authorization": f"Bearer {token}"},
+                          files={"file": (path.name, f)}, timeout=60)
     r.raise_for_status()
     return r.json()["Hash"]
 
 
 def filebase_ensure_key(token, key_name):
-    url = f"https://rpc.filebase.io/api/v0/key/gen?arg={key_name}"
-    headers = {"Authorization": f"Bearer {token}"}
-    requests.post(url, headers=headers, timeout=30)
+    requests.post(f"https://rpc.filebase.io/api/v0/key/gen?arg={key_name}",
+                  headers={"Authorization": f"Bearer {token}"}, timeout=30)
 
 
 def filebase_publish_ipns(token, key_name, cid):
-    url = f"https://rpc.filebase.io/api/v0/name/publish?arg={cid}&key={key_name}&allow-offline=true"
-    headers = {"Authorization": f"Bearer {token}"}
-    r = requests.post(url, headers=headers, timeout=60)
+    r = requests.post(
+        f"https://rpc.filebase.io/api/v0/name/publish?arg={cid}&key={key_name}&allow-offline=true",
+        headers={"Authorization": f"Bearer {token}"}, timeout=60,
+    )
     r.raise_for_status()
     return r.json()["Name"]
 
@@ -291,42 +353,36 @@ def publish_ipfs(conn, gen, state_cid):
     key_name = os.environ.get("IPNS_KEY", "doctorplace")
     db_cid = None
     ipns_name = None
-
     if token:
         try:
             db_cid = filebase_add(DB, token)
-            print(f"[ipfs] brain.db pin -> {db_cid}")
+            print(f"[ipfs] brain.db -> {db_cid}")
         except Exception as e:
-            print(f"[warn] filebase db: {e}")
-    else:
-        print("[ipfs] sin FILEBASE_IPFS_TOKEN — pin omitido")
-
-    json_path = write_brain_json(conn, gen, state_cid, db_cid=db_cid, ipns_name=None)
-
+            print(f"[warn] db: {e}")
+    json_path = write_brain_json(conn, gen, state_cid, db_cid=db_cid)
     if token:
         try:
             json_cid = filebase_add(json_path, token)
-            print(f"[ipfs] brain.json pin -> {json_cid}")
+            print(f"[ipfs] brain.json -> {json_cid}")
             filebase_ensure_key(token, key_name)
             ipns_name = filebase_publish_ipns(token, key_name, json_cid)
-            print(f"[ipns] {key_name} -> /ipfs/{json_cid}")
-            print(f"[ipns] name = {ipns_name}")
+            print(f"[ipns] {ipns_name}")
             write_brain_json(conn, gen, state_cid, db_cid=db_cid, ipns_name=ipns_name)
         except Exception as e:
-            print(f"[warn] filebase ipns: {e}")
-
+            print(f"[warn] ipns: {e}")
     return db_cid, ipns_name
 
 
 def pulse():
     conn = open_db()
-    schema_sql = SCHEMA
-    if not HAS_CRSQLITE:
-        schema_sql = "\n".join(line for line in SCHEMA.splitlines() if "crsql_as_crr" not in line)
+    schema_sql = SCHEMA if HAS_CRSQLITE else "\n".join(
+        l for l in SCHEMA.splitlines() if "crsql_as_crr" not in l
+    )
     conn.executescript(schema_sql)
 
     probe, backend = embed(["probe"])
     bootstrap_centroids(conn, backend)
+    g = load_genome(conn)
 
     items = ingest(conn)
     vecs, _ = embed([it["text"] for it in items])
@@ -337,45 +393,53 @@ def pulse():
         ax = classify(vec, centroids)
         ax["text"] = it["text"]
         ax["source"] = it["source"]
-        ok, motivo = gate(ax, backend)
-        if not ok or not sandbox(ax):
-            desc.append((it["text"][:42], motivo))
-            conn.execute(
-                "INSERT OR REPLACE INTO episodes(id,text,source,chakra,coherencia,ts) "
-                "VALUES(?,?,?,?,?,?)",
-                (hashlib.sha1(it["text"].encode()).hexdigest()[:16], it["text"], it["source"],
-                 ax["chakra"], ax["coherencia"], int(time.time())),
-            )
+
+        if is_duplicate(conn, vec):
+            desc.append((it["text"][:42], "duplicate"))
             continue
+
+        ok, motivo = gate(ax, g)
+        if not ok:
+            desc.append((it["text"][:42], motivo))
+            continue
+
+        ok_sb, sb_motivo = sandbox(it["text"])
+        if not ok_sb:
+            desc.append((it["text"][:42], f"sandbox:{sb_motivo}"))
+            continue
+
         val.append((it, ax, vec))
 
-    gen_actual = int(conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0])
     for it, ax, vec in val:
         aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
         conn.execute(
             "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
             "VALUES(?,?,?,?,?,?,?,?,?)",
-            (aid, it["text"], ax["chakra"], ax["hz"], ax["eje"], ax["modalidad"],
-             ax["coherencia"], gen_actual, int(time.time())),
+            (aid, it["text"], ax["chakra"], ax["hz"], ax["eje"],
+             ax["modalidad"], ax["coherencia"], g["gen"], int(time.time())),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
             (vec.tobytes(), "axiom", aid, ax["chakra"]),
         )
+
+    for it, motivo in desc:
+        conn.execute(
+            "INSERT OR REPLACE INTO episodes(id,text,source,chakra,coherencia,ts) "
+            "VALUES(?,?,?,?,?,?)",
+            (hashlib.sha1(it.encode()).hexdigest()[:16], it, "wiki", None, 0, int(time.time())),
+        )
     conn.commit()
+
+    fitness = len(val) / max(1, len(items))
+    g = evolve_genome(conn, g, fitness)
 
     cid = state_hash(conn)[:32]
     parent = conn.execute("SELECT cid FROM merkle ORDER BY gen DESC LIMIT 1").fetchone()
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
     publish_ipfs(conn, gen, cid)
 
-    print(f"[pulse] backend={backend} gen={gen} cid={cid}")
-    print(f"[pulse] validados={len(val)} descartados={len(desc)}")
-    for text, motivo in desc:
-        print(f"   ↓ {text!r:45s} {motivo}")
-    print("[distribución axioms]")
-    for r in conn.execute("SELECT chakra,hz,modalidad,COUNT(*) n FROM axioms GROUP BY 1,2,3 ORDER BY 2"):
-        print(f"   {r['chakra']:9s} {r['hz']:3d}Hz  {r['modalidad']:7s}  {r['n']}")
+    print(f"[pulse] backend={backend} gen={gen} val={len(val)} desc={len(desc)} fitness={fitness:.2f}")
     return 0
 
 
