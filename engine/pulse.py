@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 DB = HERE / "brain.db"
 SCHEMA = (HERE / "schema.sql").read_text()
 _FE_MODEL = None
+_FE_NAME = None
 
 PROTOTYPES = {
     "base": (174, None, "el", "estar", "Estar / Aquí", [
@@ -100,11 +101,31 @@ def open_db(path=DB):
     return conn
 
 
+def _pick_fastembed_model():
+    from fastembed import TextEmbedding
+    preferred = [
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "BAAI/bge-small-en-v1.5",
+        "sentence-transformers/all-MiniLM-L6-v2",
+    ]
+    models = TextEmbedding.list_supported_models()
+    supported = {m["model"] for m in models}
+    for name in preferred:
+        if name in supported:
+            return name
+    for m in models:
+        if m.get("dim") == DIM:
+            return m["model"]
+    raise RuntimeError("no 384-dim fastembed model")
+
+
 def _embed_fastembed(texts):
-    global _FE_MODEL
+    global _FE_MODEL, _FE_NAME
     if _FE_MODEL is None:
         from fastembed import TextEmbedding
-        _FE_MODEL = TextEmbedding(model_name="intfloat/multilingual-e5-small")
+        _FE_NAME = _pick_fastembed_model()
+        print(f"[boot] fastembed model = {_FE_NAME}")
+        _FE_MODEL = TextEmbedding(model_name=_FE_NAME)
     arr = np.array(list(_FE_MODEL.embed(texts)), dtype=np.float32)
     norms = np.linalg.norm(arr, axis=1, keepdims=True)
     norms = np.where(norms == 0, 1.0, norms)
