@@ -1,11 +1,56 @@
 {
-  "gen": 3,
-  "cid": "6b32658278da9997064a64fa43a60a41",
-  "db_cid": "QmPLTpsv81UbGaDRPc2RD9yw2uSRoKJY6C5GG91izSwZiW",
+  "gen": 4,
+  "cid": "5c0e8c3a2c95042870fd7533f43cbe2d",
+  "db_cid": "Qmb8fExEpydaSMM9wWdCnPHPcuRav7GnAvZn8oKS61dUne",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1797966760,
+  "ts": 1797967358,
   "dim": 384,
   "axioms": [
+    {
+      "id": "b7fc0bccd6b94513",
+      "text": "Galatea adopta una pose serpentinata y destaca su cabellera rubia ondeando al viento y su manto rojo pompeyano, tonalidad que vincula esta obra con la pintura de la antigüedad",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.3252
+    },
+    {
+      "id": "56c50426bb64444d",
+      "text": "El término «filantropía» designa, en general, el amor por la especie humana y a todo lo que a la humanidad respecta, expresada en la ayuda desinteresada a los demás",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3465
+    },
+    {
+      "id": "a39b2215f79d3492",
+      "text": "En las ciencias sociales psicología y sociología, principalmente, la identidad es, en términos generales, la concepción y expresión que tiene cada persona acerca de su individualidad y acerca de su pertenencia o no a ciertos grupos",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.2843
+    },
+    {
+      "id": "396bf0720f12c1cd",
+      "text": "El Registro Civil es un grupo administrativo o servicio público, encargado de dejar constancia de los hechos o actos relativos al estado civil de las personas físicas, así como otros que las leyes le encomienden",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.2342
+    },
+    {
+      "id": "e7d9b41a355dfba2",
+      "text": "quién eres",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.6201
+    },
     {
       "id": "c3bc37241ffcafe5",
       "text": "El concepto de yo​ y su etimología latina ego​ es un término difícil de definir debido a sus diferentes acepciones.​ A lo largo de la historia su definición se ha relacionado con otros términos como psique, ser, alma o conciencia",
