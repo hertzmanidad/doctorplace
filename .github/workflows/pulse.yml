@@ -35,8 +35,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f brain.json engine/brain.json
-          git commit -m "chore: pulse state mirror [skip ci]" || true
-          git push || true
+          git diff --cached --quiet || git commit -m "chore: pulse state mirror [skip ci]"
+          git push origin HEAD:main || true
 
       - uses: actions/upload-artifact@v4
         with:
