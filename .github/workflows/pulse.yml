@@ -19,14 +19,17 @@ jobs:
       - name: install
         run: pip install -r engine/requirements.txt
 
-      - name: download crsqlite
-        run: curl -L -o engine/crsqlite.so https://github.com/vlcn-io/cr-sqlite/releases/download/v0.16.3/crsqlite.so
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/fastembed
+            ~/.cache/huggingface
+          key: fastembed-multilingual-e5-small-v1
 
       - name: pulse
         working-directory: engine
         run: python pulse.py
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FILEBASE_IPFS_TOKEN: ${{ secrets.FILEBASE_IPFS_TOKEN }}
           IPNS_KEY: ${{ secrets.IPNS_KEY }}
 
