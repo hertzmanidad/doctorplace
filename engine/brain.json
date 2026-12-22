@@ -1,0 +1,102 @@
+{
+  "gen": 1,
+  "cid": "7768e485d969d44782693d2232834d64",
+  "db_cid": "QmeuVBnPoJnGriXSGcWTT4mEUHvmY3gpgCFF3vbz1seVZK",
+  "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
+  "ts": 1797962832,
+  "dim": 384,
+  "axioms": [
+    {
+      "id": "e7d9b41a355dfba2",
+      "text": "quién eres",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.403
+    },
+    {
+      "id": "ea046638024442da",
+      "text": "El que Es, Está y Parece.",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.4065
+    }
+  ],
+  "resonance": [
+    {
+      "chakra": "base",
+      "hz": 174,
+      "nota": null,
+      "eje": "el",
+      "modalidad": "estar",
+      "fn": "Estar / Aquí"
+    },
+    {
+      "chakra": "regen",
+      "hz": 285,
+      "nota": null,
+      "eje": "el",
+      "modalidad": "estar",
+      "fn": "Estar / Equilibrio"
+    },
+    {
+      "chakra": "raiz",
+      "hz": 396,
+      "nota": "Ut",
+      "eje": "el",
+      "modalidad": "estar",
+      "fn": "Estar / Paz"
+    },
+    {
+      "chakra": "sacro",
+      "hz": 417,
+      "nota": "Re",
+      "eje": "el",
+      "modalidad": "parecer",
+      "fn": "Estar / Movimiento"
+    },
+    {
+      "chakra": "plexo",
+      "hz": 528,
+      "nota": "Mi",
+      "eje": "el",
+      "modalidad": "ser",
+      "fn": "Ser / Vida"
+    },
+    {
+      "chakra": "corazon",
+      "hz": 639,
+      "nota": "Fa",
+      "eje": "el",
+      "modalidad": "ser",
+      "fn": "Ser / Unión"
+    },
+    {
+      "chakra": "garganta",
+      "hz": 741,
+      "nota": "Sol",
+      "eje": "el",
+      "modalidad": "ser",
+      "fn": "Ser / Verdad"
+    },
+    {
+      "chakra": "ajna",
+      "hz": 852,
+      "nota": "La",
+      "eje": "la",
+      "modalidad": "ser",
+      "fn": "Ser / Luz"
+    },
+    {
+      "chakra": "corona",
+      "hz": 963,
+      "nota": "Si",
+      "eje": "si",
+      "modalidad": "ser",
+      "fn": "Ser / Estar"
+    }
+  ]
+}
