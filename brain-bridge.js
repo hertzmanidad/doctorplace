@@ -9,10 +9,7 @@
       `https://cdn.jsdelivr.net/gh/hertzmanidad/doctorplace@main/brain.json?t=${BUST}`,
       `https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/brain.json?t=${BUST}`,
       `./engine/brain.json?v=${BUST}`,
-      `https://ipfs.filebase.io/ipfs/${CID}`,
-      `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(`https://ipfs.filebase.io/ipfs/${CID}`)}`,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://ipfs.filebase.io/ipfs/${CID}`)}`,
-      `https://ipfs.filebase.io/ipns/${IPNS}`
+      `https://ipfs.filebase.io/ipfs/${CID}`
     ],
     timeout: 5000,
     dbWeight: 0.45,
@@ -50,9 +47,7 @@
       const obj = JSON.parse(raw);
       if (!obj || !obj.data || Date.now() - obj.ts > CONFIG.cacheTTL) return null;
       return obj.data;
-    } catch {
-      return null;
-    }
+    } catch { return null; }
   }
 
   function writeCache(data) {
@@ -68,11 +63,7 @@
   function fetchOne(url) {
     return new Promise((resolve, reject) => {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => {
-        ctrl.abort();
-        reject(new Error('timeout'));
-      }, CONFIG.timeout);
-
+      const timer = setTimeout(() => { ctrl.abort(); reject(new Error('timeout')); }, CONFIG.timeout);
       fetch(url, { signal: ctrl.signal, cache: 'no-store', mode: 'cors' })
         .then(r => {
           clearTimeout(timer);
@@ -81,12 +72,9 @@
         })
         .then(data => {
           if (isValidBrain(data)) resolve({ data, url });
-          else reject(new Error('invalid payload'));
+          else reject(new Error('invalid'));
         })
-        .catch(err => {
-          clearTimeout(timer);
-          reject(err);
-        });
+        .catch(err => { clearTimeout(timer); reject(err); });
     });
   }
 
@@ -95,19 +83,10 @@
       let resolved = false;
       let pending = CONFIG.sources.length;
       if (!pending) return resolve(null);
-
       CONFIG.sources.forEach(url => {
         fetchOne(url)
-          .then(res => {
-            if (!resolved) {
-              resolved = true;
-              resolve(res);
-            }
-          })
-          .catch(() => {
-            pending--;
-            if (pending === 0 && !resolved) resolve(null);
-          });
+          .then(res => { if (!resolved) { resolved = true; resolve(res); } })
+          .catch(() => { pending--; if (pending === 0 && !resolved) resolve(null); });
       });
     });
   }
@@ -135,9 +114,7 @@
         for (const ax of BRAIN.axioms) {
           const theme = AXIOM_TO_THEME[ax.chakra];
           const bucket = THEME_BODIES[theme];
-          if (bucket && !bucket.includes(ax.text)) {
-            bucket.push(ax.text);
-          }
+          if (bucket && !bucket.includes(ax.text)) bucket.push(ax.text);
         }
       }
     } catch {}
@@ -181,9 +158,7 @@
     const scored = BRAIN.axioms.map(ax => {
       const axWords = new Set((ax.text.toLowerCase().match(/[a-záéíóúñü]{4,}/g) || []));
       let score = 0;
-      for (const w of userWords) {
-        if (axWords.has(w)) score += 2;
-      }
+      for (const w of userWords) if (axWords.has(w)) score += 2;
       if (ax.modalidad === 'ser') score += 1;
       score += (Number(ax.coherencia) || 0);
       return { ax, score };
