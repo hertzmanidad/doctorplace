@@ -1,11 +1,20 @@
 {
   "gen": 1,
-  "cid": "57c06db4b0b993ab36816a398909ae0c",
-  "db_cid": "QmeuVBnPoJnGriXSGcWTT4mEUHvmY3gpgCFF3vbz1seVZK",
+  "cid": "f3ef6774afac26580c57a519c7556272",
+  "db_cid": "QmVutgCzNJ2GZPNr2WVpGCCkPHZ5PyHZXUL2sTfsGrL6us",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1797965533,
+  "ts": 1797966054,
   "dim": 384,
   "axioms": [
+    {
+      "id": "bb33a7c4ff9c7d64",
+      "text": "¿de quién es la culpa?",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.5637
+    },
     {
       "id": "ea046638024442da",
       "text": "El que Es, Está y Parece.",
