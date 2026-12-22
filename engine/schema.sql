@@ -20,7 +20,6 @@ CREATE TABLE IF NOT EXISTS genome (
     gen INTEGER DEFAULT 0,
     ts INTEGER NOT NULL
 );
-SELECT crsql_as_crr('genome');
 
 CREATE TABLE IF NOT EXISTS resonance (
     chakra    TEXT PRIMARY KEY,
@@ -45,7 +44,6 @@ CREATE TABLE IF NOT EXISTS axioms (
     gen        INTEGER NOT NULL,
     ts         INTEGER NOT NULL
 );
-SELECT crsql_as_crr('axioms');
 
 CREATE TABLE IF NOT EXISTS episodes (
     id        TEXT PRIMARY KEY,
@@ -56,7 +54,6 @@ CREATE TABLE IF NOT EXISTS episodes (
     consumed  INTEGER DEFAULT 0,
     ts        INTEGER NOT NULL
 );
-SELECT crsql_as_crr('episodes');
 
 CREATE VIRTUAL TABLE IF NOT EXISTS vectors USING vec0(
     embedding float[384],
