@@ -15,7 +15,7 @@ DIM = 384
 HERE = Path(__file__).resolve().parent
 DB = HERE / "brain.db"
 SCHEMA = (HERE / "schema.sql").read_text()
-HAS_CRSQLITE = False
+_FE_MODEL = None
 
 PROTOTYPES = {
     "base": (174, None, "el", "estar", "Estar / Aquí", [
@@ -89,35 +89,26 @@ def restore_db_from_mirror():
 
 
 def open_db(path=DB):
-    global HAS_CRSQLITE
     conn = sqlite3.connect(path)
     conn.enable_load_extension(True)
     try:
         __import__("sqlite_vec").load(conn)
     except Exception as e:
         print(f"[warn] sqlite_vec: {e}")
-    HAS_CRSQLITE = False
-    for candidate in (HERE / "crsqlite", HERE / "crsqlite.so"):
-        try:
-            conn.load_extension(str(candidate))
-            HAS_CRSQLITE = True
-            break
-        except Exception:
-            continue
-    if not HAS_CRSQLITE:
-        print("[warn] crsqlite no disponible")
     conn.enable_load_extension(False)
     conn.row_factory = sqlite3.Row
     return conn
 
 
-def embed(texts):
-    if os.environ.get("GEMINI_API_KEY"):
-        try:
-            return _embed_gemini(texts), "gemini"
-        except Exception as e:
-            print(f"[warn] gemini: {e}")
-    return _embed_hash(texts), "hash"
+def _embed_fastembed(texts):
+    global _FE_MODEL
+    if _FE_MODEL is None:
+        from fastembed import TextEmbedding
+        _FE_MODEL = TextEmbedding(model_name="intfloat/multilingual-e5-small")
+    arr = np.array(list(_FE_MODEL.embed(texts)), dtype=np.float32)
+    norms = np.linalg.norm(arr, axis=1, keepdims=True)
+    norms = np.where(norms == 0, 1.0, norms)
+    return arr / norms
 
 
 def _embed_gemini(texts):
@@ -151,6 +142,19 @@ def _embed_hash(texts):
     return out
 
 
+def embed(texts):
+    try:
+        return _embed_fastembed(texts), "fastembed"
+    except Exception as e:
+        print(f"[warn] fastembed: {e}")
+    if os.environ.get("GEMINI_API_KEY"):
+        try:
+            return _embed_gemini(texts), "gemini"
+        except Exception as e:
+            print(f"[warn] gemini: {e}")
+    return _embed_hash(texts), "hash"
+
+
 def cosine(a, b):
     return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9))
 
@@ -181,7 +185,23 @@ def classify(vec, centroids):
     }
 
 
-def bootstrap_centroids(conn, backend="gemini"):
+def ensure_backend(conn, backend):
+    row = conn.execute("SELECT v FROM meta WHERE k='embed_backend'").fetchone()
+    current = row["v"] if row else None
+    if current == backend:
+        return
+    conn.execute("DELETE FROM resonance")
+    conn.execute("DELETE FROM vectors")
+    conn.execute("DELETE FROM genome WHERE k='params'")
+    conn.execute(
+        "INSERT OR REPLACE INTO meta(k,v) VALUES('embed_backend',?)",
+        (backend,),
+    )
+    conn.commit()
+    print(f"[boot] backend switch {current} -> {backend}")
+
+
+def bootstrap_centroids(conn, backend="fastembed"):
     n = conn.execute("SELECT COUNT(*) FROM resonance").fetchone()[0]
     if n == 9:
         return
@@ -200,7 +220,30 @@ def bootstrap_centroids(conn, backend="gemini"):
     conn.commit()
 
 
+def reembed_axioms(conn):
+    rows = conn.execute("SELECT id,text,chakra FROM axioms").fetchall()
+    if not rows:
+        return
+    vecs, _ = embed([r["text"] for r in rows])
+    for r, v in zip(rows, vecs):
+        conn.execute(
+            "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
+            (v.tobytes(), "axiom", r["id"], r["chakra"]),
+        )
+    conn.commit()
+    print(f"[boot] reembed axioms={len(rows)}")
+
+
 def default_genome(backend):
+    if backend == "fastembed":
+        return {
+            "backend": backend,
+            "u_ser": 0.68,
+            "u_parecer": 0.74,
+            "penalty": 0.03,
+            "fitness": 0.0,
+            "gen": 0,
+        }
     if backend == "gemini":
         return {
             "backend": backend,
@@ -242,9 +285,11 @@ def evolve_genome(conn, g, fitness):
     g = dict(g)
     g["gen"] += 1
     if fitness >= g["fitness"] or random.random() < 0.3:
-        scale = 0.01 if g["backend"] == "gemini" else 0.003
-        g["u_ser"] = max(0.005, min(0.8, g["u_ser"] + random.uniform(-scale, scale)))
-        g["u_parecer"] = max(0.005, min(0.8, g["u_parecer"] + random.uniform(-scale, scale)))
+        scale = 0.015 if g["backend"] == "fastembed" else (
+            0.01 if g["backend"] == "gemini" else 0.003
+        )
+        g["u_ser"] = max(0.4, min(0.95, g["u_ser"] + random.uniform(-scale, scale)))
+        g["u_parecer"] = max(0.4, min(0.95, g["u_parecer"] + random.uniform(-scale, scale)))
         g["penalty"] = max(0.001, min(0.2, g["penalty"] + random.uniform(-scale / 2, scale / 2)))
         g["fitness"] = max(g["fitness"], fitness)
     save_genome(conn, g)
@@ -427,13 +472,12 @@ def publish_ipfs(conn, gen, state_cid):
 def pulse():
     restore_db_from_mirror()
     conn = open_db()
-    schema_sql = SCHEMA if HAS_CRSQLITE else "\n".join(
-        l for l in SCHEMA.splitlines() if "crsql_as_crr" not in l
-    )
-    conn.executescript(schema_sql)
+    conn.executescript(SCHEMA)
 
     probe, backend = embed(["probe"])
+    ensure_backend(conn, backend)
     bootstrap_centroids(conn, backend)
+    reembed_axioms(conn)
     g = load_genome(conn, backend)
 
     items = ingest(conn)
