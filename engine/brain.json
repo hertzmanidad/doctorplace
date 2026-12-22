@@ -1,30 +1,11 @@
 {
   "gen": 1,
-  "cid": "7768e485d969d44782693d2232834d64",
+  "cid": "3688a9307ba6d6c3e3dc390975ecf4e0",
   "db_cid": "QmeuVBnPoJnGriXSGcWTT4mEUHvmY3gpgCFF3vbz1seVZK",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1797962832,
+  "ts": 1797963698,
   "dim": 384,
-  "axioms": [
-    {
-      "id": "e7d9b41a355dfba2",
-      "text": "quién eres",
-      "chakra": "ajna",
-      "hz": 852,
-      "eje": "la",
-      "modalidad": "ser",
-      "coherencia": 0.403
-    },
-    {
-      "id": "ea046638024442da",
-      "text": "El que Es, Está y Parece.",
-      "chakra": "ajna",
-      "hz": 852,
-      "eje": "la",
-      "modalidad": "ser",
-      "coherencia": 0.4065
-    }
-  ],
+  "axioms": [],
   "resonance": [
     {
       "chakra": "base",
