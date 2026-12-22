@@ -57,6 +57,37 @@ PROTOTYPES = {
 }
 
 
+def restore_db_from_mirror():
+    candidates = [HERE.parent / "brain.json", HERE / "brain.json"]
+    meta = None
+    for p in candidates:
+        if p.exists():
+            try:
+                meta = json.loads(p.read_text())
+                break
+            except Exception:
+                continue
+    if not meta:
+        return
+    cid = meta.get("db_cid")
+    if not cid:
+        return
+    gateways = [
+        f"https://ipfs.filebase.io/ipfs/{cid}",
+        f"https://{cid}.ipfs.4everland.io/",
+    ]
+    for url in gateways:
+        try:
+            r = requests.get(url, timeout=30)
+            r.raise_for_status()
+            if r.content[:16] == b"SQLite format 3\x00":
+                DB.write_bytes(r.content)
+                print(f"[restore] brain.db <- {url}")
+                return
+        except Exception as e:
+            print(f"[warn] restore {url}: {e}")
+
+
 def open_db(path=DB):
     global HAS_CRSQLITE
     conn = sqlite3.connect(path)
@@ -394,6 +425,7 @@ def publish_ipfs(conn, gen, state_cid):
 
 
 def pulse():
+    restore_db_from_mirror()
     conn = open_db()
     schema_sql = SCHEMA if HAS_CRSQLITE else "\n".join(
         l for l in SCHEMA.splitlines() if "crsql_as_crr" not in l
@@ -430,13 +462,14 @@ def pulse():
 
         val.append((it, ax, vec))
 
+    gen_actual = int(conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0])
     for it, ax, vec in val:
         aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
         conn.execute(
             "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
             "VALUES(?,?,?,?,?,?,?,?,?)",
             (aid, it["text"], ax["chakra"], ax["hz"], ax["eje"],
-             ax["modalidad"], ax["coherencia"], g["gen"], int(time.time())),
+             ax["modalidad"], ax["coherencia"], gen_actual, int(time.time())),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
