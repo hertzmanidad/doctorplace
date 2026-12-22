@@ -169,17 +169,34 @@ def bootstrap_centroids(conn, backend="gemini"):
     conn.commit()
 
 
-def load_genome(conn):
-    row = conn.execute("SELECT v FROM genome WHERE k='params'").fetchone()
-    if row:
-        return json.loads(row["v"])
+def default_genome(backend):
+    if backend == "gemini":
+        return {
+            "backend": backend,
+            "u_ser": 0.50,
+            "u_parecer": 0.60,
+            "penalty": 0.08,
+            "fitness": 0.0,
+            "gen": 0,
+        }
     return {
-        "u_ser": 0.50,
-        "u_parecer": 0.60,
-        "penalty": 0.08,
+        "backend": backend,
+        "u_ser": 0.025,
+        "u_parecer": 0.035,
+        "penalty": 0.005,
         "fitness": 0.0,
         "gen": 0,
     }
+
+
+def load_genome(conn, backend):
+    row = conn.execute("SELECT v FROM genome WHERE k='params'").fetchone()
+    if not row:
+        return default_genome(backend)
+    g = json.loads(row["v"])
+    if g.get("backend") != backend:
+        return default_genome(backend)
+    return g
 
 
 def save_genome(conn, g):
@@ -193,10 +210,11 @@ def save_genome(conn, g):
 def evolve_genome(conn, g, fitness):
     g = dict(g)
     g["gen"] += 1
-    if fitness > g["fitness"] or random.random() < 0.2:
-        g["u_ser"] = max(0.2, min(0.8, g["u_ser"] + random.uniform(-0.03, 0.03)))
-        g["u_parecer"] = max(0.3, min(0.8, g["u_parecer"] + random.uniform(-0.03, 0.03)))
-        g["penalty"] = max(0.02, min(0.2, g["penalty"] + random.uniform(-0.02, 0.02)))
+    if fitness >= g["fitness"] or random.random() < 0.3:
+        scale = 0.01 if g["backend"] == "gemini" else 0.003
+        g["u_ser"] = max(0.005, min(0.8, g["u_ser"] + random.uniform(-scale, scale)))
+        g["u_parecer"] = max(0.005, min(0.8, g["u_parecer"] + random.uniform(-scale, scale)))
+        g["penalty"] = max(0.001, min(0.2, g["penalty"] + random.uniform(-scale / 2, scale / 2)))
         g["fitness"] = max(g["fitness"], fitness)
     save_genome(conn, g)
     return g
@@ -208,9 +226,9 @@ def gate(ax, g):
         return False, "estar"
     if m == "parecer":
         ax["coherencia"] -= g["penalty"]
-        return ax["coherencia"] >= g["u_parecer"], f"parecer({ax['coherencia']:.2f})"
+        return ax["coherencia"] >= g["u_parecer"], f"parecer({ax['coherencia']:.3f})"
     if m == "ser":
-        return ax["coherencia"] >= g["u_ser"], f"ser({ax['coherencia']:.2f})"
+        return ax["coherencia"] >= g["u_ser"], f"ser({ax['coherencia']:.3f})"
     return False, "?"
 
 
@@ -244,36 +262,38 @@ def ingest_wiki(limit=8):
         "generator": "random", "grnnamespace": 0, "grnlimit": limit,
         "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": limit,
     }
+    out = []
     try:
         r = requests.get(url, params=params, headers={"User-Agent": "DoctorPlace/1.0"}, timeout=10)
         r.raise_for_status()
         pages = r.json().get("query", {}).get("pages", {})
-        out = []
         for p in pages.values():
             ext = (p.get("extract") or "").strip()
             if not ext:
                 continue
-            sent = ext.split(". ")[0]
+            ext = ext.replace("(", "").replace(")", "")
+            sent = ext.split(". ")[0].strip()
             if len(sent) < 20:
-                sent = ext[:200]
+                sent = ext[:220].strip()
             out.append(sent[:280])
-        return out
     except Exception as e:
         print(f"[warn] wiki: {e}")
-        return []
+    return out
 
 
 def ingest(conn):
-    items = ingest_wiki(8)
+    wiki = ingest_wiki(8)
     seeds = [
         "me siento culpable",
         "¿de quién es la culpa?",
         "quién eres",
         "El que Es, Está y Parece.",
+        "la culpa no te hace mejor, solo te cansa",
+        "el error es una cosa y lo que eres es otra",
     ]
-    items.extend(seeds)
-    return [{"text": t, "source": "wiki" if i < len(items) - len(seeds) else "user"}
-            for i, t in enumerate(items)]
+    items = [{"text": t, "source": "wiki"} for t in wiki]
+    items.extend({"text": t, "source": "user"} for t in seeds)
+    return items
 
 
 def state_hash(conn):
@@ -382,7 +402,7 @@ def pulse():
 
     probe, backend = embed(["probe"])
     bootstrap_centroids(conn, backend)
-    g = load_genome(conn)
+    g = load_genome(conn, backend)
 
     items = ingest(conn)
     vecs, _ = embed([it["text"] for it in items])
@@ -423,11 +443,11 @@ def pulse():
             (vec.tobytes(), "axiom", aid, ax["chakra"]),
         )
 
-    for it, motivo in desc:
+    for text, motivo in desc:
         conn.execute(
             "INSERT OR REPLACE INTO episodes(id,text,source,chakra,coherencia,ts) "
             "VALUES(?,?,?,?,?,?)",
-            (hashlib.sha1(it.encode()).hexdigest()[:16], it, "wiki", None, 0, int(time.time())),
+            (hashlib.sha1(text.encode()).hexdigest()[:16], text, "rejected", None, 0, int(time.time())),
         )
     conn.commit()
 
