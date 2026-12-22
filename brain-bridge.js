@@ -1,19 +1,16 @@
 (function () {
-  const IPNS = 'k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx';
   const BUST = Date.now();
 
   const CONFIG = {
     sources: [
       `./brain.json?v=${BUST}`,
       `https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/brain.json?t=${BUST}`,
-      `./engine/brain.json?v=${BUST}`,
-      `https://ipfs.filebase.io/ipns/${IPNS}`,
-      `https://ipfs.io/ipns/${IPNS}`
+      `./engine/brain.json?v=${BUST}`
     ],
     timeout: 4500,
     raceWindow: 2200,
     dbWeight: 0.45,
-    cacheKey: 'doctorplace.brain.v5',
+    cacheKey: 'doctorplace.brain.v6',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
