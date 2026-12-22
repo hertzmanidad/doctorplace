@@ -98,7 +98,17 @@ def open_db(path=DB):
         print(f"[warn] sqlite_vec: {e}")
     conn.enable_load_extension(False)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode = DELETE")
     return conn
+
+
+def checkpoint_db(conn):
+    try:
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        conn.commit()
+    except Exception:
+        pass
+    conn.close()
 
 
 def _pick_fastembed_model():
@@ -259,9 +269,9 @@ def default_genome(backend):
     if backend == "fastembed":
         return {
             "backend": backend,
-            "u_ser": 0.68,
-            "u_parecer": 0.74,
-            "penalty": 0.03,
+            "u_ser": 0.42,
+            "u_parecer": 0.48,
+            "penalty": 0.02,
             "fitness": 0.0,
             "gen": 0,
         }
@@ -309,8 +319,8 @@ def evolve_genome(conn, g, fitness):
         scale = 0.015 if g["backend"] == "fastembed" else (
             0.01 if g["backend"] == "gemini" else 0.003
         )
-        g["u_ser"] = max(0.4, min(0.95, g["u_ser"] + random.uniform(-scale, scale)))
-        g["u_parecer"] = max(0.4, min(0.95, g["u_parecer"] + random.uniform(-scale, scale)))
+        g["u_ser"] = max(0.25, min(0.85, g["u_ser"] + random.uniform(-scale, scale)))
+        g["u_parecer"] = max(0.25, min(0.85, g["u_parecer"] + random.uniform(-scale, scale)))
         g["penalty"] = max(0.001, min(0.2, g["penalty"] + random.uniform(-scale / 2, scale / 2)))
         g["fitness"] = max(g["fitness"], fitness)
     save_genome(conn, g)
@@ -466,17 +476,24 @@ def filebase_publish_ipns(token, key_name, cid):
 
 
 def publish_ipfs(conn, gen, state_cid):
+    json_path = write_brain_json(conn, gen, state_cid)
+    checkpoint_db(conn)
+
     token = os.environ.get("FILEBASE_IPFS_TOKEN")
     key_name = os.environ.get("IPNS_KEY", "doctorplace")
     db_cid = None
     ipns_name = None
+
     if token:
         try:
             db_cid = filebase_add(DB, token)
             print(f"[ipfs] brain.db -> {db_cid}")
         except Exception as e:
             print(f"[warn] db: {e}")
-    json_path = write_brain_json(conn, gen, state_cid, db_cid=db_cid)
+
+    conn2 = open_db()
+    json_path = write_brain_json(conn2, gen, state_cid, db_cid=db_cid)
+
     if token:
         try:
             json_cid = filebase_add(json_path, token)
@@ -484,9 +501,11 @@ def publish_ipfs(conn, gen, state_cid):
             filebase_ensure_key(token, key_name)
             ipns_name = filebase_publish_ipns(token, key_name, json_cid)
             print(f"[ipns] {ipns_name}")
-            write_brain_json(conn, gen, state_cid, db_cid=db_cid, ipns_name=ipns_name)
+            write_brain_json(conn2, gen, state_cid, db_cid=db_cid, ipns_name=ipns_name)
         except Exception as e:
             print(f"[warn] ipns: {e}")
+
+    checkpoint_db(conn2)
     return db_cid, ipns_name
 
 
