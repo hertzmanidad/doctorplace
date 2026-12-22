@@ -175,7 +175,7 @@ def _embed_hash(texts):
 
 def embed(texts):
     try:
-        return _embed_fastembed(texts), "fastembed"
+        return _embed_fastembed(texts), "fastembed2"
     except Exception as e:
         print(f"[warn] fastembed: {e}")
     if os.environ.get("GEMINI_API_KEY"):
@@ -232,7 +232,7 @@ def ensure_backend(conn, backend):
     print(f"[boot] backend switch {current} -> {backend}")
 
 
-def bootstrap_centroids(conn, backend="fastembed"):
+def bootstrap_centroids(conn, backend="fastembed2"):
     n = conn.execute("SELECT COUNT(*) FROM resonance").fetchone()[0]
     if n == 9:
         return
@@ -266,12 +266,12 @@ def reembed_axioms(conn):
 
 
 def default_genome(backend):
-    if backend == "fastembed":
+    if backend == "fastembed2":
         return {
             "backend": backend,
-            "u_ser": 0.42,
-            "u_parecer": 0.48,
-            "penalty": 0.02,
+            "u_ser": 0.27,
+            "u_parecer": 0.32,
+            "penalty": 0.015,
             "fitness": 0.0,
             "gen": 0,
         }
@@ -316,11 +316,11 @@ def evolve_genome(conn, g, fitness):
     g = dict(g)
     g["gen"] += 1
     if fitness >= g["fitness"] or random.random() < 0.3:
-        scale = 0.015 if g["backend"] == "fastembed" else (
+        scale = 0.012 if g["backend"] == "fastembed2" else (
             0.01 if g["backend"] == "gemini" else 0.003
         )
-        g["u_ser"] = max(0.25, min(0.85, g["u_ser"] + random.uniform(-scale, scale)))
-        g["u_parecer"] = max(0.25, min(0.85, g["u_parecer"] + random.uniform(-scale, scale)))
+        g["u_ser"] = max(0.15, min(0.75, g["u_ser"] + random.uniform(-scale, scale)))
+        g["u_parecer"] = max(0.15, min(0.75, g["u_parecer"] + random.uniform(-scale, scale)))
         g["penalty"] = max(0.001, min(0.2, g["penalty"] + random.uniform(-scale / 2, scale / 2)))
         g["fitness"] = max(g["fitness"], fitness)
     save_genome(conn, g)
