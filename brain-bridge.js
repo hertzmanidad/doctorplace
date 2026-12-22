@@ -1,19 +1,19 @@
 (function () {
   const IPNS = 'k51qzi5uqu5dgdpm9oqodom3ko0qsu0gj8pq3nnuq31fmlgaaflaag63s7z1hyqx';
-  const CID = 'QmPLbueATMyzvEg3dQF57SCUgpJcow1p9Vpc6VMxMqrEu8';
   const BUST = Date.now();
 
   const CONFIG = {
     sources: [
       `./brain.json?v=${BUST}`,
-      `https://cdn.jsdelivr.net/gh/hertzmanidad/doctorplace@main/brain.json?t=${BUST}`,
       `https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/brain.json?t=${BUST}`,
       `./engine/brain.json?v=${BUST}`,
-      `https://ipfs.filebase.io/ipfs/${CID}`
+      `https://ipfs.filebase.io/ipns/${IPNS}`,
+      `https://ipfs.io/ipns/${IPNS}`
     ],
-    timeout: 5000,
+    timeout: 4500,
+    raceWindow: 2200,
     dbWeight: 0.45,
-    cacheKey: 'doctorplace.brain.v3',
+    cacheKey: 'doctorplace.brain.v5',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -78,15 +78,43 @@
     });
   }
 
-  function raceSources() {
+  function raceBest() {
     return new Promise(resolve => {
-      let resolved = false;
+      const results = [];
       let pending = CONFIG.sources.length;
-      if (!pending) return resolve(null);
+      let finished = false;
+
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (!results.length) return resolve(null);
+        results.sort((a, b) => {
+          const g = (Number(b.data.gen) || 0) - (Number(a.data.gen) || 0);
+          if (g !== 0) return g;
+          return (Number(b.data.ts) || 0) - (Number(a.data.ts) || 0);
+        });
+        resolve(results[0]);
+      };
+
+      const windowTimer = setTimeout(finish, CONFIG.raceWindow);
+
       CONFIG.sources.forEach(url => {
         fetchOne(url)
-          .then(res => { if (!resolved) { resolved = true; resolve(res); } })
-          .catch(() => { pending--; if (pending === 0 && !resolved) resolve(null); });
+          .then(res => {
+            results.push(res);
+            pending--;
+            if (pending === 0) {
+              clearTimeout(windowTimer);
+              finish();
+            }
+          })
+          .catch(() => {
+            pending--;
+            if (pending === 0) {
+              clearTimeout(windowTimer);
+              finish();
+            }
+          });
       });
     });
   }
@@ -191,7 +219,7 @@
   async function loadBrain() {
     BRAIN = readCache();
     if (!BRAIN) {
-      const result = await raceSources();
+      const result = await raceBest();
       if (result) {
         BRAIN = result.data;
         writeCache(BRAIN);
