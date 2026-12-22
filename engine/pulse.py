@@ -58,9 +58,10 @@ PROTOTYPES = {
 }
 
 WIKI_TOPICS = [
-    "conciencia", "perdón", "identidad", "existencia",
-    "amor", "verdad", "compasión", "unidad",
-    "sabiduría", "silencio", "propósito", "libertad",
+    "conciencia", "perdón", "compasión", "identidad",
+    "propósito", "sabiduría", "silencio", "amor",
+    "verdad", "libertad", "unidad", "existencia",
+    "gratitud", "serenidad", "empatía", "vulnerabilidad",
 ]
 
 
@@ -345,11 +346,20 @@ def gate(ax, g):
     return False, "?"
 
 
-def sandbox(text):
+def sandbox(ax, existing_ser):
+    payload = {
+        "text": ax["text"],
+        "modalidad": ax["modalidad"],
+        "chakra": ax["chakra"],
+        "coherencia": ax["coherencia"],
+        "sims": ax.get("sims", {}),
+        "existing_ser": existing_ser,
+    }
     try:
         r = subprocess.run(
-            [sys.executable, str(HERE / "sandbox.py"), text],
-            capture_output=True, text=True, timeout=3,
+            [sys.executable, str(HERE / "sandbox.py")],
+            input=json.dumps(payload),
+            capture_output=True, text=True, timeout=4,
         )
         if r.returncode != 0:
             return False, (r.stdout or r.stderr or "sandbox").strip()
@@ -368,10 +378,10 @@ def is_duplicate(conn, vec, threshold=0.96):
     return row["d"] < (1.0 - threshold)
 
 
-def ingest_wiki(limit=8):
+def ingest_wiki(limit=10):
     url = "https://es.wikipedia.org/w/api.php"
     out = []
-    topics = random.sample(WIKI_TOPICS, min(3, len(WIKI_TOPICS)))
+    topics = random.sample(WIKI_TOPICS, min(4, len(WIKI_TOPICS)))
     try:
         r = requests.get(
             url,
@@ -391,18 +401,25 @@ def ingest_wiki(limit=8):
             ext = (p.get("extract") or "").strip()
             if not ext:
                 continue
-            ext = ext.replace("(", "").replace(")", "")
-            sent = ext.split(". ")[0].strip()
-            if len(sent) < 20:
-                sent = ext[:220].strip()
-            out.append(sent[:280])
+            ext = ext.replace("(", "").replace(")", "").replace("[", "").replace("]", "")
+            ext = " ".join(ext.split())
+            parts = [s.strip() for s in ext.split(". ") if s.strip()]
+            for sent in parts:
+                if len(sent) < 30 or len(sent) > 260:
+                    continue
+                if any(ch.isdigit() for ch in sent):
+                    continue
+                if sent.lower().endswith((" de", " la", " el", " en", " con", " por", " para", " y")):
+                    continue
+                out.append(sent)
+                break
     except Exception as e:
         print(f"[warn] wiki: {e}")
-    return out
+    return out[:limit]
 
 
 def ingest(conn):
-    wiki = ingest_wiki(8)
+    wiki = ingest_wiki(10)
     seeds = [
         "me siento culpable",
         "¿de quién es la culpa?",
@@ -538,6 +555,8 @@ def pulse():
     centroids = load_centroids(conn)
 
     existing = {r["id"] for r in conn.execute("SELECT id FROM axioms")}
+    existing_ser = [r["text"] for r in conn.execute("SELECT text FROM axioms WHERE modalidad='ser'")]
+
     val, desc = [], []
     for it, vec in zip(items, vecs):
         aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
@@ -559,7 +578,7 @@ def pulse():
             desc.append((it["text"][:42], motivo))
             continue
 
-        ok_sb, sb_motivo = sandbox(it["text"])
+        ok_sb, sb_motivo = sandbox(ax, existing_ser)
         if not ok_sb:
             desc.append((it["text"][:42], f"sandbox:{sb_motivo}"))
             continue
@@ -578,6 +597,8 @@ def pulse():
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
             (vec.tobytes(), "axiom", ax["id"], ax["chakra"]),
         )
+        if ax["modalidad"] == "ser":
+            existing_ser.append(it["text"])
 
     for text, motivo in desc:
         conn.execute(
