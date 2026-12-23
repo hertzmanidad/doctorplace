@@ -32,6 +32,8 @@ jobs:
         env:
           FILEBASE_IPFS_TOKEN: ${{ secrets.FILEBASE_IPFS_TOKEN }}
           IPNS_KEY: ${{ secrets.IPNS_KEY }}
+          TG_BOT: ${{ secrets.TG_BOT }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
 
       - name: mirror brain.json
         run: |
