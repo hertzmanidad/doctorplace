@@ -1,11 +1,38 @@
 {
-  "gen": 11,
-  "cid": "fc3e97bd8dc85fb83831498a25d46ca7",
-  "db_cid": "QmRvMRAnRWXr8MSPS4AzaJdYnGa6LMsvaDtas1CVGTP167",
+  "gen": 12,
+  "cid": "7478105d39a415ca159e1a5893e1a9c7",
+  "db_cid": "QmZV2RZYXSFHUrfNXT45wgtCRoQyB5LK3EpCNZkBwu9jXU",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798058867,
+  "ts": 1798061068,
   "dim": 384,
   "axioms": [
+    {
+      "id": "0200aafa4c8b0646",
+      "text": "La armonía o harmonía​ es el estudio de la técnica para enlazar acordes notas simultáneas ,​ también engloba conceptos como ritmo armónico",
+      "chakra": "corazon",
+      "hz": 639,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2972
+    },
+    {
+      "id": "d54e2d49a2bce90c",
+      "text": "Reconocida por su versatilidad, combina talento dramático, frescura en la comedia y una voz con gran fuerza expresiva",
+      "chakra": "corazon",
+      "hz": 639,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2278
+    },
+    {
+      "id": "4b8bcf399c89ed44",
+      "text": "Se denomina modista a la persona que tiene por profesión el diseño y confección de prendas de vestir; como vestidos, blusas, abrigos, sombreros, etc",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2201
+    },
     {
       "id": "6c56b11aeb74ff59",
       "text": "La escritura automática o el fluir de conciencia es el proceso o resultado de la escritura que no proviene de los pensamientos conscientes de quien escribe",
