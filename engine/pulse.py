@@ -23,6 +23,8 @@ SCHEMA = (HERE / "schema.sql").read_text()
 _FE_MODEL = None
 _FE_NAME = None
 
+OBSERVER_TOPIC = "an01-obs-4f8a2c9d1e7b3a6f"
+
 PROTOTYPES = {
     "base": (174, None, "el", "estar", "Estar / Aquí", [
         "calma", "conexión con la tierra", "alivio del dolor",
@@ -467,6 +469,51 @@ def ingest_wiki(limit, topics):
     return out[:limit]
 
 
+def fetch_observer_messages(conn):
+    row = conn.execute("SELECT v FROM meta WHERE k='observer_since'").fetchone()
+    since = row["v"] if row else "12h"
+    out = []
+    try:
+        r = requests.get(
+            f"https://ntfy.sh/{OBSERVER_TOPIC}/json",
+            params={"poll": "1", "since": since},
+            timeout=15,
+        )
+        r.raise_for_status()
+    except Exception as e:
+        print(f"[observer] ntfy: {e}")
+        return out
+
+    last_ts = 0
+    for line in r.text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except Exception:
+            continue
+        if obj.get("event") != "message":
+            continue
+        msg = (obj.get("message") or "").strip()
+        ts = int(obj.get("time") or 0)
+        if not msg:
+            continue
+        out.append({"text": msg[:400], "ts": ts})
+        if ts > last_ts:
+            last_ts = ts
+
+    if last_ts:
+        conn.execute(
+            "INSERT OR REPLACE INTO meta(k,v) VALUES('observer_since',?)",
+            (str(last_ts),),
+        )
+        conn.commit()
+
+    print(f"[observer] {len(out)} mensajes ntfy")
+    return out[:20]
+
+
 def ingest(conn, genome):
     topics, focus = pick_curiosity_topics(conn, genome.get("curiosity_eps", 0.2))
     print(f"[curio] focus={focus} topics={topics}")
@@ -481,7 +528,10 @@ def ingest(conn, genome):
     ]
     items = [{"text": t, "source": "wiki"} for t in wiki]
     items.extend({"text": t, "source": "user"} for t in seeds)
-    return items
+    obs = fetch_observer_messages(conn)
+    for o in obs:
+        items.append({"text": o["text"], "source": "observer"})
+    return items, obs
 
 
 def state_hash(conn):
@@ -601,17 +651,18 @@ def pulse():
     reembed_axioms(conn)
     g = load_genome(conn, backend)
 
-    items = ingest(conn, g)
+    items, obs = ingest(conn, g)
     vecs, _ = embed([it["text"] for it in items])
     centroids = load_centroids(conn)
 
     existing_ids = {r["id"] for r in conn.execute("SELECT id FROM axioms")}
+    existing_ep = {r["id"] for r in conn.execute("SELECT id FROM episodes")}
     existing_ser = [r["text"] for r in conn.execute("SELECT text FROM axioms WHERE modalidad='ser'")]
 
     val, desc = [], []
     for it, vec in zip(items, vecs):
         aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
-        if aid in existing_ids:
+        if aid in existing_ids or aid in existing_ep:
             desc.append((it["text"], it["source"], None, 0.0, "exists"))
             continue
 
@@ -665,6 +716,7 @@ def pulse():
                 "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
                 (v_ep[0].tobytes(), "episode", aid, chakra or "ajna"),
             )
+            existing_ep.add(aid)
     conn.commit()
 
     dreamed = dream_mod.dream_cycle(
@@ -691,7 +743,7 @@ def pulse():
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
     publish_ipfs(conn, gen, cid)
 
-    print(f"[pulse] backend={backend} gen={gen} val={len(val)} dream={len(dreamed)} desc={len(desc)} fitness={fitness:.2f}")
+    print(f"[pulse] backend={backend} gen={gen} val={len(val)} dream={len(dreamed)} desc={len(desc)} fitness={fitness:.2f} observer={len(obs)}")
     for text, source, chakra, coh, motivo in desc:
         print(f"   ↓ {text[:45]!r:48s} {chakra or '-':9s} {motivo}")
     return 0
