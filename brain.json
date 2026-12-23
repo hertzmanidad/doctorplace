@@ -1,11 +1,20 @@
 {
-  "gen": 10,
-  "cid": "955dc3568f2bd22d397dfd6f0af173f3",
-  "db_cid": "QmbVfJCGsDbvRHihSitqWuA5e9Xdo9DJpZwYkvcpayNXP6",
+  "gen": 11,
+  "cid": "fc3e97bd8dc85fb83831498a25d46ca7",
+  "db_cid": "QmRvMRAnRWXr8MSPS4AzaJdYnGa6LMsvaDtas1CVGTP167",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798057833,
+  "ts": 1798058867,
   "dim": 384,
   "axioms": [
+    {
+      "id": "6c56b11aeb74ff59",
+      "text": "La escritura automática o el fluir de conciencia es el proceso o resultado de la escritura que no proviene de los pensamientos conscientes de quien escribe",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.292
+    },
     {
       "id": "cdbbaae28cc44979",
       "text": "La creatividad es la capacidad de crear​ nuevas ideas o conceptos, de nuevas asociaciones entre ideas y conceptos conocidos, que habitualmente producen soluciones originales",
