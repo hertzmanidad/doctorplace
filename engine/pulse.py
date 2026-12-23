@@ -11,8 +11,13 @@ from pathlib import Path
 import numpy as np
 import requests
 
-DIM = 384
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import dream as dream_mod
+
+DIM = 384
 DB = HERE / "brain.db"
 SCHEMA = (HERE / "schema.sql").read_text()
 _FE_MODEL = None
@@ -57,12 +62,17 @@ PROTOTYPES = {
     ]),
 }
 
-WIKI_TOPICS = [
-    "conciencia", "perdón", "compasión", "identidad",
-    "propósito", "sabiduría", "silencio", "amor",
-    "verdad", "libertad", "unidad", "existencia",
-    "gratitud", "serenidad", "empatía", "vulnerabilidad",
-]
+CHAKRA_TOPICS = {
+    "base": ["tierra", "calma", "presencia", "raíz"],
+    "regen": ["regeneración", "equilibrio", "renovación", "respiración"],
+    "raiz": ["culpa", "miedo", "perdón", "paz", "liberación"],
+    "sacro": ["cambio", "movimiento", "fluir", "creatividad"],
+    "plexo": ["transformación", "voluntad", "vida", "poder interior"],
+    "corazon": ["amor", "compasión", "armonía", "perdón", "unión"],
+    "garganta": ["verdad", "expresión", "comunicación", "palabra"],
+    "ajna": ["conciencia", "identidad", "visión", "mente", "sabiduría"],
+    "corona": ["unidad", "existencia", "propósito", "silencio", "conciencia"],
+}
 
 
 def restore_db_from_mirror():
@@ -279,6 +289,9 @@ def default_genome(backend):
             "u_ser": 0.22,
             "u_parecer": 0.26,
             "penalty": 0.01,
+            "dream_sim": 0.62,
+            "dream_min_cluster": 2,
+            "curiosity_eps": 0.2,
             "fitness": 0.0,
             "gen": 0,
         }
@@ -288,6 +301,9 @@ def default_genome(backend):
             "u_ser": 0.50,
             "u_parecer": 0.60,
             "penalty": 0.08,
+            "dream_sim": 0.78,
+            "dream_min_cluster": 2,
+            "curiosity_eps": 0.2,
             "fitness": 0.0,
             "gen": 0,
         }
@@ -296,6 +312,9 @@ def default_genome(backend):
         "u_ser": 0.025,
         "u_parecer": 0.035,
         "penalty": 0.005,
+        "dream_sim": 0.75,
+        "dream_min_cluster": 2,
+        "curiosity_eps": 0.2,
         "fitness": 0.0,
         "gen": 0,
     }
@@ -308,6 +327,9 @@ def load_genome(conn, backend):
     g = json.loads(row["v"])
     if g.get("backend") != backend:
         return default_genome(backend)
+    g.setdefault("dream_sim", 0.62)
+    g.setdefault("dream_min_cluster", 2)
+    g.setdefault("curiosity_eps", 0.2)
     return g
 
 
@@ -329,6 +351,7 @@ def evolve_genome(conn, g, fitness):
         g["u_ser"] = max(0.12, min(0.75, g["u_ser"] + random.uniform(-scale, scale)))
         g["u_parecer"] = max(0.12, min(0.75, g["u_parecer"] + random.uniform(-scale, scale)))
         g["penalty"] = max(0.001, min(0.2, g["penalty"] + random.uniform(-scale / 2, scale / 2)))
+        g["dream_sim"] = max(0.45, min(0.88, g["dream_sim"] + random.uniform(-scale / 2, scale / 2)))
         g["fitness"] = max(g["fitness"], fitness)
     save_genome(conn, g)
     return g
@@ -378,10 +401,34 @@ def is_duplicate(conn, vec, threshold=0.96):
     return row["d"] < (1.0 - threshold)
 
 
-def ingest_wiki(limit=10):
+def pick_curiosity_topics(conn, eps=0.2):
+    counts = {ch: 0 for ch in PROTOTYPES}
+    for r in conn.execute("SELECT chakra, COUNT(*) n FROM axioms GROUP BY chakra"):
+        if r["chakra"] in counts:
+            counts[r["chakra"]] = r["n"]
+
+    ranked = sorted(counts, key=lambda ch: counts[ch])
+    focus = ranked[:3]
+
+    topics = []
+    for ch in focus:
+        opts = CHAKRA_TOPICS.get(ch, [])
+        if opts:
+            topics.append(random.choice(opts))
+
+    all_pool = [t for opts in CHAKRA_TOPICS.values() for t in opts]
+    if random.random() < eps and all_pool:
+        topics.append(random.choice(all_pool))
+
+    topics = list(dict.fromkeys(topics))
+    return topics, focus
+
+
+def ingest_wiki(limit, topics):
     url = "https://es.wikipedia.org/w/api.php"
     out = []
-    topics = random.sample(WIKI_TOPICS, min(4, len(WIKI_TOPICS)))
+    if not topics:
+        topics = ["conciencia", "perdón", "identidad"]
     try:
         r = requests.get(
             url,
@@ -401,7 +448,7 @@ def ingest_wiki(limit=10):
             ext = (p.get("extract") or "").strip()
             if not ext:
                 continue
-            ext = ext.replace("(", "").replace(")", "").replace("[", "").replace("]", "")
+            ext = ext.replace("(", " ").replace(")", " ").replace("[", " ").replace("]", " ")
             ext = " ".join(ext.split())
             parts = [s.strip() for s in ext.split(". ") if s.strip()]
             for sent in parts:
@@ -409,7 +456,7 @@ def ingest_wiki(limit=10):
                     continue
                 if any(ch.isdigit() for ch in sent):
                     continue
-                if sent.lower().endswith((" de", " la", " el", " en", " con", " por", " para", " y")):
+                if sent.lower().endswith((" de", " la", " el", " en", " con", " por", " para", " y", " o")):
                     continue
                 out.append(sent)
                 break
@@ -418,8 +465,10 @@ def ingest_wiki(limit=10):
     return out[:limit]
 
 
-def ingest(conn):
-    wiki = ingest_wiki(10)
+def ingest(conn, genome):
+    topics, focus = pick_curiosity_topics(conn, genome.get("curiosity_eps", 0.2))
+    print(f"[curio] focus={focus} topics={topics}")
+    wiki = ingest_wiki(10, topics)
     seeds = [
         "me siento culpable",
         "¿de quién es la culpa?",
@@ -550,18 +599,18 @@ def pulse():
     reembed_axioms(conn)
     g = load_genome(conn, backend)
 
-    items = ingest(conn)
+    items = ingest(conn, g)
     vecs, _ = embed([it["text"] for it in items])
     centroids = load_centroids(conn)
 
-    existing = {r["id"] for r in conn.execute("SELECT id FROM axioms")}
+    existing_ids = {r["id"] for r in conn.execute("SELECT id FROM axioms")}
     existing_ser = [r["text"] for r in conn.execute("SELECT text FROM axioms WHERE modalidad='ser'")]
 
     val, desc = [], []
     for it, vec in zip(items, vecs):
         aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
-        if aid in existing:
-            desc.append((it["text"][:42], "exists"))
+        if aid in existing_ids:
+            desc.append((it["text"], it["source"], None, 0.0, "exists"))
             continue
 
         ax = classify(vec, centroids)
@@ -570,17 +619,17 @@ def pulse():
         ax["id"] = aid
 
         if is_duplicate(conn, vec):
-            desc.append((it["text"][:42], "duplicate"))
+            desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], "duplicate"))
             continue
 
         ok, motivo = gate(ax, g)
         if not ok:
-            desc.append((it["text"][:42], motivo))
+            desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], motivo))
             continue
 
         ok_sb, sb_motivo = sandbox(ax, existing_ser)
         if not ok_sb:
-            desc.append((it["text"][:42], f"sandbox:{sb_motivo}"))
+            desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], f"sandbox:{sb_motivo}"))
             continue
 
         val.append((it, ax, vec))
@@ -597,18 +646,42 @@ def pulse():
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
             (vec.tobytes(), "axiom", ax["id"], ax["chakra"]),
         )
+        existing_ids.add(ax["id"])
         if ax["modalidad"] == "ser":
             existing_ser.append(it["text"])
 
-    for text, motivo in desc:
+    for text, source, chakra, coh, motivo in desc:
+        aid = hashlib.sha1(text.encode()).hexdigest()[:16]
         conn.execute(
-            "INSERT OR REPLACE INTO episodes(id,text,source,chakra,coherencia,ts) "
-            "VALUES(?,?,?,?,?,?)",
-            (hashlib.sha1(text.encode()).hexdigest()[:16], text, "rejected", None, 0, int(time.time())),
+            "INSERT OR REPLACE INTO episodes(id,text,source,chakra,coherencia,consumed,ts) "
+            "VALUES(?,?,?,?,?,0,?)",
+            (aid, text, source, chakra or "ajna", float(coh or 0.0), int(time.time())),
+        )
+        if motivo != "exists":
+            v_ep, _ = embed([text])
+            conn.execute(
+                "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
+                (v_ep[0].tobytes(), "episode", aid, chakra or "ajna"),
+            )
+    conn.commit()
+
+    dreamed = dream_mod.dream_cycle(
+        conn, centroids, g, gate, sandbox, existing_ser, existing_ids
+    )
+    for ax, vec_bytes in dreamed:
+        conn.execute(
+            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
+            "VALUES(?,?,?,?,?,?,?,?,?)",
+            (ax["id"], ax["text"], ax["chakra"], ax["hz"], ax["eje"],
+             ax["modalidad"], ax["coherencia"], gen_actual, int(time.time())),
+        )
+        conn.execute(
+            "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
+            (vec_bytes, "axiom", ax["id"], ax["chakra"]),
         )
     conn.commit()
 
-    fitness = len(val) / max(1, len(items))
+    fitness = (len(val) + len(dreamed)) / max(1, len(items))
     g = evolve_genome(conn, g, fitness)
 
     cid = state_hash(conn)[:32]
@@ -616,9 +689,9 @@ def pulse():
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
     publish_ipfs(conn, gen, cid)
 
-    print(f"[pulse] backend={backend} gen={gen} val={len(val)} desc={len(desc)} fitness={fitness:.2f}")
-    for text, motivo in desc:
-        print(f"   ↓ {text!r:45s} {motivo}")
+    print(f"[pulse] backend={backend} gen={gen} val={len(val)} dream={len(dreamed)} desc={len(desc)} fitness={fitness:.2f}")
+    for text, source, chakra, coh, motivo in desc:
+        print(f"   ↓ {text[:45]!r:48s} {chakra or '-':9s} {motivo}")
     return 0
 
 
