@@ -1,11 +1,65 @@
 {
-  "gen": 9,
-  "cid": "5c5c4bba46895d50a51d7922cf976fdc",
-  "db_cid": "QmVGEvNyeKx5iYeLT4WM2mEszYQst6xqRnCVousmrGSiUN",
+  "gen": 10,
+  "cid": "955dc3568f2bd22d397dfd6f0af173f3",
+  "db_cid": "QmbVfJCGsDbvRHihSitqWuA5e9Xdo9DJpZwYkvcpayNXP6",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798057536,
+  "ts": 1798057833,
   "dim": 384,
   "axioms": [
+    {
+      "id": "cdbbaae28cc44979",
+      "text": "La creatividad es la capacidad de crear​ nuevas ideas o conceptos, de nuevas asociaciones entre ideas y conceptos conocidos, que habitualmente producen soluciones originales",
+      "chakra": "plexo",
+      "hz": 528,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.221
+    },
+    {
+      "id": "86cf7f764b78709f",
+      "text": "El ensayo es un tipo de texto en prosa que explora, analiza, interpreta o evalúa un tema con mayor libertad que una monografía",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3612
+    },
+    {
+      "id": "9b78132b9d6cf18e",
+      "text": "La Mesa de la Unidad Democrática, conocida también como MUD, es una amplia coalición política venezolana opositora al gobierno de Nicolás Maduro, que posteriormente se reactivaría como partido político dentro del espacio Plataforma Unitaria",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.2432
+    },
+    {
+      "id": "421f95574083433b",
+      "text": "La psique, del griego ψυχή, psyché, «alma humana»,​ es un concepto procedente de la cosmovisión de la antigua Grecia, que designaba la fuerza vital de un individuo, unida a su cuerpo en vida y desligada de este tras su muerte",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.2973
+    },
+    {
+      "id": "26b320b3a032af26",
+      "text": "Las sefirot en hebreo: סְפִירוֹת‎, romanizado: səp̄îrốṯ, lit",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.4284
+    },
+    {
+      "id": "650e3a1d3153a254",
+      "text": "Órgano administrativo es aquella unidad funcional abstracta perteneciente a una Administración Pública que está capacitada para llevar a cabo funciones con efectos jurídicos frente a terceros, o cuya actuación tiene carácter preceptivo",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.2539
+    },
     {
       "id": "f03c9106d04d1194",
       "text": "Anclados es una serie de televisión cómica española, ambientada en el día a día de la singular tripulación de un crucero de bajo coste y a las cómicas situaciones a las que dará lugar su convivencia durante varios meses",
