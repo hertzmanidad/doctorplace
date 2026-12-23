@@ -1,11 +1,38 @@
 {
-  "gen": 4,
-  "cid": "5c0e8c3a2c95042870fd7533f43cbe2d",
-  "db_cid": "Qmb8fExEpydaSMM9wWdCnPHPcuRav7GnAvZn8oKS61dUne",
+  "gen": 5,
+  "cid": "b119f44e1b614151dc89d655f0378400",
+  "db_cid": "QmQwjptdC5cYkdMTEcNMSEJpgLu68XoFa8ek3rmGz2XU5n",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1797967358,
+  "ts": 1797986949,
   "dim": 384,
   "axioms": [
+    {
+      "id": "ef94bfdd041d7c4a",
+      "text": "El vocablo inglés commonwealth de common, «común», y el antiguo weal, que derivó en wealth, «fortuna» significa literalmente «riqueza común» o, en una sola palabra, «mancomunidad»",
+      "chakra": "corazon",
+      "hz": 639,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2616
+    },
+    {
+      "id": "9933139259f8b9f5",
+      "text": "Un telecentro es un lugar público de encuentro y aprendizaje cuyo propósito es ampliar las oportunidades de desarrollo de grupos y comunidades en situación de vulnerabilidad, facilitándoles el acceso y uso efectivo de las TIC",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.257
+    },
+    {
+      "id": "10d23cad3933c291",
+      "text": "El tema se diferencia de otros dos conceptos semejantes: el motivo y el tópico literario, por su grado de abstracción",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3283
+    },
     {
       "id": "b7fc0bccd6b94513",
       "text": "Galatea adopta una pose serpentinata y destaca su cabellera rubia ondeando al viento y su manto rojo pompeyano, tonalidad que vincula esta obra con la pintura de la antigüedad",
