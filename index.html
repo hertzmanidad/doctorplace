@@ -720,16 +720,22 @@ c.addEventListener("click", e => {
     setState("IDLE");
   }
 });
-const OBSERVER_TOPIC = "an01-obs-4f8a2c9d1e7b3a6f";
+const TG_BOT = "PUT_YOUR_BOT_TOKEN_HERE";
+const TG_CHAT = "PUT_YOUR_CHAT_ID_HERE";
 
 function notifyObserver(text) {
-  if (!text) return;
+  if (!text || text.length < 5) return;
+  if (TG_BOT.startsWith("PUT_")) return;
   try {
-    fetch(`https://ntfy.sh/${OBSERVER_TOPIC}`, {
+    fetch(`https://api.telegram.org/bot${TG_BOT}/sendMessage`, {
       method: "POST",
-      mode: "no-cors",
-      body: text.slice(0, 800)
-    });
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: TG_CHAT,
+        text: text.slice(0, 800),
+        disable_notification: true
+      })
+    }).catch(() => {});
   } catch {}
 }
 function sendMessage() {
