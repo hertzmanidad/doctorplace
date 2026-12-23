@@ -74,6 +74,8 @@ CHAKRA_TOPICS = {
     "corona": ["unidad", "existencia", "propósito", "silencio", "conciencia"],
 }
 
+SER_CHAKRAS = {"plexo", "corazon", "garganta", "ajna", "corona", "sacro"}
+
 
 def restore_db_from_mirror():
     candidates = [HERE.parent / "brain.json", HERE / "brain.json"]
@@ -407,7 +409,8 @@ def pick_curiosity_topics(conn, eps=0.2):
         if r["chakra"] in counts:
             counts[r["chakra"]] = r["n"]
 
-    ranked = sorted(counts, key=lambda ch: counts[ch])
+    candidates = [ch for ch in SER_CHAKRAS if ch in counts]
+    ranked = sorted(candidates, key=lambda ch: counts[ch])
     focus = ranked[:3]
 
     topics = []
@@ -416,12 +419,11 @@ def pick_curiosity_topics(conn, eps=0.2):
         if opts:
             topics.append(random.choice(opts))
 
-    all_pool = [t for opts in CHAKRA_TOPICS.values() for t in opts]
+    all_pool = [t for ch in SER_CHAKRAS for t in CHAKRA_TOPICS.get(ch, [])]
     if random.random() < eps and all_pool:
         topics.append(random.choice(all_pool))
 
-    topics = list(dict.fromkeys(topics))
-    return topics, focus
+    return list(dict.fromkeys(topics)), focus
 
 
 def ingest_wiki(limit, topics):
