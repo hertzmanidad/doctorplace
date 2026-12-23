@@ -1,11 +1,47 @@
 {
-  "gen": 7,
-  "cid": "8ed14ebb8e3f2f02d7c42e6bbd81c680",
-  "db_cid": "QmPFxtCfAtvPCFK4ge7K3TCBsfBc45oBGEQN6XL1WTXZef",
+  "gen": 8,
+  "cid": "bf1e541291682669b491814eab9f7d9e",
+  "db_cid": "Qmcui8sNUpxfo3M9zzFu96j1sjvBiSrwCKAbND3nCo2fjq",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798030179,
+  "ts": 1798051373,
   "dim": 384,
   "axioms": [
+    {
+      "id": "343fa5b0f1ccd603",
+      "text": "El término afirmación se identifica como la proposición de un enunciado que expresa un asentimiento categórico de conformidad con la realidad",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3992
+    },
+    {
+      "id": "d0b2f46fd0b502f2",
+      "text": "En filosofía, la existencia es, en términos generales, la realidad de un ente",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.3359
+    },
+    {
+      "id": "ff585e6bed3511be",
+      "text": "En términos de Lacan, es el discurso el que \"introduce la dimensión de la verdad en lo real\".​",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3577
+    },
+    {
+      "id": "2438eb8620f02509",
+      "text": "La verdad o veridicidad se entiende, tanto en filosofía como en el uso ordinario, como la propiedad por la cual ciertos contenidos —las llamadas unidades portadoras de verdad truth-bearers— guardan acuerdo con los hechos o con la realidad",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3131
+    },
     {
       "id": "64234b1e3ebc6b47",
       "text": "La alegría es el estado del ser que permite experimentar sentimientos de felicidad intensa y duradera y satisfacción con la vida",
