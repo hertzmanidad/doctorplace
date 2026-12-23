@@ -1,11 +1,47 @@
 {
-  "gen": 5,
-  "cid": "b119f44e1b614151dc89d655f0378400",
-  "db_cid": "QmQwjptdC5cYkdMTEcNMSEJpgLu68XoFa8ek3rmGz2XU5n",
+  "gen": 6,
+  "cid": "cfc62d234c11bb095bbc0307b5bce67b",
+  "db_cid": "QmZGt1xJWHf1wn6X9poUsxNSxuKDcfv3WSJPhyA3J8iFCS",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1797986949,
+  "ts": 1798008812,
   "dim": 384,
   "axioms": [
+    {
+      "id": "64234b1e3ebc6b47",
+      "text": "La alegría es el estado del ser que permite experimentar sentimientos de felicidad intensa y duradera y satisfacción con la vida",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3217
+    },
+    {
+      "id": "d0821187df803afa",
+      "text": "Más intensa que la empatía, la compasión es la percepción y la compenetración en el sufrimiento del otro, y el deseo y la acción de aliviar, reducir o eliminar por completo tal situación dolorosa",
+      "chakra": "corazon",
+      "hz": 639,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3615
+    },
+    {
+      "id": "95467e434357f854",
+      "text": "que mientras se filmaba se llamó Aurora de libertad",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.3592
+    },
+    {
+      "id": "40648037a75a9689",
+      "text": "El valor es una cualidad de un sujeto o un objeto",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.294
+    },
     {
       "id": "ef94bfdd041d7c4a",
       "text": "El vocablo inglés commonwealth de common, «común», y el antiguo weal, que derivó en wealth, «fortuna» significa literalmente «riqueza común» o, en una sola palabra, «mancomunidad»",
