@@ -9,8 +9,8 @@
     ],
     timeout: 4500,
     raceWindow: 2200,
-    dbWeight: 0.45,
-    cacheKey: 'doctorplace.brain.v6',
+    dbWeight: 0.9,
+    cacheKey: 'doctorplace.brain.v7',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -35,7 +35,24 @@
     ajna: 'paz', corona: 'paz', base: 'paz'
   };
 
+  const STOP = new Set((
+    "para como pero este esta esto eso ese muy todo toda hace desde hasta entre sobre " +
+    "cuando donde porque pues tambien solo cada otro otra algo nada nadie alguien ser " +
+    "estar tener hacer poder decir ver dar saber querer llegar pasar deber parecer " +
+    "quedar creer hablar llevar dejar seguir encontrar llamar venir pensar salir volver " +
+    "tomar conocer vivir sentir tratar mirar contar empezar esperar buscar existir entrar " +
+    "trabajar escribir perder producir ocurrir entender pedir recibir recordar terminar " +
+    "permitir aparecer conseguir comenzar suponer leer caer cambiar presentar crear abrir " +
+    "considerar oir acabar convertir ganar formar traer partir morir aceptar realizar " +
+    "comprender lograr explicar preguntar tocar reconocer estudiar alcanzar nacer dirigir " +
+    "correr utilizar pagar ayudar gustar jugar escuchar cumplir ofrecer descubrir levantar " +
+    "intentar usar decidir repetir olvidar valer mover crecer despertar dormir"
+  ).split(" "));
+
+  const REFLECTIVE = /\b(ser|estar|parecer|sentir|pensar|vivir|morir|amor|miedo|paz|verdad|tiempo|vida|mundo|nada|todo|yo|nosotros|culpa|perdon|silencio|pregunta|sentido)\b/gi;
+
   let BRAIN = null;
+  let AXIOM_TOKENS = null;
 
   function readCache() {
     try {
@@ -100,20 +117,62 @@
           .then(res => {
             results.push(res);
             pending--;
-            if (pending === 0) {
-              clearTimeout(windowTimer);
-              finish();
-            }
+            if (pending === 0) { clearTimeout(windowTimer); finish(); }
           })
           .catch(() => {
             pending--;
-            if (pending === 0) {
-              clearTimeout(windowTimer);
-              finish();
-            }
+            if (pending === 0) { clearTimeout(windowTimer); finish(); }
           });
       });
     });
+  }
+
+  function stem(w) {
+    if (w.length <= 4) return w;
+    return w
+      .replace(/(aciones|acion|ciones|cional)$/, '')
+      .replace(/(idades|idad)$/, '')
+      .replace(/(amientos|amiento|imientos|imiento)$/, '')
+      .replace(/(os|as|es|s)$/, '');
+  }
+
+  function tokenize(text) {
+    const words = (text.toLowerCase().match(/[a-záéíóúñü]{4,}/g) || [])
+      .filter(w => !STOP.has(w))
+      .map(stem);
+    return new Set(words);
+  }
+
+  function trigrams(text) {
+    const t = text.toLowerCase().replace(/[^a-záéíóúñü ]/g, ' ');
+    const out = new Set();
+    for (const w of t.split(/\s+/)) {
+      if (w.length < 4) continue;
+      for (let i = 0; i <= w.length - 3; i++) out.add(w.slice(i, i + 3));
+    }
+    return out;
+  }
+
+  function jaccard(a, b) {
+    if (!a.size || !b.size) return 0;
+    let inter = 0;
+    for (const x of a) if (b.has(x)) inter++;
+    return inter / (a.size + b.size - inter);
+  }
+
+  function reflectiveScore(text) {
+    const hits = text.match(REFLECTIVE);
+    return hits ? Math.min(hits.length, 3) : 0;
+  }
+
+  function indexAxioms() {
+    if (!BRAIN || !BRAIN.axioms) return;
+    AXIOM_TOKENS = BRAIN.axioms.map(ax => ({
+      ax,
+      words: tokenize(ax.text),
+      grams: trigrams(ax.text),
+      refl: reflectiveScore(ax.text)
+    }));
   }
 
   function installHook() {
@@ -163,6 +222,9 @@
     try {
       const origGen = window.generateResponse;
       window.generateResponse = function (text) {
+        try {
+          if (typeof usedFull !== 'undefined' && usedFull.size > 120) usedFull.clear();
+        } catch {}
         if (Math.random() < CONFIG.dbWeight) {
           const dbResp = pickFromBrain(text);
           if (dbResp) return dbResp;
@@ -175,29 +237,54 @@
   }
 
   function pickFromBrain(userText) {
-    if (!BRAIN || !BRAIN.axioms.length) return null;
-    const lower = (userText || '').toLowerCase();
-    const userWords = new Set(lower.match(/[a-záéíóúñü]{4,}/g) || []);
-    if (!userWords.size) return null;
+    if (!BRAIN || !BRAIN.axioms.length || !AXIOM_TOKENS) return null;
+    const uw = tokenize(userText || '');
+    const ug = trigrams(userText || '');
+    if (!uw.size && !ug.size) return null;
 
-    const scored = BRAIN.axioms.map(ax => {
-      const axWords = new Set((ax.text.toLowerCase().match(/[a-záéíóúñü]{4,}/g) || []));
+    const scored = AXIOM_TOKENS.map(entry => {
       let score = 0;
-      for (const w of userWords) if (axWords.has(w)) score += 2;
-      if (ax.modalidad === 'ser') score += 1;
-      score += (Number(ax.coherencia) || 0);
-      return { ax, score };
+      for (const w of uw) if (entry.words.has(w)) score += 3;
+      score += jaccard(ug, entry.grams) * 5;
+      if (entry.ax.modalidad === 'ser') score += 0.6;
+      score += (Number(entry.ax.coherencia) || 0) * 1.2;
+      score += entry.refl * 0.5;
+      return { entry, score };
     }).sort((a, b) => b.score - a.score);
 
     const best = scored[0];
-    if (!best || best.score < 2) return null;
-    const nodeIdx = CHAKRA_IDX[best.ax.chakra];
+    if (!best || best.score < 1.4) return null;
+
+    const ax = best.entry.ax;
+    let body = String(ax.text || '').trim().replace(/^["'«]|["'»]$/g, '');
+    if (!body) return null;
+
+    let opener = '';
+    if (typeof OPENERS !== 'undefined' && OPENERS.length && Math.random() < 0.5) {
+      opener = OPENERS[Math.floor(Math.random() * OPENERS.length)];
+    }
+    let question = '';
+    if (typeof QUESTIONS !== 'undefined' && QUESTIONS.length && Math.random() < 0.35) {
+      question = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+    }
+
+    let text = body;
+    if (opener) {
+      text = opener + ', ' + body.charAt(0).toLowerCase() + body.slice(1);
+    }
+    if (question) {
+      text = text.replace(/[.\s]+$/, '') + ', ' + question;
+    }
+    if (!/[.?!]$/.test(text)) text += '.';
+    text = text.charAt(0).toUpperCase() + text.slice(1);
+
+    const nodeIdx = CHAKRA_IDX[ax.chakra];
     return {
-      text: best.ax.text,
+      text,
       node: typeof nodeIdx === 'number' ? nodeIdx : 8,
-      isIdentity: best.ax.modalidad === 'ser',
+      isIdentity: ax.modalidad === 'ser',
       fromBrain: true,
-      axiomId: best.ax.id
+      axiomId: ax.id
     };
   }
 
@@ -227,6 +314,7 @@
       console.warn('[brain] sin backend — standalone');
       return;
     }
+    indexAxioms();
     installHook();
     exposeDebug();
   }
