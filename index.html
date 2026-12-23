@@ -624,10 +624,13 @@ function renderMessages() {
     if (m.role === "user") {
       return `<div class="msg msg-user">${escapeHtml(m.text)}</div>`;
     }
-    const nd = NODES[m.node];
+    const nd = NODES[m.node] || NODES[8];
     const notaStr = nd.nota ? `${nd.nota} · ` : "";
     const identityCls = m.isIdentity ? " identity" : "";
-    return `<div class="msg msg-doctor${identityCls}">
+    const identityStyle = m.isIdentity
+      ? `border-color:${nd.col};background:${nd.col}14;`
+      : "";
+    return `<div class="msg msg-doctor${identityCls}" style="${identityStyle}">
       ${escapeHtml(m.text)}
       <div class="msg-meta">
         <span class="dingir" style="color:${nd.col}">𒀭</span>
