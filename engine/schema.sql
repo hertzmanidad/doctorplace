@@ -46,7 +46,11 @@ CREATE TABLE IF NOT EXISTS axioms (
     ts         INTEGER NOT NULL,
     proof      TEXT,
     source     TEXT,
-    domain     TEXT DEFAULT 'semantic'
+    domain     TEXT DEFAULT 'semantic',
+    canonical_id TEXT,
+    content_hash TEXT,
+    delta_version INTEGER DEFAULT 1,
+    source_url TEXT
 );
 
 CREATE TABLE IF NOT EXISTS episodes (
@@ -85,3 +89,36 @@ CREATE TABLE IF NOT EXISTS logic_roots (
     py_version   TEXT NOT NULL,
     ts           INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS delta_store (
+    object_key      TEXT PRIMARY KEY,
+    canonical_id    TEXT NOT NULL,
+    text            TEXT NOT NULL,
+    source          TEXT,
+    source_url      TEXT NOT NULL,
+    version         INTEGER NOT NULL,
+    accepted        INTEGER NOT NULL,
+    proof           TEXT,
+    content_hash    TEXT NOT NULL,
+    ts              INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_delta_canonical ON delta_store(canonical_id, version);
+
+CREATE TABLE IF NOT EXISTS reflection_qa (
+    qa_hash      TEXT PRIMARY KEY,
+    canonical_id TEXT NOT NULL,
+    seed         INTEGER NOT NULL,
+    question     TEXT NOT NULL,
+    answer       TEXT NOT NULL,
+    source       TEXT NOT NULL,
+    source_uri   TEXT NOT NULL,
+    version      INTEGER NOT NULL,
+    proof        TEXT NOT NULL,
+    role         TEXT NOT NULL,
+    accepted     INTEGER NOT NULL,
+    content_hash TEXT NOT NULL,
+    object_key   TEXT NOT NULL,
+    ts           INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_reflection_canonical
+    ON reflection_qa(canonical_id, version);

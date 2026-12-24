@@ -21,6 +21,8 @@ import dream as dream_mod
 from logic_axioms import code_fingerprint, generate_batch
 from merkle_publish import leaf_hash, build_tree
 from knowledge_sources import wikidata_concepts
+import delta_store as delta_store_mod
+import reflection_runtime as reflection_mod
 
 DIM = 384
 DB = HERE / "brain.db"
@@ -31,10 +33,20 @@ _FE_NAME = None
 TG_BOT = os.environ.get("TG_BOT", "")
 TG_CHAT = os.environ.get("TG_CHAT", "")
 
-LOGIC_BATCH = int(os.environ.get("LOGIC_BATCH", "30000"))
+# El modo piloto nunca activa Telegram, sueño, evolución ni publicación IPFS
+# implícita. Los límites pueden reducirse sin cambiar el runtime general.
+PILOT_MODE = os.environ.get("QUETTA_PILOT", "0") == "1"
+LOGIC_BATCH = int(os.environ.get("LOGIC_BATCH", "0" if PILOT_MODE else "30000"))
 LOGIC_MAX_DECISIONS = int(os.environ.get("LOGIC_MAX_DECISIONS", "500"))
 LOGIC_ROOT_LIMIT = int(os.environ.get("LOGIC_ROOT_LIMIT", "100"))
-FREE_SOURCE_LIMIT = int(os.environ.get("FREE_SOURCE_LIMIT", "5"))
+FREE_SOURCE_LIMIT = int(os.environ.get("FREE_SOURCE_LIMIT", "1" if PILOT_MODE else "5"))
+PILOT_TOPICS = [
+    topic.strip()
+    for topic in os.environ.get("QUETTA_TOPICS", "fotosíntesis").split(",")
+    if topic.strip()
+]
+PILOT_MAX_ITEMS = max(0, int(os.environ.get("QUETTA_MAX_ITEMS", "2" if PILOT_MODE else "100000")))
+REFLECTION_BATCH = max(0, int(os.environ.get("REFLECTION_BATCH", "4")))
 
 BIO_NOISE_RE = re.compile(
     r'(?i)\b(actor|actriz|película|director|nació|falleció|protagoniz|film|'
@@ -97,6 +109,8 @@ SER_CHAKRAS = {"plexo", "corazon", "garganta", "ajna", "corona", "sacro"}
 
 
 def restore_db_from_mirror():
+    if os.environ.get("QUETTA_ENABLE_REMOTE_RESTORE", "0") != "1":
+        return
     candidates = [HERE.parent / "brain.json", HERE / "brain.json"]
     meta = None
     for p in candidates:
@@ -145,6 +159,10 @@ def ensure_columns(conn):
         ("proof", "TEXT"),
         ("source", "TEXT"),
         ("domain", "TEXT DEFAULT 'semantic'"),
+        ("canonical_id", "TEXT"),
+        ("content_hash", "TEXT"),
+        ("delta_version", "INTEGER DEFAULT 1"),
+        ("source_url", "TEXT"),
     ]:
         try:
             conn.execute(f"ALTER TABLE axioms ADD COLUMN {col} {defn}")
@@ -443,6 +461,8 @@ def is_duplicate(conn, vec, threshold=0.96):
 
 
 def pick_curiosity_topics(conn, eps=0.2):
+    if PILOT_MODE:
+        return PILOT_TOPICS[:1], []
     counts = {ch: 0 for ch in PROTOTYPES}
     for r in conn.execute("SELECT chakra, COUNT(*) n FROM axioms GROUP BY chakra"):
         if r["chakra"] in counts:
@@ -462,6 +482,8 @@ def pick_curiosity_topics(conn, eps=0.2):
 
 
 def ingest_wiki(limit, topics):
+    if PILOT_MODE and os.environ.get("QUETTA_ENABLE_WIKI", "0") != "1":
+        return []
     url = "https://es.wikipedia.org/w/api.php"
     out = []
     if not topics:
@@ -520,8 +542,8 @@ def ingest_wiki(limit, topics):
 
 
 def fetch_observer_messages(conn):
-    if not TG_BOT:
-        print("[observer] sin TG_BOT")
+    if PILOT_MODE or not TG_BOT:
+        print("[observer] desactivado en piloto o sin TG_BOT")
         return []
     row = conn.execute("SELECT v FROM meta WHERE k='observer_offset'").fetchone()
     offset = int(row["v"]) if row else 0
@@ -587,16 +609,17 @@ def ingest(conn, genome):
         for item in wiki
     ]
     items.extend(free)
-    items.extend(
-        {"text": text, "source": "user", "source_url": ""}
-        for text in seeds
-    )
+    if not PILOT_MODE:
+        items.extend(
+            {"text": text, "source": "user", "source_url": ""}
+            for text in seeds
+        )
     obs = fetch_observer_messages(conn)
     for item in obs:
         items.append(
             {"text": item["text"], "source": "observer", "source_url": ""}
         )
-    return items, obs
+    return items[:PILOT_MAX_ITEMS], obs
 
 
 def state_hash(conn):
@@ -608,6 +631,16 @@ def state_hash(conn):
     for r in conn.execute(
         "SELECT gen,root,batch,max_decisions,code_hash,py_version,ts "
         "FROM logic_roots ORDER BY gen"
+    ):
+        h.update(("|".join(map(str, r)) + "\n").encode())
+    for r in conn.execute(
+        "SELECT canonical_id,object_key,content_hash,version,source_url "
+        "FROM delta_store ORDER BY canonical_id,object_key"
+    ):
+        h.update(("|".join(map(str, r)) + "\n").encode())
+    for r in conn.execute(
+        "SELECT canonical_id,object_key,content_hash,version,qa_hash "
+        "FROM reflection_qa ORDER BY canonical_id,qa_hash"
     ):
         h.update(("|".join(map(str, r)) + "\n").encode())
     return h.hexdigest()
@@ -684,8 +717,18 @@ def logic_axioms_phase(conn, gen):
 
 
 def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
+    previous = {}
+    brain_path = HERE / "brain.json"
+    if brain_path.exists():
+        try:
+            previous = json.loads(brain_path.read_text(encoding="utf-8"))
+        except (TypeError, ValueError, OSError):
+            previous = {}
+    if not isinstance(previous, dict):
+        previous = {}
     axioms_rows = conn.execute(
-        "SELECT id,text,chakra,hz,eje,modalidad,coherencia,source "
+        "SELECT id,text,chakra,hz,eje,modalidad,coherencia,source,source_url,"
+        "canonical_id,content_hash,delta_version "
         "FROM axioms WHERE domain IS NULL OR domain != 'logic' "
         "ORDER BY ts DESC LIMIT 500"
     ).fetchall()
@@ -713,6 +756,8 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
         ).fetchone()
         latest_logic_root = row["v"] if row else None
 
+    delta_records = delta_store_mod.load_records(conn, latest_only=True)
+    reflection_records = reflection_mod.load_records(conn, latest_only=False)
     out = {
         "gen": gen,
         "cid": cid,
@@ -730,9 +775,21 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
                 "modalidad": row["modalidad"],
                 "coherencia": round(row["coherencia"], 4),
                 "source": row["source"] or None,
+                "source_url": row["source_url"] or None,
+                "canonical_id": row["canonical_id"] or None,
+                "content_hash": row["content_hash"] or None,
+                "delta_version": row["delta_version"] or None,
             }
             for row in axioms_rows
         ],
+        "delta_store": [record.as_dict() for record in delta_records],
+        "delta_metrics": {
+            "records": len(delta_records),
+            "canonical_ids": len({record.canonical_id for record in delta_records}),
+            "fingerprint": delta_store_mod.store_fingerprint(delta_records),
+        },
+        "reflection_qa": [record.as_dict() for record in reflection_records],
+        "reflection_metrics": reflection_mod.load_metrics(conn),
         "logic_roots": logic_roots,
         "logic_merkle_root": latest_logic_root,
         "resonance": [
@@ -749,10 +806,24 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
             )
         ],
     }
+    # No perder el bloque logic_axioms heredado que el exportador anterior no
+    # serializaba. Los roots nuevos se publican aparte en logic_roots.
+    if isinstance(previous.get("logic_axioms"), list):
+        out["logic_axioms"] = previous["logic_axioms"]
+    if not db_cid and previous.get("db_cid"):
+        out["previous_db_cid"] = previous["db_cid"]
+    if not ipns_name and previous.get("ipns"):
+        out["previous_ipns"] = previous["ipns"]
+    if db_cid and ipns_name:
+        out["publication_status"] = "published"
+    elif db_cid:
+        out["publication_status"] = "db_published_ipns_pending"
+    else:
+        out["publication_status"] = "local_only"
     payload = json.dumps(out, ensure_ascii=False, indent=2)
-    (HERE / "brain.json").write_text(payload, encoding="utf-8")
+    brain_path.write_text(payload, encoding="utf-8")
     (HERE.parent / "brain.json").write_text(payload, encoding="utf-8")
-    return HERE / "brain.json"
+    return brain_path
 
 
 def filebase_ensure_key(token, key_name):
@@ -770,8 +841,16 @@ def filebase_publish_ipns(token, key_name, cid):
 
 
 def publish_ipfs(conn, gen, state_cid):
+    # Siempre se escribe el artefacto local. En el piloto, la publicación
+    # externa requiere una opt-in explícita; en uso normal conserva el token.
     json_path = write_brain_json(conn, gen, state_cid)
     checkpoint_db(conn)
+    ipfs_enabled = os.environ.get(
+        "QUETTA_ENABLE_IPFS", "0" if PILOT_MODE else "1"
+    ) == "1"
+    if not ipfs_enabled:
+        print("[ipfs] publicación desactivada; brain.json local actualizado")
+        return None, None
 
     token = os.environ.get("FILEBASE_IPFS_TOKEN")
     key_name = os.environ.get("IPNS_KEY", "doctorplace")
@@ -808,6 +887,7 @@ def pulse():
     conn = open_db()
     conn.executescript(SCHEMA)
     ensure_columns(conn)
+    reflection_mod.ensure_table(conn)
 
     clean_bio_axioms(conn)
 
@@ -828,7 +908,11 @@ def pulse():
     logic_generated, _ = logic_axioms_phase(conn, gen)
 
     items, obs = ingest(conn, g)
-    vecs, _ = embed([it["text"] for it in items])
+    delta_candidates = [delta_store_mod.DeltaRecord.from_item(it) for it in items]
+    if items:
+        vecs, _ = embed([it["text"] for it in items])
+    else:
+        vecs = np.zeros((0, DIM), dtype=np.float32)
     centroids = load_centroids(conn)
 
     existing_ids = {r["id"] for r in conn.execute("SELECT id FROM axioms")}
@@ -838,7 +922,13 @@ def pulse():
     )]
 
     val, desc = [], []
-    for it, vec in zip(items, vecs):
+    accepted_delta_records = []
+    for index, (it, vec) in enumerate(zip(items, vecs)):
+        delta = delta_candidates[index]
+        delta_ok, delta_reason = delta_store_mod.validate_record(delta)
+        if not delta_ok:
+            desc.append((it["text"], it.get("source", ""), None, 0.0, f"delta:{delta_reason}"))
+            continue
         aid = hashlib.sha1(it["text"].encode()).hexdigest()[:16]
         if aid in existing_ids or aid in existing_ep:
             desc.append((it["text"], it["source"], None, 0.0, "exists"))
@@ -863,17 +953,20 @@ def pulse():
         if not ok_sb:
             desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], f"sandbox:{sb_motivo}"))
             continue
-        val.append((it, ax, vec))
+        val.append((it, ax, vec, delta))
 
-    for it, ax, vec in val:
+    for it, ax, vec, delta in val:
         conn.execute(
             "INSERT OR REPLACE INTO axioms"
-            "(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain,source) "
-            "VALUES(?,?,?,?,?,?,?,?,?,'semantic',?)",
+            "(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain,source,"
+            "canonical_id,content_hash,delta_version,source_url,proof) "
+            "VALUES(?,?,?,?,?,?,?,?,?,'semantic',?,?,?,?,?,?)",
             (
                 ax["id"], it["text"], ax["chakra"], ax["hz"], ax["eje"],
                 ax["modalidad"], ax["coherencia"], gen, int(time.time()),
-                it.get("source_url", ""),
+                it.get("source_url", ""), delta.canonical_id, delta.content_hash,
+                delta.version, it.get("source_url", ""),
+                delta_store_mod.canonical_json(delta.proof),
             ),
         )
         conn.execute(
@@ -881,8 +974,11 @@ def pulse():
             (vec.tobytes(), "axiom", ax["id"], ax["chakra"]),
         )
         existing_ids.add(ax["id"])
+        accepted_delta_records.append(delta)
         if ax["modalidad"] == "ser":
             existing_ser.append(it["text"])
+
+    delta_store_mod.sync_records(conn, accepted_delta_records)
 
     for text, source, chakra, coh, motivo in desc:
         aid = hashlib.sha1(text.encode()).hexdigest()[:16]
@@ -900,9 +996,26 @@ def pulse():
             existing_ep.add(aid)
     conn.commit()
 
-    dreamed = dream_mod.dream_cycle(
-        conn, centroids, g, gate, sandbox, existing_ser, existing_ids
-    )
+    reflection_result = None
+    if REFLECTION_BATCH:
+        try:
+            reflection_result = reflection_mod.reflection_phase(
+                conn, gen, REFLECTION_BATCH
+            )
+        except Exception as exc:
+            reflection_result = {
+                "accepted": False,
+                "rolled_back": True,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            print(f"[reflection] warn: {exc}")
+        conn.commit()
+
+    dreamed = []
+    if os.environ.get("QUETTA_ENABLE_DREAM", "0") == "1":
+        dreamed = dream_mod.dream_cycle(
+            conn, centroids, g, gate, sandbox, existing_ser, existing_ids
+        )
     for ax, vec_bytes in dreamed:
         conn.execute(
             "INSERT OR REPLACE INTO axioms"
@@ -921,7 +1034,8 @@ def pulse():
     conn.commit()
 
     fitness = (len(val) + len(dreamed)) / max(1, len(items))
-    g = evolve_genome(conn, g, fitness)
+    if os.environ.get("QUETTA_ENABLE_EVOLUTION", "0") == "1":
+        g = evolve_genome(conn, g, fitness)
 
     cid = state_hash(conn)[:32]
     parent = conn.execute("SELECT cid FROM merkle ORDER BY gen DESC LIMIT 1").fetchone()
@@ -931,7 +1045,8 @@ def pulse():
     print(
         f"[pulse] backend={backend} gen={gen} logic={logic_generated} "
         f"val={len(val)} dream={len(dreamed)} desc={len(desc)} "
-        f"fitness={fitness:.2f} observer={len(obs)}"
+        f"fitness={fitness:.2f} observer={len(obs)} "
+        f"reflection={reflection_result.get('accepted') if reflection_result else 'disabled'}"
     )
     return 0
 

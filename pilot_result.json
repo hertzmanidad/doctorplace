@@ -1,0 +1,192 @@
+{
+  "scope": "Piloto acotado del repositorio integrado; no escalado a millones de Q&A/día",
+  "brain": {
+    "path": "/home/user/quetta_qb_integration/brain.json",
+    "sha256": "4d03eeb4e12c42e5cfd617db83216a8741122339944d7735a8f68ea01656980a",
+    "gen": 21,
+    "axioms": 50,
+    "legacy_logic_axioms_preserved": 2000,
+    "delta_records": 1,
+    "reflection_qa": 4,
+    "publication_status": "local_only",
+    "db_cid": null,
+    "ipns": null,
+    "previous_db_cid_preserved_separately": true,
+    "previous_ipns_preserved_separately": true
+  },
+  "database": {
+    "path": "/home/user/quetta_qb_integration/engine/brain.db",
+    "sha256": "a2e485c4b5eb38fc22aec796e5a2b94c444de4d502f942457d6d7a6489621859",
+    "integrity_check": "ok",
+    "counts": {
+      "axioms": 50,
+      "delta_store": 1,
+      "reflection_qa": 4,
+      "merkle": 1
+    },
+    "embed_backend": "hash"
+  },
+  "real_ingest": {
+    "source": "Wikidata API (una consulta acotada)",
+    "concept": "wikidata:Q11982",
+    "source_url": "https://www.wikidata.org/wiki/Q11982",
+    "validation": "estructural y de proveniencia; no verificación factual independiente"
+  },
+  "reflection_metrics": {
+    "accepted": true,
+    "batch_size": 2,
+    "duplicates": 0,
+    "gen": 21,
+    "holdout_isolation": true,
+    "records_generated": 4,
+    "records_rejected": 0,
+    "records_saved": 4,
+    "records_verified": 4,
+    "rolled_back": false,
+    "scope": "reflexión local SAT/UNSAT; no veracidad factual",
+    "store_fingerprint_after": "f516a8de495c786d8e756f2550170ac6774257508e91637e45f7777a24aba01d",
+    "store_fingerprint_before": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "validation_after": {
+      "abstention_rate": 1.0,
+      "answer_coverage": 1.0,
+      "exact_accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "negative_queries": 2,
+      "positive_queries": 2,
+      "query_count": 4,
+      "response_bytes": 1026,
+      "response_bytes_per_1000_qa": 256500.0,
+      "roles": {
+        "unknown": {
+          "answered": 0,
+          "correct_abstentions": 2,
+          "exact": 0,
+          "false_positives": 0,
+          "total": 2,
+          "wrong_answers": 0
+        },
+        "validation": {
+          "answered": 2,
+          "correct_abstentions": 0,
+          "exact": 2,
+          "false_positives": 0,
+          "total": 2,
+          "wrong_answers": 0
+        }
+      },
+      "score": 1.25,
+      "synthetic_proof_coverage": 1.0,
+      "wrong_answer_rate": 0.0
+    },
+    "validation_before": {
+      "abstention_rate": 1.0,
+      "answer_coverage": 0.0,
+      "exact_accuracy": 0.0,
+      "false_positive_rate": 0.0,
+      "negative_queries": 2,
+      "positive_queries": 2,
+      "query_count": 4,
+      "response_bytes": 204,
+      "response_bytes_per_1000_qa": 51000.0,
+      "roles": {
+        "unknown": {
+          "answered": 0,
+          "correct_abstentions": 2,
+          "exact": 0,
+          "false_positives": 0,
+          "total": 2,
+          "wrong_answers": 0
+        },
+        "validation": {
+          "answered": 0,
+          "correct_abstentions": 0,
+          "exact": 0,
+          "false_positives": 0,
+          "total": 2,
+          "wrong_answers": 0
+        }
+      },
+      "score": 0.0,
+      "synthetic_proof_coverage": 0.0,
+      "wrong_answer_rate": 0.0
+    },
+    "validation_candidate": {
+      "abstention_rate": 1.0,
+      "answer_coverage": 1.0,
+      "exact_accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "negative_queries": 2,
+      "positive_queries": 2,
+      "query_count": 4,
+      "response_bytes": 1026,
+      "response_bytes_per_1000_qa": 256500.0,
+      "roles": {
+        "unknown": {
+          "answered": 0,
+          "correct_abstentions": 2,
+          "exact": 0,
+          "false_positives": 0,
+          "total": 2,
+          "wrong_answers": 0
+        },
+        "validation": {
+          "answered": 2,
+          "correct_abstentions": 0,
+          "exact": 2,
+          "false_positives": 0,
+          "total": 2,
+          "wrong_answers": 0
+        }
+      },
+      "score": 1.25,
+      "synthetic_proof_coverage": 1.0,
+      "wrong_answer_rate": 0.0
+    }
+  },
+  "browser_e2e": {
+    "browser": "chromium",
+    "base_url": "http://0.0.0.0:8765",
+    "gen": 21,
+    "reflection": {
+      "text": "Sí: SAT; modelo verificado: {\"x1\":false,\"x2\":true,\"x6\":true}",
+      "node": 7,
+      "isIdentity": false,
+      "fromBrain": true,
+      "needsClarification": false,
+      "kind": "reflection",
+      "axiomId": "logic:310000",
+      "source": "local://reflection/logic/310000/v1",
+      "confidence": 1,
+      "contentHash": "a4851dabc938034b1754e4e73f8d7e7d9d24af482c58b4e0bfa95ce024a24b48",
+      "deltaVersion": 1,
+      "method": "Reflexión local SAT/UNSAT · prueba verificada",
+      "verification": "local_logic"
+    },
+    "paraphrase_reused": true,
+    "factual": {
+      "text": "fotosíntesis: proceso de conversión de materia inorgánica en materia orgánica mediante la luz solar",
+      "node": 6,
+      "isIdentity": true,
+      "fromBrain": true,
+      "axiomId": "wikidata:Q11982",
+      "source": "https://www.wikidata.org/wiki/Q11982",
+      "confidence": 29.471,
+      "delta": true,
+      "contentHash": "4e9f4e6d262a64b97da4fa3e8cedd369b0262aab882cc24e6cc94d3bcc6edd6f",
+      "deltaVersion": 1,
+      "method": "Delta validado · v1"
+    },
+    "unknown_abstained": true,
+    "ui_math_rendered": true,
+    "page_errors": [],
+    "status": "ok"
+  },
+  "limitations": [
+    "El backend efectivo del piloto fue hash porque fastembed no está instalado; no se midió embeddings semánticos.",
+    "Los deltas factuales tienen URL y hash, pero no una validación factual independiente.",
+    "Las Q&A SAT/UNSAT son fixtures lógicos locales, no datos de usuarios ni hechos factuales externos.",
+    "No se publicó IPFS/IPNS porque no hay credenciales de entorno disponibles.",
+    "No se ejecutó aprendizaje diario programado ni Telegram.",
+    "No hay dataset de millones de Q&A/día ni evidencia de ese volumen."
+  ]
+}

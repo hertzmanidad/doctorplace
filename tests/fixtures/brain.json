@@ -1,0 +1,89 @@
+{
+  "gen": 21,
+  "ts": 1798153477,
+  "axioms": [
+    {
+      "id": "5e6ae4d2a5ff64c4",
+      "text": "fotosíntesis: proceso de conversión de materia inorgánica en materia orgánica mediante la luz solar",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.0706,
+      "source": "https://www.wikidata.org/wiki/Q11982",
+      "source_url": "https://www.wikidata.org/wiki/Q11982",
+      "canonical_id": "wikidata:Q11982",
+      "content_hash": "4e9f4e6d262a64b97da4fa3e8cedd369b0262aab882cc24e6cc94d3bcc6edd6f",
+      "delta_version": 1
+    }
+  ],
+  "delta_store": [
+    {
+      "canonical_id": "wikidata:Q11982",
+      "text": "fotosíntesis: proceso de conversión de materia inorgánica en materia orgánica mediante la luz solar",
+      "source": "wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q11982",
+      "version": 1,
+      "accepted": true,
+      "proof": {
+        "origin": "pulse.ingest",
+        "source_checked": true
+      },
+      "content_hash": "4e9f4e6d262a64b97da4fa3e8cedd369b0262aab882cc24e6cc94d3bcc6edd6f",
+      "object_key": "7f5138c73dd5397f6999b55218032a396950381e5cc32dc8bd9a5a0a185216f0"
+    }
+  ],
+  "reflection_qa": [
+    {
+      "canonical_id": "logic:310000",
+      "seed": 310000,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":false,\"x2\":true,\"x6\":true}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/310000/v1",
+      "version": 1,
+      "proof": {
+        "classification": "SAT",
+        "formula": "(x3 ∨ x7 ∨ ¬x1) ∧ (x2 ∨ ¬x7) ∧ (x4 ∨ x6 ∨ ¬x3) ∧ (x6) ∧ (x6 ∨ ¬x2 ∨ ¬x4)",
+        "model": {
+          "x1": false,
+          "x2": true,
+          "x6": true
+        },
+        "seed": 310000,
+        "verification": "model_check",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x3 ∨ x7 ∨ ¬x1) ∧ (x2 ∨ ¬x7) ∧ (x4 ∨ x6 ∨ ¬x3) ∧ (x6) ∧ (x6 ∨ ¬x2 ∨ ¬x4)>>?",
+      "role": "runtime_validation_train",
+      "accepted": true,
+      "content_hash": "a4851dabc938034b1754e4e73f8d7e7d9d24af482c58b4e0bfa95ce024a24b48",
+      "object_key": "c7050bd5ebc3aab6a1391c1d5d9dc9c29642d8fe91e731514143712a37e489a4",
+      "qa_hash": "05f518a72144d804d6e45be04c5828144592eb9f574186dbbf122a4de8bab296"
+    },
+    {
+      "canonical_id": "logic:310001",
+      "seed": 310001,
+      "answer": "No: UNSAT; verificación exhaustiva superada.",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/310001/v1",
+      "version": 1,
+      "proof": {
+        "classification": "UNSAT",
+        "formula": "(x1 ∨ ¬x3) ∧ (¬x1) ∧ (x1) ∧ (x1) ∧ (x3 ∨ ¬x1) ∧ (x1 ∨ ¬x3)",
+        "model": null,
+        "seed": 310001,
+        "verification": "exhaustive",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x1 ∨ ¬x3) ∧ (¬x1) ∧ (x1) ∧ (x1) ∧ (x3 ∨ ¬x1) ∧ (x1 ∨ ¬x3)>>?",
+      "role": "runtime_validation_train",
+      "accepted": true,
+      "content_hash": "d7ccebf9259d220e048be983b3adaff23d2bc25e1166939853f5d08a0146a7d7",
+      "object_key": "2a4cd25c3c794836c4cfc46953978d7f387489f67885a15e033df335047c043a",
+      "qa_hash": "8a26ce0c8e1860726d186a0646bdf05bd8f8e28e16fa51cc05b994f4024622b4"
+    }
+  ],
+  "resonance": []
+}

@@ -15,7 +15,7 @@
     minScore: 3.5,
     minMargin: 0.5,
     minJaccard: 0.12,
-    cacheKey: 'doctorplace.brain.v12',
+    cacheKey: 'doctorplace.brain.v14',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -78,7 +78,8 @@
   }
 
   function isValidBrain(data) {
-    return !!(data && Array.isArray(data.axioms));
+    return !!(data && (Array.isArray(data.axioms) || Array.isArray(data.delta_store) ||
+      Array.isArray(data.reflection_qa)));
   }
 
   function fetchOne(url) {
@@ -173,12 +174,60 @@
   }
 
   function indexAxioms() {
-    if (!BRAIN || !BRAIN.axioms) return;
-    AXIOM_TOKENS = BRAIN.axioms.map(ax => ({
+    if (!BRAIN) {
+      AXIOM_TOKENS = null;
+      return;
+    }
+    const legacyAxioms = Array.isArray(BRAIN.axioms) ? BRAIN.axioms : [];
+    BRAIN.axioms = legacyAxioms;
+    if (!Array.isArray(BRAIN.delta_store)) BRAIN.delta_store = [];
+    const deltaAxioms = (Array.isArray(BRAIN.delta_store) ? BRAIN.delta_store : [])
+      .filter(delta => delta && delta.accepted !== false && sourceUrl(delta) &&
+        (typeof delta.content_hash === 'string' && /^[a-f0-9]{64}$/i.test(delta.content_hash)))
+      .map(delta => {
+        const url = sourceUrl(delta);
+        return {
+          ...delta,
+          id: delta.canonical_id || delta.id,
+          source: url,
+          source_url: url,
+          delta: true
+        };
+      });
+
+    // Un hecho puede aparecer en axioms y delta_store. Los une por texto,
+    // ID canónico o hash para que no compita consigo mismo en el margin test.
+    const combined = new Map();
+    const addAxiom = ax => {
+      const keys = [`text:${String(ax.text || '').trim()}`];
+      if (ax.canonical_id) keys.push(`id:${ax.canonical_id}`);
+      const hash = ax.content_hash || ax.fact_hash;
+      if (hash) keys.push(`hash:${hash}`);
+      const existingKey = keys.find(key => combined.has(key));
+      if (!existingKey) {
+        keys.forEach(key => combined.set(key, ax));
+        return;
+      }
+      const previous = combined.get(existingKey);
+      const merged = {
+        ...previous,
+        ...ax,
+        chakra: ax.chakra || previous.chakra || 'ajna',
+        modalidad: ax.modalidad || previous.modalidad || 'delta',
+        coherencia: ax.coherencia ?? previous.coherencia
+      };
+      for (const [key, value] of combined) {
+        if (value === previous) combined.delete(key);
+      }
+      keys.forEach(key => combined.set(key, merged));
+    };
+    legacyAxioms.forEach(addAxiom);
+    deltaAxioms.forEach(addAxiom);
+    AXIOM_TOKENS = [...new Set(combined.values())].map(ax => ({
       ax,
-      words: tokenize(ax.text),
-      grams: trigrams(ax.text),
-      refl: reflectiveScore(ax.text)
+      words: tokenize(ax.text || ''),
+      grams: trigrams(ax.text || ''),
+      refl: reflectiveScore(ax.text || '')
     }));
   }
 
@@ -427,12 +476,74 @@
   }
 
   function sourceUrl(ax) {
-    const source = ax.source || ax.source_url || '';
-    return typeof source === 'string' && /^https?:\/\/\S+$/i.test(source) ? source : '';
+    const candidates = [ax.sourceUrl, ax.source_url, ax.source, ax.sourceUri];
+    const source = candidates.find(value =>
+      typeof value === 'string' && /^https?:\/\/\S+$/i.test(value)
+    );
+    return source || '';
+  }
+
+  const REFLECTION_FORMULA = /<<([\s\S]+?)>>/;
+
+  function validReflection(record) {
+    if (!record || record.accepted === false || !record.canonical_id || !record.answer) return false;
+    const proof = record.proof || {};
+    const hash = record.content_hash || record.fact_hash || '';
+    const expectedId = `logic:${record.seed}`;
+    const expectedUri = `local://reflection/logic/${record.seed}/v${record.version}`;
+    const classificationMatches = proof.classification === 'SAT'
+      ? String(record.answer).startsWith('Sí: SAT')
+      : proof.classification === 'UNSAT' && String(record.answer).startsWith('No: UNSAT');
+    return proof.verified === true &&
+      proof.verified_by === 'doctor_place_sat_solver_v1' &&
+      classificationMatches &&
+      String(proof.seed) === String(record.seed) &&
+      record.canonical_id === expectedId &&
+      record.source_uri === expectedUri &&
+      typeof proof.formula === 'string' && proof.formula.length > 0 &&
+      /^[a-f0-9]{64}$/i.test(hash);
+  }
+
+  function pickReflection(userText) {
+    if (!BRAIN || !Array.isArray(BRAIN.reflection_qa)) return null;
+    const match = REFLECTION_FORMULA.exec(String(userText || ''));
+    if (!match) return null;
+    const formula = match[1].trim();
+    const candidates = BRAIN.reflection_qa.filter(record => {
+      if (!validReflection(record)) return false;
+      const questionMatch = REFLECTION_FORMULA.exec(String(record.question || ''));
+      return questionMatch && questionMatch[1].trim() === formula &&
+        String(record.proof.formula || '').trim() === formula;
+    });
+    if (!candidates.length) return null;
+    const ids = new Set(candidates.map(record => record.canonical_id));
+    const answers = new Set(candidates.map(record => record.answer));
+    if (ids.size !== 1 || answers.size !== 1) return null;
+    const exact = candidates.find(record => record.question === userText) || candidates[0];
+    return {
+      text: exact.answer,
+      node: 7,
+      isIdentity: false,
+      fromBrain: true,
+      needsClarification: false,
+      kind: 'reflection',
+      axiomId: exact.canonical_id,
+      source: exact.source_uri,
+      confidence: 1,
+      contentHash: exact.content_hash || exact.fact_hash,
+      deltaVersion: exact.version,
+      method: 'Reflexión local SAT/UNSAT · prueba verificada',
+      verification: 'local_logic'
+    };
   }
 
   function pickFromBrain(userText) {
-    if (!BRAIN || !BRAIN.axioms.length || !AXIOM_TOKENS) return null;
+    const reflection = pickReflection(userText);
+    if (reflection) return reflection;
+    // Una fórmula lógica desconocida no debe resolverse por semejanza con
+    // axiomas semánticos: se abstiene hasta tener una prueba local.
+    if (REFLECTION_FORMULA.test(String(userText || ''))) return null;
+    if (!BRAIN || !AXIOM_TOKENS || !AXIOM_TOKENS.length) return null;
     const uw = tokenize(userText || '');
     const ug = trigrams(userText || '');
     if (!uw.size && !ug.size) return null;
@@ -484,9 +595,13 @@
       node: typeof nodeIdx === 'number' ? nodeIdx : 8,
       isIdentity: ax.modalidad === 'ser',
       fromBrain: true,
-      axiomId: ax.id,
+      axiomId: ax.canonical_id || ax.id,
       source: source || null,
-      confidence: Number(best.score.toFixed(3))
+      confidence: Number(best.score.toFixed(3)),
+      delta: Boolean(ax.delta),
+      contentHash: ax.content_hash || null,
+      deltaVersion: ax.delta_version || ax.version || null,
+      method: ax.delta ? `Delta validado · v${ax.delta_version || ax.version || 1}` : undefined
     };
   }
 
