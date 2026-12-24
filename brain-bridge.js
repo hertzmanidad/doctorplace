@@ -283,7 +283,88 @@
       .trim();
   }
 
+  function arithmeticValue(text) {
+    let expression = String(text || '').trim()
+      .replace(/^¿?\s*cu[aá]nto\s+es\s*:?\s*/i, '')
+      .replace(/^¿?\s*calcula\s*:?\s*/i, '')
+      .replace(/[\s?=?¿¡]+$/g, '')
+      .replace(/\.$/, '')
+      .replace(/\s+/g, '')
+      .replace(/(\d),(?=\d)/g, '$1.');
+    if (!/[0-9]/.test(expression) || !/[+\-*/]/.test(expression)) return null;
+    if (!/^[0-9+\-*/().]+$/.test(expression)) return null;
+    let index = 0;
+
+    function parseFactor() {
+      if (expression[index] === '(') {
+        index += 1;
+        const value = parseExpression();
+        if (expression[index] !== ')') throw new Error('parenthesis');
+        index += 1;
+        return value;
+      }
+      if (expression[index] === '-' || expression[index] === '+') {
+        const sign = expression[index] === '-' ? -1 : 1;
+        index += 1;
+        return sign * parseFactor();
+      }
+      const match = /^\d+(?:\.\d+)?/.exec(expression.slice(index));
+      if (!match) throw new Error('number');
+      index += match[0].length;
+      return Number(match[0]);
+    }
+
+    function parseTerm() {
+      let value = parseFactor();
+      while (expression[index] === '*' || expression[index] === '/') {
+        const operator = expression[index++];
+        const right = parseFactor();
+        if (operator === '/' && right === 0) throw new Error('zero');
+        value = operator === '*' ? value * right : value / right;
+      }
+      return value;
+    }
+
+    function parseExpression() {
+      let value = parseTerm();
+      while (expression[index] === '+' || expression[index] === '-') {
+        const operator = expression[index++];
+        const right = parseTerm();
+        value = operator === '+' ? value + right : value - right;
+      }
+      return value;
+    }
+
+    try {
+      const result = parseExpression();
+      if (index !== expression.length || !Number.isFinite(result)) return null;
+      return { expression, result };
+    } catch {
+      return null;
+    }
+  }
+
+  function arithmeticResponse(text) {
+    const parsed = arithmeticValue(text);
+    if (!parsed) return null;
+    const result = Object.is(parsed.result, -0) ? 0 : parsed.result;
+    const formatted = Number.isInteger(result)
+      ? String(result)
+      : String(Number(result.toFixed(10)));
+    return {
+      text: `${parsed.expression} = ${formatted}`,
+      node: 7,
+      isIdentity: false,
+      fromBrain: false,
+      needsClarification: false,
+      kind: 'math',
+      method: 'Cálculo determinista local'
+    };
+  }
+
   function quettaSpecial(text) {
+    const arithmetic = arithmeticResponse(text);
+    if (arithmetic) return arithmetic;
     const normalized = normalizeText(text);
     if (GREETING_PHRASES.has(normalized)) {
       return {
@@ -297,7 +378,7 @@
     }
     if (ASSISTANT_IDENTITY_PHRASES.has(normalized)) {
       return {
-        text: 'Soy Quetta QB, el hub de preguntas de Doctor Place. Respondo con fuente cuando la encuentro; si no, te lo indico.',
+        text: 'Soy Doctor Place. Puedo ayudarte con preguntas y cálculos; si no encuentro una fuente suficiente, te lo indico.',
         node: 7,
         isIdentity: true,
         fromBrain: false,

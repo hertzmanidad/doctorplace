@@ -633,8 +633,9 @@ function renderMessages() {
       : "";
     return `<div class="msg msg-doctor${identityCls}" style="${identityStyle}">
       ${escapeHtml(m.text)}
+      ${m.method ? `<div class="msg-source">${escapeHtml(m.method)}</div>` : ''}
       ${m.source ? `<div class="msg-source">Fuente: ${escapeHtml(m.source)}</div>` : ''}
-      ${m.needsClarification ? '<div class="msg-source">Quetta QB · sin respuesta verificable</div>' : ''}
+      ${m.needsClarification ? '<div class="msg-source">Doctor Place · sin respuesta verificable</div>' : ''}
       <div class="msg-meta">
         <span class="dingir" style="color:${nd.col}">𒀭</span>
         <span class="chakra">${escapeHtml(nd.chakra)}</span>
