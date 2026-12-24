@@ -1,11 +1,38 @@
 {
-  "gen": 12,
-  "cid": "7478105d39a415ca159e1a5893e1a9c7",
-  "db_cid": "QmZV2RZYXSFHUrfNXT45wgtCRoQyB5LK3EpCNZkBwu9jXU",
+  "gen": 13,
+  "cid": "4ab7a0dd2920d87139f0190be4e321ab",
+  "db_cid": "QmP8T8K7M4knvBfWN87o84ZZgN7d3Q6wjzioBTT598mQYw",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798061068,
+  "ts": 1798073255,
   "dim": 384,
   "axioms": [
+    {
+      "id": "4f36bcd4fca20d37",
+      "text": "La belleza se describe comúnmente como una cualidad de los entes que hace que estos sean placenteros de percibir",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.4004
+    },
+    {
+      "id": "6e873d6257f3d00f",
+      "text": "La Guardia Nacional de Ucrania en ucraniano: Національна гвардія України, romanización: Natsional'na hvardia Ukraïny, o NGU es la fuerza de reserva de las Fuerzas Armadas ucranianas bajo jurisdicción directa del Ministerio del Interior",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.3379
+    },
+    {
+      "id": "c20ada2d7d1d67e4",
+      "text": "El vanguardismo​ se refiere al conjunto de personas y obras experimentales e innovadoras, en particular en lo que respecta al arte, la cultura, la política, la filosofía y la literatura",
+      "chakra": "plexo",
+      "hz": 528,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.22
+    },
     {
       "id": "0200aafa4c8b0646",
       "text": "La armonía o harmonía​ es el estudio de la técnica para enlazar acordes notas simultáneas ,​ también engloba conceptos como ritmo armónico",
