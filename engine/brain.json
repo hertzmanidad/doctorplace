@@ -1,11 +1,29 @@
 {
-  "gen": 15,
-  "cid": "64372f3113b76f457701c8c9f9342d4a",
-  "db_cid": "QmNTs6psDK7vADtWo8vBcFHCzdgiW9DBVV6fBnYi6E2okp",
+  "gen": 16,
+  "cid": "78746fba35656157b5a22baaf8f06043",
+  "db_cid": "QmWBvaxNsCSztpeiKrf7tkebrzyMvoE9pPjHe7sSkPy9Nk",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798116527,
+  "ts": 1798137539,
   "dim": 384,
   "axioms": [
+    {
+      "id": "f291b72a70ed1b6a",
+      "text": "Un proceso biológico es un proceso de un ser vivo",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3799
+    },
+    {
+      "id": "ff0a90da4ca4d057",
+      "text": "La Unión Sudafricana es la predecesora histórica de la República de Sudáfrica",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.2268
+    },
     {
       "id": "c55dad5ea2a2c22e",
       "text": "La astrometría o astronomía de posición es la parte de la astronomía que se encarga de medir y estudiar la posición, paralajes y el movimiento propio de los astros",
