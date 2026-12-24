@@ -1,11 +1,95 @@
 {
-  "gen": 21,
-  "cid": "0cb4c3a9c63eaeada2c26758d139e195",
-  "db_cid": null,
-  "ipns": null,
-  "ts": 1798153477,
+  "gen": 22,
+  "cid": "51b1ae8b14ff77c452595d0984242f58",
+  "db_cid": "QmZQHCEagmZcC5Ht8U7suKd42Jyaz6Ypa5R2U4GuEnXd5Z",
+  "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
+  "ts": 1798154089,
   "dim": 384,
   "axioms": [
+    {
+      "id": "363df1b00e565102",
+      "text": "Afirma que esas cuestiones debían preocupar a las personas involucradas, y a nadie más.​",
+      "chakra": "corona",
+      "hz": 963,
+      "eje": "si",
+      "modalidad": "ser",
+      "coherencia": 0.2235,
+      "source": "https://es.wikipedia.org/wiki/Amor_libre",
+      "source_url": "https://es.wikipedia.org/wiki/Amor_libre",
+      "canonical_id": "text:6d441355ebe56471",
+      "content_hash": "6d441355ebe5647117fa009a553f4554078d7023b7e79fb364098ebf14b8925c",
+      "delta_version": 1
+    },
+    {
+      "id": "1042dcb50ea0d0e6",
+      "text": "Busca los modelos de la Antigüedad clásica retomando el antiguo humanismo grecorromano",
+      "chakra": "plexo",
+      "hz": 528,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2719,
+      "source": "https://es.wikipedia.org/wiki/Humanismo_renacentista",
+      "source_url": "https://es.wikipedia.org/wiki/Humanismo_renacentista",
+      "canonical_id": "text:239573fd88c2d1df",
+      "content_hash": "239573fd88c2d1df6098593202388993bd747fa3e205269017e9b76b9102b50b",
+      "delta_version": 1
+    },
+    {
+      "id": "2da9d07a12d0e10b",
+      "text": "movimiento: cambio de alturas o tipo de intervalo en una melodía o voz de una nota a otra",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.3847,
+      "source": "https://www.wikidata.org/wiki/Q929848",
+      "source_url": "https://www.wikidata.org/wiki/Q929848",
+      "canonical_id": "wikidata:Q929848",
+      "content_hash": "4f2f475c41a5b10a9079f81b89cf401b640752630a0586dab45219141735ccda",
+      "delta_version": 1
+    },
+    {
+      "id": "d7cf23fc1d408ffb",
+      "text": "movimiento: cambio de posición de un cuerpo a lo largo del tiempo respecto de un sistema de referencia",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.3863,
+      "source": "https://www.wikidata.org/wiki/Q79782",
+      "source_url": "https://www.wikidata.org/wiki/Q79782",
+      "canonical_id": "wikidata:Q79782",
+      "content_hash": "d50d57786e0adbe9fd0267948c09c3bbd63742b93d705de68bfbfc5821b3d3d5",
+      "delta_version": 1
+    },
+    {
+      "id": "8e222a5eafd6c9f1",
+      "text": "terremoto: resultado de una liberación repentina de energía en la corteza terrestre que crea ondas sísmicas",
+      "chakra": "plexo",
+      "hz": 528,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2447,
+      "source": "https://www.wikidata.org/wiki/Q7944",
+      "source_url": "https://www.wikidata.org/wiki/Q7944",
+      "canonical_id": "wikidata:Q7944",
+      "content_hash": "398e1469bf83a7b2c5e86235ac8be18e567dd99706fc64d69cd2441ebebf2d36",
+      "delta_version": 1
+    },
+    {
+      "id": "89ba67ee40758c0c",
+      "text": "tempo: velocidad con la que debe ejecutarse una pieza musical",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.3323,
+      "source": "https://www.wikidata.org/wiki/Q189214",
+      "source_url": "https://www.wikidata.org/wiki/Q189214",
+      "canonical_id": "wikidata:Q189214",
+      "content_hash": "3ee2a986f6f9431863f5226693657a041be1f2b7bdd037e075f25ec4b086f0ad",
+      "delta_version": 1
+    },
     {
       "id": "5e6ae4d2a5ff64c4",
       "text": "fotosíntesis: proceso de conversión de materia inorgánica en materia orgánica mediante la luz solar",
@@ -709,6 +793,34 @@
   ],
   "delta_store": [
     {
+      "canonical_id": "text:239573fd88c2d1df",
+      "text": "Busca los modelos de la Antigüedad clásica retomando el antiguo humanismo grecorromano",
+      "source": "wikipedia",
+      "source_url": "https://es.wikipedia.org/wiki/Humanismo_renacentista",
+      "version": 1,
+      "accepted": true,
+      "proof": {
+        "origin": "pulse.ingest",
+        "source_checked": true
+      },
+      "content_hash": "239573fd88c2d1df6098593202388993bd747fa3e205269017e9b76b9102b50b",
+      "object_key": "aaa496d39135cd8ad2f316b85609a95a6ca89aa0ee6eefddd830ce764ba33efb"
+    },
+    {
+      "canonical_id": "text:6d441355ebe56471",
+      "text": "Afirma que esas cuestiones debían preocupar a las personas involucradas, y a nadie más.​",
+      "source": "wikipedia",
+      "source_url": "https://es.wikipedia.org/wiki/Amor_libre",
+      "version": 1,
+      "accepted": true,
+      "proof": {
+        "origin": "pulse.ingest",
+        "source_checked": true
+      },
+      "content_hash": "6d441355ebe5647117fa009a553f4554078d7023b7e79fb364098ebf14b8925c",
+      "object_key": "a1cbf02142bd9c7914aba2a22d6489f3dabdb9c92c93d777743f93518122a835"
+    },
+    {
       "canonical_id": "wikidata:Q11982",
       "text": "fotosíntesis: proceso de conversión de materia inorgánica en materia orgánica mediante la luz solar",
       "source": "wikidata",
@@ -721,12 +833,68 @@
       },
       "content_hash": "4e9f4e6d262a64b97da4fa3e8cedd369b0262aab882cc24e6cc94d3bcc6edd6f",
       "object_key": "7f5138c73dd5397f6999b55218032a396950381e5cc32dc8bd9a5a0a185216f0"
+    },
+    {
+      "canonical_id": "wikidata:Q189214",
+      "text": "tempo: velocidad con la que debe ejecutarse una pieza musical",
+      "source": "wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q189214",
+      "version": 1,
+      "accepted": true,
+      "proof": {
+        "origin": "pulse.ingest",
+        "source_checked": true
+      },
+      "content_hash": "3ee2a986f6f9431863f5226693657a041be1f2b7bdd037e075f25ec4b086f0ad",
+      "object_key": "e93ae55805532bd271346ddac118e395813528d4cbd5d10b0595420cadf5d92b"
+    },
+    {
+      "canonical_id": "wikidata:Q7944",
+      "text": "terremoto: resultado de una liberación repentina de energía en la corteza terrestre que crea ondas sísmicas",
+      "source": "wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q7944",
+      "version": 1,
+      "accepted": true,
+      "proof": {
+        "origin": "pulse.ingest",
+        "source_checked": true
+      },
+      "content_hash": "398e1469bf83a7b2c5e86235ac8be18e567dd99706fc64d69cd2441ebebf2d36",
+      "object_key": "d500325030547f4e5626940e6d64108e4c44ec16f4414ea81b1cbc76774f4937"
+    },
+    {
+      "canonical_id": "wikidata:Q79782",
+      "text": "movimiento: cambio de posición de un cuerpo a lo largo del tiempo respecto de un sistema de referencia",
+      "source": "wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q79782",
+      "version": 1,
+      "accepted": true,
+      "proof": {
+        "origin": "pulse.ingest",
+        "source_checked": true
+      },
+      "content_hash": "d50d57786e0adbe9fd0267948c09c3bbd63742b93d705de68bfbfc5821b3d3d5",
+      "object_key": "58e73b574e4f3cf753977ec8f99807d580ad5f5157b9018d0e5e4231f2123927"
+    },
+    {
+      "canonical_id": "wikidata:Q929848",
+      "text": "movimiento: cambio de alturas o tipo de intervalo en una melodía o voz de una nota a otra",
+      "source": "wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q929848",
+      "version": 1,
+      "accepted": true,
+      "proof": {
+        "origin": "pulse.ingest",
+        "source_checked": true
+      },
+      "content_hash": "4f2f475c41a5b10a9079f81b89cf401b640752630a0586dab45219141735ccda",
+      "object_key": "02fbf8b6b8730b61dcc870e56274f493441c935b6607849a947388272774b464"
     }
   ],
   "delta_metrics": {
-    "records": 1,
-    "canonical_ids": 1,
-    "fingerprint": "ae9aee3ff5090d56dff1c53c3462fe5e697607837898fc8a22123e41985b45cb"
+    "records": 7,
+    "canonical_ids": 7,
+    "fingerprint": "8fd7ef801bba7876747fae58c1d41b95512d2c3d8a6be0d3da7326b7af7f45b4"
   },
   "reflection_qa": [
     {
@@ -778,6 +946,109 @@
       "content_hash": "d7ccebf9259d220e048be983b3adaff23d2bc25e1166939853f5d08a0146a7d7",
       "object_key": "2a4cd25c3c794836c4cfc46953978d7f387489f67885a15e033df335047c043a",
       "qa_hash": "8a26ce0c8e1860726d186a0646bdf05bd8f8e28e16fa51cc05b994f4024622b4"
+    },
+    {
+      "canonical_id": "logic:320000",
+      "seed": 320000,
+      "answer": "No: UNSAT; verificación exhaustiva superada.",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/320000/v1",
+      "version": 1,
+      "proof": {
+        "classification": "UNSAT",
+        "formula": "(x3 ∨ ¬x1) ∧ (¬x2) ∧ (x1) ∧ (¬x2) ∧ (¬x2) ∧ (x3 ∨ ¬x1 ∨ ¬x2) ∧ (¬x1 ∨ ¬x3) ∧ (x2 ∨ ¬x1) ∧ (x3 ∨ ¬x2)",
+        "model": null,
+        "seed": 320000,
+        "verification": "exhaustive",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x3 ∨ ¬x1) ∧ (¬x2) ∧ (x1) ∧ (¬x2) ∧ (¬x2) ∧ (x3 ∨ ¬x1 ∨ ¬x2) ∧ (¬x1 ∨ ¬x3) ∧ (x2 ∨ ¬x1) ∧ (x3 ∨ ¬x2)>>?",
+      "role": "runtime_validation_train",
+      "accepted": true,
+      "content_hash": "bf83d40ad82dedd83bfa0659ff3c70814d4241acfc0f15e181783f400d645a57",
+      "object_key": "ac5c54f7f7db2519d3fa1ab731e9fd683f1fab353278eff0ecf3395b3b7d6ced",
+      "qa_hash": "9b0350dfe90abc334fa4ddc9e586f226c9e2b963d04f46d83cac1730120de929"
+    },
+    {
+      "canonical_id": "logic:320001",
+      "seed": 320001,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":false,\"x3\":true,\"x4\":false,\"x5\":false}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/320001/v1",
+      "version": 1,
+      "proof": {
+        "classification": "SAT",
+        "formula": "(¬x3 ∨ ¬x4) ∧ (¬x5 ∨ ¬x6) ∧ (x3 ∨ ¬x1 ∨ ¬x2) ∧ (x3 ∨ x5)",
+        "model": {
+          "x1": false,
+          "x3": true,
+          "x4": false,
+          "x5": false
+        },
+        "seed": 320001,
+        "verification": "model_check",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(¬x3 ∨ ¬x4) ∧ (¬x5 ∨ ¬x6) ∧ (x3 ∨ ¬x1 ∨ ¬x2) ∧ (x3 ∨ x5)>>?",
+      "role": "runtime_validation_train",
+      "accepted": true,
+      "content_hash": "631c9accd56a4fe736b05bbb89d58ec3169a4ae21273b2400911e4e234cf56a4",
+      "object_key": "cd43a0f18b00d36759acdc45253699b98574ada292374d07413d388b0b99ebd1",
+      "qa_hash": "327222bd3a15e3a3296442aaa34ebdd120c36f63ba2b1e3cfbf29f6c7f8e6136"
+    },
+    {
+      "canonical_id": "logic:320002",
+      "seed": 320002,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":true,\"x2\":true,\"x3\":true,\"x4\":false,\"x5\":true}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/320002/v1",
+      "version": 1,
+      "proof": {
+        "classification": "SAT",
+        "formula": "(x2) ∧ (x5 ∨ ¬x3) ∧ (¬x2 ∨ ¬x4) ∧ (x3 ∨ ¬x1 ∨ ¬x2) ∧ (x1) ∧ (x1)",
+        "model": {
+          "x1": true,
+          "x2": true,
+          "x3": true,
+          "x4": false,
+          "x5": true
+        },
+        "seed": 320002,
+        "verification": "model_check",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x2) ∧ (x5 ∨ ¬x3) ∧ (¬x2 ∨ ¬x4) ∧ (x3 ∨ ¬x1 ∨ ¬x2) ∧ (x1) ∧ (x1)>>?",
+      "role": "runtime_validation_train",
+      "accepted": true,
+      "content_hash": "de988b608e4d7cfce93fb6522006ca346fe410dd72b2095d26d561ca5a475716",
+      "object_key": "3c0c06e388d8cc0544b6e5e31787f77796dde362e3f8ac625fccc8a6b8468495",
+      "qa_hash": "707704ffc2fd28452c484f0255ab9f278e64ac680562737464cecf13d8594735"
+    },
+    {
+      "canonical_id": "logic:320003",
+      "seed": 320003,
+      "answer": "No: UNSAT; verificación exhaustiva superada.",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/320003/v1",
+      "version": 1,
+      "proof": {
+        "classification": "UNSAT",
+        "formula": "(¬x2) ∧ (x4 ∨ x5 ∨ ¬x1) ∧ (x3) ∧ (x2 ∨ x3 ∨ ¬x5) ∧ (x1) ∧ (x2) ∧ (x5 ∨ ¬x1 ∨ ¬x2)",
+        "model": null,
+        "seed": 320003,
+        "verification": "exhaustive",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(¬x2) ∧ (x4 ∨ x5 ∨ ¬x1) ∧ (x3) ∧ (x2 ∨ x3 ∨ ¬x5) ∧ (x1) ∧ (x2) ∧ (x5 ∨ ¬x1 ∨ ¬x2)>>?",
+      "role": "runtime_validation_train",
+      "accepted": true,
+      "content_hash": "3df43631ad819a878a8cdb911c7c3b448f6d55697001582922a6e83f996c01ea",
+      "object_key": "341908fb3095773fc3fa9d4dfd81cc5f28efd30badb13890dc27f95b57fb0f76",
+      "qa_hash": "09a2c0945ccc5338cdb7c9335eafbfe848c2132db53c6d8815caad0b1912e47e"
     },
     {
       "canonical_id": "logic:410000",
@@ -833,47 +1104,154 @@
       "content_hash": "d090642d62a0248540084e74337961ad485a61336dcf3e76c33cdd79e4841a93",
       "object_key": "9936e5387774d626f62ac8e27d3d2c58ead56126e8a2981a66daf105077e7d1c",
       "qa_hash": "10cf665b265414db844ebcd0e40f2b38eb22a588b12589f97b824950bf64c86d"
+    },
+    {
+      "canonical_id": "logic:420000",
+      "seed": 420000,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":false,\"x2\":true,\"x3\":false,\"x5\":true}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/420000/v1",
+      "version": 1,
+      "proof": {
+        "classification": "SAT",
+        "formula": "(x2) ∧ (x3 ∨ x5 ∨ ¬x2) ∧ (x5 ∨ ¬x3) ∧ (x1 ∨ ¬x3) ∧ (x4 ∨ ¬x1) ∧ (¬x1 ∨ ¬x2 ∨ ¬x6) ∧ (¬x1)",
+        "model": {
+          "x1": false,
+          "x2": true,
+          "x3": false,
+          "x5": true
+        },
+        "seed": 420000,
+        "verification": "model_check",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x2) ∧ (x3 ∨ x5 ∨ ¬x2) ∧ (x5 ∨ ¬x3) ∧ (x1 ∨ ¬x3) ∧ (x4 ∨ ¬x1) ∧ (¬x1 ∨ ¬x2 ∨ ¬x6) ∧ (¬x1)>>?",
+      "role": "runtime",
+      "accepted": true,
+      "content_hash": "5800d2c069d045bdb5d9da57b6112e23e761bf49a56f95a86d92dfeada7a53fb",
+      "object_key": "d4e9766b186d2808de861cf199479df6cdc889729b86012986e889b0ae9b6e52",
+      "qa_hash": "08df8966dfda9d1eff9dfa441e35a0d3d4aac95b78c6e4eba1155a2a1517da6c"
+    },
+    {
+      "canonical_id": "logic:420001",
+      "seed": 420001,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":true,\"x5\":true,\"x6\":false,\"x7\":false}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/420001/v1",
+      "version": 1,
+      "proof": {
+        "classification": "SAT",
+        "formula": "(x5 ∨ x7 ∨ ¬x6) ∧ (¬x7) ∧ (x1 ∨ ¬x2 ∨ ¬x6) ∧ (x5) ∧ (x2 ∨ ¬x5 ∨ ¬x7) ∧ (x1) ∧ (¬x6)",
+        "model": {
+          "x1": true,
+          "x5": true,
+          "x6": false,
+          "x7": false
+        },
+        "seed": 420001,
+        "verification": "model_check",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x5 ∨ x7 ∨ ¬x6) ∧ (¬x7) ∧ (x1 ∨ ¬x2 ∨ ¬x6) ∧ (x5) ∧ (x2 ∨ ¬x5 ∨ ¬x7) ∧ (x1) ∧ (¬x6)>>?",
+      "role": "runtime",
+      "accepted": true,
+      "content_hash": "434f5002735de72c1fce528fa5e641520d16c8e8916c9338c79dc9574c6884c3",
+      "object_key": "73f486a87ed236f7320114488431a6df0ecbe0d8d4dec86f2c2ce2c9f97d369a",
+      "qa_hash": "d1bb6f86be2057cd0bee894b48facd2756afe4df35c62cfb675ea433e4393f20"
+    },
+    {
+      "canonical_id": "logic:420002",
+      "seed": 420002,
+      "answer": "Sí: SAT; modelo verificado: {\"x2\":true,\"x3\":true,\"x4\":false,\"x6\":true}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/420002/v1",
+      "version": 1,
+      "proof": {
+        "classification": "SAT",
+        "formula": "(¬x4 ∨ ¬x5) ∧ (¬x4) ∧ (x3 ∨ x5) ∧ (x6) ∧ (x6 ∨ ¬x5) ∧ (x2)",
+        "model": {
+          "x2": true,
+          "x3": true,
+          "x4": false,
+          "x6": true
+        },
+        "seed": 420002,
+        "verification": "model_check",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(¬x4 ∨ ¬x5) ∧ (¬x4) ∧ (x3 ∨ x5) ∧ (x6) ∧ (x6 ∨ ¬x5) ∧ (x2)>>?",
+      "role": "runtime",
+      "accepted": true,
+      "content_hash": "f31fa2139358f364af86a276f0f71375999a72d8acb54eb4165321620af5b8fd",
+      "object_key": "9fc94cca2208f23bab503efb42c923ee29fd8953a1601b89fddf38308db18863",
+      "qa_hash": "00194ed06dc7bfbce6b9f8b6711cd0d45472d16f00735f04d288471cbfba36e3"
+    },
+    {
+      "canonical_id": "logic:420003",
+      "seed": 420003,
+      "answer": "No: UNSAT; verificación exhaustiva superada.",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/420003/v1",
+      "version": 1,
+      "proof": {
+        "classification": "UNSAT",
+        "formula": "(x5 ∨ ¬x1 ∨ ¬x3) ∧ (¬x3) ∧ (x3) ∧ (x3 ∨ ¬x1) ∧ (¬x2) ∧ (x3) ∧ (¬x4) ∧ (x1 ∨ ¬x2 ∨ ¬x3)",
+        "model": null,
+        "seed": 420003,
+        "verification": "exhaustive",
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x5 ∨ ¬x1 ∨ ¬x3) ∧ (¬x3) ∧ (x3) ∧ (x3 ∨ ¬x1) ∧ (¬x2) ∧ (x3) ∧ (¬x4) ∧ (x1 ∨ ¬x2 ∨ ¬x3)>>?",
+      "role": "runtime",
+      "accepted": true,
+      "content_hash": "7d5e2a663b3f0759b80516e89aa3fe9a7c3294391a476c2daeada70a39dcf2d7",
+      "object_key": "ff4ff9f5a6a7a87cd998ca8dcfe7c0c97a11189fe8c7e13a0c2fa8a0b37af515",
+      "qa_hash": "28a442dd75612578287c6b28c22bcca59dc8c6c766c0b047c9736bb34850df0b"
     }
   ],
   "reflection_metrics": {
     "accepted": true,
-    "batch_size": 2,
+    "batch_size": 4,
     "duplicates": 0,
-    "gen": 21,
+    "gen": 22,
     "holdout_isolation": true,
-    "records_generated": 4,
+    "records_generated": 8,
     "records_rejected": 0,
-    "records_saved": 4,
-    "records_verified": 4,
+    "records_saved": 8,
+    "records_verified": 8,
     "rolled_back": false,
     "scope": "reflexión local SAT/UNSAT; no veracidad factual",
-    "store_fingerprint_after": "f516a8de495c786d8e756f2550170ac6774257508e91637e45f7777a24aba01d",
-    "store_fingerprint_before": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "store_fingerprint_after": "430859bec976c561956adf091ed532eb53a859f380dd3d700dfc4676ce7b4acb",
+    "store_fingerprint_before": "f516a8de495c786d8e756f2550170ac6774257508e91637e45f7777a24aba01d",
     "validation_after": {
       "abstention_rate": 1.0,
       "answer_coverage": 1.0,
       "exact_accuracy": 1.0,
       "false_positive_rate": 0.0,
-      "negative_queries": 2,
-      "positive_queries": 2,
-      "query_count": 4,
-      "response_bytes": 1026,
-      "response_bytes_per_1000_qa": 256500.0,
+      "negative_queries": 4,
+      "positive_queries": 4,
+      "query_count": 8,
+      "response_bytes": 2181,
+      "response_bytes_per_1000_qa": 272625.0,
       "roles": {
         "unknown": {
           "answered": 0,
-          "correct_abstentions": 2,
+          "correct_abstentions": 4,
           "exact": 0,
           "false_positives": 0,
-          "total": 2,
+          "total": 4,
           "wrong_answers": 0
         },
         "validation": {
-          "answered": 2,
+          "answered": 4,
           "correct_abstentions": 0,
-          "exact": 2,
+          "exact": 4,
           "false_positives": 0,
-          "total": 2,
+          "total": 4,
           "wrong_answers": 0
         }
       },
@@ -886,18 +1264,18 @@
       "answer_coverage": 0.0,
       "exact_accuracy": 0.0,
       "false_positive_rate": 0.0,
-      "negative_queries": 2,
-      "positive_queries": 2,
-      "query_count": 4,
-      "response_bytes": 204,
+      "negative_queries": 4,
+      "positive_queries": 4,
+      "query_count": 8,
+      "response_bytes": 408,
       "response_bytes_per_1000_qa": 51000.0,
       "roles": {
         "unknown": {
           "answered": 0,
-          "correct_abstentions": 2,
+          "correct_abstentions": 4,
           "exact": 0,
           "false_positives": 0,
-          "total": 2,
+          "total": 4,
           "wrong_answers": 0
         },
         "validation": {
@@ -905,7 +1283,7 @@
           "correct_abstentions": 0,
           "exact": 0,
           "false_positives": 0,
-          "total": 2,
+          "total": 4,
           "wrong_answers": 0
         }
       },
@@ -918,26 +1296,26 @@
       "answer_coverage": 1.0,
       "exact_accuracy": 1.0,
       "false_positive_rate": 0.0,
-      "negative_queries": 2,
-      "positive_queries": 2,
-      "query_count": 4,
-      "response_bytes": 1026,
-      "response_bytes_per_1000_qa": 256500.0,
+      "negative_queries": 4,
+      "positive_queries": 4,
+      "query_count": 8,
+      "response_bytes": 2181,
+      "response_bytes_per_1000_qa": 272625.0,
       "roles": {
         "unknown": {
           "answered": 0,
-          "correct_abstentions": 2,
+          "correct_abstentions": 4,
           "exact": 0,
           "false_positives": 0,
-          "total": 2,
+          "total": 4,
           "wrong_answers": 0
         },
         "validation": {
-          "answered": 2,
+          "answered": 4,
           "correct_abstentions": 0,
-          "exact": 2,
+          "exact": 4,
           "false_positives": 0,
-          "total": 2,
+          "total": 4,
           "wrong_answers": 0
         }
       },
@@ -946,8 +1324,18 @@
       "wrong_answer_rate": 0.0
     }
   },
-  "logic_roots": [],
-  "logic_merkle_root": "e9b22d0fd1526906ac2d9d64db45df1941224fc46d938a8f093c31827dc40fb1",
+  "logic_roots": [
+    {
+      "gen": 22,
+      "root": "0f52d6ffe0a874f853b210afeeb8a0497f771bc0824817992a2899de7c4dceee",
+      "batch": 30000,
+      "max_decisions": 500,
+      "code_hash": "e246d69e82c06bdef64bd4b747c131eed96a26aea82e362262879c30b733d07a",
+      "py_version": "3.12.16",
+      "ts": 1798154085
+    }
+  ],
+  "logic_merkle_root": "0f52d6ffe0a874f853b210afeeb8a0497f771bc0824817992a2899de7c4dceee",
   "resonance": [
     {
       "chakra": "base",
@@ -28057,7 +28445,5 @@
       }
     }
   ],
-  "previous_db_cid": "QmcDEX9ypUp93ed19jbAbcqYz3YwfUZBndM6VWM61F9nsN",
-  "previous_ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "publication_status": "local_only"
+  "publication_status": "published"
 }
