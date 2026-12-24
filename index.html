@@ -104,7 +104,6 @@
   .msg-meta .nota{color:#F5F5F5;letter-spacing:2px}
   .msg-meta .hz{color:#64748b}
   .msg-meta .fn{color:#94a3b8}
-  .msg-source{font-size:11px;line-height:1.5;color:#94a3b8;margin-top:8px;word-break:break-all}
   .empty-msg{color:#4a5c69;font-size:13px;text-align:center;padding:24px}
   #input-row{display:flex;gap:8px;padding:14px 16px;
     border-top:1px solid #142234;flex-shrink:0}
@@ -505,11 +504,11 @@ function generateResponse(text) {
   };
 }
 function breatheFromOutside() {
-  // Un gesto ambiental no es una pregunta: no debe crear un turno del chat.
-  // Así evitamos respuestas automáticas ajenas y metadatos repetidos de Ajna.
-  selectedNode = 0;
-  lastNode = 0;
-  playTone(NODES[0].hz, 0.15, 4);
+  const resp = generateResponse("");
+  conversation.push({ role: "doctor", ...resp });
+  selectedNode = resp.node;
+  lastNode = resp.node;
+  playTone(NODES[resp.node].hz, 0.15, 4);
   setState("RESONATING");
   renderMessages();
 }
@@ -575,7 +574,7 @@ function torusPoint(u, v) {
 function getNodePos() {
   const out = [];
   for (let i = 0; i < 9; i++) {
-    const u = i * 2 * Math.PI / 9 - Math.PI / 2;
+    const u = i * 2 * Math.PI / 9 - Math.PI / 2 + 2 * Math.PI / 9;
     out.push(torusPoint(u, 0));
   }
   return out;
@@ -618,7 +617,7 @@ function drawParticles() {
 function renderMessages() {
   const el = document.getElementById("messages");
   if (!conversation.length) {
-    el.innerHTML = `<div class="empty-msg">Escribe tu mensaje para comenzar.</div>`;
+    el.innerHTML = `<div class="empty-msg">Cuando uno Es y Está, el sendero se teje al explorar...</div>`;
     return;
   }
   el.innerHTML = conversation.map(m => {
@@ -627,22 +626,18 @@ function renderMessages() {
     }
     const nd = NODES[m.node] || NODES[8];
     const notaStr = nd.nota ? `${nd.nota} · ` : "";
-    const showMeta = m.fromBrain === true || m.isIdentity === true;
     const identityCls = m.isIdentity ? " identity" : "";
     const identityStyle = m.isIdentity
       ? `border-color:${nd.col};background:${nd.col}14;`
       : "";
     return `<div class="msg msg-doctor${identityCls}" style="${identityStyle}">
       ${escapeHtml(m.text)}
-      ${m.method ? `<div class="msg-source">${escapeHtml(m.method)}</div>` : ''}
-      ${m.source ? `<div class="msg-source">Fuente: ${escapeHtml(m.source)}</div>` : ''}
-      ${m.needsClarification ? '<div class="msg-source">Doctor Place · sin respuesta verificable</div>' : ''}
-      ${showMeta ? `<div class="msg-meta">
+      <div class="msg-meta">
         <span class="dingir" style="color:${nd.col}">𒀭</span>
         <span class="chakra">${escapeHtml(nd.chakra)}</span>
         <span class="nota">${notaStr}${nd.hz} Hz</span>
         <span class="fn">${escapeHtml(nd.fn)}</span>
-      </div>` : ''}
+      </div>
     </div>`;
   }).join("");
   el.scrollTop = el.scrollHeight;
@@ -910,6 +905,21 @@ updateUI();
 requestAnimationFrame(frame);
 </script>
 <script src="brain-bridge.js?v=14"></script>
-<script src="safe-evolution.js?v=1"></script>
-</body>
+<script>
+(function () {
+  if (location.protocol === 'file:') return;
+  fetch('./api/status', {cache: 'no-store'})
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      window.DOCTOR_BACKEND_STATUS = data;
+    })
+    .catch(function () {
+      window.DOCTOR_BACKEND_STATUS = {status: 'unavailable'};
+    });
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6f3756c5aff90e8',t:'MTc5ODE1NTcwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f3756c5aff90e8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
