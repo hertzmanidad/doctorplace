@@ -1,107 +1,65 @@
 {
   "gen": 22,
-  "cid": "1621e1d787f82bd06cc7d823ccf1446f",
-  "db_cid": "Qmf64SixGEbgpteD9mkDZ9EtjBevFnEeX4j9fuAZzHFK5f",
+  "cid": "ddfd8b9b20a1a61afb71e4db60da4678",
+  "db_cid": "Qmet6LFJpwP5FgwCUScASXW6t5mggg6ZUtSJhrP7nTCDGa",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798154649,
+  "ts": 1798154866,
   "dim": 384,
   "axioms": [
     {
-      "id": "c72ac67e2222cfbc",
-      "text": "ISKCON enseña una forma de hinduismo panenteísta arraigado en el Bhagavad Gita, el Bhagavata Purana y otras escrituras sagradas, interpretado a través de los comentarios de su fundador",
-      "chakra": "ajna",
-      "hz": 852,
-      "eje": "la",
-      "modalidad": "ser",
-      "coherencia": 0.2358,
-      "source": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Internacional_para_la_Conciencia_de_Krishna",
-      "source_url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Internacional_para_la_Conciencia_de_Krishna",
-      "canonical_id": "text:d3e043b8ec611803",
-      "content_hash": "d3e043b8ec6118039dc5197c9eb2f3efe1083b805430c0b0b66b808dfcfc9e85",
-      "delta_version": 1
-    },
-    {
-      "id": "3dfbde454d41520e",
-      "text": "En las ciencias sociales, una ideología es un conjunto normativo de emociones, ideas y creencias colectivas que son compatibles entre sí y están especialmente referidas a la conducta social humana",
+      "id": "136d1c7f303718be",
+      "text": "El estudio es el conjunto de técnicas y estrategias puestas en práctica por un sujeto, denominado estudiante, para incorporar conocimientos de una determinada disciplina o de las relaciones entre estos y otros conocimientos",
       "chakra": "garganta",
       "hz": 741,
       "eje": "el",
       "modalidad": "ser",
-      "coherencia": 0.2692,
-      "source": "https://es.wikipedia.org/wiki/Ideolog%C3%ADa",
-      "source_url": "https://es.wikipedia.org/wiki/Ideolog%C3%ADa",
-      "canonical_id": "text:417de3a2639e3438",
-      "content_hash": "417de3a2639e3438b6feb77b7c50f919b4f49a1bd40669c8cf6cd314ec8ff622",
+      "coherencia": 0.2454,
+      "source": "https://es.wikipedia.org/wiki/Estudio",
+      "source_url": "https://es.wikipedia.org/wiki/Estudio",
+      "canonical_id": "text:868c2b9a19e76e4f",
+      "content_hash": "868c2b9a19e76e4f56fc1b4a2d193c0ed4ae20be98b243beb96f14ee8febf9da",
       "delta_version": 1
     },
     {
-      "id": "06b01c42c3de54d0",
-      "text": "El materialismo es la doctrina filosófica que postula que la materia es lo primario y que la conciencia existe como consecuencia de un estado altamente organizado de esta, lo que produce un cambio cualitativo",
-      "chakra": "ajna",
-      "hz": 852,
-      "eje": "la",
-      "modalidad": "ser",
-      "coherencia": 0.2353,
-      "source": "https://es.wikipedia.org/wiki/Materialismo",
-      "source_url": "https://es.wikipedia.org/wiki/Materialismo",
-      "canonical_id": "text:00982bf477b696a9",
-      "content_hash": "00982bf477b696a90a6c779fce6a2919e9adff20f7b17005a9fbd971014df7c9",
-      "delta_version": 1
-    },
-    {
-      "id": "2da9d07a12d0e10b",
-      "text": "movimiento: cambio de alturas o tipo de intervalo en una melodía o voz de una nota a otra",
+      "id": "d10131ae3152f996",
+      "text": "cambio: proceso, evento o acción que desvía del estatus quo",
       "chakra": "sacro",
       "hz": 417,
       "eje": "el",
       "modalidad": "parecer",
-      "coherencia": 0.3848,
-      "source": "https://www.wikidata.org/wiki/Q929848",
-      "source_url": "https://www.wikidata.org/wiki/Q929848",
-      "canonical_id": "wikidata:Q929848",
-      "content_hash": "4f2f475c41a5b10a9079f81b89cf401b640752630a0586dab45219141735ccda",
+      "coherencia": 0.5453,
+      "source": "https://www.wikidata.org/wiki/Q1150070",
+      "source_url": "https://www.wikidata.org/wiki/Q1150070",
+      "canonical_id": "wikidata:Q1150070",
+      "content_hash": "98d8d184ecfaff7cac874dc5f191e19d937e94075328bea5509cc92a01ecedc2",
       "delta_version": 1
     },
     {
-      "id": "d7cf23fc1d408ffb",
-      "text": "movimiento: cambio de posición de un cuerpo a lo largo del tiempo respecto de un sistema de referencia",
-      "chakra": "sacro",
-      "hz": 417,
-      "eje": "el",
-      "modalidad": "parecer",
-      "coherencia": 0.3863,
-      "source": "https://www.wikidata.org/wiki/Q79782",
-      "source_url": "https://www.wikidata.org/wiki/Q79782",
-      "canonical_id": "wikidata:Q79782",
-      "content_hash": "d50d57786e0adbe9fd0267948c09c3bbd63742b93d705de68bfbfc5821b3d3d5",
-      "delta_version": 1
-    },
-    {
-      "id": "8e222a5eafd6c9f1",
-      "text": "terremoto: resultado de una liberación repentina de energía en la corteza terrestre que crea ondas sísmicas",
-      "chakra": "plexo",
-      "hz": 528,
+      "id": "1eae39f454b9042e",
+      "text": "Cambio: musical group",
+      "chakra": "corazon",
+      "hz": 639,
       "eje": "el",
       "modalidad": "ser",
-      "coherencia": 0.2447,
-      "source": "https://www.wikidata.org/wiki/Q7944",
-      "source_url": "https://www.wikidata.org/wiki/Q7944",
-      "canonical_id": "wikidata:Q7944",
-      "content_hash": "398e1469bf83a7b2c5e86235ac8be18e567dd99706fc64d69cd2441ebebf2d36",
+      "coherencia": 0.3833,
+      "source": "https://www.wikidata.org/wiki/Q3546690",
+      "source_url": "https://www.wikidata.org/wiki/Q3546690",
+      "canonical_id": "wikidata:Q3546690",
+      "content_hash": "f252cbf0a0d3581a076b1c65c7c0cc3f95a13d44ae807d36c675e32daf79b5da",
       "delta_version": 1
     },
     {
-      "id": "89ba67ee40758c0c",
-      "text": "tempo: velocidad con la que debe ejecutarse una pieza musical",
+      "id": "d557a6e01ca8c1c8",
+      "text": "Cambio: revista colombiana",
       "chakra": "sacro",
       "hz": 417,
       "eje": "el",
       "modalidad": "parecer",
-      "coherencia": 0.3323,
-      "source": "https://www.wikidata.org/wiki/Q189214",
-      "source_url": "https://www.wikidata.org/wiki/Q189214",
-      "canonical_id": "wikidata:Q189214",
-      "content_hash": "3ee2a986f6f9431863f5226693657a041be1f2b7bdd037e075f25ec4b086f0ad",
+      "coherencia": 0.3809,
+      "source": "https://www.wikidata.org/wiki/Q5025081",
+      "source_url": "https://www.wikidata.org/wiki/Q5025081",
+      "canonical_id": "wikidata:Q5025081",
+      "content_hash": "fef61f3c61c2907c1625ef7000829ccbb3be5fc1d1c4994151b976d6768cba2d",
       "delta_version": 1
     },
     {
@@ -807,46 +765,32 @@
   ],
   "delta_store": [
     {
-      "canonical_id": "text:00982bf477b696a9",
-      "text": "El materialismo es la doctrina filosófica que postula que la materia es lo primario y que la conciencia existe como consecuencia de un estado altamente organizado de esta, lo que produce un cambio cualitativo",
+      "canonical_id": "text:868c2b9a19e76e4f",
+      "text": "El estudio es el conjunto de técnicas y estrategias puestas en práctica por un sujeto, denominado estudiante, para incorporar conocimientos de una determinada disciplina o de las relaciones entre estos y otros conocimientos",
       "source": "wikipedia",
-      "source_url": "https://es.wikipedia.org/wiki/Materialismo",
+      "source_url": "https://es.wikipedia.org/wiki/Estudio",
       "version": 1,
       "accepted": true,
       "proof": {
         "origin": "pulse.ingest",
         "source_checked": true
       },
-      "content_hash": "00982bf477b696a90a6c779fce6a2919e9adff20f7b17005a9fbd971014df7c9",
-      "object_key": "9a4b567fc6d363619a2deffd665d0ceafd969eeb57c65d57e3047dd96f83ce2c"
+      "content_hash": "868c2b9a19e76e4f56fc1b4a2d193c0ed4ae20be98b243beb96f14ee8febf9da",
+      "object_key": "4362c71f09ce24cb651f93b18b346aee3310cf4845c639dbdcd526608dd80fb0"
     },
     {
-      "canonical_id": "text:417de3a2639e3438",
-      "text": "En las ciencias sociales, una ideología es un conjunto normativo de emociones, ideas y creencias colectivas que son compatibles entre sí y están especialmente referidas a la conducta social humana",
-      "source": "wikipedia",
-      "source_url": "https://es.wikipedia.org/wiki/Ideolog%C3%ADa",
+      "canonical_id": "wikidata:Q1150070",
+      "text": "cambio: proceso, evento o acción que desvía del estatus quo",
+      "source": "wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q1150070",
       "version": 1,
       "accepted": true,
       "proof": {
         "origin": "pulse.ingest",
         "source_checked": true
       },
-      "content_hash": "417de3a2639e3438b6feb77b7c50f919b4f49a1bd40669c8cf6cd314ec8ff622",
-      "object_key": "73a7f3118df96a15df93b4021819afb4a3289f6fd44931c26a641eb368b37556"
-    },
-    {
-      "canonical_id": "text:d3e043b8ec611803",
-      "text": "ISKCON enseña una forma de hinduismo panenteísta arraigado en el Bhagavad Gita, el Bhagavata Purana y otras escrituras sagradas, interpretado a través de los comentarios de su fundador",
-      "source": "wikipedia",
-      "source_url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Internacional_para_la_Conciencia_de_Krishna",
-      "version": 1,
-      "accepted": true,
-      "proof": {
-        "origin": "pulse.ingest",
-        "source_checked": true
-      },
-      "content_hash": "d3e043b8ec6118039dc5197c9eb2f3efe1083b805430c0b0b66b808dfcfc9e85",
-      "object_key": "9b6b7182a3538444b874bc32242f4755290faacaaed0c847ef2247d97d5e7793"
+      "content_hash": "98d8d184ecfaff7cac874dc5f191e19d937e94075328bea5509cc92a01ecedc2",
+      "object_key": "7e220f6d5f8c6200064b0b1c6b7dd0f125256c175bf7621a7a66ed5d36c2c4d7"
     },
     {
       "canonical_id": "wikidata:Q11982",
@@ -863,66 +807,38 @@
       "object_key": "7f5138c73dd5397f6999b55218032a396950381e5cc32dc8bd9a5a0a185216f0"
     },
     {
-      "canonical_id": "wikidata:Q189214",
-      "text": "tempo: velocidad con la que debe ejecutarse una pieza musical",
+      "canonical_id": "wikidata:Q3546690",
+      "text": "Cambio: musical group",
       "source": "wikidata",
-      "source_url": "https://www.wikidata.org/wiki/Q189214",
+      "source_url": "https://www.wikidata.org/wiki/Q3546690",
       "version": 1,
       "accepted": true,
       "proof": {
         "origin": "pulse.ingest",
         "source_checked": true
       },
-      "content_hash": "3ee2a986f6f9431863f5226693657a041be1f2b7bdd037e075f25ec4b086f0ad",
-      "object_key": "e93ae55805532bd271346ddac118e395813528d4cbd5d10b0595420cadf5d92b"
+      "content_hash": "f252cbf0a0d3581a076b1c65c7c0cc3f95a13d44ae807d36c675e32daf79b5da",
+      "object_key": "7f6ad82bdb19e4b584f025312bbdfc49166cce72c9f7bdf2fa8e846b21b0cf6a"
     },
     {
-      "canonical_id": "wikidata:Q7944",
-      "text": "terremoto: resultado de una liberación repentina de energía en la corteza terrestre que crea ondas sísmicas",
+      "canonical_id": "wikidata:Q5025081",
+      "text": "Cambio: revista colombiana",
       "source": "wikidata",
-      "source_url": "https://www.wikidata.org/wiki/Q7944",
+      "source_url": "https://www.wikidata.org/wiki/Q5025081",
       "version": 1,
       "accepted": true,
       "proof": {
         "origin": "pulse.ingest",
         "source_checked": true
       },
-      "content_hash": "398e1469bf83a7b2c5e86235ac8be18e567dd99706fc64d69cd2441ebebf2d36",
-      "object_key": "d500325030547f4e5626940e6d64108e4c44ec16f4414ea81b1cbc76774f4937"
-    },
-    {
-      "canonical_id": "wikidata:Q79782",
-      "text": "movimiento: cambio de posición de un cuerpo a lo largo del tiempo respecto de un sistema de referencia",
-      "source": "wikidata",
-      "source_url": "https://www.wikidata.org/wiki/Q79782",
-      "version": 1,
-      "accepted": true,
-      "proof": {
-        "origin": "pulse.ingest",
-        "source_checked": true
-      },
-      "content_hash": "d50d57786e0adbe9fd0267948c09c3bbd63742b93d705de68bfbfc5821b3d3d5",
-      "object_key": "58e73b574e4f3cf753977ec8f99807d580ad5f5157b9018d0e5e4231f2123927"
-    },
-    {
-      "canonical_id": "wikidata:Q929848",
-      "text": "movimiento: cambio de alturas o tipo de intervalo en una melodía o voz de una nota a otra",
-      "source": "wikidata",
-      "source_url": "https://www.wikidata.org/wiki/Q929848",
-      "version": 1,
-      "accepted": true,
-      "proof": {
-        "origin": "pulse.ingest",
-        "source_checked": true
-      },
-      "content_hash": "4f2f475c41a5b10a9079f81b89cf401b640752630a0586dab45219141735ccda",
-      "object_key": "02fbf8b6b8730b61dcc870e56274f493441c935b6607849a947388272774b464"
+      "content_hash": "fef61f3c61c2907c1625ef7000829ccbb3be5fc1d1c4994151b976d6768cba2d",
+      "object_key": "574424106bdaa5821dcd210b4e5f3791fefcd195cf219becae3f262eebec0704"
     }
   ],
   "delta_metrics": {
-    "records": 8,
-    "canonical_ids": 8,
-    "fingerprint": "ce3dcf93725551038ed1402cce16ff7ce30c9b6b6dc14f18dc4ad6a96fa14b8f"
+    "records": 5,
+    "canonical_ids": 5,
+    "fingerprint": "50d2f6475ccc40bfd6f0db4f03d5ff15fb2f371e2e418ff75bd33c07b6182ebe"
   },
   "reflection_qa": [
     {
@@ -1360,7 +1276,7 @@
       "max_decisions": 500,
       "code_hash": "e246d69e82c06bdef64bd4b747c131eed96a26aea82e362262879c30b733d07a",
       "py_version": "3.12.16",
-      "ts": 1798154647
+      "ts": 1798154864
     }
   ],
   "logic_merkle_root": "0f52d6ffe0a874f853b210afeeb8a0497f771bc0824817992a2899de7c4dceee",
