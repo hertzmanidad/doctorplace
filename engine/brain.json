@@ -1,11 +1,101 @@
 {
-  "gen": 21,
-  "cid": "95265953ee0c365992445e009a1edbb3",
-  "db_cid": "QmUDVQcyq7wmam6Hm5eQDzJkZ27WwZTZ5Rb6eRcs1SBEem",
+  "gen": 22,
+  "cid": "0fc20368dc61db4d611b1a243d1dff58",
+  "db_cid": "QmcEtBycz21kvNvxdxWicD86qWLfVtiyyakPGu1r1zMp11",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798150677,
+  "ts": 1798151512,
   "dim": 384,
   "axioms": [
+    {
+      "id": "10297f18bd26b913",
+      "text": "La acción voluntaria es un movimiento anticipado orientado a un objetivo",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.3238,
+      "source": "https://es.wikipedia.org/wiki/Acci%C3%B3n_voluntaria"
+    },
+    {
+      "id": "149081841ce25c87",
+      "text": "La actividad del latín activitas, activas = actuar es una faceta de la psicología",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.4443,
+      "source": "https://es.wikipedia.org/wiki/Actividad"
+    },
+    {
+      "id": "c72ac67e2222cfbc",
+      "text": "ISKCON enseña una forma de hinduismo panenteísta arraigado en el Bhagavad Gita, el Bhagavata Purana y otras escrituras sagradas, interpretado a través de los comentarios de su fundador",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.2358,
+      "source": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Internacional_para_la_Conciencia_de_Krishna"
+    },
+    {
+      "id": "74d5302f5056173f",
+      "text": "Un estilo artístico es una tendencia referente al arte, con una filosofía o estilo común, seguida por un grupo de artistas durante un período de tiempo",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.223,
+      "source": "https://es.wikipedia.org/wiki/Movimiento_art%C3%ADstico"
+    },
+    {
+      "id": "d3567c16aa611fe6",
+      "text": "El realismo volitivo es, ante todo, una forma de realismo palabra derivada del latín res, cosa",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.333,
+      "source": "https://es.wikipedia.org/wiki/Realismo_volitivo"
+    },
+    {
+      "id": "2da9d07a12d0e10b",
+      "text": "movimiento: cambio de alturas o tipo de intervalo en una melodía o voz de una nota a otra",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.3853,
+      "source": "https://www.wikidata.org/wiki/Q929848"
+    },
+    {
+      "id": "d7cf23fc1d408ffb",
+      "text": "movimiento: cambio de posición de un cuerpo a lo largo del tiempo respecto de un sistema de referencia",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.3868,
+      "source": "https://www.wikidata.org/wiki/Q79782"
+    },
+    {
+      "id": "8e222a5eafd6c9f1",
+      "text": "terremoto: resultado de una liberación repentina de energía en la corteza terrestre que crea ondas sísmicas",
+      "chakra": "plexo",
+      "hz": 528,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2447,
+      "source": "https://www.wikidata.org/wiki/Q7944"
+    },
+    {
+      "id": "89ba67ee40758c0c",
+      "text": "tempo: velocidad con la que debe ejecutarse una pieza musical",
+      "chakra": "sacro",
+      "hz": 417,
+      "eje": "el",
+      "modalidad": "parecer",
+      "coherencia": 0.3328,
+      "source": "https://www.wikidata.org/wiki/Q189214"
+    },
     {
       "id": "c3c9f4babda62f1f",
       "text": "La Función Pública puede entenderse como el conjunto de la Administración pública; la actividad de los funcionarios; o bien toda la actividad que realiza el Estado",
@@ -559,6 +649,15 @@
   ],
   "logic_roots": [
     {
+      "gen": 22,
+      "root": "0f52d6ffe0a874f853b210afeeb8a0497f771bc0824817992a2899de7c4dceee",
+      "batch": 30000,
+      "max_decisions": 500,
+      "code_hash": "e246d69e82c06bdef64bd4b747c131eed96a26aea82e362262879c30b733d07a",
+      "py_version": "3.12.16",
+      "ts": 1798151508
+    },
+    {
       "gen": 21,
       "root": "72441b4987c9884fa7f25d60401f31da945d2dc60da1bad3f169ee5d6ff199da",
       "batch": 30000,
@@ -568,7 +667,7 @@
       "ts": 1798150674
     }
   ],
-  "logic_merkle_root": "72441b4987c9884fa7f25d60401f31da945d2dc60da1bad3f169ee5d6ff199da",
+  "logic_merkle_root": "0f52d6ffe0a874f853b210afeeb8a0497f771bc0824817992a2899de7c4dceee",
   "resonance": [
     {
       "chakra": "base",
