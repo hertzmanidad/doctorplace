@@ -1,9 +1,9 @@
 {
-  "gen": 16,
-  "cid": "78746fba35656157b5a22baaf8f06043",
-  "db_cid": "QmWBvaxNsCSztpeiKrf7tkebrzyMvoE9pPjHe7sSkPy9Nk",
+  "gen": 17,
+  "cid": "76fa049d0d9481bd55a2e811f2596777",
+  "db_cid": "QmYqrGHcznxXT1ZujR5XHT4jSuMbijC5r78GPFHhZ8vXkH",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798137539,
+  "ts": 1798139828,
   "dim": 384,
   "axioms": [
     {
@@ -124,15 +124,6 @@
       "coherencia": 0.2972
     },
     {
-      "id": "d54e2d49a2bce90c",
-      "text": "Reconocida por su versatilidad, combina talento dramático, frescura en la comedia y una voz con gran fuerza expresiva",
-      "chakra": "corazon",
-      "hz": 639,
-      "eje": "el",
-      "modalidad": "ser",
-      "coherencia": 0.2278
-    },
-    {
       "id": "4b8bcf399c89ed44",
       "text": "Se denomina modista a la persona que tiene por profesión el diseño y confección de prendas de vestir; como vestidos, blusas, abrigos, sombreros, etc",
       "chakra": "garganta",
@@ -203,15 +194,6 @@
       "eje": "si",
       "modalidad": "ser",
       "coherencia": 0.2539
-    },
-    {
-      "id": "f03c9106d04d1194",
-      "text": "Anclados es una serie de televisión cómica española, ambientada en el día a día de la singular tripulación de un crucero de bajo coste y a las cómicas situaciones a las que dará lugar su convivencia durante varios meses",
-      "chakra": "sacro",
-      "hz": 417,
-      "eje": "el",
-      "modalidad": "parecer",
-      "coherencia": 0.279
     },
     {
       "id": "0b888c1d28722faf",
