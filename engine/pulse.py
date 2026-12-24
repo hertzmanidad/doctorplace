@@ -17,6 +17,8 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import dream as dream_mod
+from logic_axioms import generate_batch
+from merkle_publish import leaf_hash, build_tree, proof_for
 
 DIM = 384
 DB = HERE / "brain.db"
@@ -26,6 +28,9 @@ _FE_NAME = None
 
 TG_BOT = os.environ.get("TG_BOT", "")
 TG_CHAT = os.environ.get("TG_CHAT", "")
+
+LOGIC_BATCH = int(os.environ.get("LOGIC_BATCH", "30000"))
+LOGIC_MAX_DECISIONS = int(os.environ.get("LOGIC_MAX_DECISIONS", "500"))
 
 BIO_NOISE_RE = re.compile(
     r'(?i)\b(actor|actriz|película|director|nació|falleció|protagoniz|film|'
@@ -129,6 +134,18 @@ def open_db(path=DB):
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode = DELETE")
     return conn
+
+
+def ensure_columns(conn):
+    for col, defn in [
+        ("proof", "TEXT"),
+        ("domain", "TEXT DEFAULT 'semantic'"),
+    ]:
+        try:
+            conn.execute(f"ALTER TABLE axioms ADD COLUMN {col} {defn}")
+        except sqlite3.OperationalError:
+            pass
+    conn.commit()
 
 
 def checkpoint_db(conn):
@@ -253,10 +270,7 @@ def ensure_backend(conn, backend):
     conn.execute("DELETE FROM resonance")
     conn.execute("DELETE FROM vectors")
     conn.execute("DELETE FROM genome WHERE k='params'")
-    conn.execute(
-        "INSERT OR REPLACE INTO meta(k,v) VALUES('embed_backend',?)",
-        (backend,),
-    )
+    conn.execute("INSERT OR REPLACE INTO meta(k,v) VALUES('embed_backend',?)", (backend,))
     conn.commit()
     print(f"[boot] backend switch {current} -> {backend}")
 
@@ -281,7 +295,9 @@ def bootstrap_centroids(conn, backend="fastembed3"):
 
 
 def reembed_axioms(conn):
-    rows = conn.execute("SELECT id,text,chakra FROM axioms").fetchall()
+    rows = conn.execute(
+        "SELECT id,text,chakra FROM axioms WHERE domain='semantic' OR domain IS NULL"
+    ).fetchall()
     if not rows:
         return
     vecs, _ = embed([r["text"] for r in rows])
@@ -314,38 +330,20 @@ def clean_bio_axioms(conn):
 def default_genome(backend):
     if backend == "fastembed3":
         return {
-            "backend": backend,
-            "u_ser": 0.22,
-            "u_parecer": 0.26,
-            "penalty": 0.01,
-            "dream_sim": 0.62,
-            "dream_min_cluster": 2,
-            "curiosity_eps": 0.2,
-            "fitness": 0.0,
-            "gen": 0,
+            "backend": backend, "u_ser": 0.22, "u_parecer": 0.26,
+            "penalty": 0.01, "dream_sim": 0.62, "dream_min_cluster": 2,
+            "curiosity_eps": 0.2, "fitness": 0.0, "gen": 0,
         }
     if backend == "gemini":
         return {
-            "backend": backend,
-            "u_ser": 0.50,
-            "u_parecer": 0.60,
-            "penalty": 0.08,
-            "dream_sim": 0.78,
-            "dream_min_cluster": 2,
-            "curiosity_eps": 0.2,
-            "fitness": 0.0,
-            "gen": 0,
+            "backend": backend, "u_ser": 0.50, "u_parecer": 0.60,
+            "penalty": 0.08, "dream_sim": 0.78, "dream_min_cluster": 2,
+            "curiosity_eps": 0.2, "fitness": 0.0, "gen": 0,
         }
     return {
-        "backend": backend,
-        "u_ser": 0.025,
-        "u_parecer": 0.035,
-        "penalty": 0.005,
-        "dream_sim": 0.75,
-        "dream_min_cluster": 2,
-        "curiosity_eps": 0.2,
-        "fitness": 0.0,
-        "gen": 0,
+        "backend": backend, "u_ser": 0.025, "u_parecer": 0.035,
+        "penalty": 0.005, "dream_sim": 0.75, "dream_min_cluster": 2,
+        "curiosity_eps": 0.2, "fitness": 0.0, "gen": 0,
     }
 
 
@@ -435,21 +433,17 @@ def pick_curiosity_topics(conn, eps=0.2):
     for r in conn.execute("SELECT chakra, COUNT(*) n FROM axioms GROUP BY chakra"):
         if r["chakra"] in counts:
             counts[r["chakra"]] = r["n"]
-
     candidates = [ch for ch in SER_CHAKRAS if ch in counts]
     ranked = sorted(candidates, key=lambda ch: counts[ch])
     focus = ranked[:3]
-
     topics = []
     for ch in focus:
         opts = CHAKRA_TOPICS.get(ch, [])
         if opts:
             topics.append(random.choice(opts))
-
     all_pool = [t for ch in SER_CHAKRAS for t in CHAKRA_TOPICS.get(ch, [])]
     if random.random() < eps and all_pool:
         topics.append(random.choice(all_pool))
-
     return list(dict.fromkeys(topics)), focus
 
 
@@ -514,7 +508,6 @@ def fetch_observer_messages(conn):
     except Exception as e:
         print(f"[observer] telegram: {e}")
         return out
-
     updates = data.get("result", [])
     max_uid = offset
     for u in updates:
@@ -529,14 +522,12 @@ def fetch_observer_messages(conn):
         if not text or text.startswith("/start") or len(text) < 5:
             continue
         out.append({"text": text[:400]})
-
     if updates:
         conn.execute(
             "INSERT OR REPLACE INTO meta(k,v) VALUES('observer_offset',?)",
             (str(max_uid),),
         )
         conn.commit()
-
     print(f"[observer] {len(out)} mensajes telegram")
     return out[:20]
 
@@ -585,7 +576,75 @@ def append_merkle(conn, cid, parent):
     return gen
 
 
+def logic_axioms_phase(conn, gen):
+    existing = set(
+        r["id"] for r in conn.execute("SELECT id FROM axioms WHERE domain='logic'")
+    )
+    batch = generate_batch(LOGIC_BATCH, seed_offset=gen, max_decisions=LOGIC_MAX_DECISIONS)
+    new_batch = [b for b in batch if b["id"] not in existing]
+    if not new_batch:
+        print(f"[logic] 0 nuevos de {len(batch)} generados")
+        return 0
+    leaves = [
+        leaf_hash(b["id"], b["text"], b["proof_json"])
+        for b in new_batch
+    ]
+    tree = build_tree(leaves)
+    ts = int(time.time())
+    data = []
+    for b in new_batch:
+        data.append((
+            b["id"], b["text"], "ajna", 852, "la", "ser", 0.95,
+            gen, ts, b["proof_json"], "logic"
+        ))
+    conn.executemany(
+        "INSERT OR REPLACE INTO axioms "
+        "(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,proof,domain) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        data,
+    )
+    conn.commit()
+    conn.execute(
+        "INSERT OR REPLACE INTO meta(k,v) VALUES('logic_merkle_root',?)",
+        (tree["root"],),
+    )
+    conn.execute(
+        "INSERT OR REPLACE INTO meta(k,v) VALUES('logic_last_batch_ids',?)",
+        (json.dumps([b["id"] for b in new_batch]),),
+    )
+    conn.commit()
+    print(f"[logic] {len(new_batch)} nuevos · merkle_root={tree['root'][:16]}...")
+    return len(new_batch)
+
+
 def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
+    axioms_rows = conn.execute(
+        "SELECT id,text,chakra,hz,eje,modalidad,coherencia "
+        "FROM axioms WHERE domain IS NULL OR domain != 'logic' "
+        "ORDER BY ts DESC LIMIT 500"
+    ).fetchall()
+    logic_rows = conn.execute(
+        "SELECT id,text,proof,ts FROM axioms WHERE domain='logic' "
+        "ORDER BY ts DESC LIMIT 5000"
+    ).fetchall()
+    logic_merkle_root_row = conn.execute(
+        "SELECT v FROM meta WHERE k='logic_merkle_root'"
+    ).fetchone()
+    logic_merkle_root = logic_merkle_root_row["v"] if logic_merkle_root_row else None
+
+    logic_axioms = []
+    for r in logic_rows:
+        try:
+            proof = json.loads(r["proof"]) if r["proof"] else {}
+        except Exception:
+            proof = {}
+        logic_axioms.append({
+            "id": r["id"],
+            "text": r["text"][:200],
+            "classification": proof.get("classification"),
+            "proof": proof,
+        })
+
     out = {
         "gen": gen, "cid": cid, "db_cid": db_cid, "ipns": ipns_name,
         "ts": int(time.time()), "dim": DIM,
@@ -593,11 +652,10 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
             {"id": r["id"], "text": r["text"], "chakra": r["chakra"],
              "hz": r["hz"], "eje": r["eje"], "modalidad": r["modalidad"],
              "coherencia": round(r["coherencia"], 4)}
-            for r in conn.execute(
-                "SELECT id,text,chakra,hz,eje,modalidad,coherencia "
-                "FROM axioms ORDER BY ts DESC LIMIT 500"
-            )
+            for r in axioms_rows
         ],
+        "logic_axioms": logic_axioms,
+        "logic_merkle_root": logic_merkle_root,
         "resonance": [
             {"chakra": r["chakra"], "hz": r["hz"], "nota": r["nota"],
              "eje": r["eje"], "modalidad": r["modalidad"], "fn": r["fn"]}
@@ -671,6 +729,7 @@ def pulse():
     restore_db_from_mirror()
     conn = open_db()
     conn.executescript(SCHEMA)
+    ensure_columns(conn)
 
     clean_bio_axioms(conn)
 
@@ -680,13 +739,19 @@ def pulse():
     reembed_axioms(conn)
     g = load_genome(conn, backend)
 
+    gen_actual = int(conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0])
+
+    logic_added = logic_axioms_phase(conn, gen_actual)
+
     items, obs = ingest(conn, g)
     vecs, _ = embed([it["text"] for it in items])
     centroids = load_centroids(conn)
 
     existing_ids = {r["id"] for r in conn.execute("SELECT id FROM axioms")}
     existing_ep = {r["id"] for r in conn.execute("SELECT id FROM episodes")}
-    existing_ser = [r["text"] for r in conn.execute("SELECT text FROM axioms WHERE modalidad='ser'")]
+    existing_ser = [r["text"] for r in conn.execute(
+        "SELECT text FROM axioms WHERE modalidad='ser' AND (domain IS NULL OR domain != 'logic')"
+    )]
 
     val, desc = [], []
     for it, vec in zip(items, vecs):
@@ -694,7 +759,6 @@ def pulse():
         if aid in existing_ids or aid in existing_ep:
             desc.append((it["text"], it["source"], None, 0.0, "exists"))
             continue
-
         ax = classify(vec, centroids)
         ax["text"] = it["text"]
         ax["source"] = it["source"]
@@ -703,28 +767,23 @@ def pulse():
         if BIO_NOISE_RE.search(it["text"]):
             desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], "bio_noise"))
             continue
-
         if is_duplicate(conn, vec):
             desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], "duplicate"))
             continue
-
         ok, motivo = gate(ax, g)
         if not ok:
             desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], motivo))
             continue
-
         ok_sb, sb_motivo = sandbox(ax, existing_ser)
         if not ok_sb:
             desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], f"sandbox:{sb_motivo}"))
             continue
-
         val.append((it, ax, vec))
 
-    gen_actual = int(conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0])
     for it, ax, vec in val:
         conn.execute(
-            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
-            "VALUES(?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain) "
+            "VALUES(?,?,?,?,?,?,?,?,?,'semantic')",
             (ax["id"], it["text"], ax["chakra"], ax["hz"], ax["eje"],
              ax["modalidad"], ax["coherencia"], gen_actual, int(time.time())),
         )
@@ -757,8 +816,8 @@ def pulse():
     )
     for ax, vec_bytes in dreamed:
         conn.execute(
-            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts) "
-            "VALUES(?,?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain) "
+            "VALUES(?,?,?,?,?,?,?,?,?,'semantic')",
             (ax["id"], ax["text"], ax["chakra"], ax["hz"], ax["eje"],
              ax["modalidad"], ax["coherencia"], gen_actual, int(time.time())),
         )
@@ -776,9 +835,7 @@ def pulse():
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
     publish_ipfs(conn, gen, cid)
 
-    print(f"[pulse] backend={backend} gen={gen} val={len(val)} dream={len(dreamed)} desc={len(desc)} fitness={fitness:.2f} observer={len(obs)}")
-    for text, source, chakra, coh, motivo in desc:
-        print(f"   ↓ {text[:45]!r:48s} {chakra or '-':9s} {motivo}")
+    print(f"[pulse] backend={backend} gen={gen} logic={logic_added} val={len(val)} dream={len(dreamed)} desc={len(desc)} fitness={fitness:.2f} observer={len(obs)}")
     return 0
 
 
