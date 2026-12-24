@@ -15,7 +15,7 @@
     minScore: 3.5,
     minMargin: 0.5,
     minJaccard: 0.12,
-    cacheKey: 'doctorplace.brain.v11',
+    cacheKey: 'doctorplace.brain.v12',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -272,6 +272,16 @@
     'dime quien eres', 'quien es doctor', 'quien es place',
     'quien habla', 'con quien hablo', 'quien me habla', 'como te llamo'
   ]);
+  const CONVERSATION_RESPONSES = {
+    'ok': 'Entendido. ¿Prefieres reformular la pregunta o cambiar de tema?',
+    'vale': 'Entendido. ¿Prefieres reformular la pregunta o cambiar de tema?',
+    'de acuerdo': 'Entendido. ¿Prefieres reformular la pregunta o cambiar de tema?',
+    'gracias': 'De nada. ¿Quieres seguir con otra pregunta?',
+    'adios': 'Hasta luego. Puedes volver cuando quieras.',
+    'te amo': 'Gracias por decírmelo. Estoy aquí para escucharte y ayudarte.',
+    'te quiero': 'Gracias por decírmelo. Estoy aquí para escucharte y ayudarte.',
+    'como estas': 'Estoy aquí y listo para ayudarte. ¿Y tú?'
+  };
 
   function normalizeText(text) {
     return String(text || '')
@@ -281,6 +291,18 @@
       .replace(/[^a-z0-9\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  function conversationResponse(normalized) {
+    if (!Object.prototype.hasOwnProperty.call(CONVERSATION_RESPONSES, normalized)) return null;
+    return {
+      text: CONVERSATION_RESPONSES[normalized],
+      node: 7,
+      isIdentity: false,
+      fromBrain: false,
+      needsClarification: false,
+      kind: 'conversation'
+    };
   }
 
   function arithmeticValue(text) {
@@ -386,6 +408,8 @@
         kind: 'identity'
       };
     }
+    const conversation = conversationResponse(normalized);
+    if (conversation) return conversation;
     return null;
   }
 
