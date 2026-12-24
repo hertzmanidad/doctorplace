@@ -10,7 +10,7 @@
     timeout: 4500,
     raceWindow: 2200,
     dbWeight: 0.9,
-    cacheKey: 'doctorplace.brain.v7',
+    cacheKey: 'doctorplace.brain.v8',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -50,6 +50,9 @@
   ).split(" "));
 
   const REFLECTIVE = /\b(ser|estar|parecer|sentir|pensar|vivir|morir|amor|miedo|paz|verdad|tiempo|vida|mundo|nada|todo|yo|nosotros|culpa|perdon|silencio|pregunta|sentido)\b/gi;
+
+  const ONTOLOGICAL = /\b(es|está|parece|ser|estar|parecer|conciencia|unidad|verdad|luz|silencio|nada|todo|yo|alma|vida)\b/i;
+  const BIO_NOISE = /\b(actor|actriz|película|director|nació|obra|reconocida por|combina|protagonizó|film|serie|álbum|banda|teatro|falleció)\b/i;
 
   let BRAIN = null;
   let AXIOM_TOKENS = null;
@@ -186,7 +189,10 @@
     try {
       if (typeof IDENTITY_RESPONSES !== 'undefined' && Array.isArray(IDENTITY_RESPONSES)) {
         for (const ax of BRAIN.axioms) {
-          if (ax.modalidad === 'ser' && !IDENTITY_RESPONSES.includes(ax.text)) {
+          if (ax.modalidad === 'ser' &&
+              ONTOLOGICAL.test(ax.text) &&
+              !BIO_NOISE.test(ax.text) &&
+              !IDENTITY_RESPONSES.includes(ax.text)) {
             IDENTITY_RESPONSES.push(ax.text);
           }
         }
@@ -196,6 +202,7 @@
     try {
       if (typeof THEME_BODIES === 'object' && THEME_BODIES) {
         for (const ax of BRAIN.axioms) {
+          if (BIO_NOISE.test(ax.text)) continue;
           const theme = AXIOM_TO_THEME[ax.chakra];
           const bucket = THEME_BODIES[theme];
           if (bucket && !bucket.includes(ax.text)) bucket.push(ax.text);
@@ -243,6 +250,7 @@
     if (!uw.size && !ug.size) return null;
 
     const scored = AXIOM_TOKENS.map(entry => {
+      if (BIO_NOISE.test(entry.ax.text)) return { entry, score: -10 };
       let score = 0;
       for (const w of uw) if (entry.words.has(w)) score += 3;
       score += jaccard(ug, entry.grams) * 5;
@@ -253,7 +261,7 @@
     }).sort((a, b) => b.score - a.score);
 
     const best = scored[0];
-    if (!best || best.score < 1.4) return null;
+    if (!best || best.score < 0.8) return null;
 
     const ax = best.entry.ax;
     let body = String(ax.text || '').trim().replace(/^["'«]|["'»]$/g, '');
