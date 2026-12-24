@@ -1,11 +1,38 @@
 {
-  "gen": 13,
-  "cid": "4ab7a0dd2920d87139f0190be4e321ab",
-  "db_cid": "QmP8T8K7M4knvBfWN87o84ZZgN7d3Q6wjzioBTT598mQYw",
+  "gen": 14,
+  "cid": "f3e6a097d602a6914b1a677229420ab1",
+  "db_cid": "QmPgEJBEYvpYmQT9FNegAkKvTMGVim4f4ATJL4hZ5jWiCi",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798073255,
+  "ts": 1798095298,
   "dim": 384,
   "axioms": [
+    {
+      "id": "b3e0d3c67e9eb51b",
+      "text": "Jésed en hebreo: חֶסֶד‎, romanizado: ḥéseḏ, lit",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3726
+    },
+    {
+      "id": "ff6ffac89c56250d",
+      "text": "Preludio de una filosofía del futuro en el original alemán: Jenseits von Gut und Böse",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3116
+    },
+    {
+      "id": "e9ea5bac96ff5583",
+      "text": "En astrología, Piscis ♓︎ del latín piscēs, literalmente 'los peces' ​ es el duodécimo y último signo del zodíaco",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.333
+    },
     {
       "id": "4f36bcd4fca20d37",
       "text": "La belleza se describe comúnmente como una cualidad de los entes que hace que estos sean placenteros de percibir",
