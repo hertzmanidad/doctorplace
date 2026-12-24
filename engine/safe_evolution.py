@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Evolución local segura: propuestas revisables, sin reescritura automática.
+"""Evolución local acotada: propuestas y aprendizaje verificable.
 
-Generar una propuesta NO modifica brain.db ni brain.json. Aplicar una propuesta
-requiere approved=True y sólo incorpora Q&A SAT/UNSAT verificadas; nunca modifica
-el código del runtime, no publica IPFS y no contacta Telegram.
+Generar una propuesta NO modifica brain.db ni brain.json. La aplicación manual
+requiere approved=True. learn_automatically sólo aplica Q&A SAT/UNSAT
+verificadas, con gate, auditoría y rollback, sin modificar el runtime, publicar
+IPFS ni contactar Telegram.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import time
 
 import reflection_learning as rl
 import reflection_runtime as rr
+import autonomy_policy as autonomy
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / "engine"
@@ -206,6 +208,53 @@ def generate_proposal(batch_size: int = 2, seed_offset: int | None = None) -> di
     return data
 
 
+def _brain_fingerprints() -> dict[str, str | None]:
+    paths = (DB, ENGINE / "brain.json", ROOT / "brain.json")
+    return {
+        str(path): hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+        for path in paths
+    }
+
+
+def generate_autonomous_proposal(batch_size: int = 2, seed_offset: int | None = None) -> dict:
+    """Genera una propuesta local sin aplicar cambios ni tocar el brain."""
+    autonomy.require_allowed("generate_proposal")
+    before = _brain_fingerprints()
+    result = generate_proposal(batch_size=batch_size, seed_offset=seed_offset)
+    if _brain_fingerprints() != before:
+        raise RuntimeError("la generación autónoma modificó el brain")
+    autonomy.audit(
+        PROPOSALS,
+        "generate_proposal",
+        result["id"],
+        autonomous=True,
+        brain_unchanged=True,
+        batch_size=batch_size,
+    )
+    return result
+
+
+def prioritize_proposals() -> list[dict]:
+    """Devuelve las propuestas pendientes ordenadas por puntuación."""
+    autonomy.require_allowed("prioritize_proposals")
+    pending = [item for item in list_proposals() if item.get("status") == "pending"]
+    pending.sort(
+        key=lambda item: (
+            item.get("score") is not None,
+            item.get("score") or 0,
+            item.get("created_at") or 0,
+        ),
+        reverse=True,
+    )
+    autonomy.audit(
+        PROPOSALS,
+        "prioritize_proposals",
+        autonomous=True,
+        count=len(pending),
+    )
+    return pending
+
+
 def _proposal_path(proposal_id: str) -> Path:
     if not ID_RE.fullmatch(proposal_id):
         raise ValueError("identificador de propuesta inválido")
@@ -260,8 +309,17 @@ def _restore_file(path: Path, content: bytes | None) -> None:
         path.write_bytes(content)
 
 
-def approve_proposal(proposal_id: str, approved: bool = False) -> dict:
-    """Aplica sólo con aprobación explícita; nunca modifica código."""
+def approve_proposal(
+    proposal_id: str,
+    approved: bool = False,
+    *,
+    approval_source: str = "explicit",
+) -> dict:
+    """Aplica Q&A verificadas con permiso explícito o learn_local; nunca modifica código."""
+    if approval_source == "automatic":
+        autonomy.require_allowed("learn_local")
+    elif approval_source != "explicit":
+        raise ValueError("origen de aprobación no permitido")
     if approved is not True:
         raise PermissionError("se requiere aprobación explícita")
     data = load_proposal(proposal_id)
@@ -344,6 +402,14 @@ def approve_proposal(proposal_id: str, approved: bool = False) -> dict:
         "brain_sha256": hashlib.sha256((ROOT / "brain.json").read_bytes()).hexdigest(),
     })
     _write_json(_proposal_path(proposal_id), data)
+    autonomy.audit(
+        PROPOSALS,
+        "approve_proposal",
+        proposal_id,
+        approved=True,
+        applied=True,
+        source=approval_source,
+    )
     return summary(data)
 
 
@@ -353,7 +419,57 @@ def reject_proposal(proposal_id: str) -> dict:
         raise ValueError("la propuesta no está pendiente")
     data.update({"status": "rejected", "approved": False, "rejected_at": int(time.time())})
     _write_json(_proposal_path(proposal_id), data)
+    autonomy.audit(
+        PROPOSALS,
+        "reject_proposal",
+        proposal_id,
+        approved=False,
+        applied=False,
+    )
     return summary(data)
+
+
+def learn_automatically(batch_size: int = 2, seed_offset: int | None = None) -> dict:
+    """Ejecuta un ciclo local de aprendizaje con gate, auditoría y rollback.
+
+    No programa tareas, no modifica el runtime y no realiza publicación externa.
+    """
+    autonomy.require_allowed("learn_local")
+    proposal = generate_autonomous_proposal(
+        batch_size=batch_size,
+        seed_offset=seed_offset,
+    )
+    if proposal.get("status") != "pending" or not proposal.get("approval_required"):
+        autonomy.audit(
+            PROPOSALS,
+            "learn_automatically",
+            proposal["id"],
+            automatic=True,
+            applied=False,
+        )
+        return {
+            "proposal": summary(proposal),
+            "applied": False,
+            "automatic": True,
+        }
+
+    result = approve_proposal(
+        proposal["id"],
+        approved=True,
+        approval_source="automatic",
+    )
+    autonomy.audit(
+        PROPOSALS,
+        "learn_automatically",
+        proposal["id"],
+        automatic=True,
+        applied=True,
+    )
+    return {
+        "proposal": result,
+        "applied": True,
+        "automatic": True,
+    }
 
 
 def main() -> None:

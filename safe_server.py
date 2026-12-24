@@ -64,6 +64,12 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as error:
                 self._error(error)
             return
+        if path == "/api/evolution/proposals/prioritized":
+            try:
+                self._json(200, {"proposals": evolution.prioritize_proposals()})
+            except Exception as error:
+                self._error(error)
+            return
         if path == "/api/evolution/proposals":
             try:
                 self._json(200, {"proposals": evolution.list_proposals()})
@@ -80,8 +86,22 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             data = self._body()
             if path == "/api/evolution/propose":
-                result = evolution.generate_proposal(batch_size=data.get("batch_size", 2))
+                if data.get("autonomous") is True:
+                    result = evolution.generate_autonomous_proposal(
+                        batch_size=data.get("batch_size", 2)
+                    )
+                else:
+                    result = evolution.generate_proposal(batch_size=data.get("batch_size", 2))
                 self._json(201, {"proposal": evolution.summary(result)})
+                return
+            if path == "/api/evolution/learn":
+                if data.get("apply_local") is not True:
+                    self._json(403, {"error": "se requiere apply_local=true"})
+                    return
+                result = evolution.learn_automatically(
+                    batch_size=data.get("batch_size", 2)
+                )
+                self._json(200, result)
                 return
             if path == "/api/evolution/approve":
                 proposal_id = data.get("id", "")

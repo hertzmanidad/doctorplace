@@ -94,6 +94,98 @@ class SafeEvolutionTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             safe.load_proposal(proposal["id"])
 
+    def test_autonomous_generation_is_limited_audited_and_non_mutating(self):
+        before_db = self.digest(self.db)
+        before_brain = self.digest(self.root / "brain.json")
+        before_engine_brain = self.digest(self.engine / "brain.json")
+        before_count = len(safe._current_records(self.db))
+
+        proposal = safe.generate_autonomous_proposal(batch_size=2, seed_offset=321)
+
+        self.assertEqual(proposal["status"], "pending")
+        self.assertFalse(proposal["approved"])
+        self.assertFalse(proposal["applied"])
+        self.assertEqual(proposal["code_changes"], [])
+        self.assertFalse(proposal["runtime_modified"])
+        self.assertEqual(self.digest(self.db), before_db)
+        self.assertEqual(self.digest(self.root / "brain.json"), before_brain)
+        self.assertEqual(self.digest(self.engine / "brain.json"), before_engine_brain)
+        self.assertEqual(len(safe._current_records(self.db)), before_count)
+
+        audit_path = self.proposals / "autonomy_audit.jsonl"
+        entries = [json.loads(line) for line in audit_path.read_text(encoding="utf-8").splitlines()]
+        entry = next(item for item in entries if item.get("proposal_id") == proposal["id"])
+        self.assertEqual(entry["action"], "generate_proposal")
+        self.assertTrue(entry["autonomous"])
+        self.assertTrue(entry["brain_unchanged"])
+
+        with self.assertRaises(PermissionError):
+            safe.autonomy.require_allowed("approve_proposal")
+
+    def test_automatic_learning_applies_verified_local_qa_with_audit(self):
+        before_count = len(safe._current_records(self.db))
+        before_generation = safe._current_generation(self.db)
+        before_code = self.digest(self.engine / "pulse.py")
+
+        result = safe.learn_automatically(batch_size=2, seed_offset=456)
+
+        self.assertTrue(result["automatic"])
+        self.assertTrue(result["applied"])
+        self.assertEqual(result["proposal"]["status"], "applied")
+        self.assertGreater(len(safe._current_records(self.db)), before_count)
+        self.assertGreater(safe._current_generation(self.db), before_generation)
+        self.assertEqual(self.digest(self.engine / "pulse.py"), before_code)
+
+        entries = [
+            json.loads(line)
+            for line in (self.proposals / "autonomy_audit.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        ]
+        self.assertTrue(any(
+            item.get("action") == "learn_automatically" and item.get("applied") is True
+            for item in entries
+        ))
+        self.assertTrue(any(
+            item.get("action") == "approve_proposal"
+            and item.get("source") == "automatic"
+            for item in entries
+        ))
+
+    def test_automatic_learning_does_not_apply_rejected_proposal(self):
+        proposal = safe.generate_proposal(batch_size=2, seed_offset=111)
+        proposal["status"] = "rejected"
+        before_db = self.digest(self.db)
+
+        with patch.object(safe, "generate_autonomous_proposal", return_value=proposal), patch.object(
+            safe, "approve_proposal"
+        ) as approve:
+            result = safe.learn_automatically()
+
+        approve.assert_not_called()
+        self.assertFalse(result["applied"])
+        self.assertEqual(self.digest(self.db), before_db)
+
+    def test_automatic_apply_rolls_back_on_export_error(self):
+        proposal = safe.generate_proposal(batch_size=2, seed_offset=456)
+        before_generation = safe._current_generation(self.db)
+        before_count = len(safe._current_records(self.db))
+        before_brain = self.digest(self.root / "brain.json")
+        before_engine_brain = self.digest(self.engine / "brain.json")
+
+        with patch("pulse.write_brain_json", side_effect=RuntimeError("export failed")):
+            with self.assertRaises(RuntimeError):
+                safe.approve_proposal(
+                    proposal["id"],
+                    approved=True,
+                    approval_source="automatic",
+                )
+
+        self.assertEqual(safe._current_generation(self.db), before_generation)
+        self.assertEqual(len(safe._current_records(self.db)), before_count)
+        self.assertEqual(self.digest(self.root / "brain.json"), before_brain)
+        self.assertEqual(self.digest(self.engine / "brain.json"), before_engine_brain)
+
 
 if __name__ == "__main__":
     unittest.main()
