@@ -5,6 +5,7 @@ import json
 import random
 import hashlib
 import time
+import gzip
 import sqlite3
 import subprocess
 import re
@@ -31,6 +32,8 @@ TG_CHAT = os.environ.get("TG_CHAT", "")
 
 LOGIC_BATCH = int(os.environ.get("LOGIC_BATCH", "30000"))
 LOGIC_MAX_DECISIONS = int(os.environ.get("LOGIC_MAX_DECISIONS", "500"))
+LOGIC_KEEP_DAYS = int(os.environ.get("LOGIC_KEEP_DAYS", "7"))
+LOGIC_JSON_LIMIT = int(os.environ.get("LOGIC_JSON_LIMIT", "2000"))
 
 BIO_NOISE_RE = re.compile(
     r'(?i)\b(actor|actriz|película|director|nació|falleció|protagoniz|film|'
@@ -325,6 +328,64 @@ def clean_bio_axioms(conn):
         conn.commit()
         print(f"[clean] axiomas bio eliminados={removed}")
     return removed
+
+
+def filebase_add(path, token):
+    url = "https://rpc.filebase.io/api/v0/add?pin=true"
+    with open(path, "rb") as f:
+        r = requests.post(url, headers={"Authorization": f"Bearer {token}"},
+                          files={"file": (path.name, f)}, timeout=60)
+    r.raise_for_status()
+    return r.json()["Hash"]
+
+
+def prune_logic_axioms(conn, keep_days=7):
+    cutoff = int(time.time()) - keep_days * 86400
+    rows = conn.execute(
+        "SELECT id,text,proof,ts FROM axioms WHERE domain='logic' AND ts < ?",
+        (cutoff,)
+    ).fetchall()
+    if not rows:
+        return 0
+
+    archive = {
+        "pruned_at": int(time.time()),
+        "cutoff": cutoff,
+        "count": len(rows),
+        "axioms": [
+            {"id": r["id"], "text": r["text"], "proof": r["proof"], "ts": r["ts"]}
+            for r in rows
+        ],
+    }
+    archive_name = f"logic_archive_{cutoff}.json.gz"
+    archive_path = HERE / archive_name
+    with gzip.open(archive_path, "wt", encoding="utf-8") as f:
+        json.dump(archive, f, ensure_ascii=False)
+
+    conn.execute("DELETE FROM axioms WHERE domain='logic' AND ts < ?", (cutoff,))
+    conn.commit()
+
+    token = os.environ.get("FILEBASE_IPFS_TOKEN")
+    cid = None
+    if token:
+        try:
+            cid = filebase_add(archive_path, token)
+            conn.execute(
+                "INSERT OR REPLACE INTO meta(k,v) VALUES(?,?)",
+                (f"logic_archive_{cutoff}_cid", cid),
+            )
+            conn.commit()
+            print(f"[prune] {len(rows)} axiomas -> IPFS {cid}")
+        except Exception as e:
+            print(f"[warn] prune ipfs: {e}")
+    else:
+        print(f"[prune] archivados {len(rows)} (sin IPFS, token ausente)")
+
+    try:
+        archive_path.unlink()
+    except Exception:
+        pass
+    return len(rows)
 
 
 def default_genome(backend):
@@ -625,7 +686,8 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
     ).fetchall()
     logic_rows = conn.execute(
         "SELECT id,text,proof,ts FROM axioms WHERE domain='logic' "
-        "ORDER BY ts DESC LIMIT 5000"
+        "ORDER BY ts DESC LIMIT ?",
+        (LOGIC_JSON_LIMIT,),
     ).fetchall()
     logic_merkle_root_row = conn.execute(
         "SELECT v FROM meta WHERE k='logic_merkle_root'"
@@ -666,15 +728,6 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
     (HERE / "brain.json").write_text(payload)
     (HERE.parent / "brain.json").write_text(payload)
     return HERE / "brain.json"
-
-
-def filebase_add(path, token):
-    url = "https://rpc.filebase.io/api/v0/add?pin=true"
-    with open(path, "rb") as f:
-        r = requests.post(url, headers={"Authorization": f"Bearer {token}"},
-                          files={"file": (path.name, f)}, timeout=60)
-    r.raise_for_status()
-    return r.json()["Hash"]
 
 
 def filebase_ensure_key(token, key_name):
@@ -732,6 +785,10 @@ def pulse():
     ensure_columns(conn)
 
     clean_bio_axioms(conn)
+
+    pruned = prune_logic_axioms(conn, keep_days=LOGIC_KEEP_DAYS)
+    if pruned:
+        print(f"[prune] logic_axioms archivados={pruned}")
 
     probe, backend = embed(["probe"])
     ensure_backend(conn, backend)
@@ -835,7 +892,11 @@ def pulse():
     gen = append_merkle(conn, cid, parent["cid"] if parent else None)
     publish_ipfs(conn, gen, cid)
 
-    print(f"[pulse] backend={backend} gen={gen} logic={logic_added} val={len(val)} dream={len(dreamed)} desc={len(desc)} fitness={fitness:.2f} observer={len(obs)}")
+    print(
+        f"[pulse] backend={backend} gen={gen} logic={logic_added} "
+        f"val={len(val)} dream={len(dreamed)} desc={len(desc)} "
+        f"fitness={fitness:.2f} observer={len(obs)} pruned={pruned}"
+    )
     return 0
 
 
