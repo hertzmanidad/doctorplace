@@ -10,7 +10,12 @@
     timeout: 4500,
     raceWindow: 2200,
     dbWeight: 0.9,
-    cacheKey: 'doctorplace.brain.v9',
+    strictQA: true,
+    requireSource: true,
+    minScore: 3.5,
+    minMargin: 0.5,
+    minJaccard: 0.12,
+    cacheKey: 'doctorplace.brain.v10',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -236,6 +241,11 @@
           return origGen(text);
         }
 
+        if (CONFIG.strictQA) {
+          const dbResp = pickFromBrain(text);
+          return dbResp || quettaFallback(text);
+        }
+
         const trimmed = (text || '').trim();
         if (trimmed.length < 6) {
           return origGen(text);
@@ -252,6 +262,26 @@
     console.log('[brain] hook instalado · gen', BRAIN.gen, '· axioms', BRAIN.axioms.length);
   }
 
+  function quettaFallback(text) {
+    const normalized = (text || '').trim().toLowerCase();
+    if (['hola', 'hi', 'buenas', 'hey'].includes(normalized)) {
+      return {
+        text: 'Hola. ¿Qué quieres preguntar?',
+        node: 7,
+        isIdentity: false,
+        fromBrain: false,
+        needsClarification: true
+      };
+    }
+    return {
+      text: 'No tengo una respuesta suficientemente fiable para esta pregunta. ¿Quieres que la formule de otra manera?',
+      node: 7,
+      isIdentity: false,
+      fromBrain: false,
+      needsClarification: true
+    };
+  }
+
   function pickFromBrain(userText) {
     if (!BRAIN || !BRAIN.axioms.length || !AXIOM_TOKENS) return null;
     const uw = tokenize(userText || '');
@@ -259,58 +289,55 @@
     if (!uw.size && !ug.size) return null;
 
     const scored = AXIOM_TOKENS.map(entry => {
-      if (BIO_NOISE.test(entry.ax.text)) return { entry, score: -10 };
+      const ax = entry.ax;
+      const source = ax.source || ax.source_url || '';
+      if (BIO_NOISE.test(ax.text)) return null;
+      if (CONFIG.requireSource && !source) return null;
 
       let score = 0;
       let direct = 0;
       for (const w of uw) {
-        if (entry.words.has(w)) { score += 3; direct++; }
+        if (entry.words.has(w)) {
+          score += 3;
+          direct++;
+        }
       }
       const jac = jaccard(ug, entry.grams);
       score += jac * 5;
 
-      if (direct === 0 && jac < 0.05) return { entry, score: -10 };
+      if (direct === 0 && jac < 0.05) return null;
+      if (CONFIG.strictQA && direct < 2 && jac < CONFIG.minJaccard) return null;
 
-      if (entry.ax.modalidad === 'ser') score += 0.4;
-      score += (Number(entry.ax.coherencia) || 0) * 1.0;
+      if (ax.modalidad === 'ser') score += 0.4;
+      score += Number(ax.coherencia) || 0;
       score += entry.refl * 0.4;
-
-      return { entry, score };
-    }).sort((a, b) => b.score - a.score);
+      return { entry, score, direct, jac };
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
 
     const best = scored[0];
-    if (!best || best.score < 1.2) return null;
+    const minimum = CONFIG.strictQA ? CONFIG.minScore : 1.2;
+    if (!best || best.score < minimum) return null;
+
+    const second = scored[1];
+    if (CONFIG.strictQA && second && best.score - second.score < CONFIG.minMargin) {
+      return null;
+    }
 
     const ax = best.entry.ax;
-    let body = String(ax.text || '').trim().replace(/^["'«]|["'»]$/g, '');
+    const body = String(ax.text || '').trim().replace(/^["'«]|["'»]$/g, '');
     if (!body) return null;
 
-    let opener = '';
-    if (typeof OPENERS !== 'undefined' && OPENERS.length && Math.random() < 0.5) {
-      opener = OPENERS[Math.floor(Math.random() * OPENERS.length)];
-    }
-    let question = '';
-    if (typeof QUESTIONS !== 'undefined' && QUESTIONS.length && Math.random() < 0.35) {
-      question = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
-    }
-
-    let text = body;
-    if (opener) {
-      text = opener + ', ' + body.charAt(0).toLowerCase() + body.slice(1);
-    }
-    if (question) {
-      text = text.replace(/[.\s]+$/, '') + ', ' + question;
-    }
-    if (!/[.?!]$/.test(text)) text += '.';
-    text = text.charAt(0).toUpperCase() + text.slice(1);
-
+    const source = ax.source || ax.source_url || '';
+    if (CONFIG.requireSource && !source) return null;
     const nodeIdx = CHAKRA_IDX[ax.chakra];
     return {
-      text,
+      text: body,
       node: typeof nodeIdx === 'number' ? nodeIdx : 8,
       isIdentity: ax.modalidad === 'ser',
       fromBrain: true,
-      axiomId: ax.id
+      axiomId: ax.id,
+      source: source || null,
+      confidence: Number(best.score.toFixed(3))
     };
   }
 

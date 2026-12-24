@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS axioms (
     gen        INTEGER NOT NULL,
     ts         INTEGER NOT NULL,
     proof      TEXT,
+    source     TEXT,
     domain     TEXT DEFAULT 'semantic'
 );
 

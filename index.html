@@ -104,6 +104,7 @@
   .msg-meta .nota{color:#F5F5F5;letter-spacing:2px}
   .msg-meta .hz{color:#64748b}
   .msg-meta .fn{color:#94a3b8}
+  .msg-source{font-size:11px;line-height:1.5;color:#94a3b8;margin-top:8px;word-break:break-all}
   .empty-msg{color:#4a5c69;font-size:13px;text-align:center;padding:24px}
   #input-row{display:flex;gap:8px;padding:14px 16px;
     border-top:1px solid #142234;flex-shrink:0}
@@ -632,6 +633,8 @@ function renderMessages() {
       : "";
     return `<div class="msg msg-doctor${identityCls}" style="${identityStyle}">
       ${escapeHtml(m.text)}
+      ${m.source ? `<div class="msg-source">Fuente: ${escapeHtml(m.source)}</div>` : ''}
+      ${m.needsClarification ? '<div class="msg-source">Quetta QB · sin respuesta verificable</div>' : ''}
       <div class="msg-meta">
         <span class="dingir" style="color:${nd.col}">𒀭</span>
         <span class="chakra">${escapeHtml(nd.chakra)}</span>
@@ -923,6 +926,6 @@ function frame(now) {
 updateUI();
 requestAnimationFrame(frame);
 </script>
-<script src="brain-bridge.js?v=9"></script>
+<script src="brain-bridge.js?v=10"></script>
 </body>
 </html>

@@ -141,6 +141,7 @@ def open_db(path=DB):
 def ensure_columns(conn):
     for col, defn in [
         ("proof", "TEXT"),
+        ("source", "TEXT"),
         ("domain", "TEXT DEFAULT 'semantic'"),
     ]:
         try:
@@ -467,37 +468,52 @@ def ingest_wiki(limit, topics):
         r = requests.get(
             url,
             params={
-                "action": "query", "format": "json",
+                "action": "query",
+                "format": "json",
                 "generator": "search",
                 "gsrsearch": " OR ".join(topics),
-                "gsrlimit": limit, "gsrnamespace": 0,
-                "prop": "extracts", "exintro": 1, "explaintext": 1, "exlimit": limit,
+                "gsrlimit": limit,
+                "gsrnamespace": 0,
+                "prop": "extracts|info",
+                "inprop": "url",
+                "exintro": 1,
+                "explaintext": 1,
+                "exlimit": limit,
             },
             headers={"User-Agent": "DoctorPlace/1.0"},
             timeout=10,
         )
         r.raise_for_status()
         pages = r.json().get("query", {}).get("pages", {})
-        for p in pages.values():
-            ext = (p.get("extract") or "").strip()
-            if not ext:
+        for page in pages.values():
+            extract = (page.get("extract") or "").strip()
+            if not extract:
                 continue
-            ext = ext.replace("(", " ").replace(")", " ").replace("[", " ").replace("]", " ")
-            ext = " ".join(ext.split())
-            parts = [s.strip() for s in ext.split(". ") if s.strip()]
-            for sent in parts:
-                if len(sent) < 30 or len(sent) > 260:
+            source = page.get("fullurl") or (
+                f"https://es.wikipedia.org/?curid={page['pageid']}"
+                if page.get("pageid") else ""
+            )
+            if not source:
+                continue
+            extract = extract.replace("(", " ").replace(")", " ")
+            extract = extract.replace("[", " ").replace("]", " ")
+            extract = " ".join(extract.split())
+            parts = [part.strip() for part in extract.split(". ") if part.strip()]
+            for sentence in parts:
+                if len(sentence) < 30 or len(sentence) > 260:
                     continue
-                if any(ch.isdigit() for ch in sent):
+                if any(char.isdigit() for char in sentence):
                     continue
-                if BIO_NOISE_RE.search(sent):
+                if BIO_NOISE_RE.search(sentence):
                     continue
-                if sent.lower().endswith((" de", " la", " el", " en", " con", " por", " para", " y", " o")):
+                if sentence.lower().endswith(
+                    (" de", " la", " el", " en", " con", " por", " para", " y", " o")
+                ):
                     continue
-                out.append(sent)
+                out.append({"text": sentence, "source": source})
                 break
-    except Exception as e:
-        print(f"[warn] wiki: {e}")
+    except Exception as exc:
+        print(f"[warn] wiki: {exc}")
     return out[:limit]
 
 
@@ -555,17 +571,29 @@ def ingest(conn, genome):
         "la culpa no te hace mejor, solo te cansa",
         "el error es una cosa y lo que eres es otra",
     ]
-    items = [{"text": t, "source": "wiki"} for t in wiki]
-    items.extend({"text": t, "source": "user"} for t in seeds)
+    items = [
+        {
+            "text": item["text"],
+            "source": "wikipedia",
+            "source_url": item["source"],
+        }
+        for item in wiki
+    ]
+    items.extend(
+        {"text": text, "source": "user", "source_url": ""}
+        for text in seeds
+    )
     obs = fetch_observer_messages(conn)
-    for o in obs:
-        items.append({"text": o["text"], "source": "observer"})
+    for item in obs:
+        items.append(
+            {"text": item["text"], "source": "observer", "source_url": ""}
+        )
     return items, obs
 
 
 def state_hash(conn):
     h = hashlib.sha256()
-    for r in conn.execute("SELECT id,text,chakra,coherencia FROM axioms ORDER BY id"):
+    for r in conn.execute("SELECT id,text,chakra,coherencia,source FROM axioms ORDER BY id"):
         h.update(("|".join(map(str, r)) + "\n").encode())
     for r in conn.execute("SELECT k,v FROM genome ORDER BY k"):
         h.update(("|".join(map(str, r)) + "\n").encode())
@@ -649,7 +677,7 @@ def logic_axioms_phase(conn, gen):
 
 def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
     axioms_rows = conn.execute(
-        "SELECT id,text,chakra,hz,eje,modalidad,coherencia "
+        "SELECT id,text,chakra,hz,eje,modalidad,coherencia,source "
         "FROM axioms WHERE domain IS NULL OR domain != 'logic' "
         "ORDER BY ts DESC LIMIT 500"
     ).fetchall()
@@ -693,6 +721,7 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
                 "eje": row["eje"],
                 "modalidad": row["modalidad"],
                 "coherencia": round(row["coherencia"], 4),
+                "source": row["source"] or None,
             }
             for row in axioms_rows
         ],
@@ -809,6 +838,7 @@ def pulse():
         ax = classify(vec, centroids)
         ax["text"] = it["text"]
         ax["source"] = it["source"]
+        ax["source_url"] = it.get("source_url", "")
         ax["id"] = aid
 
         if BIO_NOISE_RE.search(it["text"]):
@@ -829,10 +859,14 @@ def pulse():
 
     for it, ax, vec in val:
         conn.execute(
-            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain) "
-            "VALUES(?,?,?,?,?,?,?,?,?,'semantic')",
-            (ax["id"], it["text"], ax["chakra"], ax["hz"], ax["eje"],
-             ax["modalidad"], ax["coherencia"], gen, int(time.time())),
+            "INSERT OR REPLACE INTO axioms"
+            "(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain,source) "
+            "VALUES(?,?,?,?,?,?,?,?,?,'semantic',?)",
+            (
+                ax["id"], it["text"], ax["chakra"], ax["hz"], ax["eje"],
+                ax["modalidad"], ax["coherencia"], gen, int(time.time()),
+                it.get("source_url", ""),
+            ),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
@@ -863,10 +897,14 @@ def pulse():
     )
     for ax, vec_bytes in dreamed:
         conn.execute(
-            "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain) "
-            "VALUES(?,?,?,?,?,?,?,?,?,'semantic')",
-            (ax["id"], ax["text"], ax["chakra"], ax["hz"], ax["eje"],
-             ax["modalidad"], ax["coherencia"], gen, int(time.time())),
+            "INSERT OR REPLACE INTO axioms"
+            "(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain,source) "
+            "VALUES(?,?,?,?,?,?,?,?,?,'semantic',?)",
+            (
+                ax["id"], ax["text"], ax["chakra"], ax["hz"], ax["eje"],
+                ax["modalidad"], ax["coherencia"], gen, int(time.time()),
+                ax.get("source_url", ""),
+            ),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
