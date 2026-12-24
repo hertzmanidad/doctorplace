@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 import os
+import platform
 import sys
 import json
 import random
 import hashlib
 import time
-import gzip
 import sqlite3
 import subprocess
 import re
@@ -18,8 +18,8 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import dream as dream_mod
-from logic_axioms import generate_batch
-from merkle_publish import leaf_hash, build_tree, proof_for
+from logic_axioms import code_fingerprint, generate_batch
+from merkle_publish import leaf_hash, build_tree
 
 DIM = 384
 DB = HERE / "brain.db"
@@ -32,8 +32,7 @@ TG_CHAT = os.environ.get("TG_CHAT", "")
 
 LOGIC_BATCH = int(os.environ.get("LOGIC_BATCH", "30000"))
 LOGIC_MAX_DECISIONS = int(os.environ.get("LOGIC_MAX_DECISIONS", "500"))
-LOGIC_KEEP_DAYS = int(os.environ.get("LOGIC_KEEP_DAYS", "7"))
-LOGIC_JSON_LIMIT = int(os.environ.get("LOGIC_JSON_LIMIT", "2000"))
+LOGIC_ROOT_LIMIT = int(os.environ.get("LOGIC_ROOT_LIMIT", "100"))
 
 BIO_NOISE_RE = re.compile(
     r'(?i)\b(actor|actriz|película|director|nació|falleció|protagoniz|film|'
@@ -339,55 +338,6 @@ def filebase_add(path, token):
     return r.json()["Hash"]
 
 
-def prune_logic_axioms(conn, keep_days=7):
-    cutoff = int(time.time()) - keep_days * 86400
-    rows = conn.execute(
-        "SELECT id,text,proof,ts FROM axioms WHERE domain='logic' AND ts < ?",
-        (cutoff,)
-    ).fetchall()
-    if not rows:
-        return 0
-
-    archive = {
-        "pruned_at": int(time.time()),
-        "cutoff": cutoff,
-        "count": len(rows),
-        "axioms": [
-            {"id": r["id"], "text": r["text"], "proof": r["proof"], "ts": r["ts"]}
-            for r in rows
-        ],
-    }
-    archive_name = f"logic_archive_{cutoff}.json.gz"
-    archive_path = HERE / archive_name
-    with gzip.open(archive_path, "wt", encoding="utf-8") as f:
-        json.dump(archive, f, ensure_ascii=False)
-
-    conn.execute("DELETE FROM axioms WHERE domain='logic' AND ts < ?", (cutoff,))
-    conn.commit()
-
-    token = os.environ.get("FILEBASE_IPFS_TOKEN")
-    cid = None
-    if token:
-        try:
-            cid = filebase_add(archive_path, token)
-            conn.execute(
-                "INSERT OR REPLACE INTO meta(k,v) VALUES(?,?)",
-                (f"logic_archive_{cutoff}_cid", cid),
-            )
-            conn.commit()
-            print(f"[prune] {len(rows)} axiomas -> IPFS {cid}")
-        except Exception as e:
-            print(f"[warn] prune ipfs: {e}")
-    else:
-        print(f"[prune] archivados {len(rows)} (sin IPFS, token ausente)")
-
-    try:
-        archive_path.unlink()
-    except Exception:
-        pass
-    return len(rows)
-
-
 def default_genome(backend):
     if backend == "fastembed3":
         return {
@@ -619,18 +569,29 @@ def state_hash(conn):
         h.update(("|".join(map(str, r)) + "\n").encode())
     for r in conn.execute("SELECT k,v FROM genome ORDER BY k"):
         h.update(("|".join(map(str, r)) + "\n").encode())
+    for r in conn.execute(
+        "SELECT gen,root,batch,max_decisions,code_hash,py_version,ts "
+        "FROM logic_roots ORDER BY gen"
+    ):
+        h.update(("|".join(map(str, r)) + "\n").encode())
     return h.hexdigest()
 
 
-def append_merkle(conn, cid, parent):
-    gen = conn.execute("SELECT COALESCE(MAX(gen),0) FROM merkle").fetchone()[0] + 1
+def append_merkle(conn, cid, parent, gen=None):
+    if gen is None:
+        gen = conn.execute("SELECT COALESCE(MAX(gen),0) FROM merkle").fetchone()[0] + 1
     conn.execute(
         "INSERT INTO merkle(gen,cid,parent_cid,state_hash,n_axioms,n_vectors,ts) "
         "VALUES(?,?,?,?,?,?,?)",
-        (gen, cid, parent, state_hash(conn),
-         conn.execute("SELECT COUNT(*) FROM axioms").fetchone()[0],
-         conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0],
-         int(time.time())),
+        (
+            gen,
+            cid,
+            parent,
+            state_hash(conn),
+            conn.execute("SELECT COUNT(*) FROM axioms").fetchone()[0],
+            conn.execute("SELECT COUNT(*) FROM vectors").fetchone()[0],
+            int(time.time()),
+        ),
     )
     conn.execute("UPDATE meta SET v=? WHERE k='generation'", (str(gen),))
     conn.commit()
@@ -638,44 +599,52 @@ def append_merkle(conn, cid, parent):
 
 
 def logic_axioms_phase(conn, gen):
-    existing = set(
-        r["id"] for r in conn.execute("SELECT id FROM axioms WHERE domain='logic'")
+    batch = generate_batch(
+        LOGIC_BATCH,
+        seed_offset=gen,
+        max_decisions=LOGIC_MAX_DECISIONS,
     )
-    batch = generate_batch(LOGIC_BATCH, seed_offset=gen, max_decisions=LOGIC_MAX_DECISIONS)
-    new_batch = [b for b in batch if b["id"] not in existing]
-    if not new_batch:
-        print(f"[logic] 0 nuevos de {len(batch)} generados")
-        return 0
+    if not batch:
+        print(f"[logic] gen={gen} sin axiomas verificados")
+        return 0, None
+
     leaves = [
-        leaf_hash(b["id"], b["text"], b["proof_json"])
-        for b in new_batch
+        leaf_hash(item["id"], item["text"], item["proof_json"])
+        for item in batch
     ]
-    tree = build_tree(leaves)
-    ts = int(time.time())
-    data = []
-    for b in new_batch:
-        data.append((
-            b["id"], b["text"], "ajna", 852, "la", "ser", 0.95,
-            gen, ts, b["proof_json"], "logic"
-        ))
-    conn.executemany(
-        "INSERT OR REPLACE INTO axioms "
-        "(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,proof,domain) "
-        "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-        data,
+    root = build_tree(leaves)["root"]
+    code_hash = code_fingerprint(HERE)
+    py_version = platform.python_version()
+
+    conn.execute(
+        "INSERT OR REPLACE INTO logic_roots"
+        "(gen,root,batch,max_decisions,code_hash,py_version,ts) "
+        "VALUES(?,?,?,?,?,?,?)",
+        (
+            gen,
+            root,
+            LOGIC_BATCH,
+            LOGIC_MAX_DECISIONS,
+            code_hash,
+            py_version,
+            int(time.time()),
+        ),
     )
-    conn.commit()
+    conn.execute(
+        "DELETE FROM vectors WHERE ref_type='axiom' AND ref_id IN "
+        "(SELECT id FROM axioms WHERE domain='logic')"
+    )
+    conn.execute("DELETE FROM axioms WHERE domain='logic'")
     conn.execute(
         "INSERT OR REPLACE INTO meta(k,v) VALUES('logic_merkle_root',?)",
-        (tree["root"],),
-    )
-    conn.execute(
-        "INSERT OR REPLACE INTO meta(k,v) VALUES('logic_last_batch_ids',?)",
-        (json.dumps([b["id"] for b in new_batch]),),
+        (root,),
     )
     conn.commit()
-    print(f"[logic] {len(new_batch)} nuevos · merkle_root={tree['root'][:16]}...")
-    return len(new_batch)
+    print(
+        f"[logic] gen={gen} batch={LOGIC_BATCH} "
+        f"verificados={len(batch)} root={root[:16]}..."
+    )
+    return len(batch), root
 
 
 def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
@@ -685,48 +654,67 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
         "ORDER BY ts DESC LIMIT 500"
     ).fetchall()
     logic_rows = conn.execute(
-        "SELECT id,text,proof,ts FROM axioms WHERE domain='logic' "
-        "ORDER BY ts DESC LIMIT ?",
-        (LOGIC_JSON_LIMIT,),
+        "SELECT gen,root,batch,max_decisions,code_hash,py_version,ts "
+        "FROM logic_roots ORDER BY gen DESC LIMIT ?",
+        (LOGIC_ROOT_LIMIT,),
     ).fetchall()
-    logic_merkle_root_row = conn.execute(
-        "SELECT v FROM meta WHERE k='logic_merkle_root'"
-    ).fetchone()
-    logic_merkle_root = logic_merkle_root_row["v"] if logic_merkle_root_row else None
-
-    logic_axioms = []
-    for r in logic_rows:
-        try:
-            proof = json.loads(r["proof"]) if r["proof"] else {}
-        except Exception:
-            proof = {}
-        logic_axioms.append({
-            "id": r["id"],
-            "text": r["text"][:200],
-            "classification": proof.get("classification"),
-            "proof": proof,
-        })
+    logic_roots = [
+        {
+            "gen": row["gen"],
+            "root": row["root"],
+            "batch": row["batch"],
+            "max_decisions": row["max_decisions"],
+            "code_hash": row["code_hash"],
+            "py_version": row["py_version"],
+            "ts": row["ts"],
+        }
+        for row in logic_rows
+    ]
+    latest_logic_root = logic_roots[0]["root"] if logic_roots else None
+    if latest_logic_root is None:
+        row = conn.execute(
+            "SELECT v FROM meta WHERE k='logic_merkle_root'"
+        ).fetchone()
+        latest_logic_root = row["v"] if row else None
 
     out = {
-        "gen": gen, "cid": cid, "db_cid": db_cid, "ipns": ipns_name,
-        "ts": int(time.time()), "dim": DIM,
+        "gen": gen,
+        "cid": cid,
+        "db_cid": db_cid,
+        "ipns": ipns_name,
+        "ts": int(time.time()),
+        "dim": DIM,
         "axioms": [
-            {"id": r["id"], "text": r["text"], "chakra": r["chakra"],
-             "hz": r["hz"], "eje": r["eje"], "modalidad": r["modalidad"],
-             "coherencia": round(r["coherencia"], 4)}
-            for r in axioms_rows
+            {
+                "id": row["id"],
+                "text": row["text"],
+                "chakra": row["chakra"],
+                "hz": row["hz"],
+                "eje": row["eje"],
+                "modalidad": row["modalidad"],
+                "coherencia": round(row["coherencia"], 4),
+            }
+            for row in axioms_rows
         ],
-        "logic_axioms": logic_axioms,
-        "logic_merkle_root": logic_merkle_root,
+        "logic_roots": logic_roots,
+        "logic_merkle_root": latest_logic_root,
         "resonance": [
-            {"chakra": r["chakra"], "hz": r["hz"], "nota": r["nota"],
-             "eje": r["eje"], "modalidad": r["modalidad"], "fn": r["fn"]}
-            for r in conn.execute("SELECT chakra,hz,nota,eje,modalidad,fn FROM resonance")
+            {
+                "chakra": row["chakra"],
+                "hz": row["hz"],
+                "nota": row["nota"],
+                "eje": row["eje"],
+                "modalidad": row["modalidad"],
+                "fn": row["fn"],
+            }
+            for row in conn.execute(
+                "SELECT chakra,hz,nota,eje,modalidad,fn FROM resonance"
+            )
         ],
     }
     payload = json.dumps(out, ensure_ascii=False, indent=2)
-    (HERE / "brain.json").write_text(payload)
-    (HERE.parent / "brain.json").write_text(payload)
+    (HERE / "brain.json").write_text(payload, encoding="utf-8")
+    (HERE.parent / "brain.json").write_text(payload, encoding="utf-8")
     return HERE / "brain.json"
 
 
@@ -786,19 +774,21 @@ def pulse():
 
     clean_bio_axioms(conn)
 
-    pruned = prune_logic_axioms(conn, keep_days=LOGIC_KEEP_DAYS)
-    if pruned:
-        print(f"[prune] logic_axioms archivados={pruned}")
-
     probe, backend = embed(["probe"])
     ensure_backend(conn, backend)
     bootstrap_centroids(conn, backend)
     reembed_axioms(conn)
     g = load_genome(conn, backend)
 
-    gen_actual = int(conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0])
+    gen_actual = int(
+        conn.execute("SELECT v FROM meta WHERE k='generation'").fetchone()[0]
+    )
+    last_merkle = conn.execute(
+        "SELECT COALESCE(MAX(gen),0) FROM merkle"
+    ).fetchone()[0]
+    gen = max(gen_actual, last_merkle) + 1
 
-    logic_added = logic_axioms_phase(conn, gen_actual)
+    logic_generated, _ = logic_axioms_phase(conn, gen)
 
     items, obs = ingest(conn, g)
     vecs, _ = embed([it["text"] for it in items])
@@ -842,7 +832,7 @@ def pulse():
             "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain) "
             "VALUES(?,?,?,?,?,?,?,?,?,'semantic')",
             (ax["id"], it["text"], ax["chakra"], ax["hz"], ax["eje"],
-             ax["modalidad"], ax["coherencia"], gen_actual, int(time.time())),
+             ax["modalidad"], ax["coherencia"], gen, int(time.time())),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
@@ -876,7 +866,7 @@ def pulse():
             "INSERT OR REPLACE INTO axioms(id,text,chakra,hz,eje,modalidad,coherencia,gen,ts,domain) "
             "VALUES(?,?,?,?,?,?,?,?,?,'semantic')",
             (ax["id"], ax["text"], ax["chakra"], ax["hz"], ax["eje"],
-             ax["modalidad"], ax["coherencia"], gen_actual, int(time.time())),
+             ax["modalidad"], ax["coherencia"], gen, int(time.time())),
         )
         conn.execute(
             "INSERT INTO vectors(embedding,ref_type,ref_id,chakra) VALUES(?,?,?,?)",
@@ -889,13 +879,13 @@ def pulse():
 
     cid = state_hash(conn)[:32]
     parent = conn.execute("SELECT cid FROM merkle ORDER BY gen DESC LIMIT 1").fetchone()
-    gen = append_merkle(conn, cid, parent["cid"] if parent else None)
+    gen = append_merkle(conn, cid, parent["cid"] if parent else None, gen=gen)
     publish_ipfs(conn, gen, cid)
 
     print(
-        f"[pulse] backend={backend} gen={gen} logic={logic_added} "
+        f"[pulse] backend={backend} gen={gen} logic={logic_generated} "
         f"val={len(val)} dream={len(dreamed)} desc={len(desc)} "
-        f"fitness={fitness:.2f} observer={len(obs)} pruned={pruned}"
+        f"fitness={fitness:.2f} observer={len(obs)}"
     )
     return 0
 

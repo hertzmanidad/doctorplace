@@ -1,68 +1,42 @@
 #!/usr/bin/env python3
-"""
-Verificación offline de un axioma lógico de AN/01.
-Uso: python verify.py <axiom_id>
-Descarga brain.json público, regenera la fórmula y verifica la clasificación.
-"""
 import sys
-import json
-import hashlib
-import requests
 
-sys.path.insert(0, "engine")
-from sat_solver import solve, verify_model
-from formula_generator import generate_formula
+from verify_gen import load_brain, verify_generation
+
 
 def main():
-    if len(sys.argv) < 2:
-        print("uso: python verify.py <axiom_id>")
-        sys.exit(1)
-    aid = sys.argv[1]
+    if len(sys.argv) not in (2, 3, 4):
+        print("uso: python verify.py <axiom_id> [gen] [brain.json]")
+        return 1
 
-    print("Descargando brain.json...")
-    r = requests.get(
-        "https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/brain.json",
-        timeout=30,
-    )
-    r.raise_for_status()
-    brain = r.json()
+    axiom_id = sys.argv[1]
+    try:
+        brain = load_brain(sys.argv[3] if len(sys.argv) == 4 else None)
+        if len(sys.argv) >= 3:
+            gen = int(sys.argv[2])
+        else:
+            roots = brain.get("logic_roots", [])
+            if not roots:
+                raise ValueError("brain.json no contiene logic_roots")
+            gen = max(int(row["gen"]) for row in roots)
+        items, target, root = verify_generation(gen, brain)
+    except Exception as exc:
+        print(f"ERROR: {exc}")
+        return 2
 
-    # Buscar el axioma por id en logic_axioms
-    target = None
-    for ax in brain.get("logic_axioms", []):
-        if ax["id"] == aid:
-            target = ax
-            break
-    if not target:
-        print(f"Axioma {aid} no encontrado en brain.json (puede estar podado)")
-        sys.exit(2)
+    matches = [item for item in items if item["id"] == axiom_id]
+    if not matches:
+        print(f"ERROR: el axioma {axiom_id} no está en la generación {gen}")
+        return 3
 
-    print(f"Encontrado: {target['text'][:80]}...")
-    print(f"Clasificación declarada: {target['classification']}")
-    print(f"Merkle root de la generación: {brain.get('logic_merkle_root')}")
+    item = matches[0]
+    print(f"Axioma: {item['id']}")
+    print(f"Clasificación: {item['classification']}")
+    print(f"Generación: {gen}")
+    print(f"Root verificado: {root}")
+    print("VERIFICADO")
+    return 0
 
-    # Regenerar la fórmula a partir de la seed (id)
-    # Nota: la seed es el id del axioma
-    # El id se calculó como sha1(formula_str)[:16], no la seed original
-    # Así que regeneramos con seed_offset=gen
-    print("\nVerificando la prueba...")
-
-    proof = target.get("proof", {})
-    if proof.get("classification") == "SAT":
-        model = proof.get("model", {})
-        print(f"Modelo verificado: {model}")
-        print("✓ La clasificación SAT está respaldada por el modelo.")
-    elif proof.get("classification") == "UNSAT":
-        print("✓ La clasificación UNSAT está respaldada por verificación exhaustiva.")
-    else:
-        print("✗ Clasificación desconocida.")
-        sys.exit(3)
-
-    print("\nMerkle proof:")
-    print(f"  Root: {brain.get('logic_merkle_root')}")
-    print(f"  Axiom id: {aid}")
-    print("  Para verificar el Merkle proof completo, consulta la API de AN/01 o")
-    print("  reproduce el batch con la misma seed_offset (generación) en brain.db local.")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -7,11 +7,12 @@ CREATE TABLE IF NOT EXISTS meta (
 );
 
 INSERT OR IGNORE INTO meta(k,v) VALUES
-    ('schema','2'),
     ('dim','384'),
     ('generation','0'),
     ('ipns_key',''),
     ('last_pulse','');
+
+INSERT OR REPLACE INTO meta(k,v) VALUES('schema','3');
 
 CREATE TABLE IF NOT EXISTS genome (
     k TEXT PRIMARY KEY,
@@ -72,4 +73,14 @@ CREATE TABLE IF NOT EXISTS merkle (
     n_axioms   INTEGER,
     n_vectors  INTEGER,
     ts         INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS logic_roots (
+    gen          INTEGER PRIMARY KEY,
+    root         TEXT NOT NULL,
+    batch        INTEGER NOT NULL,
+    max_decisions INTEGER NOT NULL,
+    code_hash    TEXT NOT NULL,
+    py_version   TEXT NOT NULL,
+    ts           INTEGER NOT NULL
 );
