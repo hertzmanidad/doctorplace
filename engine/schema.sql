@@ -42,7 +42,9 @@ CREATE TABLE IF NOT EXISTS axioms (
     coherencia REAL NOT NULL,
     cid        TEXT,
     gen        INTEGER NOT NULL,
-    ts         INTEGER NOT NULL
+    ts         INTEGER NOT NULL,
+    proof      TEXT,
+    domain     TEXT DEFAULT 'semantic'
 );
 
 CREATE TABLE IF NOT EXISTS episodes (
