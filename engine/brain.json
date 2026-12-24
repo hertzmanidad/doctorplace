@@ -1,11 +1,47 @@
 {
-  "gen": 14,
-  "cid": "f3e6a097d602a6914b1a677229420ab1",
-  "db_cid": "QmPgEJBEYvpYmQT9FNegAkKvTMGVim4f4ATJL4hZ5jWiCi",
+  "gen": 15,
+  "cid": "64372f3113b76f457701c8c9f9342d4a",
+  "db_cid": "QmNTs6psDK7vADtWo8vBcFHCzdgiW9DBVV6fBnYi6E2okp",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798095298,
+  "ts": 1798116527,
   "dim": 384,
   "axioms": [
+    {
+      "id": "c55dad5ea2a2c22e",
+      "text": "La astrometría o astronomía de posición es la parte de la astronomía que se encarga de medir y estudiar la posición, paralajes y el movimiento propio de los astros",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.2407
+    },
+    {
+      "id": "05a949008f2b11f7",
+      "text": "El término energía del griego ἐνέργεια enérgeia, ‘actividad’; de ἐνεργóς energós, ‘fuerza de acción’ o ‘fuerza de trabajo’ tiene diversas acepciones y definiciones, relacionadas con la idea de una capacidad para obrar, surgir, transformar o poner en movimiento",
+      "chakra": "garganta",
+      "hz": 741,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.3296
+    },
+    {
+      "id": "84e11a44615c341f",
+      "text": "En mecánica, la manivela es un elemento de máquina que transmite movimiento de un elemento a otro de un mecanismo, pivotando un extremo en un eje y rotando el otro como palanca de segundo grado",
+      "chakra": "ajna",
+      "hz": 852,
+      "eje": "la",
+      "modalidad": "ser",
+      "coherencia": 0.233
+    },
+    {
+      "id": "cd6b230a02084f5b",
+      "text": "Se le llama mecanismo a los dispositivos o conjuntos de sólidos resistentes que reciben una energía entrante, a través de un sistema de transmisión y transformación de movimientos, realizan un trabajo",
+      "chakra": "plexo",
+      "hz": 528,
+      "eje": "el",
+      "modalidad": "ser",
+      "coherencia": 0.2475
+    },
     {
       "id": "b3e0d3c67e9eb51b",
       "text": "Jésed en hebreo: חֶסֶד‎, romanizado: ḥéseḏ, lit",
