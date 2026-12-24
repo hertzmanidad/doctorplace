@@ -15,7 +15,7 @@
     minScore: 3.5,
     minMargin: 0.5,
     minJaccard: 0.12,
-    cacheKey: 'doctorplace.brain.v10',
+    cacheKey: 'doctorplace.brain.v11',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -191,7 +191,7 @@
     window.__brainHooked = true;
 
     try {
-      if (typeof IDENTITY_RESPONSES !== 'undefined' && Array.isArray(IDENTITY_RESPONSES)) {
+      if (!CONFIG.strictQA && BRAIN && typeof IDENTITY_RESPONSES !== 'undefined' && Array.isArray(IDENTITY_RESPONSES)) {
         for (const ax of BRAIN.axioms) {
           if (ax.modalidad === 'ser' &&
               ONTOLOGICAL.test(ax.text) &&
@@ -204,7 +204,7 @@
     } catch {}
 
     try {
-      if (typeof THEME_BODIES === 'object' && THEME_BODIES) {
+      if (!CONFIG.strictQA && BRAIN && typeof THEME_BODIES === 'object' && THEME_BODIES) {
         for (const ax of BRAIN.axioms) {
           if (BIO_NOISE.test(ax.text)) continue;
           const theme = AXIOM_TO_THEME[ax.chakra];
@@ -217,7 +217,7 @@
     try {
       const origPick = window.pickNodeForTheme;
       window.pickNodeForTheme = function (theme) {
-        if (Math.random() < 0.7 && BRAIN.axioms.length) {
+        if (Math.random() < 0.7 && BRAIN && BRAIN.axioms.length) {
           const pool = THEME_MAP[theme] || THEME_MAP.generic;
           const present = pool.filter(c => BRAIN.axioms.some(a => a.chakra === c));
           if (present.length) {
@@ -232,54 +232,98 @@
 
     try {
       const origGen = window.generateResponse;
+      window.__quettaOriginalGenerateResponse = origGen;
       window.generateResponse = function (text) {
         try {
           if (typeof usedFull !== 'undefined' && usedFull.size > 120) usedFull.clear();
         } catch {}
 
-        if (typeof isIdentityQuestion === 'function' && isIdentityQuestion(text)) {
-          return origGen(text);
-        }
+        const raw = typeof text === 'string' ? text : '';
+        if (!raw.trim()) return origGen(text);
 
         if (CONFIG.strictQA) {
-          const dbResp = pickFromBrain(text);
-          return dbResp || quettaFallback(text);
+          const special = quettaSpecial(raw);
+          if (special) return special;
+          const dbResp = pickFromBrain(raw);
+          return dbResp || quettaFallback(raw);
         }
 
-        const trimmed = (text || '').trim();
-        if (trimmed.length < 6) {
-          return origGen(text);
-        }
+        const trimmed = raw.trim();
+        if (trimmed.length < 6) return origGen(text);
 
         if (Math.random() < CONFIG.dbWeight) {
-          const dbResp = pickFromBrain(text);
+          const dbResp = pickFromBrain(raw);
           if (dbResp) return dbResp;
         }
         return origGen(text);
       };
     } catch {}
 
-    console.log('[brain] hook instalado · gen', BRAIN.gen, '· axioms', BRAIN.axioms.length);
+    console.log('[brain] hook instalado', BRAIN ? `· gen ${BRAIN.gen} · axioms ${BRAIN.axioms.length}` : '· standalone');
   }
 
-  function quettaFallback(text) {
-    const normalized = (text || '').trim().toLowerCase();
-    if (['hola', 'hi', 'buenas', 'hey'].includes(normalized)) {
+  const GREETING_PHRASES = new Set([
+    'hola', 'hi', 'buenas', 'hey', 'buenos dias', 'buenas tardes',
+    'buenas noches', 'hola que tal', 'que tal', 'hola como estas',
+    'hola como esta'
+  ]);
+  const ASSISTANT_IDENTITY_PHRASES = new Set([
+    'quien eres', 'que eres', 'como te llamas', 'tu nombre',
+    'dime quien eres', 'quien es doctor', 'quien es place',
+    'quien habla', 'con quien hablo', 'quien me habla', 'como te llamo'
+  ]);
+
+  function normalizeText(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function quettaSpecial(text) {
+    const normalized = normalizeText(text);
+    if (GREETING_PHRASES.has(normalized)) {
       return {
         text: 'Hola. ¿Qué quieres preguntar?',
         node: 7,
         isIdentity: false,
         fromBrain: false,
-        needsClarification: true
+        needsClarification: false,
+        kind: 'greeting'
       };
     }
+    if (ASSISTANT_IDENTITY_PHRASES.has(normalized)) {
+      return {
+        text: 'Soy Quetta QB, el hub de preguntas de Doctor Place. Respondo con fuente cuando la encuentro; si no, te lo indico.',
+        node: 7,
+        isIdentity: true,
+        fromBrain: false,
+        needsClarification: false,
+        kind: 'identity'
+      };
+    }
+    return null;
+  }
+
+  function quettaFallback(text) {
+    const special = quettaSpecial(text);
+    if (special) return special;
     return {
-      text: 'No tengo una respuesta suficientemente fiable para esta pregunta. ¿Quieres que la formule de otra manera?',
+      text: 'No encuentro una respuesta con fuente suficiente para esta pregunta. ¿Puedes darme más contexto o reformularla?',
       node: 7,
       isIdentity: false,
       fromBrain: false,
-      needsClarification: true
+      needsClarification: true,
+      kind: 'fallback'
     };
+  }
+
+  function sourceUrl(ax) {
+    const source = ax.source || ax.source_url || '';
+    return typeof source === 'string' && /^https?:\/\/\S+$/i.test(source) ? source : '';
   }
 
   function pickFromBrain(userText) {
@@ -290,7 +334,7 @@
 
     const scored = AXIOM_TOKENS.map(entry => {
       const ax = entry.ax;
-      const source = ax.source || ax.source_url || '';
+      const source = sourceUrl(ax);
       if (BIO_NOISE.test(ax.text)) return null;
       if (CONFIG.requireSource && !source) return null;
 
@@ -327,7 +371,7 @@
     const body = String(ax.text || '').trim().replace(/^["'«]|["'»]$/g, '');
     if (!body) return null;
 
-    const source = ax.source || ax.source_url || '';
+    const source = sourceUrl(ax);
     if (CONFIG.requireSource && !source) return null;
     const nodeIdx = CHAKRA_IDX[ax.chakra];
     return {
@@ -346,6 +390,9 @@
       get: () => BRAIN,
       reload: async () => {
         localStorage.removeItem(CONFIG.cacheKey);
+        if (window.__quettaOriginalGenerateResponse) {
+          window.generateResponse = window.__quettaOriginalGenerateResponse;
+        }
         window.__brainHooked = false;
         await loadBrain();
       },
@@ -363,18 +410,21 @@
         console.log('[brain] fuente:', result.url, '· gen', BRAIN.gen, '· axioms', BRAIN.axioms.length);
       }
     }
-    if (!BRAIN) {
-      console.warn('[brain] sin backend — standalone');
-      return;
-    }
+    if (!BRAIN) console.warn('[brain] sin backend — standalone');
     indexAxioms();
     installHook();
     exposeDebug();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadBrain);
-  } else {
+  function start() {
+    installHook();
+    exposeDebug();
     loadBrain();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 })();

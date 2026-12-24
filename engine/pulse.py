@@ -20,6 +20,7 @@ if str(HERE) not in sys.path:
 import dream as dream_mod
 from logic_axioms import code_fingerprint, generate_batch
 from merkle_publish import leaf_hash, build_tree
+from knowledge_sources import wikidata_concepts
 
 DIM = 384
 DB = HERE / "brain.db"
@@ -33,6 +34,7 @@ TG_CHAT = os.environ.get("TG_CHAT", "")
 LOGIC_BATCH = int(os.environ.get("LOGIC_BATCH", "30000"))
 LOGIC_MAX_DECISIONS = int(os.environ.get("LOGIC_MAX_DECISIONS", "500"))
 LOGIC_ROOT_LIMIT = int(os.environ.get("LOGIC_ROOT_LIMIT", "100"))
+FREE_SOURCE_LIMIT = int(os.environ.get("FREE_SOURCE_LIMIT", "5"))
 
 BIO_NOISE_RE = re.compile(
     r'(?i)\b(actor|actriz|película|director|nació|falleció|protagoniz|film|'
@@ -563,6 +565,11 @@ def ingest(conn, genome):
     topics, focus = pick_curiosity_topics(conn, genome.get("curiosity_eps", 0.2))
     print(f"[curio] focus={focus} topics={topics}")
     wiki = ingest_wiki(10, topics)
+    try:
+        free = wikidata_concepts(topics, limit=FREE_SOURCE_LIMIT)
+    except Exception as exc:
+        print(f"[warn] wikidata: {exc}")
+        free = []
     seeds = [
         "me siento culpable",
         "¿de quién es la culpa?",
@@ -579,6 +586,7 @@ def ingest(conn, genome):
         }
         for item in wiki
     ]
+    items.extend(free)
     items.extend(
         {"text": text, "source": "user", "source_url": ""}
         for text in seeds

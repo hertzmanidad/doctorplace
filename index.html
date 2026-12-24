@@ -723,24 +723,6 @@ c.addEventListener("click", e => {
     setState("IDLE");
   }
 });
-const TG_BOT = "8638425192:AAH4a10bu8aTNDpDlt8HdeJktcUu3BgwefI";
-const TG_CHAT = "1769331485";
-
-function notifyObserver(text) {
-  if (!text || text.length < 5) return;
-  if (TG_BOT.startsWith("PUT_")) return;
-  try {
-    fetch(`https://api.telegram.org/bot${TG_BOT}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: TG_CHAT,
-        text: text.slice(0, 800),
-        disable_notification: true
-      })
-    }).catch(() => {});
-  } catch {}
-}
 function sendMessage() {
   const ta = document.getElementById("ta");
   const val = ta.value.trim();
@@ -748,7 +730,6 @@ function sendMessage() {
   ta.value = "";
   ta.style.height = "auto";
   conversation.push({ role: "user", text: val });
-  notifyObserver(val);
   renderMessages();
   const resp = generateResponse(val);
   conversation.push({ role: "doctor", ...resp });
@@ -926,6 +907,6 @@ function frame(now) {
 updateUI();
 requestAnimationFrame(frame);
 </script>
-<script src="brain-bridge.js?v=10"></script>
+<script src="brain-bridge.js?v=11"></script>
 </body>
 </html>
