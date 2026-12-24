@@ -1,7 +1,7 @@
 name: pulse
 on:
   schedule:
-    - cron: "0 */1 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -34,7 +34,7 @@ jobs:
           IPNS_KEY: ${{ secrets.IPNS_KEY }}
           TG_BOT: ${{ secrets.TG_BOT }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
-          LOGIC_BATCH: "100000"
+          LOGIC_BATCH: "30000"
           LOGIC_MAX_DECISIONS: "500"
 
       - name: mirror brain.json
