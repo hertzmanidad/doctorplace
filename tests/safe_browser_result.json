@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "browser": "chromium",
+  "panel_visible": true,
+  "conversation_visible": true,
+  "greeting_answered": true,
+  "brain_unchanged": true,
+  "page_errors": []
+}

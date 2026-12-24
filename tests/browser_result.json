@@ -1,6 +1,6 @@
 {
   "browser": "chromium",
-  "base_url": "http://0.0.0.0:8765",
+  "base_url": "http://0.0.0.0:8766",
   "gen": 21,
   "reflection": {
     "text": "Sí: SAT; modelo verificado: {\"x1\":false,\"x2\":true,\"x6\":true}",
