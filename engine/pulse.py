@@ -7,6 +7,7 @@ import hashlib
 import time
 import sqlite3
 import subprocess
+import re
 from pathlib import Path
 import numpy as np
 import requests
@@ -25,6 +26,12 @@ _FE_NAME = None
 
 TG_BOT = os.environ.get("TG_BOT", "")
 TG_CHAT = os.environ.get("TG_CHAT", "")
+
+BIO_NOISE_RE = re.compile(
+    r'(?i)\b(actor|actriz|película|director|nació|falleció|protagoniz|film|'
+    r'serie de televisión|álbum|banda|obra de teatro|reconocida por|combina talento|'
+    r'dramática|comedia|voz con gran|versatilidad)\b'
+)
 
 PROTOTYPES = {
     "base": (174, None, "el", "estar", "Estar / Aquí", [
@@ -287,6 +294,23 @@ def reembed_axioms(conn):
     print(f"[boot] reembed axioms={len(rows)}")
 
 
+def clean_bio_axioms(conn):
+    rows = conn.execute("SELECT id,text FROM axioms").fetchall()
+    removed = 0
+    for r in rows:
+        if BIO_NOISE_RE.search(r["text"] or ""):
+            conn.execute("DELETE FROM axioms WHERE id=?", (r["id"],))
+            conn.execute(
+                "DELETE FROM vectors WHERE ref_type='axiom' AND ref_id=?",
+                (r["id"],),
+            )
+            removed += 1
+    if removed:
+        conn.commit()
+        print(f"[clean] axiomas bio eliminados={removed}")
+    return removed
+
+
 def default_genome(backend):
     if backend == "fastembed3":
         return {
@@ -460,6 +484,8 @@ def ingest_wiki(limit, topics):
                 if len(sent) < 30 or len(sent) > 260:
                     continue
                 if any(ch.isdigit() for ch in sent):
+                    continue
+                if BIO_NOISE_RE.search(sent):
                     continue
                 if sent.lower().endswith((" de", " la", " el", " en", " con", " por", " para", " y", " o")):
                     continue
@@ -646,6 +672,8 @@ def pulse():
     conn = open_db()
     conn.executescript(SCHEMA)
 
+    clean_bio_axioms(conn)
+
     probe, backend = embed(["probe"])
     ensure_backend(conn, backend)
     bootstrap_centroids(conn, backend)
@@ -671,6 +699,10 @@ def pulse():
         ax["text"] = it["text"]
         ax["source"] = it["source"]
         ax["id"] = aid
+
+        if BIO_NOISE_RE.search(it["text"]):
+            desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], "bio_noise"))
+            continue
 
         if is_duplicate(conn, vec):
             desc.append((it["text"], it["source"], ax["chakra"], ax["coherencia"], "duplicate"))
