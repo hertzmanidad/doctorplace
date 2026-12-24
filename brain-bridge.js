@@ -10,7 +10,7 @@
     timeout: 4500,
     raceWindow: 2200,
     dbWeight: 0.9,
-    cacheKey: 'doctorplace.brain.v8',
+    cacheKey: 'doctorplace.brain.v9',
     cacheTTL: 1000 * 60 * 60 * 6
   };
 
@@ -52,7 +52,7 @@
   const REFLECTIVE = /\b(ser|estar|parecer|sentir|pensar|vivir|morir|amor|miedo|paz|verdad|tiempo|vida|mundo|nada|todo|yo|nosotros|culpa|perdon|silencio|pregunta|sentido)\b/gi;
 
   const ONTOLOGICAL = /\b(es|está|parece|ser|estar|parecer|conciencia|unidad|verdad|luz|silencio|nada|todo|yo|alma|vida)\b/i;
-  const BIO_NOISE = /\b(actor|actriz|película|director|nació|obra|reconocida por|combina|protagonizó|film|serie|álbum|banda|teatro|falleció)\b/i;
+  const BIO_NOISE = /\b(actor|actriz|película|director|nació|obra|reconocida por|combina|protagonizó|film|serie|álbum|banda|teatro|falleció|filantrop)\b/i;
 
   let BRAIN = null;
   let AXIOM_TOKENS = null;
@@ -232,6 +232,16 @@
         try {
           if (typeof usedFull !== 'undefined' && usedFull.size > 120) usedFull.clear();
         } catch {}
+
+        if (typeof isIdentityQuestion === 'function' && isIdentityQuestion(text)) {
+          return origGen(text);
+        }
+
+        const trimmed = (text || '').trim();
+        if (trimmed.length < 6) {
+          return origGen(text);
+        }
+
         if (Math.random() < CONFIG.dbWeight) {
           const dbResp = pickFromBrain(text);
           if (dbResp) return dbResp;
@@ -251,17 +261,26 @@
 
     const scored = AXIOM_TOKENS.map(entry => {
       if (BIO_NOISE.test(entry.ax.text)) return { entry, score: -10 };
+
       let score = 0;
-      for (const w of uw) if (entry.words.has(w)) score += 3;
-      score += jaccard(ug, entry.grams) * 5;
-      if (entry.ax.modalidad === 'ser') score += 0.6;
-      score += (Number(entry.ax.coherencia) || 0) * 1.2;
-      score += entry.refl * 0.5;
+      let direct = 0;
+      for (const w of uw) {
+        if (entry.words.has(w)) { score += 3; direct++; }
+      }
+      const jac = jaccard(ug, entry.grams);
+      score += jac * 5;
+
+      if (direct === 0 && jac < 0.05) return { entry, score: -10 };
+
+      if (entry.ax.modalidad === 'ser') score += 0.4;
+      score += (Number(entry.ax.coherencia) || 0) * 1.0;
+      score += entry.refl * 0.4;
+
       return { entry, score };
     }).sort((a, b) => b.score - a.score);
 
     const best = scored[0];
-    if (!best || best.score < 0.8) return null;
+    if (!best || best.score < 1.2) return null;
 
     const ax = best.entry.ax;
     let body = String(ax.text || '').trim().replace(/^["'«]|["'»]$/g, '');
