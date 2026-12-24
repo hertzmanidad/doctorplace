@@ -1,9 +1,9 @@
 {
-  "gen": 21,
-  "cid": "695f704c3eca3db56776444b60b39da5",
-  "db_cid": "QmbtgRvrS4zMom3w5jzPM6CthzudDTenx9MpHSV3NizPtk",
+  "gen": 22,
+  "cid": "48bd5be2d7d298646b0280af8a15d316",
+  "db_cid": "QmYjh3XW4BLmmVfeHYEFB7vyLnahYZLjBjbAJC8wBpKyoU",
   "ipns": "k51qzi5uqu5dgdpm9oqdom3k0qsu0gj8pq3nnuq3lfmlgaaflaag63s7z1hyqx",
-  "ts": 1798149390,
+  "ts": 1798149572,
   "dim": 384,
   "axioms": [
     {
@@ -519,6 +519,15 @@
   ],
   "logic_roots": [
     {
+      "gen": 22,
+      "root": "0f52d6ffe0a874f853b210afeeb8a0497f771bc0824817992a2899de7c4dceee",
+      "batch": 30000,
+      "max_decisions": 500,
+      "code_hash": "e246d69e82c06bdef64bd4b747c131eed96a26aea82e362262879c30b733d07a",
+      "py_version": "3.12.16",
+      "ts": 1798149569
+    },
+    {
       "gen": 21,
       "root": "72441b4987c9884fa7f25d60401f31da945d2dc60da1bad3f169ee5d6ff199da",
       "batch": 30000,
@@ -528,7 +537,7 @@
       "ts": 1798149387
     }
   ],
-  "logic_merkle_root": "72441b4987c9884fa7f25d60401f31da945d2dc60da1bad3f169ee5d6ff199da",
+  "logic_merkle_root": "0f52d6ffe0a874f853b210afeeb8a0497f771bc0824817992a2899de7c4dceee",
   "resonance": [
     {
       "chakra": "base",
