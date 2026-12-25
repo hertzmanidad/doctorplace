@@ -26,14 +26,14 @@ def main() -> None:
         page.route("https://raw.githubusercontent.com/**", lambda route: route.abort())
         page.goto(BASE_URL.rstrip("/") + "/index.html", wait_until="domcontentloaded")
         page.wait_for_function("window.DOCTOR_BRAIN && window.DOCTOR_BRAIN.get()", timeout=15000)
-        page.wait_for_selector("#safe-evolution-panel", timeout=5000)
         page.wait_for_function(
-            "document.querySelector('#safe-status').textContent.includes('Brain gen')",
+            "window.DOCTOR_BACKEND_STATUS && window.DOCTOR_BACKEND_STATUS.status === 'ok'",
             timeout=5000,
         )
-        assert page.locator("#safe-generate").is_visible()
-        assert page.locator("#safe-open-chat").is_visible()
-        page.locator("#safe-open-chat").click()
+        assert page.locator("#safe-evolution-panel").count() == 0
+        page.locator("#start-btn").click()
+        page.locator("#c").click(position={"x": 20, "y": 20})
+        page.wait_for_selector("#chat-panel.show", timeout=5000)
         page.locator("#ta").fill("Hola!")
         page.locator("#send-btn").click()
         page.wait_for_function(
@@ -42,11 +42,12 @@ def main() -> None:
         assert not errors, errors
         browser.close()
     after = digest(ROOT / "brain.json")
-    assert before == after, "el chat o el panel modificaron brain.json"
+    assert before == after, "el chat modificó brain.json"
     result = {
         "status": "ok",
         "browser": "chromium",
-        "panel_visible": True,
+        "backend_connected": True,
+        "panel_visible": False,
         "conversation_visible": True,
         "greeting_answered": True,
         "brain_unchanged": True,

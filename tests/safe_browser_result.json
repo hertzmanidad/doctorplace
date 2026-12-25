@@ -1,7 +1,8 @@
 {
   "status": "ok",
   "browser": "chromium",
-  "panel_visible": true,
+  "backend_connected": true,
+  "panel_visible": false,
   "conversation_visible": true,
   "greeting_answered": true,
   "brain_unchanged": true,

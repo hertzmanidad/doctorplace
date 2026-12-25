@@ -90,6 +90,14 @@ CREATE TABLE IF NOT EXISTS logic_roots (
     ts           INTEGER NOT NULL
 );
 
+-- Manifiestos root-only para Q&A locales; nunca guardan texto de preguntas.
+CREATE TABLE IF NOT EXISTS qa_roots (
+    batch_id    TEXT PRIMARY KEY,
+    root        TEXT NOT NULL,
+    payload     TEXT NOT NULL,
+    created_ts  INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS delta_store (
     object_key      TEXT PRIMARY KEY,
     canonical_id    TEXT NOT NULL,
