@@ -84,6 +84,20 @@ python engine/qa_root_batch.py generate \
 python engine/qa_root_batch.py verify BATCH_ID --db /tmp/doctorplace-qa.db
 ```
 
+También está integrado en el backend local, sin cambiar la interfaz:
+
+```text
+POST /api/evolution/qa-root
+{"root_only": true, "count": 20, "seed_start": 100000}
+
+POST /api/evolution/qa-root/verify
+{"root_only": true, "id": "BATCH_ID"}
+```
+
+La API exige `root_only=true` y rechaza `apply_local=true`; el límite por
+solicitud es de 1.000 registros. `QA_ROOTS_DB` permite cambiar la base separada y
+`QA_ROOT_AUDIT_DIR` permite cambiar el directorio de auditoría root-only.
+
 - La base predeterminada es `engine/qa_roots.db`, separada de `brain.db`;
   cualquier ruta llamada `brain.db` es rechazada.
 - La tabla `qa_roots` guarda manifiestos compactos, no filas Q&A. El manifiesto

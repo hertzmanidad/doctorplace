@@ -186,6 +186,45 @@ class SafeEvolutionTest(unittest.TestCase):
         self.assertEqual(self.digest(self.root / "brain.json"), before_brain)
         self.assertEqual(self.digest(self.engine / "brain.json"), before_engine_brain)
 
+    def test_root_only_batch_is_integrated_and_non_mutating(self):
+        before_db = self.digest(self.db)
+        before_brain = self.digest(self.root / "brain.json")
+        before_engine_brain = self.digest(self.engine / "brain.json")
+        qa_db = self.root / "qa.db"
+
+        result = safe.generate_root_only_batch(
+            count=2, seed_start=100000, db_path=qa_db
+        )
+
+        self.assertTrue(result["root_only"])
+        self.assertTrue(result["brain_unchanged"])
+        self.assertEqual(result["manifest"]["verified_count"], 2)
+        self.assertEqual(self.digest(self.db), before_db)
+        self.assertEqual(self.digest(self.root / "brain.json"), before_brain)
+        self.assertEqual(self.digest(self.engine / "brain.json"), before_engine_brain)
+        verified = safe.verify_root_only_batch(
+            result["manifest"]["batch_id"], db_path=qa_db
+        )
+        self.assertTrue(verified["verified"])
+        entries = [
+            json.loads(line)
+            for line in (self.proposals / "autonomy_audit.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        ]
+        self.assertTrue(any(
+            item.get("action") == "generate_root_only_requested"
+            and item.get("root_only") is True
+            for item in entries
+        ))
+
+    def test_root_only_request_count_is_bounded(self):
+        with self.assertRaises(ValueError):
+            safe.generate_root_only_batch(
+                count=safe.MAX_ROOT_REQUEST_COUNT + 1,
+                db_path=self.root / "qa.db",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

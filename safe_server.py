@@ -2,6 +2,7 @@
 """Servidor local de Doctor Place con API de propuestas revisables.
 
 Sirve la interfaz existente y expone sólo operaciones locales acotadas.
+Incluye generación root-only en una base separada; no aplica aprendizaje al brain.
 No instala un schedule, no contacta Telegram y no publica IPFS.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "engine"))
 import safe_evolution as evolution
+import qa_root_batch as qb
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -41,6 +43,8 @@ class Handler(SimpleHTTPRequestHandler):
     def _error(self, error: Exception) -> None:
         if isinstance(error, PermissionError):
             status = 403
+        elif isinstance(error, qb.StorageLimitError):
+            status = 409
         elif isinstance(error, (ValueError, KeyError, json.JSONDecodeError)):
             status = 400
         else:
@@ -85,6 +89,24 @@ class Handler(SimpleHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         try:
             data = self._body()
+            if path in {"/api/evolution/qa-root", "/api/evolution/qa-root/verify"}:
+                if data.get("apply_local") is True:
+                    self._json(403, {"error": "root-only no aplica aprendizaje al brain"})
+                    return
+                if data.get("root_only") is not True:
+                    self._json(403, {"error": "se requiere root_only=true"})
+                    return
+                if path == "/api/evolution/qa-root":
+                    result = evolution.generate_root_only_batch(
+                        count=data.get("count", 2),
+                        seed_start=data.get("seed_start"),
+                        max_attempts=data.get("max_attempts"),
+                    )
+                    self._json(201, result)
+                else:
+                    result = evolution.verify_root_only_batch(data.get("id", ""))
+                    self._json(200, result)
+                return
             if path == "/api/evolution/propose":
                 if data.get("autonomous") is True:
                     result = evolution.generate_autonomous_proposal(

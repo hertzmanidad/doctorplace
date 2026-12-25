@@ -20,11 +20,13 @@ import time
 import reflection_learning as rl
 import reflection_runtime as rr
 import autonomy_policy as autonomy
+import qa_root_batch as qb
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / "engine"
 DB = ENGINE / "brain.db"
 PROPOSALS = ROOT / "proposals"
+MAX_ROOT_REQUEST_COUNT = 1000
 PAYLOAD_KEYS = (
     "type", "version", "records", "metrics", "holdout_isolation",
     "code_changes", "runtime_modified", "approval_required",
@@ -232,6 +234,71 @@ def generate_autonomous_proposal(batch_size: int = 2, seed_offset: int | None = 
         batch_size=batch_size,
     )
     return result
+
+
+def _qa_roots_db_path() -> Path:
+    return Path(os.environ.get("QA_ROOTS_DB", str(ROOT / "engine" / "qa_roots.db")))
+
+
+def generate_root_only_batch(
+    count: int = 2,
+    *,
+    seed_start: int | None = None,
+    max_attempts: int | None = None,
+    db_path: str | Path | None = None,
+) -> dict:
+    """Genera un manifiesto root-only sin modificar el brain ni aplicarlo."""
+    count = 2 if count is None else int(count)
+    if not 1 <= count <= MAX_ROOT_REQUEST_COUNT:
+        raise ValueError(f"count debe estar entre 1 y {MAX_ROOT_REQUEST_COUNT}")
+    if seed_start is None:
+        seed_start = int(time.time()) % 1_000_000
+    seed_start = int(seed_start)
+    if max_attempts is not None:
+        max_attempts = int(max_attempts)
+    target_db = Path(db_path) if db_path is not None else _qa_roots_db_path()
+    audit_dir = Path(os.environ.get("QA_ROOT_AUDIT_DIR", str(PROPOSALS)))
+    before = _brain_fingerprints()
+    conn = qb.open_database(target_db)
+    try:
+        # La auditoría registra la solicitud, nunca el texto de las Q&A.
+        autonomy.audit(
+            audit_dir,
+            "generate_root_only_requested",
+            None,
+            root_only=True,
+            count=count,
+            seed_start=seed_start,
+        )
+        manifest = qb.generate_batch(
+            conn,
+            count,
+            seed_start=seed_start,
+            max_attempts=max_attempts,
+            db_path=target_db,
+        )
+    finally:
+        conn.close()
+    after = _brain_fingerprints()
+    if before != after:
+        raise RuntimeError("el brain cambió durante la generación root-only")
+    return {
+        "root_only": True,
+        "brain_unchanged": True,
+        "manifest": manifest,
+    }
+
+
+def verify_root_only_batch(
+    batch_id: str, *, db_path: str | Path | None = None
+) -> dict:
+    """Verifica un manifiesto root-only en la base separada."""
+    target_db = Path(db_path) if db_path is not None else _qa_roots_db_path()
+    conn = qb.open_database(target_db)
+    try:
+        return qb.verify_batch(conn, batch_id)
+    finally:
+        conn.close()
 
 
 def prioritize_proposals() -> list[dict]:
