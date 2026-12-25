@@ -21,12 +21,14 @@ import reflection_learning as rl
 import reflection_runtime as rr
 import autonomy_policy as autonomy
 import qa_root_batch as qb
+import qa_hybrid as qh
 
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / "engine"
 DB = ENGINE / "brain.db"
 PROPOSALS = ROOT / "proposals"
 MAX_ROOT_REQUEST_COUNT = 1000
+MAX_HYBRID_REQUEST_COUNT = MAX_ROOT_REQUEST_COUNT
 PAYLOAD_KEYS = (
     "type", "version", "records", "metrics", "holdout_isolation",
     "code_changes", "runtime_modified", "approval_required",
@@ -297,6 +299,112 @@ def verify_root_only_batch(
     conn = qb.open_database(target_db)
     try:
         return qb.verify_batch(conn, batch_id)
+    finally:
+        conn.close()
+
+
+def generate_hybrid_batch(
+    count: int = 2,
+    *,
+    seed_start: int | None = None,
+    max_attempts: int | None = None,
+    db_path: str | Path | None = None,
+    total_target: int = qh.TOTAL_QA_TARGET,
+    recent_max_records: int = qh.RECENT_WINDOW,
+    recent_max_bytes: int = qh.HARD_MAX_DB_BYTES,
+    max_db_bytes: int = qh.HARD_MAX_DB_BYTES,
+    max_rows: int | None = qh.TOTAL_QA_TARGET,
+    compression_level: int = qh.DEFAULT_COMPRESSION_LEVEL,
+) -> dict:
+    """Genera el archivo híbrido sin aplicar aprendizaje ni tocar el brain."""
+    count = 2 if count is None else int(count)
+    if not 1 <= count <= MAX_HYBRID_REQUEST_COUNT:
+        raise ValueError(f"count debe estar entre 1 y {MAX_HYBRID_REQUEST_COUNT}")
+    if seed_start is None:
+        seed_start = int(time.time()) % 1_000_000
+    seed_start = int(seed_start)
+    if max_attempts is not None:
+        max_attempts = int(max_attempts)
+    target_db = Path(db_path) if db_path is not None else _qa_roots_db_path()
+    audit_dir = Path(os.environ.get("QA_ROOT_AUDIT_DIR", str(PROPOSALS)))
+    before = _brain_fingerprints()
+    conn = qh.open_hybrid_database(target_db)
+    try:
+        autonomy.audit(
+            audit_dir,
+            "generate_hybrid_requested",
+            None,
+            root_only=True,
+            hybrid=True,
+            count=count,
+            seed_start=seed_start,
+            total_target=int(total_target),
+            recent_max_records=int(recent_max_records),
+            max_db_bytes=int(max_db_bytes),
+        )
+        manifest = qh.generate_hybrid_batch(
+            conn,
+            count,
+            seed_start=seed_start,
+            max_attempts=max_attempts,
+            db_path=target_db,
+            total_target=int(total_target),
+            recent_max_records=int(recent_max_records),
+            recent_max_bytes=int(recent_max_bytes),
+            max_db_bytes=int(max_db_bytes),
+            max_rows=None if max_rows is None else int(max_rows),
+            compression_level=int(compression_level),
+        )
+    finally:
+        conn.close()
+    after = _brain_fingerprints()
+    if before != after:
+        raise RuntimeError("el brain cambió durante la generación híbrida")
+    return {
+        "root_only": True,
+        "hybrid": True,
+        "brain_unchanged": True,
+        "manifest": manifest,
+    }
+
+
+def regenerate_hybrid_batch(
+    batch_id: str,
+    *,
+    seed: int | None = None,
+    limit: int = 100,
+    db_path: str | Path | None = None,
+) -> dict:
+    """Regenera bajo demanda desde el archivo separado, sin aplicarlo."""
+    target_db = Path(db_path) if db_path is not None else _qa_roots_db_path()
+    conn = qh.open_hybrid_database(target_db)
+    try:
+        return qh.regenerate_batch(
+            conn,
+            batch_id,
+            seed=None if seed is None else int(seed),
+            limit=int(limit),
+        )
+    finally:
+        conn.close()
+
+
+def list_hybrid_recent(limit: int = 20, *, db_path: str | Path | None = None) -> list[dict]:
+    """Lee sólo la ventana comprimida; no modifica el brain."""
+    target_db = Path(db_path) if db_path is not None else _qa_roots_db_path()
+    conn = qh.open_hybrid_database(target_db)
+    try:
+        return qh.list_recent(conn, int(limit))
+    finally:
+        conn.close()
+
+
+def hybrid_archive_summary(*, db_path: str | Path | None = None) -> dict:
+    """Devuelve contadores y bytes, sin incluir el contenido de las Q&A."""
+    target_db = Path(db_path) if db_path is not None else _qa_roots_db_path()
+    conn = qh.open_hybrid_database(target_db)
+    try:
+        return qh.archive_summary(conn, db_path=target_db)
     finally:
         conn.close()
 

@@ -218,6 +218,46 @@ class SafeEvolutionTest(unittest.TestCase):
             for item in entries
         ))
 
+    def test_hybrid_batch_is_integrated_and_non_mutating(self):
+        paths = [self.db, self.root / "brain.json", self.engine / "brain.json"]
+        before = {path: self.digest(path) for path in paths}
+        qa_db = self.root / "hybrid.db"
+
+        result = safe.generate_hybrid_batch(
+            count=3,
+            seed_start=100000,
+            db_path=qa_db,
+            total_target=5,
+            recent_max_records=2,
+        )
+
+        self.assertTrue(result["root_only"])
+        self.assertTrue(result["hybrid"])
+        self.assertTrue(result["brain_unchanged"])
+        self.assertEqual(result["manifest"]["verified_count"], 3)
+        self.assertEqual(result["manifest"]["archive"]["recent_records"], 2)
+        self.assertEqual(result["manifest"]["archive"]["total_verified"], 3)
+        self.assertEqual({path: self.digest(path) for path in paths}, before)
+        recent = safe.list_hybrid_recent(limit=5, db_path=qa_db)
+        self.assertEqual(len(recent), 2)
+        regenerated = safe.regenerate_hybrid_batch(
+            result["manifest"]["batch_id"], limit=3, db_path=qa_db
+        )
+        self.assertTrue(regenerated["verified"])
+        self.assertEqual(regenerated["records_returned"], 3)
+        self.assertEqual({path: self.digest(path) for path in paths}, before)
+        entries = [
+            json.loads(line)
+            for line in (self.proposals / "autonomy_audit.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        ]
+        self.assertTrue(any(
+            item.get("action") == "generate_hybrid_requested"
+            and item.get("hybrid") is True
+            for item in entries
+        ))
+
     def test_root_only_request_count_is_bounded(self):
         with self.assertRaises(ValueError):
             safe.generate_root_only_batch(

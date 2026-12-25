@@ -84,6 +84,66 @@ class SafeServerTest(unittest.TestCase):
         self.assertTrue(payload["verified"])
         verify.assert_called_once_with("abc")
 
+    def test_hybrid_generate_is_explicit_and_uses_integrated_service(self):
+        expected = {
+            "root_only": True,
+            "hybrid": True,
+            "brain_unchanged": True,
+            "manifest": {"batch_id": "abc", "verified_count": 2},
+        }
+        with patch.object(
+            safe_server.evolution, "generate_hybrid_batch", return_value=expected
+        ) as generate:
+            status, payload = self.request(
+                "/api/evolution/qa-root",
+                {
+                    "root_only": True,
+                    "hybrid": True,
+                    "count": 2,
+                    "seed_start": 123,
+                    "recent_max_records": 10,
+                },
+            )
+        self.assertEqual(status, 201)
+        self.assertEqual(payload, expected)
+        generate.assert_called_once_with(
+            count=2,
+            seed_start=123,
+            max_attempts=None,
+            recent_max_records=10,
+        )
+
+    def test_hybrid_regenerate_route_requires_root_only(self):
+        with patch.object(
+            safe_server.evolution,
+            "regenerate_hybrid_batch",
+            return_value={"verified": True, "batch_id": "abc", "records": []},
+        ) as regenerate:
+            status, payload = self.request(
+                "/api/evolution/qa-root/regenerate",
+                {"root_only": True, "id": "abc", "seed": 123, "limit": 1},
+            )
+        self.assertEqual(status, 200)
+        self.assertTrue(payload["hybrid"])
+        regenerate.assert_called_once_with("abc", seed=123, limit=1)
+        status, _ = self.request(
+            "/api/evolution/qa-root/regenerate", {"id": "abc"}
+        )
+        self.assertEqual(status, 403)
+
+    def test_recent_route_is_read_only_and_bounded(self):
+        with patch.object(
+            safe_server.evolution, "list_hybrid_recent", return_value=[]
+        ) as recent:
+            connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+            connection.request("GET", "/api/evolution/qa-recent?limit=7")
+            response = connection.getresponse()
+            payload = json.loads(response.read().decode("utf-8"))
+            connection.close()
+        self.assertEqual(response.status, 200)
+        self.assertTrue(payload["hybrid"])
+        recent.assert_called_once_with(limit=7)
+
 
 if __name__ == "__main__":
     unittest.main()

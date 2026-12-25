@@ -2,8 +2,8 @@
 """Servidor local de Doctor Place con API de propuestas revisables.
 
 Sirve la interfaz existente y expone sólo operaciones locales acotadas.
-Incluye generación root-only en una base separada; no aplica aprendizaje al brain.
-No instala un schedule, no contacta Telegram y no publica IPFS.
+Incluye generación root-only e híbrido opcional en una base separada; no aplica
+aprendizaje al brain. No instala un schedule, no contacta Telegram y no publica IPFS.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "engine"))
@@ -68,6 +69,23 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as error:
                 self._error(error)
             return
+        if path == "/api/evolution/qa-recent":
+            try:
+                query = parse_qs(urlsplit(self.path).query)
+                limit = int(query.get("limit", ["20"])[0])
+                self._json(200, {
+                    "hybrid": True,
+                    "recent": evolution.list_hybrid_recent(limit=limit),
+                })
+            except Exception as error:
+                self._error(error)
+            return
+        if path == "/api/evolution/qa-archive":
+            try:
+                self._json(200, {"hybrid": True, "archive": evolution.hybrid_archive_summary()})
+            except Exception as error:
+                self._error(error)
+            return
         if path == "/api/evolution/proposals/prioritized":
             try:
                 self._json(200, {"proposals": evolution.prioritize_proposals()})
@@ -89,7 +107,11 @@ class Handler(SimpleHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         try:
             data = self._body()
-            if path in {"/api/evolution/qa-root", "/api/evolution/qa-root/verify"}:
+            if path in {
+                "/api/evolution/qa-root",
+                "/api/evolution/qa-root/verify",
+                "/api/evolution/qa-root/regenerate",
+            }:
                 if data.get("apply_local") is True:
                     self._json(403, {"error": "root-only no aplica aprendizaje al brain"})
                     return
@@ -97,15 +119,40 @@ class Handler(SimpleHTTPRequestHandler):
                     self._json(403, {"error": "se requiere root_only=true"})
                     return
                 if path == "/api/evolution/qa-root":
-                    result = evolution.generate_root_only_batch(
-                        count=data.get("count", 2),
-                        seed_start=data.get("seed_start"),
-                        max_attempts=data.get("max_attempts"),
-                    )
+                    if data.get("hybrid") is True:
+                        options = {
+                            "count": data.get("count", 2),
+                            "seed_start": data.get("seed_start"),
+                            "max_attempts": data.get("max_attempts"),
+                        }
+                        for key in (
+                            "total_target",
+                            "recent_max_records",
+                            "recent_max_bytes",
+                            "max_db_bytes",
+                            "max_rows",
+                            "compression_level",
+                        ):
+                            if key in data:
+                                options[key] = data[key]
+                        result = evolution.generate_hybrid_batch(**options)
+                    else:
+                        result = evolution.generate_root_only_batch(
+                            count=data.get("count", 2),
+                            seed_start=data.get("seed_start"),
+                            max_attempts=data.get("max_attempts"),
+                        )
                     self._json(201, result)
-                else:
+                elif path == "/api/evolution/qa-root/verify":
                     result = evolution.verify_root_only_batch(data.get("id", ""))
                     self._json(200, result)
+                else:
+                    result = evolution.regenerate_hybrid_batch(
+                        data.get("id", ""),
+                        seed=data.get("seed"),
+                        limit=data.get("limit", 100),
+                    )
+                    self._json(200, {"hybrid": True, **result})
                 return
             if path == "/api/evolution/propose":
                 if data.get("autonomous") is True:

@@ -18,6 +18,7 @@ import sqlite3
 import sys
 import time
 from pathlib import Path
+from typing import Callable
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -211,7 +212,10 @@ def _guard_after(
 
 
 def _run_batch(
-    seed_start: int, requested_count: int, max_attempts: int
+    seed_start: int,
+    requested_count: int,
+    max_attempts: int,
+    on_verified: Callable[[rl.QARecord], None] | None = None,
 ) -> dict:
     """Genera y verifica sin acumular registros; devuelve sólo contadores/root."""
     tree = StreamingMerkle()
@@ -232,6 +236,8 @@ def _run_batch(
             ok, _ = rl.verify_candidate(record)
             if ok:
                 verified += 1
+                if on_verified is not None:
+                    on_verified(record)
                 tree.add(qa_leaf_hash(record))
         seed += 1
     return {
