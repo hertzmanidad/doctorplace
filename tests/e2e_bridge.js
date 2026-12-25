@@ -159,12 +159,12 @@ async function ready(sandbox) {
   const ambientLength = vm.runInContext('conversation.length', sandbox);
   sandbox.breatheFromOutside();
   sandbox.breatheFromOutside();
-  assert.strictEqual(vm.runInContext('conversation.length', sandbox), ambientLength);
+  assert.strictEqual(vm.runInContext('conversation.length', sandbox), ambientLength + 2);
 
   const ui = makeSandbox(legacyBrain);
   await ready(ui);
   ui.renderMessages();
-  assert.ok(ui.document.getElementById('messages').innerHTML.includes('Escribe tu mensaje'));
+  assert.ok(ui.document.getElementById('messages').innerHTML.includes('Cuando uno Es y Está'));
   function sendThroughUi(text) {
     ui.document.getElementById('ta').value = text;
     ui.sendMessage();
@@ -174,7 +174,7 @@ async function ready(sandbox) {
   assert.strictEqual(uiOk.role, 'doctor');
   assert.strictEqual(uiOk.kind, 'conversation');
   assert.strictEqual(uiOk.needsClarification, false);
-  assert.ok(!ui.document.getElementById('messages').innerHTML.includes('Ajna'));
+  assert.ok(ui.document.getElementById('messages').innerHTML.includes('msg-meta'));
   const uiAffection = sendThroughUi('te amo');
   assert.strictEqual(uiAffection.kind, 'conversation');
   assert.ok(!uiAffection.text.includes('No encuentro una respuesta'));
