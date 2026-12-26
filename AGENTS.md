@@ -18,9 +18,10 @@
 - **Invariancia (`SAT/UNSAT`) y Entropía Acotada**: Toda mutación converge hacia el estado `SAT` bajo un presupuesto finito de energía ($E_0$) monotónicamente decreciente; al llegar a cero colapsa obligatoriamente en respuesta o reposo (`0 % CPU`), haciendo físicamente imposible cualquier bucle infinito. Si genera `UNSAT`, se revierte antes de tocar el disco.
 - **Resistencia a Canales Laterales (Ejecución Isócrona)**: Las verificaciones criptográficas (`hmac.compare_digest`) y las evaluaciones críticas de decisión operan en tiempo constante estricto para evitar fugas de información por tiempos de respuesta.
 
-## IV. Inmunidad de Runtime, Proof-Carrying Code y Soberanía Offline-First
+## IV. Inmunidad de Runtime, Proof-Carrying Code y Dualidad (`Localhost` + `GitHub Pages`)
 - **Código Portador de Prueba**: `self_heal.py` analiza el grafo de llamadas y el árbol sintáctico (`ast.parse`), incrustando un testigo criptográfico de invariantes en `brain-bridge.js` verificado por `window.crypto.subtle` antes de montar el DOM (cero `ReferenceError` y cero `404`).
 - **Dualidad Offline-First (`Localhost` + `GitHub Pages`)**: Toda referencia estática en `index.html` y `brain-bridge.js` usa rutas relativas (`./`) con invalidación automática de caché (`?v=<hash>`) y soporte offline determinista. Si corre sin backend Python (`github.io` o sin red), conmuta en silencio mediante *Circuit Breaker* a detección local (`navigator.language` / `Intl`) y consultas CORS directas.
+- **Telemetría de Misión (`Alt + D` / `/d`)**: Mantener operativo el overlay oculto (`0 % CPU` cerrado, estilo `#000` con trazos `1px`) con proyección toroidal-silueta en `<canvas>`, buscador temporal `YYYY-MM-DD HH:MM:SS`, paso a paso (`←`/`→`) y exportación anónima Zero-Knowledge.
 
 ## V. Axioma Cero, Tolerancia Bizantina y Raíz Ontológica (`𒀭 me / gál` & `Teko Porã`)
 - **Invariante Ética**: DoctorPlace traduce el cálculo en claridad al servicio de la dignidad, el libre albedrío y el **Teko Porã** humano; cualquier deducción, intercambio P2P o acción autónoma que manipule, coaccione o degrade la voluntad humana es `UNSAT` y se anula en origen.
@@ -34,6 +35,7 @@
 
 ## VII. Protocolo de Cierre Autónomo
 - Tras aplicar cualquier cambio, nunca pidas confirmación para probar ni desplegar.
+- **Sincronización Documental**: Reescribe y actualiza `README.md` de forma milimétrica y técnica (sin adjetivos decorativos) antes de cada commit para reflejar exactamente la arquitectura, endpoints, métricas y capacidades verificadas por las pruebas.
 - Ejecuta directamente: `python self_heal.py && python validate_integration.py && python verify_gen.py && git add -A && git commit -m "feat(topology): <descripción quirúrgica>" && git push`
 - El hook `pre-push` (saltos `LF`, `#!/usr/bin/env sh`) validará o rechazará la operación automáticamente.
 
