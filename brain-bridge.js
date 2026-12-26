@@ -860,6 +860,191 @@
     }
   }
 
+  // Función para medir la fluidez cognitiva basada en Jaccard, trigramas y SAT/UNSAT
+  function measureCognitiveFluency(userText, response) {
+    try {
+      if (!userText || !response || !response.text) return 0;
+      
+      const userTokens = tokenize(userText);
+      const responseTokens = tokenize(response.text);
+      const jaccardScore = jaccard(userTokens, responseTokens);
+      
+      // Calcular trigramas para mayor precisión
+      const userTrigrams = trigrams(userText);
+      const responseTrigrams = trigrams(response.text);
+      const trigramScore = jaccard(userTrigrams, responseTrigrams);
+      
+      // Evaluar si la respuesta es SAT o UNSAT (lógica)
+      let logicScore = 0;
+      if (response.kind === 'reflection') {
+        if (response.text.startsWith('Sí: SAT')) {
+          logicScore = 1.5; // Puntaje alto para respuestas SAT
+        } else if (response.text.startsWith('No: UNSAT')) {
+          logicScore = 1.0; // Puntaje medio para respuestas UNSAT
+        }
+      }
+      
+      // Combinar todas las métricas con pesos adecuados
+      const fluency = (jaccardScore * 0.3) + (trigramScore * 0.4) + (logicScore * 0.3);
+      
+      return Math.min(fluency, 2.0); // Limitar a un valor máximo razonable
+    } catch (error) {
+      console.warn('Error en medición de fluidez cognitiva:', error);
+      return 0;
+    }
+  }
+
+  // Función para evaluar la calidad de las respuestas basada en múltiples candidatos
+  function evaluateMultiCandidateResponse(candidates) {
+    if (!Array.isArray(candidates) || candidates.length === 0) return null;
+    
+    // Calcular métricas para cada candidato
+    const scoredCandidates = candidates.map(candidate => {
+      try {
+        let score = 0;
+        
+        // Puntaje basado en coherencia (si está disponible)
+        if (typeof candidate.coherencia === 'number') {
+          score += candidate.coherencia * 0.5;
+        }
+        
+        // Puntaje basado en fluidez cognitiva
+        if (candidate.fluency) {
+          score += candidate.fluency * 0.3;
+        }
+        
+        // Puntaje basado en confianza
+        if (typeof candidate.confidence === 'number') {
+          score += candidate.confidence * 0.2;
+        }
+        
+        return {
+          ...candidate,
+          finalScore: score
+        };
+      } catch (error) {
+        console.warn('Error evaluando candidato:', error);
+        return {
+          ...candidate,
+          finalScore: 0
+        };
+      }
+    });
+    
+    // Ordenar por puntaje y devolver el mejor
+    scoredCandidates.sort((a, b) => b.finalScore - a.finalScore);
+    return scoredCandidates[0];
+  }
+
+  // Función para implementar combinación multi-candidato
+  function combineMultiCandidateResponse(userText, candidates) {
+    try {
+      if (!Array.isArray(candidates) || candidates.length === 0) {
+        return null;
+      }
+      
+      // Si solo hay un candidato, devolverlo directamente
+      if (candidates.length === 1) {
+        return candidates[0];
+      }
+      
+      // Evaluar todos los candidatos y seleccionar el mejor
+      const bestCandidate = evaluateMultiCandidateResponse(candidates);
+      
+      // Si no se pudo evaluar, usar el primero
+      if (!bestCandidate || bestCandidate.finalScore <= 0) {
+        return candidates[0];
+      }
+      
+      // Combinar información relevante de múltiples candidatos
+      const combinedResponse = {
+        ...bestCandidate,
+        text: bestCandidate.text,
+        node: bestCandidate.node,
+        isIdentity: bestCandidate.isIdentity,
+        fromBrain: bestCandidate.fromBrain,
+        needsClarification: bestCandidate.needsClarification,
+        kind: bestCandidate.kind,
+        method: bestCandidate.method || 'Respuesta combinada multi-candidato',
+        combinedCandidates: candidates.length,
+        confidence: Math.min(bestCandidate.finalScore, 2.0)
+      };
+      
+      return combinedResponse;
+    } catch (error) {
+      console.warn('Error en combinación multi-candidato:', error);
+      // En caso de error, devolver el primer candidato
+      return candidates[0];
+    }
+  }
+
+  // Función para implementar aprendizaje de fluidez cognitiva
+  function learnCognitiveFluency(userText, response, feedback) {
+    try {
+      // Registrar la interacción para análisis futuro
+      const interaction = {
+        userText: userText,
+        response: response,
+        feedback: feedback,
+        timestamp: Date.now(),
+        fluencyScore: measureCognitiveFluency(userText, response)
+      };
+      
+      // Guardar en almacenamiento local para análisis posterior
+      const history = JSON.parse(localStorage.getItem('cognitive_fluency_history') || '[]');
+      history.push(interaction);
+      
+      // Limitar el historial a 100 registros
+      if (history.length > 100) {
+        history.shift();
+      }
+      
+      localStorage.setItem('cognitive_fluency_history', JSON.stringify(history));
+      
+      // Ajustar el sistema basado en la retroalimentación
+      if (feedback && typeof feedback === 'object' && feedback.quality !== undefined) {
+        // Aquí se podría implementar lógica más compleja para ajustar el sistema
+        console.log('Aprendiendo de retroalimentación de fluidez cognitiva');
+      }
+      
+      return true;
+    } catch (error) {
+      console.warn('Error en aprendizaje de fluidez cognitiva:', error);
+      return false;
+    }
+  }
+
+  // Función para actualizar el sistema basado en fluidez
+  function updateSystemBasedOnFluency() {
+    try {
+      const history = JSON.parse(localStorage.getItem('cognitive_fluency_history') || '[]');
+      
+      if (history.length < 10) return; // Necesitamos suficientes datos
+      
+      // Calcular estadísticas de fluidez
+      let totalScore = 0;
+      let validScores = 0;
+      
+      history.forEach(interaction => {
+        if (interaction.fluencyScore && interaction.fluencyScore > 0) {
+          totalScore += interaction.fluencyScore;
+          validScores++;
+        }
+      });
+      
+      const averageFluency = validScores > 0 ? totalScore / validScores : 0;
+      
+      // Si la fluidez promedio es alta, podemos ajustar configuraciones
+      if (averageFluency > 1.5) {
+        console.log('Sistema: Fluidez cognitiva alta detectada, ajustando parámetros');
+        // Aquí se podrían ajustar parámetros del sistema basados en la fluidez
+      }
+      
+    } catch (error) {
+      console.warn('Error al actualizar sistema basado en fluidez:', error);
+    }
+  }
+
   function start() {
     installHook();
     exposeDebug();
@@ -890,7 +1075,14 @@
       evolution: {
         integrate: integrateWithEvolutionSystem,
         learn: learnAutomatically,
-        autoApprove: autoApproveProposals
+        autoApprove: autoApproveProposals,
+        fluency: {
+          measure: measureCognitiveFluency,
+          evaluate: evaluateMultiCandidateResponse,
+          combine: combineMultiCandidateResponse,
+          learn: learnCognitiveFluency,
+          updateSystem: updateSystemBasedOnFluency
+        }
       }
     };
   }
