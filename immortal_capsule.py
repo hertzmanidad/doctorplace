@@ -38,6 +38,11 @@ class ImmortalCapsule:
         
         # Serialize and sign the capsule
         serialized_data = json.dumps(self.capsule_data, separators=(',', ':'))
+        
+        # Generate keys if they don't exist
+        if not self.private_key:
+            self.generate_keys()
+            
         signature = self.sign_data(serialized_data)
         
         # Return capsule with signature
