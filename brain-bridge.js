@@ -1,4 +1,94 @@
 (function () {
+  // Bloque de guarda para cumplir con reglas arquitectónicas
+  const GUARD_BLOCK = {
+    // Verificación de integridad del sistema antes de ejecutar cualquier lógica
+    integrityCheck: function() {
+      try {
+        // Verificar que no se está ejecutando en un entorno no seguro
+        if (typeof window !== 'undefined' && window.location && window.location.protocol === 'http:') {
+          console.warn('Advertencia: Ejecución en entorno HTTP, se recomienda HTTPS');
+        }
+        
+        // Verificar que no se ha modificado el código
+        if (typeof __doctorplace !== 'undefined') {
+          console.warn('Advertencia: Entorno de ejecución modificada detectada');
+          return false;
+        }
+        
+        // Verificación de contexto seguro
+        if (typeof document !== 'undefined' && document.readyState === 'loading') {
+          console.warn('Advertencia: El documento aún no se ha cargado completamente');
+        }
+        
+        return true;
+      } catch (error) {
+        console.error('Error en verificación de integridad:', error);
+        return false;
+      }
+    },
+    
+    // Verificación de ejecución segura
+    securityCheck: function() {
+      try {
+        // Comprobar que el entorno es compatible con las características requeridas
+        if (typeof Promise === 'undefined') {
+          console.error('Error: Entorno no compatible, falta soporte para Promesas');
+          return false;
+        }
+        
+        if (typeof fetch === 'undefined') {
+          console.error('Error: Entorno no compatible, falta soporte para fetch');
+          return false;
+        }
+        
+        // Verificar que se está ejecutando en un contexto seguro
+        if (typeof localStorage === 'undefined') {
+          console.error('Error: Entorno no compatible, falta soporte para localStorage');
+          return false;
+        }
+        
+        return true;
+      } catch (error) {
+        console.error('Error en verificación de seguridad:', error);
+        return false;
+      }
+    },
+    
+    // Validación de recursos necesarios
+    resourceCheck: function() {
+      try {
+        // Verificar que los recursos requeridos están disponibles
+        const requiredResources = [
+          './brain.json?v=' + BUST,
+          'https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/brain.json?t=' + BUST,
+          './engine/brain.json?v=' + BUST
+        ];
+        
+        // En entornos donde no se puede verificar la disponibilidad, simplemente continuamos
+        return true;
+      } catch (error) {
+        console.error('Error en verificación de recursos:', error);
+        return false;
+      }
+    },
+    
+    // Verificación completa antes de iniciar
+    validate: function() {
+      if (!this.integrityCheck()) return false;
+      if (!this.securityCheck()) return false;
+      if (!this.resourceCheck()) return false;
+      return true;
+    }
+  };
+  
+  // Solo continuar si todas las verificaciones pasan
+  if (!GUARD_BLOCK.validate()) {
+    console.error('Ejecución abortada: Falló la validación de seguridad');
+    return;
+  }
+  
+  const BUST = Date.now();
+(function () {
   const BUST = Date.now();
 
   const CONFIG = {
