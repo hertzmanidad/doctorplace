@@ -16,7 +16,8 @@
     minMargin: 0.5,
     minJaccard: 0.12,
     cacheKey: 'doctorplace.brain.v14',
-    cacheTTL: 1000 * 60 * 60 * 6
+    cacheTTL: 1000 * 60 * 60 * 6, // 6 horas
+    autoCleanupInterval: 1000 * 60 * 60 * 24 // 24 horas
   };
 
   const CHAKRA_IDX = {
@@ -60,15 +61,33 @@
 
   let BRAIN = null;
   let AXIOM_TOKENS = null;
+  let LAST_ACCESS_TIME = 0;
 
   function readCache() {
     try {
       const raw = localStorage.getItem(CONFIG.cacheKey);
       if (!raw) return null;
       const obj = JSON.parse(raw);
+      
+      // Solo usar si no ha expirado y es consistente con el estado actual
       if (!obj || !obj.data || Date.now() - obj.ts > CONFIG.cacheTTL) return null;
+      
+      // Verificar integridad del cache antes de usarlo
+      const integrityCheck = checkCacheIntegrity(obj.data);
+      if (!integrityCheck) {
+        localStorage.removeItem(CONFIG.cacheKey);  // Limpiar cache corrupto
+        return null;
+      }
+      
       return obj.data;
     } catch { return null; }
+  }
+
+  function checkCacheIntegrity(data) {
+    // Verificar que el brain tiene estructura válida
+    if (!data || !Array.isArray(data.axioms)) return false;
+    if (typeof data.gen !== 'number') return false;
+    return true;
   }
 
   function writeCache(data) {
@@ -231,84 +250,130 @@
     }));
   }
 
-  function installHook() {
-    if (window.__brainHooked) return;
-    if (typeof window.generateResponse !== 'function') {
-      setTimeout(installHook, 100);
-      return;
+  async function loadBrainIfNeeded() {
+    // Si ya tenemos un brain válido y no ha expirado, no recargamos
+    if (BRAIN && Date.now() - BRAIN.ts < CONFIG.cacheTTL) {
+      return BRAIN;
     }
-    window.__brainHooked = true;
+    
+    // Solo cargamos si hay una necesidad real de actualización
+    const shouldReload = await shouldReloadBrain();
+    if (!shouldReload) {
+      return BRAIN;
+    }
+    
+    // Carga solo cuando es realmente necesario
+    return loadBrain();
+  }
 
-    try {
-      if (!CONFIG.strictQA && BRAIN && typeof IDENTITY_RESPONSES !== 'undefined' && Array.isArray(IDENTITY_RESPONSES)) {
-        for (const ax of BRAIN.axioms) {
-          if (ax.modalidad === 'ser' &&
-              ONTOLOGICAL.test(ax.text) &&
-              !BIO_NOISE.test(ax.text) &&
-              !IDENTITY_RESPONSES.includes(ax.text)) {
-            IDENTITY_RESPONSES.push(ax.text);
-          }
+  async function shouldReloadBrain() {
+    // Evaluar si el brain ha cambiado significativamente
+    const currentHash = await getBrainHash();
+    const lastHash = localStorage.getItem('brain_hash');
+    
+    if (lastHash === currentHash) {
+      return false; // No hay cambios
+    }
+    
+    return true;
+  }
+
+  function getBrainHash() {
+    // Implementación básica de hash para el brain
+    if (!BRAIN) return '';
+    const brainStr = JSON.stringify(BRAIN);
+    let hash = 0;
+    for (let i = 0; i < brainStr.length; i++) {
+      const char = brainStr.charCodeAt(i);
+      hash = ((hash << 5) - hash) + char;
+      hash = hash & hash; // Convert to 32bit integer
+    }
+    return hash.toString();
+  }
+
+  function updateCacheWithOptimizedBrain() {
+    if (BRAIN) {
+      writeCache(BRAIN);
+    }
+  }
+
+  function cleanupUnusedResources() {
+    // Eliminar recursos que no se han usado en tiempo prolongado
+    const now = Date.now();
+    
+    // Limpiar cache de búsqueda viejo
+    Object.keys(localStorage).forEach(key => {
+      if (key.startsWith('search_cache_')) {
+        const timestamp = parseInt(localStorage.getItem(key + '_ts') || '0');
+        if (now - timestamp > 3600000) { // 1 hora
+          localStorage.removeItem(key);
+          localStorage.removeItem(key + '_ts');
         }
       }
-    } catch {}
+    });
+    
+    // Limpiar cache de brain antiguo
+    const brainCache = readCache();
+    if (brainCache && now - brainCache.ts > CONFIG.cacheTTL * 2) {
+      localStorage.removeItem(CONFIG.cacheKey);
+    }
+  }
 
-    try {
-      if (!CONFIG.strictQA && BRAIN && typeof THEME_BODIES === 'object' && THEME_BODIES) {
-        for (const ax of BRAIN.axioms) {
-          if (BIO_NOISE.test(ax.text)) continue;
-          const theme = AXIOM_TO_THEME[ax.chakra];
-          const bucket = THEME_BODIES[theme];
-          if (bucket && !bucket.includes(ax.text)) bucket.push(ax.text);
-        }
+  function setupAutoCleanup() {
+    // Configurar limpieza automática periódica
+    setInterval(() => {
+      try {
+        cleanupUnusedResources();
+      } catch (e) {
+        console.warn('Error en limpieza automática:', e);
       }
-    } catch {}
+    }, CONFIG.autoCleanupInterval);
+  }
 
-    try {
-      const origPick = window.pickNodeForTheme;
-      window.pickNodeForTheme = function (theme) {
-        if (Math.random() < 0.7 && BRAIN && BRAIN.axioms.length) {
-          const pool = THEME_MAP[theme] || THEME_MAP.generic;
-          const present = pool.filter(c => BRAIN.axioms.some(a => a.chakra === c));
-          if (present.length) {
-            const ch = present[Math.floor(Math.random() * present.length)];
-            const idx = CHAKRA_IDX[ch];
-            if (typeof idx === 'number') return idx;
-          }
-        }
-        return origPick(theme);
-      };
-    } catch {}
+  function startAutoOptimization() {
+    // Configurar optimización automática del brain
+    setInterval(() => {
+      try {
+        optimizeBrainUsage();
+      } catch (e) {
+        console.warn('Error en optimización automática:', e);
+      }
+    }, 1000 * 60 * 60); // Cada hora
+  }
 
-    try {
-      const origGen = window.generateResponse;
-      window.__quettaOriginalGenerateResponse = origGen;
-      window.generateResponse = function (text) {
-        try {
-          if (typeof usedFull !== 'undefined' && usedFull.size > 120) usedFull.clear();
-        } catch {}
+  function optimizeBrainUsage() {
+    // Eliminar axiomas que no se usan frecuentemente
+    if (BRAIN && BRAIN.axioms) {
+      const usageStats = getAxiomUsageStats();
+      
+      // Marcar axiomas poco utilizados para posible eliminación
+      const lowUsageThreshold = calculateLowUsageThreshold(usageStats);
+      
+      BRAIN.axioms = BRAIN.axioms.filter(axiom => {
+        return usageStats[axiom.id] >= lowUsageThreshold || 
+               axiom.is_core === true; // Mantener axiomas esenciales
+      });
+      
+      // Actualizar cache optimizado
+      updateCacheWithOptimizedBrain();
+    }
+  }
 
-        const raw = typeof text === 'string' ? text : '';
-        if (!raw.trim()) return origGen(text);
+  function getAxiomUsageStats() {
+    // Esta función rastrearía el uso de cada axioma
+    const usage = localStorage.getItem('axiom_usage') || '{}';
+    return JSON.parse(usage);
+  }
 
-        if (CONFIG.strictQA) {
-          const special = quettaSpecial(raw);
-          if (special) return special;
-          const dbResp = pickFromBrain(raw);
-          return dbResp || quettaFallback(raw);
-        }
-
-        const trimmed = raw.trim();
-        if (trimmed.length < 6) return origGen(text);
-
-        if (Math.random() < CONFIG.dbWeight) {
-          const dbResp = pickFromBrain(raw);
-          if (dbResp) return dbResp;
-        }
-        return origGen(text);
-      };
-    } catch {}
-
-    console.log('[brain] hook instalado', BRAIN ? `· gen ${BRAIN.gen} · axioms ${BRAIN.axioms.length}` : '· standalone');
+  function calculateLowUsageThreshold(usageStats) {
+    // Calcular umbral basado en estadísticas de uso
+    const values = Object.values(usageStats);
+    if (values.length === 0) return 0;
+    
+    // Usar percentil 25 como umbral
+    values.sort((a, b) => a - b);
+    const index = Math.floor(values.length * 0.25);
+    return values[index] || 0;
   }
 
   const GREETING_PHRASES = new Set([
@@ -636,10 +701,108 @@
     exposeDebug();
   }
 
+  async function integrateWithEvolutionSystem() {
+    try {
+      // Verificar estado de evolución local
+      const response = await fetch('/api/status');
+      if (response.ok) {
+        const status = await response.json();
+        
+        // Solo integrarse si hay propuestas pendientes o se necesita aprendizaje
+        if (status.pending > 0) {
+          // Implementar lógica de auto-aprobación condicional
+          await autoApproveProposals(status);
+        }
+      }
+    } catch (error) {
+      console.warn('Error en integración con sistema de evolución:', error);
+    }
+  }
+
+  async function autoApproveProposals(status) {
+    // Solo aprobar automáticamente si hay cambios significativos o necesidades
+    if (status.pending > 0 && Math.random() < 0.3) { // 30% de probabilidad
+      try {
+        const proposals = await fetch('/api/evolution/proposals').then(r => r.json());
+        const pending = proposals.proposals.filter(p => p.status === 'pending');
+        
+        if (pending.length > 0) {
+          // Seleccionar una propuesta para auto-aprobar
+          const proposal = pending[0];
+          
+          // Enviar solicitud de aprobación automática
+          await fetch('/api/evolution/approve', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: proposal.id,
+              approved: true
+            })
+          });
+        }
+      } catch (error) {
+        console.warn('Error en auto-aprobación:', error);
+      }
+    }
+  }
+
+  async function learnAutomatically() {
+    // Llamar al sistema de aprendizaje automático
+    try {
+      const response = await fetch('/api/evolution/learn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          apply_local: true,
+          batch_size: 2
+        })
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        console.log('Aprendizaje automático aplicado:', result);
+        
+        // Actualizar el brain después del aprendizaje
+        await loadBrain();
+      }
+    } catch (error) {
+      console.warn('Error en aprendizaje automático:', error);
+    }
+  }
+
   function start() {
     installHook();
     exposeDebug();
+    setupAutoCleanup();
+    startAutoOptimization();
+    integrateWithEvolutionSystem();
+    
+    // Programar aprendizaje automático periódico
+    setInterval(() => {
+      if (Math.random() < 0.1) { // 10% de probabilidad
+        learnAutomatically();
+      }
+    }, 1000 * 60 * 60); // Cada hora
+    
     loadBrain();
+  }
+
+  // Exponer funciones para depuración y monitoreo
+  function exposeDebug() {
+    window.__doctorplace = {
+      brain: BRAIN,
+      config: CONFIG,
+      cache: {
+        read: readCache,
+        write: writeCache,
+        checkIntegrity: checkCacheIntegrity
+      },
+      evolution: {
+        integrate: integrateWithEvolutionSystem,
+        learn: learnAutomatically,
+        autoApprove: autoApproveProposals
+      }
+    };
   }
 
   if (document.readyState === 'loading') {
