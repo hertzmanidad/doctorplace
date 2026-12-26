@@ -65,18 +65,30 @@ class SecureRequestHandler(BaseHTTPRequestHandler):
                 'version': '1.0.0'
             }
             self.wfile.write(json.dumps(integration_data).encode())
-        elif self.path == '/api/verification':
-            # Endpoint para verificación de generación
+        elif self.path == '/api/language':
+            # Endpoint para detección de idioma
             self.send_response(200)
             self.send_header('Content-type', 'application/json')
             self.end_headers()
-            verification_data = {
-                'status': 'ok',
-                'timestamp': time.time(),
-                'verifier': 'GenerationVerifier',
-                'version': '1.0.0'
-            }
-            self.wfile.write(json.dumps(verification_data).encode())
+            
+            # Detectar idioma del sistema
+            try:
+                import locale
+                system_lang = locale.getdefaultlocale()[0] or 'en'
+                language_data = {
+                    'detected_language': system_lang,
+                    'timestamp': time.time(),
+                    'status': 'detected'
+                }
+            except Exception as e:
+                language_data = {
+                    'detected_language': 'en',
+                    'timestamp': time.time(),
+                    'status': 'error',
+                    'error': str(e)
+                }
+            
+            self.wfile.write(json.dumps(language_data).encode())
         elif self.path == '/stream':
             # Servir eventos SSE
             self.send_response(200)
@@ -107,6 +119,25 @@ class SecureRequestHandler(BaseHTTPRequestHandler):
                     self.wfile.flush()
             except Exception as e:
                 print(f"Error en stream: {e}")
+        elif self.path == '/_reactor_pulse':
+            # Endpoint para reactor pulse (reutilizando el archivo pygc_reactor.py)
+            try:
+                import pygc_reactor
+                result = pygc_reactor.pulse_reactor()
+                self.send_response(200)
+                self.send_header('Content-type', 'application/json')
+                self.end_headers()
+                self.wfile.write(json.dumps(result).encode())
+            except Exception as e:
+                self.send_response(500)
+                self.send_header('Content-type', 'application/json')
+                self.end_headers()
+                error_data = {
+                    'status': 'error',
+                    'message': str(e),
+                    'timestamp': time.time()
+                }
+                self.wfile.write(json.dumps(error_data).encode())
         else:
             self.send_response(404)
             self.end_headers()
