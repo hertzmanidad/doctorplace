@@ -8,7 +8,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 try:
-    import pygc_reactor
+    import PYGC_reactor
     print("✓ Module imported successfully")
     
     # Test basic functionality

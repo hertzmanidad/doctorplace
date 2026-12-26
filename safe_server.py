@@ -122,7 +122,7 @@ class SecureRequestHandler(BaseHTTPRequestHandler):
         elif self.path == '/_reactor_pulse':
             # Endpoint para reactor pulse (reutilizando el archivo pygc_reactor.py)
             try:
-                import pygc_reactor
+                import PYGC_reactor
                 result = pygc_reactor.pulse_reactor()
                 self.send_response(200)
                 self.send_header('Content-type', 'application/json')

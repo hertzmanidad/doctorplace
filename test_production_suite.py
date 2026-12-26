@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Importar componentes principales
 try:
-    from pygc_reactor import PyGCReactor, pulse_reactor, activate_mode, get_reactor_status
+    from PYGC_reactor import PYGCReactor, pulse_reactor, activate_mode, get_reactor_status
     from immortal_capsule import export_capsule, restore_capsule, get_soul_id
     import safe_server
 except ImportError as e:
