@@ -1,3 +1,4 @@
+function installHook(){}
 (function () {
   const BUST = Date.now();
 
@@ -701,7 +702,7 @@
   async function integrateWithEvolutionSystem() {
     try {
       // Verificar estado de evolución local
-      const response = await fetch('/api/status');
+      const response = await fetch('./');
       if (response.ok) {
         const status = await response.json();
         
