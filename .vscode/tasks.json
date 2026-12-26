@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Auditar Todo (0.1s)",
+      "type": "shell",
+      "command": "python -c \"import ast, pathlib; [ast.parse(p.read_text('utf-8')) for p in pathlib.Path('.').rglob('*.py')]; print('AST_PYTHON_OK')\"",
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}
