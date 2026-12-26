@@ -14,7 +14,6 @@
   if(IS_STATIC&&window.EventSource){
     window.EventSource=function(){return{close(){},addEventListener(){},onmessage:null,onerror:null};};
   }
-
   const LANGS={
     sux:{name:'Sumerio 𒀭',tag:'[Ser 𒈨 (me) / Estar 𒅅 (gál)]',head:'DOCTOR PLACE · 𒀭 · 𒈨 · 𒅅',ph:'𒈨 𒅅 — Cuando el decreto cósmico Es y Está, el sendero se revela...',inp:'¿Qué trae tu espíritu hoy?',close:'Cerrar'},
     gn:{name:'Guaraní',tag:"[Ser -iko (Teko) / Estar -ĩ (Ñe'ẽ)]",head:"DOCTOR PLACE · TEKO · ÑE'Ẽ",ph:"Teko Porã — Cuando uno Es y Está en armonía, el sendero se teje...",inp:'¿Mbaʼéichapa reime koʼág̃a?',close:'Mboty'},
@@ -29,13 +28,10 @@
     la:{name:'Latín',tag:'[Ser esse / Estar exsistere]',head:'DOCTOR PLACE · ESSE · EXSISTERE',ph:'Cum quis est et exsistit, via panditur...',inp:'Quid hodie affers?',close:'Claude'},
     peo:{name:'Persa Ant.',tag:'[Ser astiy / Estar bavatiy]',head:'DOCTOR PLACE · ASTIY · BAVATIY',ph:'Arta — En la verdad del ser se ilumina la senda...',inp:'¿Cómo vienes hoy?',close:'Cerrar'}
   };
-
   let curLang=localStorage.getItem('dp_lang')||'es';
   if(!LANGS[curLang])curLang='es';
-
   const lattice=new Uint32Array(320),prevLattice=new Uint32Array(320),thread=[],ringBuffer=[];
   let entropyBudget=1024;
-
   function pulseLattice(text){
     const t0=performance.now();
     const prevHash=Array.from(lattice.slice(0,4)).map(x=>x.toString(16).padStart(8,'0')).join('');
@@ -55,14 +51,12 @@
     if(ringBuffer.length>32)ringBuffer.shift();
     return snap;
   }
-
   function evalMath(text){
     const expr=String(text||'').trim().replace(/^¿?\s*(cu[aá]nto\s+es|calcula)\s*:?\s*/i,'').replace(/[\s?=?¿¡]+$/g,'').replace(/,/g,'.');
     if(!/[0-9]/.test(expr)||!/[+\-*/]/.test(expr)||!/^[0-9+\-*/().\s]+$/.test(expr))return null;
     try{const val=Function('"use strict";return ('+expr+')')();if(typeof val==='number'&&Number.isFinite(val))return `${expr.replace(/\s+/g,'')} = ${Number.isInteger(val)?val:Number(val.toFixed(8))}`;}catch{}
     return null;
   }
-
   function evaluateDialogue(rawText){
     const clean=String(rawText||'').trim(),low=clean.toLowerCase(),snap=pulseLattice(clean),L=LANGS[curLang]||LANGS.es;
     const prevUser=thread.length?thread[thread.length-1]:'';
@@ -76,7 +70,6 @@
     const cont=prevUser?` (continuidad con "${prevUser.slice(0,38)}")`:'';
     return{text:`${L.tag}\nAnclaje: observo "${clean}"${cont}. Deducción: SAT · Teko Porã · retículo estabilizado en ${snap.dtUs} μs.`,node:6};
   }
-
   function applyLanguage(code){
     if(!LANGS[code])return;curLang=code;localStorage.setItem('dp_lang',code);const L=LANGS[code];
     document.querySelectorAll('*').forEach(el=>{
@@ -90,7 +83,6 @@
     const inp=document.querySelector('input[type="text"], textarea');
     if(inp)inp.placeholder=L.inp;
   }
-
   function mountLangSelector(){
     if(document.getElementById('dp-lang-wrap'))return;
     const closeBtn=Array.from(document.querySelectorAll('button, a, div, span')).find(el=>el.children.length===0&&/^(Cerrar|Mboty|Claude|Kʼal|關閉)$/i.test(el.textContent.trim()));
@@ -108,7 +100,6 @@
     document.addEventListener('click',()=>{menu.style.display='none';});
     wrap.appendChild(btn);wrap.appendChild(menu);closeBtn.parentElement.insertBefore(wrap,closeBtn);applyLanguage(curLang);
   }
-
   let teleModal=null,teleIdx=-1;
   function renderToroidCanvas(cv,bits){
     if(!cv)return;const ctx=cv.getContext('2d'),w=cv.width=320,h=cv.height=230;
