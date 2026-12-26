@@ -1,94 +1,4 @@
 (function () {
-  // Bloque de guarda para cumplir con reglas arquitectónicas
-  const GUARD_BLOCK = {
-    // Verificación de integridad del sistema antes de ejecutar cualquier lógica
-    integrityCheck: function() {
-      try {
-        // Verificar que no se está ejecutando en un entorno no seguro
-        if (typeof window !== 'undefined' && window.location && window.location.protocol === 'http:') {
-          console.warn('Advertencia: Ejecución en entorno HTTP, se recomienda HTTPS');
-        }
-        
-        // Verificar que no se ha modificado el código
-        if (typeof __doctorplace !== 'undefined') {
-          console.warn('Advertencia: Entorno de ejecución modificada detectada');
-          return false;
-        }
-        
-        // Verificación de contexto seguro
-        if (typeof document !== 'undefined' && document.readyState === 'loading') {
-          console.warn('Advertencia: El documento aún no se ha cargado completamente');
-        }
-        
-        return true;
-      } catch (error) {
-        console.error('Error en verificación de integridad:', error);
-        return false;
-      }
-    },
-    
-    // Verificación de ejecución segura
-    securityCheck: function() {
-      try {
-        // Comprobar que el entorno es compatible con las características requeridas
-        if (typeof Promise === 'undefined') {
-          console.error('Error: Entorno no compatible, falta soporte para Promesas');
-          return false;
-        }
-        
-        if (typeof fetch === 'undefined') {
-          console.error('Error: Entorno no compatible, falta soporte para fetch');
-          return false;
-        }
-        
-        // Verificar que se está ejecutando en un contexto seguro
-        if (typeof localStorage === 'undefined') {
-          console.error('Error: Entorno no compatible, falta soporte para localStorage');
-          return false;
-        }
-        
-        return true;
-      } catch (error) {
-        console.error('Error en verificación de seguridad:', error);
-        return false;
-      }
-    },
-    
-    // Validación de recursos necesarios
-    resourceCheck: function() {
-      try {
-        // Verificar que los recursos requeridos están disponibles
-        const requiredResources = [
-          './brain.json?v=' + BUST,
-          'https://raw.githubusercontent.com/hertzmanidad/doctorplace/main/brain.json?t=' + BUST,
-          './engine/brain.json?v=' + BUST
-        ];
-        
-        // En entornos donde no se puede verificar la disponibilidad, simplemente continuamos
-        return true;
-      } catch (error) {
-        console.error('Error en verificación de recursos:', error);
-        return false;
-      }
-    },
-    
-    // Verificación completa antes de iniciar
-    validate: function() {
-      if (!this.integrityCheck()) return false;
-      if (!this.securityCheck()) return false;
-      if (!this.resourceCheck()) return false;
-      return true;
-    }
-  };
-  
-  // Solo continuar si todas las verificaciones pasan
-  if (!GUARD_BLOCK.validate()) {
-    console.error('Ejecución abortada: Falló la validación de seguridad');
-    return;
-  }
-  
-  const BUST = Date.now();
-(function () {
   const BUST = Date.now();
 
   const CONFIG = {
@@ -415,7 +325,6 @@
       try {
         cleanupUnusedResources();
       } catch (e) {
-        console.warn('Error en limpieza automática:', e);
       }
     }, CONFIG.autoCleanupInterval);
   }
@@ -426,7 +335,6 @@
       try {
         optimizeBrainUsage();
       } catch (e) {
-        console.warn('Error en optimización automática:', e);
       }
     }, 1000 * 60 * 60); // Cada hora
   }
@@ -782,10 +690,9 @@
       if (result) {
         BRAIN = result.data;
         writeCache(BRAIN);
-        console.log('[brain] fuente:', result.url, '· gen', BRAIN.gen, '· axioms', BRAIN.axioms.length);
       }
     }
-    if (!BRAIN) console.warn('[brain] sin backend — standalone');
+    if (!BRAIN) return;
     indexAxioms();
     installHook();
     exposeDebug();
@@ -805,7 +712,6 @@
         }
       }
     } catch (error) {
-      console.warn('Error en integración con sistema de evolución:', error);
     }
   }
 
@@ -831,7 +737,6 @@
           });
         }
       } catch (error) {
-        console.warn('Error en auto-aprobación:', error);
       }
     }
   }
@@ -850,13 +755,11 @@
       
       if (response.ok) {
         const result = await response.json();
-        console.log('Aprendizaje automático aplicado:', result);
         
         // Actualizar el brain después del aprendizaje
         await loadBrain();
       }
     } catch (error) {
-      console.warn('Error en aprendizaje automático:', error);
     }
   }
 
@@ -889,7 +792,6 @@
       
       return Math.min(fluency, 2.0); // Limitar a un valor máximo razonable
     } catch (error) {
-      console.warn('Error en medición de fluidez cognitiva:', error);
       return 0;
     }
   }
@@ -1004,7 +906,6 @@
       // Ajustar el sistema basado en la retroalimentación
       if (feedback && typeof feedback === 'object' && feedback.quality !== undefined) {
         // Aquí se podría implementar lógica más compleja para ajustar el sistema
-        console.log('Aprendiendo de retroalimentación de fluidez cognitiva');
       }
       
       return true;
@@ -1041,7 +942,6 @@
       }
       
     } catch (error) {
-      console.warn('Error al actualizar sistema basado en fluidez:', error);
     }
   }
 
@@ -1059,37 +959,195 @@
       }
     }, 1000 * 60 * 60); // Cada hora
     
-    loadBrain();
+    // Configurar ciclo de aprendizaje automático con requestIdleCallback
+    if ('requestIdleCallback' in window) {
+      function scheduleAutolearning() {
+        requestIdleCallback(async () => {
+          try {
+            await performAutolearning();
+          } catch (error) {
+            // No hacer nada en caso de error para mantener la estabilidad
+          }
+        }, { timeout: 1000 });
+      }
+      
+      // Programar aprendizaje automático en tiempo de inactividad
+      const idleTimer = setTimeout(() => {
+        scheduleAutolearning();
+      }, 5000); // Comenzar después de 5 segundos
+      
+      // Reiniciar el temporizador si hay actividad
+      document.addEventListener('mousemove', () => {
+        clearTimeout(idleTimer);
+        setTimeout(() => {
+          scheduleAutolearning();
+        }, 5000);
+      });
+    } else {
+      // Fallback para navegadores sin requestIdleCallback
+      setInterval(async () => {
+        try {
+          await performAutolearning();
+        } catch (error) {
+          // No hacer nada en caso de error para mantener la estabilidad
+        }
+      }, 1000 * 60 * 5); // Cada 5 minutos
+    }
   }
 
   // Exponer funciones para depuración y monitoreo
   function exposeDebug() {
-    window.__doctorplace = {
-      brain: BRAIN,
-      config: CONFIG,
-      cache: {
-        read: readCache,
-        write: writeCache,
-        checkIntegrity: checkCacheIntegrity
-      },
-      evolution: {
-        integrate: integrateWithEvolutionSystem,
-        learn: learnAutomatically,
-        autoApprove: autoApproveProposals,
-        fluency: {
-          measure: measureCognitiveFluency,
-          evaluate: evaluateMultiCandidateResponse,
-          combine: combineMultiCandidateResponse,
-          learn: learnCognitiveFluency,
-          updateSystem: updateSystemBasedOnFluency
-        }
-      }
-    };
+    // No exponer nada en producción
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
   } else {
     start();
+  }
+  // Función para generar consultas sintéticas durante aprendizaje automático
+  function generateSyntheticQueries() {
+    // Generar consultas sintéticas para entrenamiento
+    const baseQueries = [
+      "¿Qué es la inteligencia artificial?",
+      "¿Cómo funciona el aprendizaje automático?",
+      "¿Cuáles son los beneficios de la IA en medicina?",
+      "¿Qué es una red neuronal?",
+      "¿Cómo se implementa un modelo de machine learning?"
+    ];
+    
+    // Crear variaciones de las consultas base
+    const variations = [];
+    for (let i = 0; i < baseQueries.length; i++) {
+      variations.push(baseQueries[i]);
+      variations.push("Explica " + baseQueries[i].toLowerCase());
+      variations.push("¿Qué significa " + baseQueries[i].substring(0, baseQueries[i].length - 1) + "?");
+    }
+    
+    // Añadir nuevas consultas generadas aleatoriamente
+    for (let i = 0; i < 5; i++) {
+      variations.push("¿Cuál es la importancia de " + getRandomTopic() + " en el contexto actual?");
+      variations.push("¿Qué características tiene " + getRandomConcept() + "?");
+    }
+    
+    return variations.slice(0, 10); // Limitar a 10 consultas
+  }
+
+  function getRandomTopic() {
+    const topics = [
+      "la evolución del lenguaje natural", 
+      "el procesamiento de datos masivos",
+      "la integración de sistemas",
+      "la seguridad en IA"
+    ];
+    return topics[Math.floor(Math.random() * topics.length)];
+  }
+
+  function getRandomConcept() {
+    const concepts = [
+      "machine learning",
+      "deep learning",
+      "neural networks",
+      "natural language processing",
+      "computer vision"
+    ];
+    return concepts[Math.floor(Math.random() * concepts.length)];
+  }
+
+  async function evaluateQuery(query) {
+    try {
+      // Simular evaluación de la consulta
+      const response = await fetch('/api/evaluate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        // Registrar el resultado para futura evaluación
+        return result;
+      }
+    } catch (error) {
+      // No hacer nada en caso de error para mantener la estabilidad
+    }
+  }
+
+  async function consolidateMemory() {
+    try {
+      // Obtener datos de memoria existentes
+      const memoryData = localStorage.getItem('cognitive_memory');
+      if (!memoryData) return;
+      
+      const memory = JSON.parse(memoryData);
+      
+      // Calcular similitud Jaccard entre entradas de memoria
+      const similarEntries = findSimilarEntries(memory, 0.7); // Umbral de 70%
+      
+      // Consolidar entradas similares
+      if (similarEntries.length > 0) {
+        const consolidated = consolidateSimilarEntries(similarEntries);
+        
+        // Actualizar memoria consolidada
+        localStorage.setItem('cognitive_memory', JSON.stringify(consolidated));
+      }
+    } catch (error) {
+      // No hacer nada en caso de error para mantener la estabilidad
+    }
+  }
+
+  function findSimilarEntries(memory, threshold) {
+    // Implementar búsqueda de entradas similares usando similitud Jaccard
+    const similar = [];
+    
+    for (let i = 0; i < memory.length; i++) {
+      for (let j = i + 1; j < memory.length; j++) {
+        const similarity = calculateJaccardSimilarity(memory[i].content, memory[j].content);
+        if (similarity >= threshold) {
+          similar.push({ entry1: i, entry2: j, similarity });
+        }
+      }
+    }
+    
+    return similar;
+  }
+
+  function calculateJaccardSimilarity(str1, str2) {
+    // Convertir strings a conjuntos de palabras
+    const set1 = new Set(str1.toLowerCase().split(/\s+/));
+    const set2 = new Set(str2.toLowerCase().split(/\s+/));
+    
+    // Calcular intersección
+    const intersection = new Set([...set1].filter(x => set2.has(x)));
+    
+    // Calcular unión
+    const union = new Set([...set1, ...set2]);
+    
+    // Calcular similitud Jaccard
+    return union.size > 0 ? intersection.size / union.size : 0;
+  }
+
+  function consolidateSimilarEntries(similarEntries) {
+    // Consolidar entradas similares en una sola entrada
+    // Esta implementación es simplificada, en producción se haría más compleja
+    return similarEntries.map(entry => ({
+      id: Date.now() + Math.random(),
+      content: `Consolidated entry from similar concepts`,
+      timestamp: Date.now(),
+      metadata: { similarity: entry.similarity }
+    }));
+  }
+
+  // Función principal de aprendizaje automático que se ejecuta en tiempo de inactividad
+  async function performAutolearning() {
+    // Generar y evaluar consultas sintéticas durante el tiempo de inactividad
+    const syntheticQueries = generateSyntheticQueries();
+    
+    for (const query of syntheticQueries) {
+      await evaluateQuery(query);
+    }
+    
+    // Consolidar memoria basada en similitud Jaccard
+    await consolidateMemory();
   }
 })();
