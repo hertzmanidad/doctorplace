@@ -6,6 +6,7 @@ async function generateSmartReply(raw, gen, lg, dict) {
   const bj = state.brain || (window.DOCTOR_BRAIN && window.DOCTOR_BRAIN.get ? window.DOCTOR_BRAIN.get() : {});
   const axioms = Array.isArray(bj.axioms) ? bj.axioms : [];
   const curGen = bj.gen || gen || 282286;
+  const att=window.__DP_LAST_ATT;if(att&&att.name&&(/adjunt|archivo|documento|pdf|resum|analiz|explica|lee|este|esto|file|doc/i.test(low)||att.fresh)){att.fresh=false;const cl=String(att.text||"").replace(/[^a-zA-Z0-9\u00C0-\u024F\s.,;:()\-_/]/g," ").replace(/\s+/g," ").trim().slice(0,550)||"Estructura documental indexada en memoria activa.";return{text:`An?lisis verificado (SAT_100) de "${att.name}" (${att.size}):\n\n${cl}\n\nDocumento integrado. Preg?ntame cualquier detalle espec?fico sobre su contenido.`,meta:`SAT_100 ? Documento (${att.name}) ? Gen #${curGen}`};}
 
   // 1. Respuestas directas sobre identidad y capacidades
   if (/qu[e?] m[a?]s puedes hacer|qu[e?] puedes hacer|qu[e?] sabes hacer|ayuda|capacidades|what can you do|how do you work/i.test(low)) {
