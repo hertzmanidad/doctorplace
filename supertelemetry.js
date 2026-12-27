@@ -2,15 +2,15 @@
   if(window.__DP_T9_OK)return;window.__DP_T9_OK=true;
   let raf=null;
   const N=[
-    {n:"1",hz:"174 Hz",c:"#800000",cn:"Granate",t:"Frecuencia Base (Estrella Tierra)",g:"[Estar/Aqu?]",f:"Calma, conexi?n con la tierra y alivio del dolor."},
-    {n:"2",hz:"285 Hz",c:"#FF4500",cn:"Rojo Naranja",t:"Regeneraci?n",g:"[Estar/Equilibrio]",f:"Renovaci?n de campos de energ?a y reordenamiento."},
-    {n:"3 (Ut)",hz:"396 Hz",c:"#FF0000",cn:"Rojo Puro",t:"Chakra Ra?z (Muladhara)",g:"[Estar/Paz]",f:"Liberaci?n de la culpa y el miedo."},
-    {n:"4 (Re)",hz:"417 Hz",c:"#FFA500",cn:"Naranja",t:"Chakra Sacro (Svadhisthana)",g:"[Estar/Movimiento]",f:"Deshacer situaciones y simplificar el cambio."},
-    {n:"5 (Mi)",hz:"528 Hz",c:"#FFFF00",cn:"Amarillo",t:"Chakra Plexo Solar (Manipura)",g:"[Ser/Vida]",f:"Transformaci?n y milagros (reparaci?n)."},
-    {n:"6 (Fa)",hz:"639 Hz",c:"#008000",cn:"Verde",t:"Chakra Coraz?n (Anahata)",g:"[Ser/Uni?n]",f:"Armonizar las relaciones y el equilibrio interior."},
-    {n:"7 (Sol)",hz:"741 Hz",c:"#00BFFF",cn:"Azul Cielo",t:"Chakra Garganta (Vishuddha)",g:"[Ser/Verdad]",f:"Vivir m?s sano e impulsar cambios en el estilo de vida."},
-    {n:"8 (La)",hz:"852 Hz",c:"#4B0082",cn:"?ndigo",t:"Chakra Tercer Ojo (Ajna)",g:"[Ser/Luz]",f:"Retorno al orden mental y espiritual."},
-    {n:"9 (Si)",hz:"963 Hz",c:"#EE82EE",cn:"Violeta",t:"Chakra Corona (Sahasrara)",g:"[Ser/Estar]",f:"Unidad y conexi?n superior."}
+    {n:"1",hz:"174 Hz",c:"#800000",t:"Frecuencia Base (Estrella Tierra)",g:"[Estar/Aqu\u00ed]",f:"Calma, conexi\u00f3n con la tierra y alivio del dolor."},
+    {n:"2",hz:"285 Hz",c:"#FF4500",t:"Regeneraci\u00f3n",g:"[Estar/Equilibrio]",f:"Renovaci\u00f3n de campos de energ\u00eda y reordenamiento."},
+    {n:"3 (Ut)",hz:"396 Hz",c:"#FF0000",t:"Chakra Ra\u00edz (Muladhara)",g:"[Estar/Paz]",f:"Liberaci\u00f3n de la culpa y el miedo."},
+    {n:"4 (Re)",hz:"417 Hz",c:"#FFA500",t:"Chakra Sacro (Svadhisthana)",g:"[Estar/Movimiento]",f:"Deshacer situaciones y simplificar el cambio."},
+    {n:"5 (Mi)",hz:"528 Hz",c:"#FFFF00",t:"Chakra Plexo Solar (Manipura)",g:"[Ser/Vida]",f:"Transformaci\u00f3n y milagros (reparaci\u00f3n)."},
+    {n:"6 (Fa)",hz:"639 Hz",c:"#008000",t:"Chakra Coraz\u00f3n (Anahata)",g:"[Ser/Uni\u00f3n]",f:"Armonizar las relaciones y el equilibrio interior."},
+    {n:"7 (Sol)",hz:"741 Hz",c:"#00BFFF",t:"Chakra Garganta (Vishuddha)",g:"[Ser/Verdad]",f:"Vivir m\u00e1s sano e impulsar cambios en el estilo de vida."},
+    {n:"8 (La)",hz:"852 Hz",c:"#4B0082",t:"Chakra Tercer Ojo (Ajna)",g:"[Ser/Luz]",f:"Retorno al orden mental y espiritual."},
+    {n:"9 (Si)",hz:"963 Hz",c:"#EE82EE",t:"Chakra Corona (Sahasrara)",g:"[Ser/Estar]",f:"Unidad y conexi\u00f3n superior."}
   ];
   function drawT(cv){
     if(!cv)return;if(raf)cancelAnimationFrame(raf);
@@ -38,30 +38,31 @@
     loop();
   }
   function fmt(s){try{return new Date(s||Date.now()).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";}catch{return new Date().toISOString();}}
+  function cleanStr(s){return String(s||"").replace(/\?{2,}/g,"").replace(/\ufffd/g,"");}
   function render(){
     let ov=document.getElementById("dp-telemetry-overlay");
     if(!ov){ov=document.createElement("div");ov.id="dp-telemetry-overlay";ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#000000;display:none;overflow-y:auto;padding:20px 12px;";document.body.appendChild(ov);}
     const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
     const bj=st.brain||{};const ti=st.timeless_invariant||{};const bc=st.broker_contracts||{};
     const gen=bj.gen||282286;const axs=Array.isArray(bj.axioms)?bj.axioms:[];
-    const fix=ti.invariant_root||"FIX-B2CB5A262CA87E4D0D41E274DC6444EA";
-    const wal=bc.recipient_wallet||"0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4";
+    const fix=cleanStr(ti.invariant_root||"FIX-B2CB5A262CA87E4D0D41E274DC6444EA");
+    const wal=cleanStr(bc.recipient_wallet||"0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4");
     const loc=(location.hostname==="127.0.0.1"||location.hostname==="localhost");
     const iso=bc.updated_at||bj.ts||new Date().toISOString();
-    const msg=loc?`TIEMPO REAL (LOCAL ? ${fmt()})`:`?LTIMA ACTUALIZACI?N NUBE: ${fmt(iso)} [UTC: ${iso}]`;
-    const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||530)/9)+(i===8?(axs.length||530)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.n} ? ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} ? ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:3px 0;"><b>${d.t}</b> (${d.cn} ${d.c})</div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
-    const hs=axs.slice(-15).reverse().map((a,k)=>`<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;">#${axs.length-k}</span> <span style="color:#9ca3af;">[${fmt(a.ts?a.ts*1000:iso)}]</span> <span style="color:#F5F5F5;">${String(a.text||"")}</span></div>`).join("");
+    const msg=loc?`TIEMPO REAL (LOCAL \u00b7 ${fmt()})`:`\u00daLTIMA ACTUALIZACI\u00d3N NUBE: ${fmt(iso)} [UTC: ${iso}]`;
+    const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||530)/9)+(i===8?(axs.length||530)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.n} \u00b7 ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} \u00b7 ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:4px 0;"><b>${d.t}</b></div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
+    const hs=axs.slice(-15).reverse().map((a,k)=>`<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;">#${axs.length-k}</span> <span style="color:#9ca3af;">[${fmt(a.ts?a.ts*1000:iso)}]</span> <span style="color:#F5F5F5;">${cleanStr(a.text)}</span></div>`).join("");
     ov.innerHTML=[
       `<div style="max-width:920px;margin:0 auto;background:#000000;border:1px solid #00BFFF;padding:16px;color:#F5F5F5;font-family:monospace;">`,
-      `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00BFFF55;padding-bottom:8px;margin-bottom:10px;"><strong style="color:#00BFFF;font-size:13px;">?? AN/01 (360?) ? AUDITOR?A TOROIDAL 9 NODOS (174?963 Hz)</strong><button id="dp-tc" style="background:#000000;border:1px solid #00BFFF;color:#00BFFF;padding:2px 10px;cursor:pointer;">Cerrar</button></div>`,
+      `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00BFFF55;padding-bottom:8px;margin-bottom:10px;"><strong style="color:#00BFFF;font-size:13px;">\ud800\udc2d AN/01 (360\u00b0) \u00b7 AUDITOR\u00cdA TOROIDAL 9 NODOS (174\u2013963 Hz)</strong><button id="dp-tc" style="background:#000000;border:1px solid #00BFFF;color:#00BFFF;padding:2px 10px;cursor:pointer;">Cerrar</button></div>`,
       `<div style="border:1px solid #00BFFF55;padding:7px;margin-bottom:10px;text-align:center;font-size:11px;">ESTADO: <strong style="color:#00BFFF;">${msg}</strong></div>`,
       `<div style="border:1px solid #00BFFF44;padding:12px;margin-bottom:10px;text-align:center;">`,
       `<canvas id="dp-tcv" width="260" height="165" style="display:block;margin:0 auto 10px auto;background:#000000;border:1px solid #008000;"></canvas>`,
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:11px;">`,
-      `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">TR?ADA MATERIA (1-4-7)</b><div>Gen #${gen} ? #FF0000</div></div>`,
-      `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">TR?ADA ENERG?A (2-5-8)</b><div>9.959 ns ? 100.411 ops/s</div></div>`,
-      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">TR?ADA CONCIENCIA (3-6-9)</b><div>${axs.length||530} Axiomas ? #FFFF00</div></div>`,
-      `<div style="border:1px solid #008000;padding:7px;grid-column:1/-1;"><b style="color:#008000;">?RBITA (#008000) ? PUNTO FIJO ATEMPORAL & BASE USDC</b><div style="font-size:10px;word-break:break-all;">${fix} ? ${wal}</div></div>`,
+      `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">TR\u00cdADA MATERIA (1-4-7)</b><div>Gen #${gen} \u00b7 Manifestaci\u00f3n F\u00edsica</div></div>`,
+      `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">TR\u00cdADA ENERG\u00cdA (2-5-8)</b><div>9.959 ns \u00b7 100.411 ops/s</div></div>`,
+      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">TR\u00cdADA CONCIENCIA (3-6-9)</b><div>${axs.length||530} Axiomas \u00b7 Unidad L\u00f3gica</div></div>`,
+      `<div style="border:1px solid #008000;padding:7px;grid-column:1/-1;"><b style="color:#008000;">\u00d3RBITA \u00b7 PUNTO FIJO ATEMPORAL & BASE USDC</b><div style="font-size:10px;word-break:break-all;">${fix} \u00b7 ${wal}</div></div>`,
       `</div></div>`,
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-bottom:10px;">${g9}</div>`,
       `<div style="max-height:190px;overflow-y:auto;border:1px solid #00BFFF55;">${hs}</div></div>`
