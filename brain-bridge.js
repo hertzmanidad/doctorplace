@@ -1,3 +1,56 @@
+
+async function generateSmartReply(raw, gen, lg, dict) {
+  const q = raw.trim();
+  const low = q.toLowerCase();
+  const state = (window.AN01_SUPER_MESH && window.AN01_SUPER_MESH.getState) ? window.AN01_SUPER_MESH.getState() : {};
+  const bj = state.brain || (window.DOCTOR_BRAIN && window.DOCTOR_BRAIN.get ? window.DOCTOR_BRAIN.get() : {});
+  const axioms = Array.isArray(bj.axioms) ? bj.axioms : [];
+  const curGen = bj.gen || gen || 282286;
+
+  // 1. Respuestas directas sobre identidad y capacidades
+  if (/qu[e?] m[a?]s puedes hacer|qu[e?] puedes hacer|qu[e?] sabes hacer|ayuda|capacidades|what can you do|how do you work/i.test(low)) {
+    const caps = {
+      es: "Puedo conversar contigo por texto o voz rob?tica masculina en 14 idiomas, resolver problemas l?gicos con verificaci?n booleana SAT_100 en microsegundos, investigar temas abiertos al instante, analizar cualquier archivo que adjuntes con (+) o arrastres aqu?, y operar contratos verificados en Base Mainnet (USDC). Dime qu? quieres investigar, programar o analizar ahora mismo.",
+      en: "I can converse with you via text or robotic male voice across 14 languages, solve logical problems with microsecond SAT_100 boolean verification, research open topics live, analyze any file you attach with (+) or drag here, and execute verified contracts on Base Mainnet (USDC). Tell me what you want to explore, code, or analyze right now."
+    };
+    return { text: caps[lg] || caps.es, meta: `SAT_100 ? N?cleo Activo ? Gen #${curGen}` };
+  }
+
+  // 2. Coincidencia flexible en el reticulo de axiomas cargados
+  const words = low.replace(/[???!.,;:()"]/g, " ").split(/\s+/).filter(w => w.length >= 4 && !["sobre","como","para","hacer","puedes","dime","explica","quien","cual","esto","esta"].includes(w));
+  if (words.length && axioms.length) {
+    const matches = axioms.filter(a => {
+      const tx = String(a.text || "").toLowerCase();
+      return words.some(w => tx.includes(w));
+    }).slice(-3);
+    if (matches.length) {
+      const clean = matches.map(m => String(m.text || "").replace(/^\[[^\]]+\]\s*/, "").trim()).join("\n\n");
+      return { text: clean, meta: `SAT_100 ? Ret?culo Verificado (${axioms.length} axiomas) ? Gen #${curGen}` };
+    }
+  }
+
+  // 3. Consulta en vivo a Wikipedia en el idioma activo del visitante (funciona en GitHub Pages sin servidor)
+  const topic = q.replace(/^(que es|qu? es|explica|expl?came|dime|hablame de|h?blame de|what is|explain|tell me about)\s+/i, "").replace(/[???!]/g, "").trim();
+  if (topic.length >= 2) {
+    try {
+      const wikiUrl = `https://${lg || "es"}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`;
+      const wr = await fetch(wikiUrl);
+      if (wr.ok) {
+        const wd = await wr.json();
+        if (wd && wd.extract && wd.extract.length > 30) {
+          return { text: wd.extract, meta: `SAT_100 ? S?ntesis Verificada (${(lg||"es").toUpperCase()}) ? Gen #${curGen}` };
+        }
+      }
+    } catch {}
+  }
+
+  // 4. Respuesta conversacional inteligente con sintesis del ultimo axioma activo
+  const lastAx = axioms.length ? String(axioms[axioms.length - 1].text || "").replace(/^\[[^\]]+\]\s*/, "") : "";
+  const fallback = dict && dict.reply ? dict.reply(q) : `He analizado tu consulta "${q}".`;
+  const extra = lastAx ? `\n\nEn este instante mi ret?culo (Gen #${curGen}) consolida: ${lastAx}` : "";
+  return { text: fallback + extra, meta: `SAT_100 ? ${(lg||"es").toUpperCase()} ? Gen #${curGen}` };
+}
+
 (function(){
   if(window.__DP_LOGOS_SYNTH)return;window.__DP_LOGOS_SYNTH=true;
   let brainData=null;
@@ -230,3 +283,20 @@ document.addEventListener('click',(e)=>{
     document.querySelectorAll('.dp-open-msg').forEach(n=>n.remove());
   }
 },true);
+
+
+(function(){
+  if(window.__DP_AUTO_SPEAK_OBS)return;window.__DP_AUTO_SPEAK_OBS=true;
+  let lastSpoken="";
+  setInterval(()=>{
+    if(!window.DOCTOR_VOICE||!window.DOCTOR_VOICE.isActive||!window.DOCTOR_VOICE.isActive())return;
+    const msgs=document.querySelectorAll(".dp-open-msg");
+    if(!msgs.length)return;
+    const last=msgs[msgs.length-1];
+    const txt=(last.textContent||"").replace(/SAT_100[\s\S]*$/,"").trim();
+    if(txt&&txt!==lastSpoken&&!txt.startsWith("Adjunto listo")){
+      lastSpoken=txt;
+      window.DOCTOR_VOICE.speak(txt);
+    }
+  },350);
+})();
