@@ -47,6 +47,16 @@
     addUser(q);const low=q.toLowerCase(),lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es";
     if(window.AN01_OMNI){const mr=window.AN01_OMNI.evalMath(q);if(mr){streamReply(`C\u00e1lculo exacto: ${q.replace(/[=?]/g,"").trim()} = ${mr}`,null,["Nueva consulta"]);return;}if(/diagrama|visualiza|mapa mental|dibuja|esquema|toroide/.test(low)){streamReply(`Diagrama de 9 nodos para "${q}":`,null,["Nueva consulta"],window.AN01_OMNI.renderDiagram(q.slice(0,28)));return;}}
     const nm=q.match(/(?:me llamo|soy|mi nombre es)\s+([A-Za-z\u00c0-\u024f]{2,20})/i);if(nm){CTX.userName=nm[1];streamReply(`Encantado, ${CTX.userName}. Aqu\u00ed estoy contigo. \u00bfQu\u00e9 idea o proyecto quieres que construyamos hoy?`,null,["Dame ideas para crear","Analizar una idea"]);return;}
+    
+    if(window.AN01_WORKBENCH){
+      if(/mesa de trabajo|abre canvas|documento vivo|panel lateral/.test(low)){window.AN01_WORKBENCH.setDoc("Mesa de Trabajo ? "+(CTX.subject||"Nueva Idea"),"# "+ (CTX.subject||"Proyecto en Curso")+"
+
+1. Objetivo central:
+2. Desarrollo:
+3. Pr?ximo paso:");streamReply("He abierto la Mesa de Trabajo viva a la derecha. Puedes editarla directamente o pedirme que a?ada secciones mientras conversamos.",null,["A?ade an?lisis de riesgos","Nueva consulta"]);return;}
+      if(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)/i.test(low)){const item=q.replace(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)\s*/i,"").trim();window.AN01_WORKBENCH.appendDoc("? "+item);streamReply("Actualizado en tu Mesa de Trabajo viva.",null,["Guardar documento","Seguir conversando"]);return;}
+    }
+
     const intent=classifyIntent(q);
     if(intent==="reset"){CTX.subject="";USED.clear();streamReply(pickUnique(["Listo, tablero limpio. \u00bfQu\u00e9 nuevo tema o proyecto quieres explorar?","De acuerdo, empezamos de cero. Dime qu\u00e9 tienes en mente."]),null,["Dame ideas para crear","Analizar una idea"]);return;}
     if(intent==="greet"){streamReply(pickUnique([`Hola${CTX.userName?" "+CTX.userName:""}, aqu\u00ed estoy contigo. \u00bfQu\u00e9 vamos a explorar o crear hoy?`,`Buenas${CTX.userName?" "+CTX.userName:""}, presente y listo. Cu\u00e9ntame qu\u00e9 idea ronda tu mente.`]),null,["Dame ideas para crear","Analizar una idea"]);return;}
