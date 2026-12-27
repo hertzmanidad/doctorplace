@@ -1,0 +1,222 @@
+{
+  "ts": 1798409925,
+  "total_agents": 54,
+  "active_agents": 49,
+  "elapsed_sec": 14.48,
+  "agents": {
+    "agent_swarm": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "aleph_univalent": {
+      "status": "ACTIVE_OK",
+      "out": "ALEPH_UNIVALENT_OK: ALEPH-CDD1844139D4BE45 · EQUIVALENCIAS=1"
+    },
+    "architect_auditor": {
+      "status": "ACTIVE_OK",
+      "out": "{\"ts\": 1798409911, \"architect_seal\": \"AN/01 ? GRAN ARQUITECT"
+    },
+    "autonomous_broker": {
+      "status": "ACTIVE_OK",
+      "out": "AUTONOMOUS_BROKER_OK: AN01-DEAL-269023-AF535990106D208F · AU"
+    },
+    "autonomous_coder": {
+      "status": "ACTIVE_OK",
+      "out": "AUTONOMOUS_CODER_OK: EVO-65093F914447 REPO EVOLUCIONADO Y VE"
+    },
+    "autonomous_discovery_engine": {
+      "status": "ACTIVE_OK",
+      "out": "AUTONOMOUS_SELF_DISCOVERY_OK: SELF-02501AF5CFC3 TEOREMA DESC"
+    },
+    "autonomous_market_creator": {
+      "status": "ACTIVE_OK",
+      "out": "AUTONOMOUS_MARKET_CREATOR_OK: MKT-F6FC18024E32A195 3 MODELOS"
+    },
+    "autonomous_syndicate": {
+      "status": "ACTIVE_OK",
+      "out": "SYNDICATE_OK: A2A agent.json & WebSub feed emitted (AN01-INV"
+    },
+    "autonomous_value_magnet": {
+      "status": "ACTIVE_OK",
+      "out": "AUTONOMOUS_VALUE_MAGNET_OK: public_proofs_feed.json + llms-f"
+    },
+    "autonomy_policy": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "bootstrap": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "bootstrap_json": {
+      "status": "WARN",
+      "err": "Traceback (most recent call last):\n  File \"C:\\Users\\jose_\\Do"
+    },
+    "catastrophe_shield": {
+      "status": "ACTIVE_OK",
+      "out": "CATASTROPHE_SHIELD_OK: 5_VECTORS_ARMORED · CODE_REPAIRED=0"
+    },
+    "continuous_learner": {
+      "status": "ACTIVE_OK",
+      "out": "[\"La criptografía se ha definido, tradicionalmente, como el "
+    },
+    "deep_web_discoverability": {
+      "status": "ACTIVE_OK",
+      "out": "DEEP_WEB_DISCOVERABILITY_OK: DID + AI-PLUGIN + ROBOTS + SITE"
+    },
+    "delta_store": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "dialectic_reasoner": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "dialog_self_tuner": {
+      "status": "ACTIVE_OK",
+      "out": "{'tuned': True, 'cycle': 7, 'stopwords_count': 5}"
+    },
+    "dream": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "formula_generator": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "frontier_hunter": {
+      "status": "ACTIVE_OK",
+      "out": "FRONTIER_HUNTER_OK: 0 NUEVOS ENIGMAS MUNDIALES ABSORBIDOS Y "
+    },
+    "github_ci_oracle": {
+      "status": "ACTIVE_OK",
+      "out": "SAT_100_MILIMETRIC_AUDIT_PASSED: ALL INVARIANTS VERIFIED"
+    },
+    "global_pulse_crawler": {
+      "status": "ACTIVE_OK",
+      "out": "GLOBAL_PULSE_CRAWLER_OK: 0 EVENTOS PLANETARIOS MULTILINGUES "
+    },
+    "holographic_sat": {
+      "status": "ACTIVE_OK",
+      "out": "{'verdict': 'SAT_100', 'assignment': {2: True, 3: False, 4: "
+    },
+    "human_horizon": {
+      "status": "ACTIVE_OK",
+      "out": "HORIZONTE HUMANO Y GRANDES PROBLEMAS ABIERTOS INTEGRADOS!"
+    },
+    "hyper_core_1000": {
+      "status": "ACTIVE_OK",
+      "out": "OMEGA_TRANS_SAT_OK: OMEGA-7B5D6C419CAC4692 · SUPERADO LIMITE"
+    },
+    "inter_agent_mesh": {
+      "status": "ACTIVE_OK",
+      "out": "INTER_AGENT_MESH_OK: 2 peers indexed · CERT-AN01-96E5A268DDD"
+    },
+    "interface_architect_agent": {
+      "status": "ACTIVE_OK",
+      "out": "INTERFACE_ARCHITECT_OK: UI-172F4B5160B2 · TEMA: Esmeralda Ca"
+    },
+    "invariant_core": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "knowledge_sources": {
+      "status": "WARN",
+      "err": "Traceback (most recent call last):\n  File \"C:\\Users\\jose_\\Do"
+    },
+    "logic_axioms": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "merkle_publish": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "omega_self_healer_1000": {
+      "status": "ACTIVE_OK",
+      "out": "AUTONOMOUS_SELF_DISCOVERY_OK: SELF-E71C35F69E6E TEOREMA DESC"
+    },
+    "omega_transcendence": {
+      "status": "ACTIVE_OK",
+      "out": "OMEGA_TRANS_SAT_OK: OMEGA-7B5D6C419CAC4692 · SUPERADO LIMITE"
+    },
+    "omni_harvester": {
+      "status": "ACTIVE_OK",
+      "out": "{'harvested': 0}"
+    },
+    "omnipresence_beacon": {
+      "status": "ACTIVE_OK",
+      "out": "OMNIPRESENCE_BEACON_OK: 0/4 NODOS DE INDEXACION NOTIFICADOS"
+    },
+    "onchain_settlement_oracle": {
+      "status": "ACTIVE_OK",
+      "out": "ZERO_SERVER_TREASURY_OK: BASE USDC=0.0000 · SIN INTERMEDIARI"
+    },
+    "permissionless_leader": {
+      "status": "ACTIVE_OK",
+      "out": "LEADER_PROTOCOL_OK: README.md auto-escrito y consenso AN/01 "
+    },
+    "polyglot_academy_guard": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "predictive_fault_hunter": {
+      "status": "ACTIVE_OK",
+      "out": "PREDICTIVE_FAULT_HUNTER_OK: HUNT-610785CDE914 · DETECTADOS=0"
+    },
+    "prueba_logica": {
+      "status": "DAEMON_LOOP_PROTECTED"
+    },
+    "prueba_resonante": {
+      "status": "DAEMON_LOOP_PROTECTED"
+    },
+    "pulse": {
+      "status": "WARN",
+      "err": "Traceback (most recent call last):\n  File \"C:\\Users\\jose_\\Do"
+    },
+    "qa_hybrid": {
+      "status": "WARN",
+      "err": "usage: qa_hybrid.py [-h] {generate,verify,recent,regenerate,"
+    },
+    "qa_root_batch": {
+      "status": "WARN",
+      "err": "usage: qa_root_batch.py [-h] {generate,verify} ...\nqa_root_b"
+    },
+    "reflection_learning": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "reflection_runtime": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "safe_evolution": {
+      "status": "ACTIVE_OK",
+      "out": "{\n  \"id\": \"8858761c1e1a1f9b2cb9c84c76f7651f0735640915d300ba5"
+    },
+    "sat_solver": {
+      "status": "ACTIVE_OK",
+      "out": ""
+    },
+    "sexagesimal_pricing_oracle": {
+      "status": "ACTIVE_OK",
+      "out": "SEXAGESIMAL_PRICING_ORACLE_OK: 3 MODELOS FIJADOS EN ESCALA 1"
+    },
+    "sovereign_slm": {
+      "status": "ACTIVE_OK",
+      "out": "AN01-SLM entrenado con 713 axiomas y 9301 transiciones propi"
+    },
+    "timeless_invariant_core": {
+      "status": "ACTIVE_OK",
+      "out": "TIMELESS_INVARIANT_CORE_OK: FIX-E7C26E569E8F33A078037B8C7E1A"
+    },
+    "unified_mesh_orchestrator": {
+      "status": "ACTIVE_OK",
+      "out": "INTERFACE_ARCHITECT_OK: UI-172F4B5160B2 · TEMA: Esmeralda Ca"
+    },
+    "universal_diffusion_chronicle": {
+      "status": "ACTIVE_OK",
+      "out": "UNIVERSAL_DIFFUSION_CHRONICLE_OK: Atom + DublinCore + JSON-L"
+    }
+  }
+}
