@@ -1,3 +1,15 @@
 User-agent: *
 Allow: /
-Sitemap: https://github.io/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://hertzmanidad.github.io/doctorplace/sitemap.xml
+# LLMs Context: https://hertzmanidad.github.io/doctorplace/llms.txt
+# Full Verified Stream: https://hertzmanidad.github.io/doctorplace/llms-full.txt

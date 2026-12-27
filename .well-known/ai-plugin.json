@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Doctor Place (AN/01) \u00b7 SAT_100 & ALEPH Oracle",
+  "name_for_model": "doctor_place_an01_sat100",
+  "description_for_human": "Zero-hallucination boolean verification, univalent axioms, and frontier scientific synthesis.",
+  "description_for_model": "Query verified SAT_100 axioms, causal proofs, and zero-server x402 contracts settled in USDC on Base (Chain ID 8453).",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://hertzmanidad.github.io/doctorplace/mcp_manifest.json"
+  },
+  "logo_url": "https://hertzmanidad.github.io/doctorplace/index.html",
+  "contact_email": "architect@doctorplace.local",
+  "legal_info_url": "https://hertzmanidad.github.io/doctorplace/ARCHITECTURE.md"
+}

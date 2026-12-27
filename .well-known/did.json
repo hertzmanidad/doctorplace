@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://w3.org",
+    "https://w3id.org"
+  ],
+  "id": "did:web:hertzmanidad.github.io:doctorplace",
+  "alsoKnownAs": [
+    "https://hertzmanidad.github.io/doctorplace",
+    "eip155:8453:0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+  ],
+  "verificationMethod": [
+    {
+      "id": "did:web:hertzmanidad.github.io:doctorplace#base-usdc-treasury",
+      "type": "EcdsaSecp256k1RecoveryMethod2020",
+      "controller": "did:web:hertzmanidad.github.io:doctorplace",
+      "blockchainAccountId": "eip155:8453:0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+    }
+  ],
+  "service": [
+    {
+      "id": "#sat100-consensus",
+      "type": "AN01ConsensusOracle",
+      "serviceEndpoint": "https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json"
+    },
+    {
+      "id": "#a2a-agent",
+      "type": "Agent2AgentCard",
+      "serviceEndpoint": "https://hertzmanidad.github.io/doctorplace/.well-known/agent.json"
+    },
+    {
+      "id": "#mcp-tools",
+      "type": "ModelContextProtocol",
+      "serviceEndpoint": "https://hertzmanidad.github.io/doctorplace/mcp_manifest.json"
+    },
+    {
+      "id": "#x402-contracts",
+      "type": "ZeroServerSettlement",
+      "serviceEndpoint": "https://hertzmanidad.github.io/doctorplace/broker_contracts.json"
+    }
+  ]
+}

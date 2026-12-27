@@ -127,6 +127,8 @@ def heal_and_verify_1000() -> dict:
     synthesize_autonomous_business_models()
     from autonomous_value_magnet import generate_autonomous_value_magnet
     generate_autonomous_value_magnet()
+    from deep_web_discoverability import emit_deep_agent_discovery
+    emit_deep_agent_discovery()
 
     sync_zero_server_treasury()
 

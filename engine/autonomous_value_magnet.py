@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "engine" / "brain.db"
 BRAIN = ROOT / "brain.json"
 WALLET = "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
-BASE_URL = "https://github.io"
+BASE_URL = "https://hertzmanidad.github.io/doctorplace"
 
 def generate_autonomous_value_magnet() -> dict:
     data = json.loads(BRAIN.read_text(encoding="utf-8")) if BRAIN.exists() else {}
