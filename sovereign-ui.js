@@ -44,7 +44,7 @@
       if(lbl){lbl.textContent="AN/01 · VOZ";lbl.style.color="#4ade80";}
       amp=0.35+0.45*Math.abs(Math.sin(Date.now()*0.012))*Math.abs(Math.cos(Date.now()*0.007));
     }else{
-      if(lbl){lbl.textContent="ESCUCHANDO";lbl.style.color="#f87171";}
+      if(lbl){const lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es";lbl.textContent=(window.__DP_I18N&&window.__DP_I18N[lg])?window.__DP_I18N[lg].waveL:"ESCUCHANDO";lbl.style.color="#f87171";}
       if(analyser){
         const data=new Uint8Array(analyser.frequencyBinCount);
         analyser.getByteFrequencyData(data);
