@@ -2,24 +2,25 @@ name: Doctor Place · Guardián Milimétrico SAT_100
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, ai/work ]
   pull_request:
     branches: [ main ]
 
 jobs:
-  milimetric-verification:
+  milimetric-sat100-gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout repositorio
+      - name: Checkout código fuente
         uses: actions/checkout@v4
 
       - name: Configurar Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
-      - name: Ejecutar Auditoría Milimétrica SAT_100
+      - name: Auditoría Milimétrica SAT_100
         env:
           PYTHONPATH: "engine"
-        run: python3 engine/github_ci_oracle.py
+        run: |
+          python3 engine/github_ci_oracle.py
