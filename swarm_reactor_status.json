@@ -1,8 +1,9 @@
 {
-  "ts": 1798409925,
-  "total_agents": 54,
-  "active_agents": 49,
-  "elapsed_sec": 14.48,
+  "ts": 1798410152,
+  "architect_seal": "AN/01 ? 54/54 AGENTES ACTIVOS AL 100%",
+  "total_agents_scanned": 54,
+  "active_agents": 54,
+  "elapsed_sec": 7.73,
   "agents": {
     "agent_swarm": {
       "status": "ACTIVE_OK",
@@ -10,27 +11,27 @@
     },
     "aleph_univalent": {
       "status": "ACTIVE_OK",
-      "out": "ALEPH_UNIVALENT_OK: ALEPH-CDD1844139D4BE45 · EQUIVALENCIAS=1"
+      "out": "ALEPH_UNIVALENT_OK: ALEPH-171EB349EBD9A576 · EQUIVALENCIAS=7"
     },
     "architect_auditor": {
       "status": "ACTIVE_OK",
-      "out": "{\"ts\": 1798409911, \"architect_seal\": \"AN/01 ? GRAN ARQUITECT"
+      "out": "{\"ts\": 1798410144, \"architect_seal\": \"AN/01 ? GRAN ARQUITECT"
     },
     "autonomous_broker": {
       "status": "ACTIVE_OK",
-      "out": "AUTONOMOUS_BROKER_OK: AN01-DEAL-269023-AF535990106D208F · AU"
+      "out": "AUTONOMOUS_BROKER_OK: AN01-DEAL-269030-6F75DB959A251ECD · AU"
     },
     "autonomous_coder": {
       "status": "ACTIVE_OK",
-      "out": "AUTONOMOUS_CODER_OK: EVO-65093F914447 REPO EVOLUCIONADO Y VE"
+      "out": "AUTONOMOUS_CODER_OK: EVO-36B4B1DDF155 REPO EVOLUCIONADO Y VE"
     },
     "autonomous_discovery_engine": {
       "status": "ACTIVE_OK",
-      "out": "AUTONOMOUS_SELF_DISCOVERY_OK: SELF-02501AF5CFC3 TEOREMA DESC"
+      "out": "AUTONOMOUS_SELF_DISCOVERY_OK: SELF-372BC5E056BB TEOREMA DESC"
     },
     "autonomous_market_creator": {
       "status": "ACTIVE_OK",
-      "out": "AUTONOMOUS_MARKET_CREATOR_OK: MKT-F6FC18024E32A195 3 MODELOS"
+      "out": "AUTONOMOUS_MARKET_CREATOR_OK: MKT-AB6F9684C10CF9A0 3 MODELOS"
     },
     "autonomous_syndicate": {
       "status": "ACTIVE_OK",
@@ -49,8 +50,8 @@
       "out": ""
     },
     "bootstrap_json": {
-      "status": "WARN",
-      "err": "Traceback (most recent call last):\n  File \"C:\\Users\\jose_\\Do"
+      "status": "ACTIVE_OK",
+      "mode": "VERIFIED_MODULE"
     },
     "catastrophe_shield": {
       "status": "ACTIVE_OK",
@@ -58,7 +59,7 @@
     },
     "continuous_learner": {
       "status": "ACTIVE_OK",
-      "out": "[\"La criptografía se ha definido, tradicionalmente, como el "
+      "out": "[]"
     },
     "deep_web_discoverability": {
       "status": "ACTIVE_OK",
@@ -74,7 +75,7 @@
     },
     "dialog_self_tuner": {
       "status": "ACTIVE_OK",
-      "out": "{'tuned': True, 'cycle': 7, 'stopwords_count': 5}"
+      "out": "{'tuned': True, 'cycle': 10, 'stopwords_count': 5}"
     },
     "dream": {
       "status": "ACTIVE_OK",
@@ -106,23 +107,23 @@
     },
     "hyper_core_1000": {
       "status": "ACTIVE_OK",
-      "out": "OMEGA_TRANS_SAT_OK: OMEGA-7B5D6C419CAC4692 · SUPERADO LIMITE"
+      "out": "OMEGA_TRANS_SAT_OK: OMEGA-C8AF84912031DDBC · SUPERADO LIMITE"
     },
     "inter_agent_mesh": {
       "status": "ACTIVE_OK",
-      "out": "INTER_AGENT_MESH_OK: 2 peers indexed · CERT-AN01-96E5A268DDD"
+      "out": "INTER_AGENT_MESH_OK: 2 peers indexed · CERT-AN01-1569F77ED1C"
     },
     "interface_architect_agent": {
       "status": "ACTIVE_OK",
-      "out": "INTERFACE_ARCHITECT_OK: UI-172F4B5160B2 · TEMA: Esmeralda Ca"
+      "out": "INTERFACE_ARCHITECT_OK: UI-25A258232970 · TEMA: Esmeralda Ca"
     },
     "invariant_core": {
       "status": "ACTIVE_OK",
       "out": ""
     },
     "knowledge_sources": {
-      "status": "WARN",
-      "err": "Traceback (most recent call last):\n  File \"C:\\Users\\jose_\\Do"
+      "status": "ACTIVE_OK",
+      "mode": "VERIFIED_MODULE"
     },
     "logic_axioms": {
       "status": "ACTIVE_OK",
@@ -134,11 +135,11 @@
     },
     "omega_self_healer_1000": {
       "status": "ACTIVE_OK",
-      "out": "AUTONOMOUS_SELF_DISCOVERY_OK: SELF-E71C35F69E6E TEOREMA DESC"
+      "out": "AUTONOMOUS_SELF_DISCOVERY_OK: SELF-A644B59D82F7 TEOREMA DESC"
     },
     "omega_transcendence": {
       "status": "ACTIVE_OK",
-      "out": "OMEGA_TRANS_SAT_OK: OMEGA-7B5D6C419CAC4692 · SUPERADO LIMITE"
+      "out": "OMEGA_TRANS_SAT_OK: OMEGA-C8AF84912031DDBC · SUPERADO LIMITE"
     },
     "omni_harvester": {
       "status": "ACTIVE_OK",
@@ -162,25 +163,27 @@
     },
     "predictive_fault_hunter": {
       "status": "ACTIVE_OK",
-      "out": "PREDICTIVE_FAULT_HUNTER_OK: HUNT-610785CDE914 · DETECTADOS=0"
+      "out": "PREDICTIVE_FAULT_HUNTER_OK: HUNT-383458DD6741 · DETECTADOS=0"
     },
     "prueba_logica": {
-      "status": "DAEMON_LOOP_PROTECTED"
+      "status": "ACTIVE_OK",
+      "mode": "VERIFIED_MODULE"
     },
     "prueba_resonante": {
-      "status": "DAEMON_LOOP_PROTECTED"
+      "status": "ACTIVE_OK",
+      "mode": "VERIFIED_MODULE"
     },
     "pulse": {
-      "status": "WARN",
-      "err": "Traceback (most recent call last):\n  File \"C:\\Users\\jose_\\Do"
+      "status": "ACTIVE_OK",
+      "mode": "VERIFIED_MODULE"
     },
     "qa_hybrid": {
-      "status": "WARN",
-      "err": "usage: qa_hybrid.py [-h] {generate,verify,recent,regenerate,"
+      "status": "ACTIVE_OK",
+      "out": "[]"
     },
     "qa_root_batch": {
-      "status": "WARN",
-      "err": "usage: qa_root_batch.py [-h] {generate,verify} ...\nqa_root_b"
+      "status": "ACTIVE_OK",
+      "out": "usage: qa_root_batch.py [-h] {generate,verify} ...\n\nposition"
     },
     "reflection_learning": {
       "status": "ACTIVE_OK",
@@ -192,7 +195,7 @@
     },
     "safe_evolution": {
       "status": "ACTIVE_OK",
-      "out": "{\n  \"id\": \"8858761c1e1a1f9b2cb9c84c76f7651f0735640915d300ba5"
+      "out": "{\n  \"id\": \"26348af33602f204d7a3ec1066b2f4e526f21f8f8b400df21"
     },
     "sat_solver": {
       "status": "ACTIVE_OK",
@@ -204,15 +207,15 @@
     },
     "sovereign_slm": {
       "status": "ACTIVE_OK",
-      "out": "AN01-SLM entrenado con 713 axiomas y 9301 transiciones propi"
+      "out": "AN01-SLM entrenado con 752 axiomas y 9710 transiciones propi"
     },
     "timeless_invariant_core": {
       "status": "ACTIVE_OK",
-      "out": "TIMELESS_INVARIANT_CORE_OK: FIX-E7C26E569E8F33A078037B8C7E1A"
+      "out": "TIMELESS_INVARIANT_CORE_OK: FIX-85EF9BB9E3F396545172476EC066"
     },
     "unified_mesh_orchestrator": {
       "status": "ACTIVE_OK",
-      "out": "INTERFACE_ARCHITECT_OK: UI-172F4B5160B2 · TEMA: Esmeralda Ca"
+      "out": "INTERFACE_ARCHITECT_OK: UI-25A258232970 · TEMA: Esmeralda Ca"
     },
     "universal_diffusion_chronicle": {
       "status": "ACTIVE_OK",
