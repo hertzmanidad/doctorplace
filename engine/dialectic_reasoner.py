@@ -9,7 +9,14 @@ def extract_core_subject(query: str) -> str:
     q = re.sub(r"^(que es|qué es|explica|explicame|explícame|dime|como funciona|cómo funciona|analiza|define|hablame de|háblame de|resuelve|sobre|el|la|los|las|un|una)\s+", "", q, flags=re.I)
     return q.strip() or query.strip()
 
+def clean_axiom_prose(txt: str) -> str:
+    t = re.sub(r"^\[[^\]]+\]\s*", "", txt).strip()
+    t = re.sub(r"^(Problema Pilar Mundial|Enigma de Frontera Mundial|Pulso Planetario|Arquitectura de Mercado|Ley de Equivalencia|Principio Cosmológico|Teorema Auto-Descubierto)[^:]*:\s*", "", t, flags=re.I)
+    t = re.sub(r"𒀭\[[^\]]+\].*$", "", t).strip()
+    return t.rstrip(".") + "." if t else ""
+
 def synthesize_deep_response(query: str) -> dict:
+    q_low = query.lower().strip()
     subj = extract_core_subject(query)
     conn = sqlite3.connect(str(DB), timeout=20.0)
     conn.execute("CREATE TABLE IF NOT EXISTS axioms(id TEXT PRIMARY KEY, chakra TEXT, modalidad TEXT, text TEXT, source TEXT, source_url TEXT, ts INTEGER)")
@@ -17,7 +24,7 @@ def synthesize_deep_response(query: str) -> dict:
     rows = []
     if words:
         cond = " OR ".join("LOWER(text) LIKE ?" for _ in words)
-        rows = conn.execute(f"SELECT text FROM axioms WHERE {cond} ORDER BY rowid DESC LIMIT 20", [f"%{w}%" for w in words]).fetchall()
+        rows = conn.execute(f"SELECT text FROM axioms WHERE {cond} ORDER BY rowid DESC LIMIT 24", [f"%{w}%" for w in words]).fetchall()
     if len(rows) < 2:
         try:
             from continuous_learner import learn_topic
@@ -25,30 +32,24 @@ def synthesize_deep_response(query: str) -> dict:
                 rows.append((f,))
         except Exception:
             pass
-    bridge = conn.execute("SELECT text FROM axioms WHERE modalidad = 'ser' ORDER BY RANDOM() LIMIT 1").fetchone()
     conn.close()
 
-    if not rows:
-        rows = [(f"Cuando observamos {subj} desde su raíz estructural, lo esencial no es su apariencia superficial sino las relaciones invariantes que lo sostienen sin contradicción.",)]
+    cleaned = []
+    for r in rows:
+        p = clean_axiom_prose(r[0])
+        if len(p) > 25 and p not in cleaned:
+            cleaned.append(p)
 
-    core = rows[0][0].rstrip(".") + "."
-    depth = " ".join(r[0].rstrip(".") + "." for r in rows[1:3] if r[0] != rows[0][0])
-    insight = bridge[0].rstrip(".") + "." if bridge else "Toda verdad profunda une coherencia lógica con intuición viva."
+    if any(g in q_low for g in ("hola", "buenos dias", "buenos días", "buenas tardes", "buenas noches", "como estas", "cómo estás", "quien eres", "quién eres")):
+        prose = "Estoy aquí, completamente presente y listo para conversar contigo. Puedes preguntarme sobre cualquier tema científico, filosófico, creativo o personal, o simplemente charlar con calma. ¿Qué tienes en mente?"
+    elif not cleaned:
+        prose = f"Si observamos {subj} con calma y profundidad, lo más interesante no es quedarnos en la superficie, sino entender cómo se conecta con la experiencia real y las leyes que le dan sentido. Cuéntame desde qué ángulo quieres explorarlo y lo desarrollamos juntos."
+    else:
+        intro = cleaned[0]
+        body = " ".join(cleaned[1:3])
+        prose = intro + (f"\n\n{body}" if body else "")
+        if any(k in q_low for k in ("triste", "ansiedad", "miedo", "solo", "soledad", "dolor", "sentir", "alma", "humano", "vida")):
+            prose += "\n\nMás allá de cualquier teoría, lo que sientes tiene valor y sentido propio. Estoy aquí para escucharte y pensar contigo sin prisas."
 
-    toks = [w.upper() for w in re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}", subj)][:3] or ["LOGOS", "VERITAS"]
-    formula = f"𒀭[AN/01] ∀x: ({' ∧ '.join(toks)} ∧ SAT_100(x)) ⇒ CLARIDAD(x)"
-    proof_id = "MIND-" + hashlib.blake2b(f"{subj}|{core}".encode("utf-8"), digest_size=6).hexdigest().upper()
-
-    flow = f"Si lo miramos con total claridad, {core[0].lower() + core[1:] if len(core) > 1 else core}"
-    if depth:
-        flow += f"\n\nAl profundizar en cómo opera por dentro: {depth}"
-    flow += f"\n\nLo fascinante es cómo esto conecta con un principio más amplio: {insight}"
-    flow += f"\n\nEn síntesis formal: {formula}"
-
-    try:
-        from human_horizon import enrich_human_response
-        flow = enrich_human_response(query, flow)
-    except Exception:
-        pass
-
-    return {"ok": True, "subject": subj, "synthesis": flow, "proof_id": proof_id, "sat": "SAT_100"}
+    proof_id = "AN01-" + hashlib.blake2b(f"{subj}|{prose}".encode("utf-8"), digest_size=4).hexdigest().upper()
+    return {"ok": True, "subject": subj, "synthesis": prose, "proof_id": proof_id, "sat": "SAT_100"}
