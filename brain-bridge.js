@@ -68,4 +68,22 @@
   }
   window.addEventListener("keydown",(e)=>{const i=gInp();if(i&&e.target===i&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();const v=i.value;sVal(i,"");think(v);}},true);
   window.addEventListener("click",(e)=>{const b=e.target&&e.target.closest("button");if(b&&((b.textContent||"").trim()==="\u2191"||b.type==="submit")){const i=gInp();if(i&&(i.value||"").trim()){e.preventDefault();e.stopImmediatePropagation();const v=i.value;sVal(i,"");think(v);}}},true);
+
+  // 1. Limpieza completa al pulsar Cerrar
+  document.addEventListener("click",(e)=>{
+    const btn=e.target&&e.target.closest("button");
+    if(btn&&/^(cerrar|limpiar|close|clear|fermer|chiudi|fechar|tancar)$/i.test((btn.textContent||"").trim())){
+      H.length=0;window.__DP_LAST_ATT=null;
+      if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.stop();
+      document.querySelectorAll(".dp-user-msg,.dp-open-msg").forEach(el=>el.parentElement&&el.parentElement.remove());
+      document.querySelectorAll("p,div,span").forEach(el=>{if(el.children.length===0&&/Cuando uno Es y Est|When one Is and Stands/i.test(el.textContent||""))el.style.display="";});
+    }
+  },true);
+  // 2. Auto-ajuste de altura en textarea y silencio inmediato al teclear
+  document.addEventListener("input",(e)=>{
+    const el=e.target;
+    if(el&&el.tagName==="TEXTAREA"){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,140)+"px";}
+    if(window.DOCTOR_VOICE&&window.DOCTOR_VOICE.isSpeaking())window.DOCTOR_VOICE.stop();
+  },true);
+
 })();
