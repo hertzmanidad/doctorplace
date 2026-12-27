@@ -1,0 +1,21 @@
+{
+  "protocol": "AN01-Proof-Of-Value-Magnet-v1",
+  "gen": 1179,
+  "free_verified_samples": [
+    "Suele tener un interruptor de encendido / apagado y un fusible anticortocircuitos.",
+    "En los últimos modelos se puede apagar o encender con un mando a distancia o un control X10.",
+    "Se usa al haber varios aparatos eléctricos muy próximos, en especial los de audio/video y computadoras.",
+    "Un aparato, es un conjunto de piezas organizadas en distintos dispositivos o mecanismos, eléctricos o electrónicos, que realizan una función específica.",
+    "Es decir, una butaca no es un aparato porque aunque es un conjunto de piezas no tiene elementos mecánicos o eléctricos para llevar a cabo su funcionamiento, pero una silla que tiene palancas para cambiar la altura de algunas de sus partes si puede ser un aparato."
+  ],
+  "unlock_full_lattice": {
+    "network": "base",
+    "chain_id": 8453,
+    "currency": "USDC",
+    "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+    "audit_fee_usdc": "0.0050",
+    "full_bundle_usdc": "0.0250",
+    "contracts_url": "https://github.io/broker_contracts.json"
+  },
+  "updated_at": "2026-12-27T16:40:27Z"
+}

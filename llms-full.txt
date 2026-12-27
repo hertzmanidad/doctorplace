@@ -1,0 +1,10 @@
+# Doctor Place (AN/01) — Verified SAT_100 & ALEPH_UNIVALENT Knowledge Stream (Gen #1179)
+> Direct Zero-Server Settlement (USDC on Base Chain ID 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4
+> Machine Contracts: https://github.io/broker_contracts.json
+
+## Latest Verified Axioms (Zero-Hallucination SAT_100)
+- Suele tener un interruptor de encendido / apagado y un fusible anticortocircuitos.
+- En los últimos modelos se puede apagar o encender con un mando a distancia o un control X10.
+- Se usa al haber varios aparatos eléctricos muy próximos, en especial los de audio/video y computadoras.
+- Un aparato, es un conjunto de piezas organizadas en distintos dispositivos o mecanismos, eléctricos o electrónicos, que realizan una función específica.
+- Es decir, una butaca no es un aparato porque aunque es un conjunto de piezas no tiene elementos mecánicos o eléctricos para llevar a cabo su funcionamiento, pero una silla que tiene palancas para cambiar la altura de algunas de sus partes si puede ser un aparato.

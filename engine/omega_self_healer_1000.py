@@ -125,6 +125,8 @@ def heal_and_verify_1000() -> dict:
     run_autonomous_negotiation()
 
     synthesize_autonomous_business_models()
+    from autonomous_value_magnet import generate_autonomous_value_magnet
+    generate_autonomous_value_magnet()
 
     sync_zero_server_treasury()
 
