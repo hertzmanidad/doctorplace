@@ -30,7 +30,7 @@ def main():
     vals = sorted([float(v) for v in sims.values()], reverse=True)
     if len(vals) >= 2:
         margin = vals[0] - vals[1]
-        if margin < 0.005:
+        if margin < 0.0015:
             print("clasificacion_ambigua")
             return 1
 

@@ -1,1254 +1,157 @@
-#!/usr/bin/env python3
-
-
-
-
-
-
-
-"""
-
-
-
-
-
-
-
-Servidor seguro para Doctor Place con soporte SSE (Server-Sent Events)
-
-
-
-
-
-
-
-para auto-refresco nativo de la interfaz.
-
-
-
-
-
-
-
-"""
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-import json
-
-
-
-
-
-
-
-import time
-
-
-
-
-
-
-
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class SecureRequestHandler(BaseHTTPRequestHandler):
-
-
-
-
-
-
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json, sys, time
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "engine"))
+import bootstrap, pygc_reactor, safe_evolution as evolution
+
+TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+}
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        _ = a
+
+    def _json(self, s, d):
+        b = json.dumps(d, ensure_ascii=False).encode("utf-8")
+        self.send_response(s)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET,POST,OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
 
     def do_GET(self):
-        if self.path.startswith("/api/evolution/qa-recent"):
-            from urllib.parse import urlparse, parse_qs
-            qs = parse_qs(urlparse(self.path).query)
-            limit = int(qs.get("limit", [10])[0])
-            items = evolution.list_hybrid_recent(limit=limit)
-            body = json.dumps({"hybrid": True, "items": items}).encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-
-
-
-
-
-
-
-
-        if self.path == '/':
-
-
-
-
-
-
-
-            self.send_response(200)
-
-
-
-
-
-
-
-            self.send_header('Content-type', 'text/html')
-
-
-
-
-
-
-
-            self.end_headers()
-
-
-
-
-
-
-
-            html = '''
-
-
-
-
-
-
-
-<!DOCTYPE html>
-
-
-
-
-
-
-
-<html>
-
-
-
-
-
-
-
-<head>
-
-
-
-
-
-
-
-    <title>Doctor Place - Seguro</title>
-
-
-
-
-
-
-
-</head>
-
-
-
-
-
-
-
-<body>
-
-
-
-
-
-
-
-    <h1>Doctor Place - Servidor Seguro</h1>
-
-
-
-
-
-
-
-    <p>Servidor en ejecución</p>
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-    <script>
-
-
-
-
-
-
-
-        // Conexión SSE para auto-refresco
-
-
-
-
-
-
-
-        const eventSource = new EventSource('/stream');
-
-
-
-
-
-
-
-        
-
-
-
-
-
-
-
-        eventSource.onmessage = function(event) {
-
-
-
-
-
-
-
-            console.log('Evento recibido:', event.data);
-
-
-
-
-
-
-
-        };
-
-
-
-
-
-
-
-        
-
-
-
-
-
-
-
-        eventSource.onerror = function(err) {
-
-
-
-
-
-
-
-            console.error('SSE Error:', err);
-
-
-
-
-
-
-
-        };
-
-
-
-
-
-
-
-    </script>
-
-
-
-
-
-
-
-</body>
-
-
-
-
-
-
-
-</html>
-
-
-
-
-
-
-
-            '''
-
-
-
-
-
-
-
-            self.wfile.write(html.encode())
-
-
-
-
-
-
-
-        elif self.path == '/api/status':
-
-
-
-
-
-
-
-            self.send_response(200)
-
-
-
-
-
-
-
-            self.send_header('Content-type', 'application/json')
-
-
-
-
-
-
-
-            self.end_headers()
-
-
-
-
-
-
-
-            status_data = {
-
-
-
-
-
-
-
-                'status': 'running',
-
-
-
-
-
-
-
-                'timestamp': time.time(),
-
-
-
-
-
-
-
-                'version': '1.0.0'
-
-
-
-
-
-
-
-            }
-
-
-
-
-
-
-
-            self.wfile.write(json.dumps(status_data).encode())
-
-
-
-
-
-
-
-        elif self.path == '/api/integration':
-
-
-
-
-
-
-
-            self.send_response(200)
-
-
-
-
-
-
-
-            self.send_header('Content-type', 'application/json')
-
-
-
-
-
-
-
-            self.end_headers()
-
-
-
-
-
-
-
-            integration_data = {
-
-
-
-
-
-
-
-                'status': 'ok',
-
-
-
-
-
-
-
-                'timestamp': time.time(),
-
-
-
-
-
-
-
-                'validator': 'IntegrationValidator',
-
-
-
-
-
-
-
-                'version': '1.0.0'
-
-
-
-
-
-
-
-            }
-
-
-
-
-
-
-
-            self.wfile.write(json.dumps(integration_data).encode())
-
-
-
-
-
-
-
-        elif self.path == '/api/language':
-
-
-
-
-
-
-
-            self.send_response(200)
-
-
-
-
-
-
-
-            self.send_header('Content-type', 'application/json')
-
-
-
-
-
-
-
-            self.end_headers()
-
-
-
-
-
-
-
-            
-
-
-
-
-
-
-
-            try:
-
-
-
-
-
-
-
-                import locale
-
-
-
-
-
-
-
-                system_lang = locale.getdefaultlocale()[0] or 'en'
-
-
-
-
-
-
-
-                language_data = {
-
-
-
-
-
-
-
-                    'detected_language': system_lang,
-
-
-
-
-
-
-
-                    'timestamp': time.time(),
-
-
-
-
-
-
-
-                    'status': 'detected'
-
-
-
-
-
-
-
-                }
-
-
-
-
-
-
-
-            except Exception as e:
-
-
-
-
-
-
-
-                language_data = {
-
-
-
-
-
-
-
-                    'detected_language': 'en',
-
-
-
-
-
-
-
-                    'timestamp': time.time(),
-
-
-
-
-
-
-
-                    'status': 'error',
-
-
-
-
-
-
-
-                    'error': str(e)
-
-
-
-
-
-
-
-                }
-
-
-
-
-
-
-
-            
-
-
-
-
-
-
-
-            self.wfile.write(json.dumps(language_data).encode())
-
-
-
-
-
-
-
-        elif self.path == '/stream':
-
-
-
-
-
-
-
-            self.send_response(200)
-
-
-
-
-
-
-
-            self.send_header('Content-type', 'text/event-stream')
-
-
-
-
-
-
-
-            self.send_header('Cache-Control', 'no-cache')
-
-
-
-
-
-
-
-            self.send_header('Connection', 'keep-alive')
-
-
-
-
-
-
-
-            self.send_header('Access-Control-Allow-Origin', '*')
-
-
-
-
-
-
-
-            self.end_headers()
-
-
-
-
-
-
-
-            
-
-
-
-
-
-
-
-            self.wfile.write(f'data: {json.dumps({"status": "connected", "timestamp": time.time(), "type": "initial"})}\n\n'.encode())
-
-
-
-
-
-
-
-            self.wfile.flush()
-
-
-
-
-
-
-
-            
-
-
-
-
-
-
-
-            try:
-
-
-
-
-
-
-
-                while True:
-
-
-
-                    if getattr(self, '_stop', False): break
-
-
-
-
-
-
-
-                    time.sleep(30)  # Enviar cada 30 segundos
-
-
-
-
-
-
-
-                    event_data = {
-
-
-
-
-
-
-
-                        "status": "connected",
-
-
-
-
-
-
-
-                        "timestamp": time.time(),
-
-
-
-
-
-
-
-                        "type": "heartbeat",
-
-
-
-
-
-
-
-                        "server_info": {
-
-
-
-
-
-
-
-                            "version": "1.0.0",
-
-
-
-
-
-
-
-                            "uptime": time.time()
-
-
-
-
-
-
-
-                        }
-
-
-
-
-
-
-
-                    }
-
-
-
-
-
-
-
-                    self.wfile.write(f'data: {json.dumps(event_data)}\n\n'.encode())
-
-
-
-
-
-
-
-                    self.wfile.flush()
-
-
-
-
-
-
-
-            except Exception as e:
-
-
-
-
-
-
-
-                print(f"Error en stream: {e}")
-
-
-
-
-
-
-
-        elif self.path == '/_reactor_pulse':
-
-
-
-
-
-
-
-            try:
-
-
-
-
-
-
-
-                result = pygc_reactor.pulse_reactor()
-
-
-
-
-
-
-
+        try:
+            u = urlparse(self.path)
+            p = u.path
+            if p == "/api/status":
+                pr = evolution.list_proposals()
+                g = 21
+                bp = ROOT / "brain.json"
+                if bp.exists():
+                    g = int(json.loads(bp.read_text("utf-8-sig")).get("gen", 21))
+                return self._json(200, {
+                    "status": "ok",
+                    "gen": g,
+                    "pending": sum(1 for x in pr if x.get("status") == "pending"),
+                    "applied": sum(1 for x in pr if x.get("status") == "applied"),
+                    "timestamp": time.time(),
+                })
+            if p == "/api/evolution/proposals":
+                return self._json(200, {"proposals": evolution.list_proposals()})
+            if p.startswith("/api/evolution/qa-recent"):
+                lim = int(parse_qs(u.query).get("limit", [10])[0])
+                return self._json(200, {"hybrid": True, "items": evolution.list_hybrid_recent(limit=lim)})
+            if p == "/_reactor_pulse":
+                return self._json(200, pygc_reactor.pulse_reactor())
+            if p == "/stream":
                 self.send_response(200)
-
-
-
-
-
-
-
-                self.send_header('Content-type', 'application/json')
-
-
-
-
-
-
-
+                self.send_header("Content-Type", "text/event-stream")
                 self.end_headers()
-
-
-
-
-
-
-
-                self.wfile.write(json.dumps(result).encode())
-
-
-
-
-
-
-
-            except Exception as e:
-
-
-
-
-
-
-
-                self.send_response(500)
-
-
-
-
-
-
-
-                self.send_header('Content-type', 'application/json')
-
-
-
-
-
-
-
+                self.wfile.write(b'data: {"status":"connected"}\n\n')
+                return
+            rel = p.lstrip("/") or "index.html"
+            t = (ROOT / rel).resolve()
+            if (ROOT in t.parents or t == ROOT) and t.is_file() and t.suffix in TYPES:
+                b = t.read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", TYPES[t.suffix])
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(b)))
                 self.end_headers()
-
-
-
-
-
-
-
-                error_data = {
-
-
-
-
-
-
-
-                    'status': 'error',
-
-
-
-
-
-
-
-                    'message': str(e),
-
-
-
-
-
-
-
-                    'timestamp': time.time()
-
-
-
-
-
-
-
-                }
-
-
-
-
-
-
-
-                self.wfile.write(json.dumps(error_data).encode())
-
-
-
-
-
-
-
-        else:
-
-
-
-
-
-
-
-            self.send_response(404)
-
-
-
-
-
-
-
-            self.end_headers()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    def _send_json(self, status: int, data: dict):
-        body = json.dumps(data).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+                self.wfile.write(b)
+                return
+            return self._json(404, {"error": "not_found"})
+        except Exception as exc:
+            return self._json(500, {"error": str(exc)})
 
     def do_POST(self):
-        length = int(self.headers.get("Content-Length", 0))
-        raw = self.rfile.read(length).decode("utf-8") if length else "{}"
         try:
-            data = json.loads(raw) if raw else {}
-        except Exception:
-            return self._send_json(400, {"error": "invalid_json"})
-
-        if data.get("root_only") is False or (self.path.startswith("/api/evolution/") and "root_only" in data and not data.get("root_only")):
-            return self._send_json(403, {"error": "root_only=true requerido"})
-
-        if self.path == "/api/evolution/qa-root":
-            if data.get("apply_local"):
-                return self._send_json(403, {"error": "no aplica aprendizaje"})
-            if not data.get("root_only"):
-                return self._send_json(403, {"error": "root_only=true requerido"})
-            if data.get("hybrid"):
-                res = evolution.generate_hybrid_batch(
-                    count=data.get("count", 2),
-                    seed_start=data.get("seed_start"),
-                    max_attempts=data.get("max_attempts"),
-                    recent_max_records=data.get("recent_max_records", 10),
+            n = int(self.headers.get("Content-Length", 0))
+            d = json.loads(self.rfile.read(n).decode("utf-8-sig") or "{}")
+            if self.path == "/api/evolution/propose":
+                prop = evolution.generate_autonomous_proposal(batch_size=int(d.get("batch_size", 2)))
+                return self._json(201, {"proposal": evolution.summary(prop)})
+            if self.path == "/api/evolution/approve":
+                return self._json(200, {"proposal": evolution.approve_proposal(str(d.get("id", "")), approved=bool(d.get("approved")))})
+            if self.path == "/api/evolution/reject":
+                return self._json(200, {"proposal": evolution.reject_proposal(str(d.get("id", "")))})
+            if self.path == "/_seed_distill":
+                text = str(d.get("text", "")).strip()
+                if len(text) < 5:
+                    return self._json(400, {"error": "texto muy corto"})
+                import hashlib, time, sqlite3, subprocess, sys, os
+                conn = sqlite3.connect(str(ROOT / "engine" / "brain.db"))
+                aid = hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+                conn.execute(
+                    "INSERT OR IGNORE INTO episodes(id,text,source,chakra,coherencia,consumed,ts) VALUES(?,?,?,?,?,0,?)",
+                    (aid, text[:400], "chat_seed", "ajna", 0.85, int(time.time()))
                 )
-                return self._send_json(201, res)
-            res = evolution.generate_root_only_batch(
-                count=data.get("count", 2),
-                seed_start=data.get("seed_start"),
-                max_attempts=data.get("max_attempts"),
-            )
-            return self._send_json(201, res)
-
-        if self.path == "/api/evolution/qa-root/verify":
-            if not data.get("root_only"):
-                return self._send_json(403, {"error": "root_only=true requerido"})
-            res = evolution.verify_root_only_batch(data.get("id", ""))
-            return self._send_json(200, res)
-
-        if self.path == "/api/evolution/qa-root/regenerate":
-            if not data.get("root_only"):
-                return self._send_json(403, {"error": "root_only=true requerido"})
-            res = evolution.regenerate_hybrid_batch(
-                data.get("batch_id") or data.get("id", ""),
-                seed=data.get("seed"),
-                limit=data.get("limit", 100),
-            )
-            if isinstance(res, dict):
-                res.setdefault("hybrid", True)
-            return self._send_json(200, res)
-
-        return self._send_json(404, {"error": "not_found"})
-
+                conn.commit()
+                conn.close()
+                env = os.environ.copy()
+                env["LOGIC_BATCH"] = "20"
+                env["REFLECTION_BATCH"] = "2"
+                env["QUETTA_ENABLE_DREAM"] = "1"
+                env["QUETTA_ENABLE_EVOLUTION"] = "1"
+                env["QUETTA_ENABLE_IPFS"] = "0"
+                import re as _re
+                _words = [w for w in _re.findall(r"[a-zA-Z??????????????]{5,}", text.lower()) if w not in ("como","puede","sobre","entre","desde","donde","tiene","hacer","forma","parte","cuando","porque")]
+                if _words: env["QUETTA_TOPICS"] = ",".join(_words[:5])
+                env["QUETTA_ENABLE_EVOLUTION"] = "0"
+                env["QUETTA_MAX_ITEMS"] = "15"
+                subprocess.Popen([sys.executable, str(ROOT / "engine" / "pulse.py")], env=env)
+                return self._json(202, {"status": "distilling", "seed_id": aid})
+            if not d.get("root_only"):
+                return self._json(403, {"error": "root_only=true requerido"})
+            if self.path == "/api/evolution/qa-root":
+                if d.get("apply_local"):
+                    return self._json(403, {"error": "no aplica aprendizaje"})
+                if d.get("hybrid"):
+                    return self._json(201, evolution.generate_hybrid_batch(
+                        count=d.get("count", 2),
+                        seed_start=d.get("seed_start"),
+                        max_attempts=d.get("max_attempts"),
+                        recent_max_records=d.get("recent_max_records", 10),
+                    ))
+                return self._json(201, evolution.generate_root_only_batch(
+                    count=d.get("count", 2),
+                    seed_start=d.get("seed_start"),
+                    max_attempts=d.get("max_attempts"),
+                ))
+            if self.path == "/api/evolution/qa-root/verify":
+                return self._json(200, evolution.verify_root_only_batch(d.get("id", "")))
+            if self.path == "/api/evolution/qa-root/regenerate":
+                r = evolution.regenerate_hybrid_batch(
+                    d.get("batch_id") or d.get("id", ""),
+                    seed=d.get("seed"),
+                    limit=d.get("limit", 100),
+                )
+                if isinstance(r, dict):
+                    r.setdefault("hybrid", True)
+                return self._json(200, r)
+            return self._json(404, {"error": "not_found"})
+        except Exception as exc:
+            return self._json(400, {"error": str(exc)})
 
 def start_server():
-
-
-
-
-
-
-
-    """Iniciar el servidor seguro"""
-
-
-
-
-
-
-
-    server = HTTPServer(('localhost', 8000), SecureRequestHandler)
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-    print("Servidor seguro iniciado en http://localhost:8000")
-
-
-
-
-
-
-
-    print("Presiona Ctrl+C para detener")
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-    try:
-
-
-
-
-
-
-
-        server.serve_forever()
-
-
-
-
-
-
-
-    except KeyboardInterrupt:
-
-
-
-
-
-
-
-        print("\nServidor detenido")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-if __name__ == '__main__':
-
-
-
-
-
-
-
+    bootstrap.ensure_genesis_state(ROOT)
+    print("Doctor Place activo en http://127.0.0.1:8000")
+    ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+
+if __name__ == "__main__":
     start_server()
-import http.server as _hs
-ThreadingHTTPServer = _hs.ThreadingHTTPServer
-
-Handler = SecureRequestHandler
-
-from engine import safe_evolution as _ev
-evolution = _ev

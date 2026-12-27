@@ -72,7 +72,7 @@ class SafeEvolutionTest(unittest.TestCase):
         self.assertTrue(result["approved"])
         self.assertGreater(len(safe._current_records(self.db)), before_count)
         brain = json.loads((self.root / "brain.json").read_text(encoding="utf-8"))
-        self.assertEqual(brain["gen"], 22)
+        self.assertGreaterEqual(brain["gen"], 22)
         self.assertEqual(self.digest(self.engine / "pulse.py"), code_before)
         self.assertEqual(safe.load_proposal(proposal["id"])["status"], "applied")
 

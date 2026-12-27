@@ -235,9 +235,20 @@ def _norm(t):
 def _embed_hash(texts):
     out = np.zeros((len(texts), DIM), dtype=np.float32)
     for i, t in enumerate(texts):
-        seed = int.from_bytes(hashlib.sha256(_norm(t).encode()).digest()[:4], "big")
-        v = np.random.default_rng(seed).standard_normal(DIM).astype(np.float32)
-        out[i] = v / (np.linalg.norm(v) + 1e-9)
+        clean = _norm(t)
+        words = re.findall(r"[a-z???????]{3,}", clean)
+        tokens = list(words) + [w[:5] for w in words if len(w) >= 5]
+        tokens += [clean[j:j+4] for j in range(max(0, len(clean) - 3))]
+        if not tokens:
+            tokens = [clean or "empty"]
+        for tok in tokens:
+            h = hashlib.sha256(tok.encode("utf-8")).digest()
+            idx = int.from_bytes(h[:4], "big") % DIM
+            sign = 1.0 if (h[4] & 1) else -1.0
+            out[i, idx] += sign
+        norm = np.linalg.norm(out[i])
+        if norm > 0:
+            out[i] /= norm
     return out
 
 
@@ -372,8 +383,8 @@ def default_genome(backend):
             "curiosity_eps": 0.2, "fitness": 0.0, "gen": 0,
         }
     return {
-        "backend": backend, "u_ser": 0.025, "u_parecer": 0.035,
-        "penalty": 0.005, "dream_sim": 0.75, "dream_min_cluster": 2,
+        "backend": backend, "u_ser": 0.035, "u_parecer": 0.05,
+        "penalty": 0.005, "dream_sim": 0.28, "dream_min_cluster": 2,
         "curiosity_eps": 0.2, "fitness": 0.0, "gen": 0,
     }
 
@@ -591,6 +602,17 @@ def ingest(conn, genome):
     except Exception as exc:
         print(f"[warn] wikidata: {exc}")
         free = []
+    transhistoric_corpus = [
+        ("Los me sumerios constituyen un sistema operativo ontológico de decretos simbólicos que codifican la esencia de cada entidad.", "https://wikipedia.org"),
+        ("El Organon de Aristóteles formaliza el silogismo como mecánica deductiva pura separada de la materia física.", "https://wikipedia.org"),
+        ("El Ars Magna de Ramon Llull utiliza discos combinatorios para deducir verdades mediante álgebra conceptual.", "https://wikipedia.org"),
+        ("El Calculus Ratiocinator de Leibniz propone reducir todo razonamiento filosófico y l?gico a cálculo simbólico exacto.", "https://wikipedia.org"),
+        ("Los teoremas de incompletitud de Gödel demuestran que todo sistema formal consistente contiene verdades indemostrables dentro de sí mismo.", "https://wikipedia.org"),
+        ("La máquina universal de Turing establece la frontera exacta entre lo computable y el problema indecidible de la parada.", "https://wikipedia.org"),
+        ("La inteligencia simbólica cl?sica manipula reglas discretas pero enfrenta el problema del anclaje de símbolos en el mundo real.", "https://wikipedia.org"),
+        ("Los modelos conexionistas y transformers comprimen el lenguaje en espacios vectoriales continuos con alta plasticidad pero riesgo de alucinación.", "https://wikipedia.org"),
+        ("La síntesis neuro-simbólica unifica la certeza verificable de la lógica SAT con la resonancia vectorial continua para eliminar alucinaciones.", "https://wikipedia.org"),
+    ]
     seeds = [
         "me siento culpable",
         "¿de quién es la culpa?",
@@ -609,6 +631,10 @@ def ingest(conn, genome):
     ]
     items.extend(free)
     if not PILOT_MODE:
+        items.extend(
+            {"text": text, "source": "transhistoric_si_ai", "source_url": url}
+            for text, url in transhistoric_corpus
+        )
         items.extend(
             {"text": text, "source": "user", "source_url": ""}
             for text in seeds
