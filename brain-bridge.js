@@ -29,6 +29,29 @@
 • Paso inmediato: ${rAction}`;
   }
 
+  
+  function runCounterfactual(q){
+    const parts=q.replace(/^.*?(?:qu[eé]\s+pasar[ií]a\s+si|compara|simula|escenarios?|versus|vs\.?)\s*/i,"").split(/\s+(?:vs\.?|versus|o\s+si|frente\s+a)\s+/i);
+    const optA=(parts[0]||"Actuar ahora con una versión mínima").replace(/[?]+$/,"").trim();
+    const optB=(parts[1]||"Esperar a tener toda la estructura perfecta").replace(/[?]+$/,"").trim();
+    const matrix=`MATRIZ CONTRAFACTUAL (ESCENARIO A vs. B)
+
+`+
+      `? Escenario A (${optA}):
+  - Ventaja: Retroalimentación real inmediata y aprendizaje rápido.
+  - Riesgo: Ajustes sobre la marcha.
+
+`+
+      `? Escenario B (${optB}):
+  - Ventaja: Mayor acabado inicial.
+  - Riesgo: Parálisis por análisis y retraso en validar la realidad.
+
+`+
+      `? Variable crítica que inclina la balanza: Si el coste de corregir un error es bajo, el Escenario A supera matemáticamente al B.`;
+    if(window.AN01_WORKBENCH&&document.getElementById("dp-wb-panel")&&document.getElementById("dp-wb-panel").style.display!=="none"){window.AN01_WORKBENCH.appendDoc(matrix);}
+    return matrix;
+  }
+
   function pickUnique(pool){for(const item of pool){if(!USED.has(item)){USED.add(item);return item;}}USED.clear();USED.add(pool[0]);return pool[0];}
   function gInp(){return document.querySelector("textarea,input[type=text],input:not([type])");}
   function sVal(e,v){const pr=e.tagName==="TEXTAREA"?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,d=Object.getOwnPropertyDescriptor(pr,"value");if(d&&d.set)d.set.call(e,v);else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));}
@@ -57,6 +80,7 @@
       if(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)/i.test(low)){const item=q.replace(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)\s*/i,"").trim();window.AN01_WORKBENCH.appendDoc("? "+item);streamReply("Actualizado en tu Mesa de Trabajo viva.",null,["Guardar documento","Seguir conversando"]);return;}
     }
 
+    if(/qu[e\u00e9]\s+pasar[i\u00ed]a\s+si|compara|simula\s+escenario|\bvs\b|versus|frente\s+a/i.test(low)){streamReply(runCounterfactual(q),null,["Abrir mesa de trabajo","Dime los pasos"]);return;}
     const intent=classifyIntent(q);
     if(intent==="reset"){CTX.subject="";USED.clear();streamReply(pickUnique(["Listo, tablero limpio. \u00bfQu\u00e9 nuevo tema o proyecto quieres explorar?","De acuerdo, empezamos de cero. Dime qu\u00e9 tienes en mente."]),null,["Dame ideas para crear","Analizar una idea"]);return;}
     if(intent==="greet"){streamReply(pickUnique([`Hola${CTX.userName?" "+CTX.userName:""}, aqu\u00ed estoy contigo. \u00bfQu\u00e9 vamos a explorar o crear hoy?`,`Buenas${CTX.userName?" "+CTX.userName:""}, presente y listo. Cu\u00e9ntame qu\u00e9 idea ronda tu mente.`]),null,["Dame ideas para crear","Analizar una idea"]);return;}
