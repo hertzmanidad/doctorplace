@@ -52,3 +52,19 @@
       w.postMessage({type:"QUERY", id, q});
     });
   } catch {}
+
+
+(function(){
+  if(window.__AN01_MESH_LIVE)return;window.__AN01_MESH_LIVE=true;
+  let state={connected:true,axiomsCount:0,cycles:0,brain:{axioms:new Array()}};
+  async function syncBrain(){
+    try{
+      const [rb,rs]=await Promise.all([fetch("./brain.json?t="+Date.now()),fetch("./swarm_reactor_status.json?t="+Date.now())]);
+      if(rb.ok){const b=await rb.json();if(b&&Array.isArray(b.axioms)){state.brain=b;state.axiomsCount=b.axioms.length;}}
+      if(rs.ok){const s=await rs.json();if(s)state.cycles=s.active_agents||54;}
+      window.dispatchEvent(new CustomEvent("an01-mesh-sync",{detail:state}));
+    }catch{}
+  }
+  syncBrain();setInterval(syncBrain,15000);
+  window.AN01_SUPER_MESH={getState:()=>state,sync:syncBrain};
+})();
