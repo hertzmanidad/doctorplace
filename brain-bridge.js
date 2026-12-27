@@ -43,7 +43,20 @@
   }
   async function think(raw){
     const q=raw.trim();if(!q)return;if(/^\/d$/i.test(q)){if(window.DOCTOR_TELEMETRY)window.DOCTOR_TELEMETRY.toggle();return;}
-    addUser(q);const low=q.toLowerCase().replace(/qiero/g,"quiero").replace(/aser/g,"hacer").replace(/pajina/g,"pagina"),lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es";
+    addUser(q);
+
+    if(window.AN01_OMNI){
+      const mathRes = window.AN01_OMNI.evalMath(q);
+      if(mathRes){ streamReply(`Cálculo simbólico exacto: ${q.replace(/[=?]/g,"").trim()} = ${mathRes}`, ["Visualizar estructura", "Nueva consulta"]); return; }
+      if(/diagrama|visualiza|mapa mental|dibuja|esquema|toroide|arquitectura/.test(low)){
+        const f=getFeed(),r=document.createElement("div");r.style.cssText="display:flex;justify-content:flex-start;margin:10px 0;";
+        const b=document.createElement("div");b.className="dp-open-msg";b.style.cssText="max-width:88%;padding:12px 16px;background:rgba(2,8,5,0.92);border:1px solid rgba(34,197,94,0.45);color:#f5f5f5;line-height:1.65;";
+        b.innerHTML=`<div>Aquí tienes la representación geométrica viva de 9 nodos interconectados para "${q}":</div>${window.AN01_OMNI.renderDiagram(q.slice(0,32))}`;
+        r.appendChild(b);f.appendChild(r);f.scrollTop=f.scrollHeight;
+        if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak("He generado el diagrama interactivo de nueve nodos en pantalla.");return;
+      }
+    }
+const low=q.toLowerCase().replace(/qiero/g,"quiero").replace(/aser/g,"hacer").replace(/pajina/g,"pagina"),lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es";
     if(DG.rules.direct_mode_triggers.some(tr=>low.includes(tr))){DG.directMode=true;streamReply(tr("dir"),["Analizar idea","Crear herramienta"]);return;}
     if(/olvida eso|cambia de tema|otro tema|nueva consulta/.test(low)){DG.subject="";DG.pendingCode=false;streamReply(tr("clr"),["Analizar una idea","Crear herramienta"]);return;}
     const nm=q.match(/(?:me llamo|soy|mi nombre es)\s+([A-Za-z\u00c0-\u024f]{2,20})/i);if(nm){DG.userName=nm[1];streamReply(`Encantado, ${DG.userName}. Aqu\u00ed estoy contigo. \u00bfQu\u00e9 quieres explorar o construir hoy?`,["Analizar una idea","Crear herramienta"]);return;}
