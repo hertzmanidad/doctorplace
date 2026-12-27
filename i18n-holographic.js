@@ -33,14 +33,14 @@
       m.style.cssText="display:none;position:absolute;top:100%;right:0;margin-top:4px;z-index:9999;background:#02060c;border:1px solid rgba(56,189,248,0.45);min-width:130px;max-height:240px;overflow-y:auto;";
       Object.keys(D).forEach(k=>{const it=document.createElement("div");it.textContent=`${k.toUpperCase()} \u00b7 ${D[k].n}`;it.style.cssText="padding:6px 10px;font-size:11.5px;color:#7dd3fc;cursor:pointer;border-bottom:1px solid rgba(56,189,248,0.16);background:#02060c;";it.onclick=(e)=>{e.stopPropagation();m.style.display="none";cur=k;localStorage.setItem("dp_ui_lang",k);window.__DP_ACTIVE_LANG=D[k].b;document.getElementById("dp-lang-cur").textContent=k.toUpperCase();mount();};m.appendChild(it);});
       b.onclick=(e)=>{e.stopPropagation();m.style.display=m.style.display==="none"?"block":"none";};
-      document.addEventListener("click",()=>m.style.display="none");w.appendChild(b);w.appendChild(m);cb.parentElement.insertBefore(w,cb);
+      document.addEventListener("click",()=>m.style.display="none");w.appendChild(b);w.appendChild(m);cb.parentElement.style.display="flex";cb.parentElement.style.alignItems="center";cb.parentElement.style.gap="10px";w.style.marginRight="0px";cb.parentElement.insertBefore(w,cb);
     }
     const cs=getComputedStyle(cb),r=cb.getBoundingClientRect(),pr=cb.parentElement.getBoundingClientRect();
     const gap=Math.max(8,Math.round(pr.right-r.right));
     w.style.cssText=`position:relative;display:inline-flex;align-items:center;margin-right:${gap}px;z-index:50;`;
     const b=w.querySelector("#dp-lang-hud-btn");if(!b)return;
     b.style.cssText=`width:auto;height:${cb.offsetHeight||30}px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;background:${cs.backgroundColor};border:${cs.border};color:${cs.color};font-family:${cs.fontFamily};font-size:${cs.fontSize};cursor:pointer;`;
-    if(w.parentElement!==cb.parentElement||w.nextElementSibling!==cb)cb.parentElement.insertBefore(w,cb);
+    if(w.parentElement!==cb.parentElement||w.nextElementSibling!==cb)cb.parentElement.style.display="flex";cb.parentElement.style.alignItems="center";cb.parentElement.style.gap="10px";w.style.marginRight="0px";cb.parentElement.insertBefore(w,cb);
   }
   setInterval(mount,200);setTimeout(mount,30);
 })();
