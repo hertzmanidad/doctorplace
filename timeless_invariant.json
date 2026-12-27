@@ -1,0 +1,7 @@
+{
+  "protocol": "AN01-Timeless-Fixed-Point-v1",
+  "architecture": "𒀭 AN/01 (360°)",
+  "invariant_root": "FIX-B2CB5A262CA87E4D0D41E274DC6444EA",
+  "sat_closure": "SAT_100",
+  "temporal_dependency": "ZERO_CLOCK_INVARIANT"
+}
