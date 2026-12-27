@@ -57,6 +57,7 @@
     if(/pasos|plan|c[o\u00f3]mo se aplica|profundiz/.test(low)&&DG.subject){streamReply(`Aplicando "${DG.subject}" en 3 pasos directos:\n\n1. A\u00edsla la variable principal.\n2. Ejecuta una prueba m\u00ednima hoy en 15 minutos.\n3. Observa el resultado real antes de escalar.`,["Nueva consulta"]);return;}
     const kws=getKws(q);const core=kws.slice(0,3).join(", ")||"tu planteamiento";DG.subject=core;
     if(q.split(/\s+/).length>=7){streamReply(`Analizando "${core}":\n\n1. Esencia: Definir con claridad el resultado que buscas.\n2. Riesgo oculto: A\u00f1adir complejidad antes de validar lo b\u00e1sico.\n3. Acci\u00f3n ra\u00edz: Construir la versi\u00f3n m\u00e1s simple hoy mismo.`,["Dime los pasos","Crear herramienta"]);return;}
+    const fastAns = window.AN01_FAST_QUERY ? await window.AN01_FAST_QUERY(q) : ""; if(fastAns){ streamReply(fastAns, null, ["Dime los pasos", "Crear herramienta"]); return; }
     let wiki="";if(kws.length){try{const wr=await fetch(`https://${lg}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(kws[0])}`);if(wr.ok){const wd=await wr.json();if(wd&&wd.extract&&wd.extract.length>45)wiki=wd.extract;}}catch{}}
     streamReply(wiki||tr("ask"),["Analizar una idea","Crear herramienta"]);
   }

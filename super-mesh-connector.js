@@ -33,3 +33,22 @@
   syncAllEndpoints();
   setInterval(syncAllEndpoints,15000);
 })();
+
+  // Reactor Paralelo Web Worker (Destilacion continua en microsegundos)
+  try {
+    const w = new Worker("./sovereign-worker.js?v=200000");
+    const pending = new Map();
+    w.onmessage = (e) => {
+      const d = e.data || {};
+      if(d.type === "RESULT" && pending.has(d.id)){ pending.get(d.id)(d.answer || ""); pending.delete(d.id); }
+    };
+    fetch("./brain.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(b => {
+      if(b && Array.isArray(b.axioms)) w.postMessage({type:"INIT", axioms:b.axioms});
+    }).catch(()=>{});
+    window.AN01_FAST_QUERY = (q) => new Promise((res) => {
+      const id = Math.random().toString(36).slice(2);
+      pending.set(id, res);
+      setTimeout(() => { if(pending.has(id)){ pending.delete(id); res(""); } }, 80);
+      w.postMessage({type:"QUERY", id, q});
+    });
+  } catch {}
