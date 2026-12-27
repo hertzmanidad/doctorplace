@@ -132,6 +132,25 @@
     .dp-open-msg { max-width: 96% !important; font-size: 13.5px !important; padding: 10px 12px !important; }
   }
 </style>
+<style id="dp-telemetry-holo-css">
+  #dp-telemetry-overlay, #dp-telemetry-overlay * {
+    border-radius: 0px !important;
+  }
+  #dp-telemetry-overlay > div {
+    background: rgba(2, 5, 3, 0.96) !important;
+    border: 1px solid rgba(34, 197, 94, 0.55) !important;
+    box-shadow: 0 0 28px rgba(34, 197, 94, 0.18) !important;
+  }
+  #dp-telemetry-overlay button {
+    background: rgba(2, 8, 4, 0.92) !important;
+    border: 1px solid rgba(34, 197, 94, 0.48) !important;
+    color: #4ade80 !important;
+  }
+  #dp-telemetry-overlay button:hover {
+    background: rgba(34, 197, 94, 0.16) !important;
+    border-color: #4ade80 !important;
+  }
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -917,7 +936,7 @@ function frame(now) {
 updateUI();
 requestAnimationFrame(frame);
 </script>
-<script src="brain-bridge.js?v=600"></script>
+<script src="brain-bridge.js?v=700"></script>
 <script>
 (function () {
   if (location.protocol === 'file:') return;
@@ -934,12 +953,12 @@ requestAnimationFrame(frame);
     });
 })();
 </script>
-<script src="./safe-evolution.js?v=600"></script>
-<script src="./brain-bridge.js?v=600"></script>
-<script src="./sovereign-ui.js?v=600"></script>
-<script src="./supertelemetry.js?v=600"></script>
-<script src="./universal-attach.js?v=600"></script>
-<script src="./live-pulse-client.js?v=600"></script>
-<script src="./i18n-holographic.js?v=600"></script>
+<script src="./safe-evolution.js?v=700"></script>
+<script src="./brain-bridge.js?v=700"></script>
+<script src="./sovereign-ui.js?v=700"></script>
+<script src="./supertelemetry.js?v=700"></script>
+<script src="./universal-attach.js?v=700"></script>
+<script src="./live-pulse-client.js?v=700"></script>
+<script src="./i18n-holographic.js?v=700"></script>
 </body>
 </html>
