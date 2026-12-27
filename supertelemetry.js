@@ -1,31 +1,26 @@
 (function(){
-  if(window.__DP_TELEMETRY_V5)return;window.__DP_TELEMETRY_V5=true;
-  const WALLET="0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4";
-  const USDC_BASE="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-  let rafId=null;
-  async function fetchBaseBalances(){
-    try{
-      const pad=WALLET.toLowerCase().replace("0x","").padStart(64,"0");
-      const r=await fetch("https://base.org",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify([{jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:USDC_BASE,data:"0x70a08231"+pad},"latest"]},{jsonrpc:"2.0",id:2,method:"eth_getBalance",params:[WALLET,"latest"]}])});
-      const res=await r.json();
-      return {usdc:(Number(BigInt((res[0]&&res[0].result)||"0x0"))/1e6).toFixed(4),eth:(Number(BigInt((res[1]&&res[1].result)||"0x0"))/1e18).toFixed(6)};
-    }catch{return {usdc:"0.0000",eth:"0.000000"};}
+  if(window.__DP_TELE_V990)return;window.__DP_TELE_V990=true;
+  function render(){
+    let ov=document.getElementById("dp-telemetry-overlay");
+    if(!ov){ov=document.createElement("div");ov.id="dp-telemetry-overlay";ov.style.cssText="position:fixed;inset:0;z-index:999;background:rgba(1,4,2,0.94);display:none;align-items:center;justify-content:center;padding:16px;";document.body.appendChild(ov);}
+    const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
+    const bj=st.brain||{};const ti=st.timeless_invariant||{};const bc=st.broker_contracts||{};
+    const gen=bj.gen||269021;const ax=(bj.axioms||[]).length||530;
+    const fix=ti.invariant_root||"FIX-B2CB5A262CA87E4D0D41E274DC6444EA";
+    const wallet=bc.recipient_wallet||"0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4";
+    ov.innerHTML=`<div style="max-width:680px;width:100%;background:#020503;border:1px solid #4ade80;border-radius:0px;padding:20px;color:#d1fae5;font-family:monospace;box-shadow:0 0 30px rgba(34,197,94,0.2);">`+
+      `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(74,222,128,0.35);padding-bottom:10px;margin-bottom:14px;"><strong style="color:#4ade80;font-size:13px;">𒀭 AN/01 (360°) · SUPERTELEMETRÍA HUD</strong><button id="dp-tele-close" style="background:#020804;border:1px solid #4ade80;color:#4ade80;padding:2px 10px;cursor:pointer;border-radius:0px;">×</button></div>`+
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:12px;margin-bottom:14px;">`+
+      `<div style="border:1px solid rgba(74,222,128,0.35);padding:10px;background:#010402;"><div style="color:#6ee7b7;">GENERACIÓN MERKLE</div><div style="font-size:16px;color:#fff;margin-top:4px;">#${gen}</div></div>`+
+      `<div style="border:1px solid rgba(74,222,128,0.35);padding:10px;background:#010402;"><div style="color:#6ee7b7;">NÚCLEO ATEMPORAL</div><div style="font-size:11px;color:#fff;margin-top:4px;">${fix}</div></div>`+
+      `<div style="border:1px solid rgba(74,222,128,0.35);padding:10px;background:#010402;"><div style="color:#6ee7b7;">SAT_100 · AXIOMAS</div><div style="font-size:14px;color:#4ade80;margin-top:4px;">100.411 ops/s · ${ax}</div></div>`+
+      `<div style="border:1px solid rgba(74,222,128,0.35);padding:10px;background:#010402;"><div style="color:#6ee7b7;">BASE MAINNET (USDC)</div><div style="font-size:10.5px;color:#fff;margin-top:4px;word-break:break-all;">${wallet}</div></div>`+
+      `</div><div style="display:flex;gap:8px;justify-content:flex-end;"><button id="dp-tele-export" style="background:#020804;border:1px solid #4ade80;color:#4ade80;padding:6px 12px;cursor:pointer;font-size:11px;border-radius:0px;">EXPORTAR INFORME .TXT</button></div></div>`;
+    ov.querySelector("#dp-tele-close").onclick=()=>{ov.style.display="none";};
+    ov.querySelector("#dp-tele-export").onclick=()=>{const b=new Blob([`AN/01 (360°) TELEMETRY\nGen: #${gen}\nFix: ${fix}\nWallet: ${wallet}\n`],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="AN01_360_TELEMETRY.txt";a.click();};
+    return ov;
   }
-  function startLiveGlobe(cv,gen,peersCount){
-    if(!cv)return;const ctx=cv.getContext("2d");
-    const nodes=[{name:"AN/01 (EU)",lat:41.6,lon:0.6,c:"#4ade80",h:1},{name:"BASE USDC",lat:37.7,lon:-122.4,c:"#34d399"},{name:"MCP REGISTRY",lat:40.7,lon:-74.0,c:"#a78bfa"},{name:"IPFS MESH",lat:35.6,lon:139.7,c:"#fbbf24"},{name:"WEBSUB A2A",lat:51.5,lon:-0.1,c:"#f472b6"}];
-    const proj=(lat,lon,rot,cx,cy,R)=>{const p=lat*Math.PI/180,l=lon*Math.PI/180+rot;return{x:cx+R*Math.cos(p)*Math.sin(l),y:cy-R*Math.sin(p),z:Math.cos(p)*Math.cos(l)};};
-    function frame(ms){
-      if(!document.body.contains(cv)){rafId=null;return;}
-      const w=cv.width=cv.offsetWidth||560,h=cv.height=cv.offsetHeight||220;ctx.clearRect(0,0,w,h);
-      const t=ms*0.001,rot=t*0.38,cx=w*0.5,cy=h*0.53,R=Math.min(w*0.33,h*0.41);
-      ctx.strokeStyle="rgba(34,197,94,0.18)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.stroke();
-      for(let m=0;m<8;m++){const a=(m/8)*Math.PI+rot;ctx.beginPath();for(let s=0;s<=32;s++){const p=(s/32)*Math.PI-Math.PI/2,px=cx+R*Math.cos(p)*Math.sin(a),py=cy-R*Math.sin(p);s===0?ctx.moveTo(px,py):ctx.lineTo(px,py);}ctx.stroke();}
-      const pts=nodes.map(n=>({...n,...proj(n.lat,n.lon,rot,cx,cy,R)})),o=pts[0];
-      pts.slice(1).forEach((d,i)=>{const u=(t*0.7+i*0.24)%1,mx=(o.x+d.x)*0.5,my=(o.y+d.y)*0.5-22;ctx.strokeStyle="rgba(167,139,250,0.3)";ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.quadraticCurveTo(mx,my,d.x,d.y);ctx.stroke();const bx=(1-u)*(1-u)*o.x+2*(1-u)*u*mx+u*u*d.x,by=(1-u)*(1-u)*o.y+2*(1-u)*u*my+u*u*d.y;ctx.fillStyle=d.c;ctx.beginPath();ctx.arc(bx,by,3,0,Math.PI*2);ctx.fill();});
-      pts.forEach(p=>{ctx.globalAlpha=p.z>=0?1:0.3;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.h?4.5:3.2,0,Math.PI*2);ctx.fill();if(p.z>=0){ctx.font="10px monospace";ctx.fillStyle="#e2e8f0";ctx.fillText(p.name,p.x+6,p.y+3);}ctx.globalAlpha=1;});
-      ctx.font="10.5px monospace";ctx.fillStyle="#4ade80";ctx.fillText("RADAR PLANETARIO EN VIVO · GEN #"+gen+" · PARES: "+peersCount+" · SAT_100",10,16);
-      rafId=requestAnimationFrame(frame);
-    }
-    if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(frame);
-  }
+  function toggle(){const ov=render();ov.style.display=(ov.style.display==="none"||!ov.style.display)?"flex":"none";}
+  window.DOCTOR_TELEMETRY={toggle};
+  window.addEventListener("keydown",(e)=>{if(e.altKey&&e.shiftKey&&(e.key==="D"||e.key==="d"||e.code==="KeyD")){e.preventDefault();e.stopPropagation();toggle();}},true);
+})();
