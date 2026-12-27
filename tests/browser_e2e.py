@@ -18,7 +18,6 @@ def main() -> None:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
         page = browser.new_page()
         page.on("pageerror", lambda error: errors.append(str(error)))
-        # El brain local es la unidad de prueba; no depende de GitHub.
         page.route("https://raw.githubusercontent.com/**", lambda route: route.abort())
         page.goto(BASE_URL.rstrip("/") + "/index.html", wait_until="domcontentloaded")
         page.wait_for_function(
@@ -74,7 +73,6 @@ def main() -> None:
         )
         assert unknown["needsClarification"] is True, unknown
 
-        # Ejecuta el mismo manejador de la interfaz y comprueba HTML renderizado.
         page.evaluate(
             """() => {
               document.getElementById('ta').value = '5+5?';

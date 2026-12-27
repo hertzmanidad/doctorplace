@@ -107,7 +107,6 @@ def _sidecar_bytes(path: str | Path | None) -> int:
         return 0
     base = Path(path)
     total = 0
-    # El journal también cuenta durante una escritura transaccional.
     for suffix in ("-wal", "-shm", "-journal"):
         sidecar = Path(str(base) + suffix)
         if sidecar.exists():
@@ -271,7 +270,6 @@ def _set_page_cap(
     """Impide que SQLite crezca más allá del presupuesto de páginas."""
     page_size = int(conn.execute("PRAGMA page_size").fetchone()[0])
     current_pages = int(conn.execute("PRAGMA page_count").fetchone()[0])
-    # Deja margen para sidecars y una página de metadatos durante la escritura.
     reserve = _sidecar_bytes(db_path) + page_size
     max_pages = max(1, (max_db_bytes - reserve) // page_size)
     if current_pages > max_pages:
@@ -347,7 +345,6 @@ def generate_hybrid_batch(
     )
     _ensure_schema(conn)
     conn.commit()
-    # DELETE evita sidecars WAL persistentes en esta base de archivo local.
     conn.execute("PRAGMA journal_mode=DELETE").fetchone()
     conn.commit()
 
@@ -358,7 +355,6 @@ def generate_hybrid_batch(
         raise qb.StorageLimitError("la base ya alcanzó max_db_bytes")
     _set_page_cap(conn, db_path, max_db_bytes)
 
-    # deque(maxlen) acota memoria incluso para un lote grande.
     recent_records: deque[rl.QARecord] = deque(maxlen=recent_max_records)
     run = qb._run_batch(
         seed_start, count, max_attempts, on_verified=recent_records.append
@@ -387,7 +383,6 @@ def generate_hybrid_batch(
     if existing is not None:
         if existing["payload"] != payload or existing["root"] != run["root"]:
             raise ValueError("conflicto de batch_id")
-        # No resucita registros que una eviction posterior pudiera haber borrado.
         return _with_archive(
             conn,
             qb._manifest_from_row(existing),
@@ -407,7 +402,6 @@ def generate_hybrid_batch(
 
     try:
         conn.execute("BEGIN IMMEDIATE")
-        # La generación dura más que una escritura: revalidamos bajo el lock.
         concurrent = _manifest_row(conn, batch_id)
         if concurrent is not None:
             if concurrent["payload"] != payload or concurrent["root"] != run["root"]:
@@ -436,9 +430,6 @@ def generate_hybrid_batch(
             "INSERT INTO qa_roots(batch_id,root,payload,created_ts) VALUES(?,?,?,?)",
             (batch_id, run["root"], payload, created_ts),
         )
-        # page_count incluye blobs e índices; sidecars se suman aparte.
-        # Con journal DELETE, el commit elimina el journal y no añade páginas:
-        # el footprint final no puede superar el valor validado aquí.
         if _footprint(conn, db_path) > max_db_bytes:
             raise qb.StorageLimitError("la escritura superó max_db_bytes")
         conn.commit()

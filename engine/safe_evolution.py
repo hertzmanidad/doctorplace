@@ -196,7 +196,6 @@ def generate_proposal(batch_size: int = 2, seed_offset: int | None = None) -> di
         "base_generation": generation,
         "base_fingerprint": rl.store_fingerprint(current_store),
     }
-    # rejected_candidates queda fuera de la firma, como el estado de aprobación.
     payload_hash = _payload_hash(payload)
     data = {
         **payload,
@@ -263,7 +262,6 @@ def generate_root_only_batch(
     before = _brain_fingerprints()
     conn = qb.open_database(target_db)
     try:
-        # La auditoría registra la solicitud, nunca el texto de las Q&A.
         autonomy.audit(
             audit_dir,
             "generate_root_only_requested",
@@ -546,7 +544,6 @@ def approve_proposal(
             ),
         )
         conn.execute("UPDATE meta SET v=? WHERE k='generation'", (str(new_gen),))
-        # Exporta localmente, sin publish_ipfs ni ninguna llamada externa.
         pulse.write_brain_json(conn, new_gen, cid)
         conn.execute(
             "INSERT OR REPLACE INTO meta(k,v) VALUES('safe_evolution_last',?)",

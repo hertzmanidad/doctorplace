@@ -33,8 +33,6 @@ _FE_NAME = None
 TG_BOT = os.environ.get("TG_BOT", "")
 TG_CHAT = os.environ.get("TG_CHAT", "")
 
-# El modo piloto nunca activa Telegram, sueño, evolución ni publicación IPFS
-# implícita. Los límites pueden reducirse sin cambiar el runtime general.
 PILOT_MODE = os.environ.get("QUETTA_PILOT", "0") == "1"
 LOGIC_BATCH = int(os.environ.get("LOGIC_BATCH", "0" if PILOT_MODE else "30000"))
 LOGIC_MAX_DECISIONS = int(os.environ.get("LOGIC_MAX_DECISIONS", "500"))
@@ -145,7 +143,8 @@ def open_db(path=DB):
     conn = sqlite3.connect(path)
     conn.enable_load_extension(True)
     try:
-        __import__("sqlite_vec").load(conn)
+        import sqlite_vec
+        sqlite_vec.load(conn)
     except Exception as e:
         print(f"[warn] sqlite_vec: {e}")
     conn.enable_load_extension(False)
@@ -806,8 +805,6 @@ def write_brain_json(conn, gen, cid, db_cid=None, ipns_name=None):
             )
         ],
     }
-    # No perder el bloque logic_axioms heredado que el exportador anterior no
-    # serializaba. Los roots nuevos se publican aparte en logic_roots.
     if isinstance(previous.get("logic_axioms"), list):
         out["logic_axioms"] = previous["logic_axioms"]
     if not db_cid and previous.get("db_cid"):
@@ -841,8 +838,6 @@ def filebase_publish_ipns(token, key_name, cid):
 
 
 def publish_ipfs(conn, gen, state_cid):
-    # Siempre se escribe el artefacto local. En el piloto, la publicación
-    # externa requiere una opt-in explícita; en uso normal conserva el token.
     json_path = write_brain_json(conn, gen, state_cid)
     checkpoint_db(conn)
     ipfs_enabled = os.environ.get(

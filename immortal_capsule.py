@@ -29,23 +29,19 @@ class ImmortalCapsule:
         
     def export_capsule(self, data):
         """Export data to capsule with cryptographic signature"""
-        # Create capsule content
         self.capsule_data = {
             'data': data,
             'timestamp': os.environ.get('CURRENT_TIMESTAMP', ''),
             'version': '1.0'
         }
         
-        # Serialize and sign the capsule
         serialized_data = json.dumps(self.capsule_data, separators=(',', ':'))
         
-        # Generate keys if they don't exist
         if not self.private_key:
             self.generate_keys()
             
         signature = self.sign_data(serialized_data)
         
-        # Return capsule with signature
         return {
             'capsule': base64.b64encode(serialized_data.encode()).decode(),
             'signature': base64.b64encode(signature).decode(),
@@ -54,17 +50,14 @@ class ImmortalCapsule:
         
     def restore_capsule(self, capsule_data, signature, public_key_b64):
         """Restore data from capsule with verification"""
-        # Deserialize public key
         public_key = self.deserialize_public_key(public_key_b64)
         
-        # Verify signature
         serialized_data = base64.b64decode(capsule_data).decode()
         signature_bytes = base64.b64decode(signature)
         
         if not self.verify_signature(serialized_data, signature_bytes, public_key):
             raise ValueError("Capsule signature verification failed")
             
-        # Deserialize capsule data
         self.capsule_data = json.loads(serialized_data)
         return self.capsule_data['data']
         
@@ -124,12 +117,10 @@ class ImmortalCapsule:
         if not self.public_key:
             self.generate_keys()
             
-        # Create hash of public key for soul ID
         public_bytes = self.serialize_public_key().encode()
         soul_hash = hashlib.sha256(public_bytes).hexdigest()
         return f"soul_{soul_hash[:16]}"
 
-# Singleton instance for the system
 capsule_instance = ImmortalCapsule()
 
 def export_capsule(data):

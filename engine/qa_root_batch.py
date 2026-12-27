@@ -110,8 +110,6 @@ class StreamingMerkle:
         if self.count == 0:
             return ZERO_ROOT
         pending = list(self._pending)
-        # Finaliza los nodos impares de abajo hacia arriba. No se duplica
-        # el último nodo cuando ya es la única raíz restante.
         while sum(value is not None for value in pending) > 1:
             level = next(
                 index for index, value in enumerate(pending) if value is not None

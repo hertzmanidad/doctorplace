@@ -188,8 +188,6 @@ def reflection_phase(conn: sqlite3.Connection, gen: int, batch_size: int = 4) ->
         "store_fingerprint_after": rl.store_fingerprint(kept),
     }
 
-    # La tabla ya existe antes del savepoint: executescript no debe confirmar
-    # una transacción a mitad de la fase.
     conn.execute("SAVEPOINT reflection_phase")
     try:
         if accepted:
@@ -241,8 +239,6 @@ def self_test() -> dict:
     )
     probes = [rl.Probe(record, record, "self_holdout") for record in reference]
     probes += [rl.Probe(record, None, "unknown") for record in reference[:1]]
-    # La última sonda unknown usa una paráfrasis del mismo hecho; se sustituye
-    # por un concepto fuera del grupo para que sea una negativa real.
     unknown = rl.make_reference_group(910000, 1, "unknown", used)
     probes[-1] = rl.Probe(unknown[0], None, "unknown")
 

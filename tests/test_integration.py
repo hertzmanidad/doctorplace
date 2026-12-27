@@ -77,7 +77,6 @@ class IntegrationTest(unittest.TestCase):
         self.assertEqual(result["validation_after"]["abstention_rate"], 1.0)
         self.assertEqual(rr.load_metrics(conn)["accepted"], True)
 
-        # Una segunda pasada con las mismas semillas no duplica Q&A.
         second = rr.reflection_phase(conn, gen=7, batch_size=2)
         conn.commit()
         self.assertEqual(second["records_saved"], 0)

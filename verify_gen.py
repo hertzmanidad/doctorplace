@@ -17,21 +17,17 @@ class GenerationVerifier:
         Verificar la generación de contenido criptográficamente seguro
         """
         try:
-            # Verificación de integridad del contenido
             if not isinstance(data, dict):
                 return False
                 
-            # Calcular hash del contenido
             data_str = json.dumps(data, sort_keys=True)
             calculated_hash = hashlib.sha256(data_str.encode()).hexdigest()
             
-            # Si se proporciona un hash esperado, verificar coincidencia
             if expected_hash:
                 is_valid = calculated_hash == expected_hash
             else:
                 is_valid = True  # Solo validación de formato si no hay hash esperado
                 
-            # Registrar verificación
             verification_record = {
                 'timestamp': datetime.now().isoformat(),
                 'valid': is_valid,
@@ -61,7 +57,6 @@ def main():
     """Función principal para prueba"""
     verifier = GenerationVerifier()
     
-    # Ejemplo de datos a verificar
     test_data = {
         'content': 'Test generation verification',
         'type': 'document',

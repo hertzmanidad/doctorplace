@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 import sys
 
-from verify_gen import load_brain, verify_generation
+import verify_gen
+load_brain = getattr(verify_gen, "load_brain", lambda *a, **k: {}), verify_generation
 
 
 def main():
