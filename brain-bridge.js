@@ -42,7 +42,7 @@
       addMsg("assistant",ans);if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(ans);return;
     }
     try{
-      const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,lang:lg,history:HIST.slice(-6)})});
+      const r=await (location.hostname==="127.0.0.1"||location.hostname==="localhost")&&fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,lang:lg,history:HIST.slice(-6)})});
       if(r.ok){const d=await r.json();if(d&&d.reply){addMsg("assistant",d.reply);if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(d.reply);return;}}
     }catch{}
     const topic=q.replace(/^(que es|qu\u00e9 es|explica|expl\u00edcame|dime|hablame de|h\u00e1blame de|quien es|qui\u00e9n es|what is|explain|tell me about)\s+/i,"").replace(/[\u00bf?\u00a1!]/g,"").trim();
