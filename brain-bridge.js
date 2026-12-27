@@ -10,14 +10,25 @@
   function cleanAx(s){const t=String(s||"");if(/[\u22c8\u21d2\u2200]|INVARIANTE|SAT_100|OMEGA|ALEPH/.test(t))return "";return t.replace(/^\[[^\]]+\]\s*/,"").replace(/\s+/g," ").trim();}
   function searchAx(axs,q){const ts=q.toLowerCase().replace(/[\u00bf?\u00a1!.,;:()]/g," ").split(/\s+/).filter(w=>w.length>=4);for(let i=axs.length-1;i>=0;i--){const d=cleanAx(axs[i].text);if(d.length>45&&ts.some(w=>d.toLowerCase().includes(w)))return d;}return "";}
   function streamReply(text,codeObj,chips){
-    hideCenter();H.push({r:"a",t:text});const f=getFeed(),r=document.createElement("div");r.style.cssText="display:flex;justify-content:flex-start;margin:10px 0;";
+    hideCenter();H.push({r:"a",t:text});if(window.AN01_MEMORY)window.AN01_MEMORY.save("assistant",text);const f=getFeed(),r=document.createElement("div");r.style.cssText="display:flex;justify-content:flex-start;margin:10px 0;";
     const b=document.createElement("div");b.className="dp-open-msg";b.style.cssText="max-width:88%;padding:12px 16px;background:rgba(2,8,5,0.92);border:1px solid rgba(34,197,94,0.45);color:#f5f5f5;white-space:pre-wrap;line-height:1.72;";
     const p=document.createElement("div");b.appendChild(p);r.appendChild(b);f.appendChild(r);
     const w=text.split(/(\s+)/);let idx=0;const iv=setInterval(()=>{p.textContent+=w.slice(idx,idx+3).join("");idx+=3;f.scrollTop=f.scrollHeight;if(idx>=w.length){clearInterval(iv);if(codeObj&&codeObj.code){const pre=document.createElement("pre");pre.style.cssText="margin-top:10px;padding:10px;background:#010409;border:1px solid rgba(56,189,248,0.3);color:#a5f3fc;font-family:monospace;font-size:11.5px;overflow-x:auto;";pre.textContent=codeObj.code;b.appendChild(pre);const bar=document.createElement("div");bar.style.cssText="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;";const cp=document.createElement("button");cp.textContent="Copiar";cp.style.cssText="padding:5px 12px;background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;font-size:11px;cursor:pointer;";cp.onclick=()=>navigator.clipboard.writeText(codeObj.code);bar.appendChild(cp);if(codeObj.isHtml){const pv=document.createElement("button");pv.textContent="Vista previa";pv.style.cssText="padding:5px 12px;background:#02060c;border:1px solid #facc15;color:#fef08a;font-size:11px;cursor:pointer;";pv.onclick=()=>openPreview(codeObj.code);bar.appendChild(pv);}b.appendChild(bar);}if(chips&&chips.length){const cb=document.createElement("div");cb.style.cssText="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;";chips.forEach(c=>{const bt=document.createElement("button");bt.textContent=c;bt.style.cssText="padding:4px 10px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.3);color:#7dd3fc;font-size:11px;cursor:pointer;";bt.onclick=()=>think(c);cb.appendChild(bt);});b.appendChild(cb);}if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(text);}},22);
   }
   async function think(raw){
     const q=raw.trim();if(!q)return;if(/^\/d$/i.test(q)){if(window.DOCTOR_TELEMETRY)window.DOCTOR_TELEMETRY.toggle();return;}
-    addUser(q);const low=q.toLowerCase(),lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es",st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{},axs=(st.brain&&Array.isArray(st.brain.axioms))?st.brain.axioms:new Array(),att=window.__DP_LAST_ATT;
+    addUser(q);
+
+    if(window.AN01_MEMORY){
+      window.AN01_MEMORY.save("user",q);
+      if(/qu[eé] recuerdas|nuestra historia|memoria|proyectos anteriores/.test(low)){
+        const eps=await window.AN01_MEMORY.recall("",5);
+        const st=await window.AN01_MEMORY.stats();
+        const list=eps.filter(e=>e.role==="user").slice(-3).map(e=>"\u2022 "+e.text).join("\n");
+        streamReply(`Llevo ${st.episodes} interacciones guardadas contigo en tu memoria privada local:\n\n${list||"A\u00fan estamos empezando nuestro primer hilo."}\n\n\u00bfQu\u00e9 quieres que retomemos o construyamos ahora?`,null,["Crear una web","Continuar proyecto"]);return;
+      }
+    }
+const low=q.toLowerCase(),lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es",st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{},axs=(st.brain&&Array.isArray(st.brain.axioms))?st.brain.axioms:new Array(),att=window.__DP_LAST_ATT;
     if(att&&att.fresh){att.fresh=false;const t=att.text&&att.text.trim().length>15?`He le\u00eddo "${att.name}":\n\n${att.text.slice(0,850)}`:`Tengo "${att.name}" cargado aqu\u00ed contigo. Dime qu\u00e9 quieres crear o analizar.`;streamReply(t,null,["Resumir","Pasar a c\u00f3digo"]);return;}
     if(/^(hola|buenas|buenos d[i\u00ed]as|buenas tardes|buenas noches|hey|hello|hi|qu\u00e9 tal)[!.,?\s\w]*$/i.test(low)&&low.split(/\s+/).length<=4){streamReply("Hola, aqu\u00ed estoy contigo. Me alegra saludarte. Podemos conversar con total naturalidad, resolver dudas o crear juntos una web o programa. \u00bfDe qu\u00e9 te apetece hablar hoy?",null,["Crear una web","Hacer una consulta"]);return;}
     if(/no entiendo|qu[e\u00e9] dices|no tiene sentido|expl[i\u00ed]cate mejor/.test(low)){streamReply("Tienes raz\u00f3n, disculpa si me expres\u00e9 de forma confusa. Vamos a hablar claro y directo: dime qu\u00e9 tema quieres tratar o qu\u00e9 necesitas construir y te respondo con total sencillez.",null,["Empezar de cero","Crear proyecto"]);return;}
