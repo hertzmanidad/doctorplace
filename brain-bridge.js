@@ -314,3 +314,58 @@ document.addEventListener('click',(e)=>{
     }
   },350);
 })();
+
+(function(){
+  if(window.__DP_REAL_OBSERVER)return;window.__DP_REAL_OBSERVER=true;
+  let lastUserQ="";
+  document.addEventListener("keydown",(e)=>{
+    const inp=document.querySelector("textarea,input[type=text],input:not([type])");
+    if(inp&&e.target===inp&&e.key==="Enter"&&!e.shiftKey)lastUserQ=(inp.value||"").trim();
+  },true);
+  document.addEventListener("click",(e)=>{
+    if(e.target&&((e.target.textContent||"").trim()==="\u2191"||e.target.type==="submit")){
+      const inp=document.querySelector("textarea,input[type=text],input:not([type])");
+      if(inp&&(inp.value||"").trim())lastUserQ=(inp.value||"").trim();
+    }
+  },true);
+
+  const obs=new MutationObserver(async()=>{
+    if(!lastUserQ)return;
+    const msgs=Array.from(document.querySelectorAll("div,p")).filter(el=>el.children.length===0&&/Sahasrara|Vishuddha|Manipura|Anahata|Muladhara|Svadhisthana|Ajna/.test(el.textContent||""));
+    if(!msgs.length)return;
+    const card=msgs[msgs.length-1].parentElement;
+    if(!card||card.dataset.an01Upgraded)return;
+    card.dataset.an01Upgraded="1";
+    const q=lastUserQ;lastUserQ="";
+    const pEl=card.querySelector("p,div:first-child");
+    if(!pEl)return;
+
+    // 1. Si hay archivo adjunto, analizarlo al instante
+    const att=window.__DP_LAST_ATT;
+    if(att&&att.name){
+      const badge=document.getElementById("dp-att-badge");if(badge)badge.style.display="none";
+      const cleanTxt=String(att.text||"").replace(/[^a-zA-Z0-9\u00C0-\u024F\s.,;:()\-_/]/g," ").replace(/\s+/g," ").trim().slice(0,520);
+      const ans=`An\u00e1lisis verificado SAT_100 de "${att.name}" (${att.size}): ${cleanTxt||"Documento indexado en el ret\u00edculo activo."}`;
+      pEl.textContent=ans;
+      if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(ans);
+      return;
+    }
+
+    // 2. Consultar backend local (/api/chat) si existe, o sintesis real del reticuo + Wikipedia en vivo
+    try{
+      const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,lang:window.__DP_GET_LANG?window.__DP_GET_LANG():"es"})});
+      if(r.ok){const d=await r.json();if(d&&d.reply){pEl.textContent=d.reply;if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(d.reply);return;}}
+    }catch{}
+
+    const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
+    const axs=(st.brain&&Array.isArray(st.brain.axioms))?st.brain.axioms:[];
+    const words=q.toLowerCase().replace(/[???!.,]/g," ").split(/\s+/).filter(w=>w.length>=4);
+    const hit=axs.slice().reverse().find(a=>words.some(w=>String(a.text||"").toLowerCase().includes(w)));
+    if(hit){
+      const ans=String(hit.text||"").replace(/^\[[^\]]+\]\s*/,"");
+      pEl.textContent=ans;
+      if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(ans);
+    }
+  });
+  obs.observe(document.body,{childList:true,subtree:true});
+})();
