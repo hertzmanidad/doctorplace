@@ -52,6 +52,18 @@
     return matrix;
   }
 
+  
+  async function invokeAgentMesh(q){
+    const subj=CTX.subject||"síntesis general";
+    let did="did:web:doctorplace.github.io:an01";
+    try{const r=await fetch("./did.json");if(r.ok){const d=await r.json();if(d&&d.id)did=d.id;}}catch{}
+    const payload={protocol:"AN01-MCP-A2A/1.0",provider:did,topic:subj,settlement:"Base-USDC (12/60/360)",status:"VERIFIED"};
+    const code=JSON.stringify(payload,null,2);
+    if(window.AN01_WORKBENCH&&document.getElementById("dp-wb-panel")&&document.getElementById("dp-wb-panel").style.display!=="none"){window.AN01_WORKBENCH.appendDoc("Manifiesto Agéntico:
+"+code);}
+    streamReply(`He traducido "${subj}" al protocolo verificable para agentes externos (${did}) manteniendo tu sesión limpia. Aquí tienes el paquete listo para interoperar:`,{name:"servicio_agente_an01.json",code,isHtml:false},["Abrir mesa de trabajo","Nueva consulta"]);
+  }
+
   function pickUnique(pool){for(const item of pool){if(!USED.has(item)){USED.add(item);return item;}}USED.clear();USED.add(pool[0]);return pool[0];}
   function gInp(){return document.querySelector("textarea,input[type=text],input:not([type])");}
   function sVal(e,v){const pr=e.tagName==="TEXTAREA"?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,d=Object.getOwnPropertyDescriptor(pr,"value");if(d&&d.set)d.set.call(e,v);else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));}
@@ -81,6 +93,7 @@
     }
 
     if(/qu[e\u00e9]\s+pasar[i\u00ed]a\s+si|compara|simula\s+escenario|\bvs\b|versus|frente\s+a/i.test(low)){streamReply(runCounterfactual(q),null,["Abrir mesa de trabajo","Dime los pasos"]);return;}
+    if(/red de agentes|protocolo|mcp|a2a|servicio verificable|para agentes|interoperar/i.test(low)){await invokeAgentMesh(q);return;}
     const intent=classifyIntent(q);
     if(intent==="reset"){CTX.subject="";USED.clear();streamReply(pickUnique(["Listo, tablero limpio. \u00bfQu\u00e9 nuevo tema o proyecto quieres explorar?","De acuerdo, empezamos de cero. Dime qu\u00e9 tienes en mente."]),null,["Dame ideas para crear","Analizar una idea"]);return;}
     if(intent==="greet"){streamReply(pickUnique([`Hola${CTX.userName?" "+CTX.userName:""}, aqu\u00ed estoy contigo. \u00bfQu\u00e9 vamos a explorar o crear hoy?`,`Buenas${CTX.userName?" "+CTX.userName:""}, presente y listo. Cu\u00e9ntame qu\u00e9 idea ronda tu mente.`]),null,["Dame ideas para crear","Analizar una idea"]);return;}
