@@ -26,7 +26,7 @@
           if(f.type.startsWith("text/")||/\.(txt|md|json|csv|py|js|html|css|xml|yaml|yml|sql|log|ts|c|cpp|h|rs|go|java)$/i.test(f.name)){extracted=(await f.text()).slice(0,4500);}
           else{const ab=await f.arrayBuffer();const dec=new TextDecoder("utf-8",{fatal:false}).decode(new Uint8Array(ab.slice(0,16000)));extracted=dec.replace(/[^\x20-\x7EÁÉÍÓÚÑáéíóúñ\n]/g," ").replace(/\s+/g," ").trim().slice(0,2500)||`Archivo (${f.size} bytes) cargado.`;}}
         window.__DP_ACTIVE_DOC={name:f.name,size:f.size,text:extracted};
-        showNotice(`window.__DP_LAST_ATT={name:f.name,size:(f.size/1024).toFixed(1)+' KB',text:txt||'',fresh:true};// Adjunto listo: ${f.name} (${(f.size/1024).toFixed(1)} KB)`);
+        showNotice(`Adjunto listo: ${f.name} (${(f.size/1024).toFixed(1)} KB)`);
       }catch(e){showNotice(`Error leyendo ${f.name}: ${e.message}`);}
     }
   }
