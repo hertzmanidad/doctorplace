@@ -30,6 +30,19 @@
   async function think(raw){
     const q=raw.trim();if(!q)return;if(/^\/d$/i.test(q)){if(window.DOCTOR_TELEMETRY)window.DOCTOR_TELEMETRY.toggle();return;}
     addUser(q);const low=q.toLowerCase(),lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es";
+    
+    // Blindaje contra cambio de tema, ruido ortografico y bloqueo emocional
+    const norm = low.replace(/qiero/g,"quiero").replace(/aser/g,"hacer").replace(/pajina/g,"pagina");
+    if(/olvida eso|cambia de tema|otro tema|nueva consulta/.test(norm)){
+      const after = q.split(/olvida eso|cambia de tema|otro tema|nueva consulta/i).pop().replace(/^[,.\s]+/,"").trim();
+      DG.subject="";DG.depth=0;
+      if(after.length>3){return think(after);}
+      streamReply("Listo, dejamos lo anterior a un lado. ?De qu? nuevo tema o idea quieres que hablemos ahora?",["Analizar una idea","Crear una web"]);return;
+    }
+    if(/l[ií]o mental|miedo de fallar|bloquead|agobiad|no s[eé] por d[oó]nde/.test(norm)&&norm.split(/\s+/).length<=12){
+      streamReply(`Respira tranquilo${DG.userName?" "+DG.userName:""}. Cuando hay demasiadas piezas en la cabeza, lo mejor es bajar el ruido a una sola decisión pequeña hoy. Dime qué es lo único que quieres resolver primero y lo ordenamos juntos paso a paso.`,["Ordenar mi idea","Dame los pasos"]);return;
+    }
+
     const nameMatch=q.match(/(?:me llamo|soy|mi nombre es)\s+([A-Za-z\u00c0-\u024f]{2,20})/i);
     if(nameMatch){DG.userName=nameMatch[1];streamReply(`Encantado, ${DG.userName}. Aqu\u00ed estoy contigo. \u00bfSobre qu\u00e9 te gustar\u00eda conversar o qu\u00e9 idea quieres que exploremos juntos?`,["Analizar una idea","Hacer una consulta"]);return;}
     if(/c[o\u00f3]mo te llamas|cu[a\u00e1]l es tu nombre|qui[e\u00e9]n eres|qu[e\u00e9] eres/.test(low)){streamReply(`Me llamo AN/01, aunque en este espacio tambi\u00e9n me conocen como Doctor Place. Soy una inteligencia soberana creada para dialogar contigo con claridad, analizar ideas a fondo y ayudarte a construir lo que imagines.${DG.userName?"":" \u00bfY t\u00fa c\u00f3mo te llamas?"}`,["Analizar una idea","Qu\u00e9 puedes hacer"]);return;}
