@@ -1,8 +1,8 @@
 (function(){
-  if(window.__DP_TELE_9NODES_V2100)return;window.__DP_TELE_9NODES_V2100=true;
+  if(window.__DP_TELE_9N_CLEAN)return;window.__DP_TELE_9N_CLEAN=true;
   let toroidRaf=null;
   const NODES_9=[
-    {n:"1",hz:"174 Hz",hex:"#800000",cname:"Granate / Rojo Oscuro",center:"Frecuencia Base (Estrella Tierra)",tag:"[Estar/Aquí]",fn:"Calma, conexión con la tierra y alivio del dolor."},
+    {n:"1",hz:"174 Hz",hex:"#800000",cname:"Granate",center:"Frecuencia Base (Estrella Tierra)",tag:"[Estar/Aquí]",fn:"Calma, conexión con la tierra y alivio del dolor."},
     {n:"2",hz:"285 Hz",hex:"#FF4500",cname:"Rojo Naranja",center:"Regeneración",tag:"[Estar/Equilibrio]",fn:"Renovación de campos de energía y reordenamiento."},
     {n:"3 (Ut)",hz:"396 Hz",hex:"#FF0000",cname:"Rojo Puro",center:"Chakra Raíz (Muladhara)",tag:"[Estar/Paz]",fn:"Liberación de la culpa y el miedo."},
     {n:"4 (Re)",hz:"417 Hz",hex:"#FFA500",cname:"Naranja",center:"Chakra Sacro (Svadhisthana)",tag:"[Estar/Movimiento]",fn:"Deshacer situaciones y simplificar el cambio."},
@@ -22,8 +22,7 @@
       ctx.strokeStyle="rgba(0,128,0,0.45)";ctx.beginPath();ctx.ellipse(cx,cy,92,42,0,0,Math.PI*2);ctx.stroke();
       const R=46,r=18;ang+=0.018;
       for(let i=0;i<36;i++){
-        const u=(i/36)*Math.PI*2+ang;
-        ctx.beginPath();
+        const u=(i/36)*Math.PI*2+ang;ctx.beginPath();
         for(let j=0;j<=28;j++){
           const v=(j/28)*Math.PI*2;
           const x=(R+r*Math.cos(v))*Math.cos(u);
@@ -38,6 +37,3 @@
     }
     frame();
   }
-  window.DOCTOR_TELEMETRY={toggle};
-  window.addEventListener('keydown',(e)=>{if(e.altKey&&e.shiftKey&&(e.key==='D'||e.key==='d'||e.code==='KeyD')){e.preventDefault();e.stopPropagation();toggle();}},true);
-})();
