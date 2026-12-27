@@ -1,0 +1,15 @@
+{
+  "agent": "AN01-Interface-Architect-v1",
+  "tab_title": "AN/01",
+  "gen": 269021,
+  "ui_seal": "UI-389F6C7692D7",
+  "active_theme": {
+    "name": "Esmeralda Calma",
+    "accent": "#34d399",
+    "voice_rate": 0.96,
+    "voice_pitch": 1.0
+  },
+  "voice_profile": "Neural-Natural-Cadence",
+  "chat_style": "Human-Fluid-Prose",
+  "updated_at": "2026-12-27T17:02:40Z"
+}

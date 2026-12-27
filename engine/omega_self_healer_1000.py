@@ -131,6 +131,8 @@ def heal_and_verify_1000() -> dict:
     generate_autonomous_value_magnet()
     from deep_web_discoverability import emit_deep_agent_discovery
     emit_deep_agent_discovery()
+    from interface_architect_agent import evolve_sovereign_interface
+    evolve_sovereign_interface()
 
     sync_zero_server_treasury()
 
