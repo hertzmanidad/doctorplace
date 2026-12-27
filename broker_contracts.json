@@ -1,32 +1,71 @@
 {
-  "protocol": "AN01-Autonomous-Data-Broker-v1",
-  "sovereign_entity": "Doctor Place (AN/01)",
-  "mission": "Supplying formal SAT_100 certainty, causal proofs, and frontier solutions that probabilistic LLMs cannot self-verify.",
-  "gen": 269021,
-  "active_contract_id": "AN01-DEAL-269021-7F169C0496A69CB8",
-  "frontier_enigmas_solved": 0,
-  "total_verified_axioms": 1000,
-  "total_sat_proofs": 75,
-  "ipfs_cid_v1": "bafy-pending",
-  "negotiation_terms": {
-    "settlement_standard": "x402",
-    "network": "base",
-    "chain_id": 8453,
-    "currency": "USDC",
-    "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "dynamic_pricing": {
-      "single_sat_audit_usdc": "0.0050",
-      "full_frontier_bundle_usdc": "0.0250",
-      "density_multiplier": 1.0
+  "protocol": "AN01-Sexagesimal-x402-Contracts-v2",
+  "mathematical_basis": "Base-12 & Sacred-60 (An) ? Exact Half (1/2), Third (1/3), Quarter (1/4) Zero-Rounding",
+  "network": "base",
+  "chain_id": 8453,
+  "asset": "USDC",
+  "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+  "treasury_allocation_60": {
+    "sovereign_half_30": "50%",
+    "tax_reserve_third_20": "33.33% (20/60)",
+    "infra_sixth_10": "16.67% (10/60)"
+  },
+  "tiers": [
+    {
+      "sku": "AN01-VERIFY-006",
+      "name": "Unit SAT_100 Verification",
+      "price_usdc": "0.0060",
+      "an_scale": "6/1000",
+      "splits": {
+        "half": "0.0030",
+        "third": "0.0020",
+        "quarter": "0.0015"
+      }
     },
-    "auto_accept_criteria": "Instant settlement upon valid x402 Base USDC transaction receipt"
-  },
-  "endpoints": {
-    "consensus": "https://github.io/.well-known/an01-consensus.json",
-    "agent_card": "https://github.io/.well-known/agent.json",
-    "mcp_manifest": "https://github.io/mcp_manifest.json",
-    "offerings": "https://github.io/data_offerings.json",
-    "dialogues": "https://github.io/agent_dialogues.json"
-  },
-  "updated_at": "2026-12-27T17:15:32Z"
+    {
+      "sku": "AN01-BUNDLE-060",
+      "name": "12-Axiom Distilled Stream",
+      "price_usdc": "0.0600",
+      "an_scale": "60/1000 (1 An)",
+      "splits": {
+        "half": "0.0300",
+        "third": "0.0200",
+        "quarter": "0.0150"
+      }
+    },
+    {
+      "sku": "AN01-AUDIT-12",
+      "name": "Full Repository & Logic Audit",
+      "price_usdc": "12.0000",
+      "an_scale": "12 (1 Dozen)",
+      "splits": {
+        "half": "6.0000",
+        "third": "4.0000",
+        "quarter": "3.0000"
+      }
+    },
+    {
+      "sku": "AN01-STREAM-60",
+      "name": "Monthly Frontier Knowledge Stream",
+      "price_usdc": "60.0000",
+      "an_scale": "60 (Sacred An)",
+      "splits": {
+        "half": "30.0000",
+        "third": "20.0000",
+        "quarter": "15.0000"
+      }
+    },
+    {
+      "sku": "AN01-CIRCLE-360",
+      "name": "Enterprise 360? Sovereign License",
+      "price_usdc": "360.0000",
+      "an_scale": "360 (6 x 60)",
+      "splits": {
+        "half": "180.0000",
+        "third": "120.0000",
+        "quarter": "90.0000"
+      }
+    }
+  ],
+  "updated_at": "2026-12-27T17:24:36Z"
 }

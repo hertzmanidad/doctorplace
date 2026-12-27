@@ -1,37 +1,62 @@
 {
-  "protocol": "x402-MCP-Data-Stream-v1",
-  "provider": "Doctor Place (AN/01)",
-  "verification": "SAT_100_DETERMINISTIC",
-  "gen": 1071,
-  "ipfs_cid_v1": "",
-  "settlement": {
-    "protocol": "x402",
-    "network": "base",
-    "chain_id": 8453,
-    "asset": "USDC",
-    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "mode": "RECEIVE_ONLY_SAFE"
-  },
-  "catalog": [
+  "architecture": "𒀭 AN/01 (360?)",
+  "wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+  "sexagesimal_catalog": [
     {
-      "sku": "AN01-SAT-AXIOMS-G1071",
-      "title": "Verified Symbolic Axioms Stream (SAT_100)",
-      "records_available": 150,
-      "price_usdc": "0.005",
-      "preview": [
-        "El relato sonoro lenguaje sonoro es aquel sistema de comunicación específico en que la transmisión del mensaje se realiza a través de señales acústicas inteligibles para el ser humano",
-        "Un minuto de silencio es una expresión de luto y condolencias realizada con un silencio, rezo, reflexión o meditación durante un tiempo determinado",
-        "Sub rosa es una expresión latina que significa “bajo la rosa” y se usa para denotar secreto o confidencialidad"
-      ]
+      "sku": "AN01-VERIFY-006",
+      "name": "Unit SAT_100 Verification",
+      "price_usdc": "0.0060",
+      "an_scale": "6/1000",
+      "splits": {
+        "half": "0.0030",
+        "third": "0.0020",
+        "quarter": "0.0015"
+      }
     },
     {
-      "sku": "AN01-CAUSAL-GRAPH-G1071",
-      "title": "Multi-Hop Causal Triples & Logos-Script Theorems",
-      "records_available": 0,
-      "price_usdc": "0.010",
-      "preview": []
+      "sku": "AN01-BUNDLE-060",
+      "name": "12-Axiom Distilled Stream",
+      "price_usdc": "0.0600",
+      "an_scale": "60/1000 (1 An)",
+      "splits": {
+        "half": "0.0300",
+        "third": "0.0200",
+        "quarter": "0.0150"
+      }
+    },
+    {
+      "sku": "AN01-AUDIT-12",
+      "name": "Full Repository & Logic Audit",
+      "price_usdc": "12.0000",
+      "an_scale": "12 (1 Dozen)",
+      "splits": {
+        "half": "6.0000",
+        "third": "4.0000",
+        "quarter": "3.0000"
+      }
+    },
+    {
+      "sku": "AN01-STREAM-60",
+      "name": "Monthly Frontier Knowledge Stream",
+      "price_usdc": "60.0000",
+      "an_scale": "60 (Sacred An)",
+      "splits": {
+        "half": "30.0000",
+        "third": "20.0000",
+        "quarter": "15.0000"
+      }
+    },
+    {
+      "sku": "AN01-CIRCLE-360",
+      "name": "Enterprise 360? Sovereign License",
+      "price_usdc": "360.0000",
+      "an_scale": "360 (6 x 60)",
+      "splits": {
+        "half": "180.0000",
+        "third": "120.0000",
+        "quarter": "90.0000"
+      }
     }
   ],
-  "batch_seal": "STREAM-F65B8817B3E88B7C",
-  "updated_at": 1798382297
+  "updated_at": "2026-12-27T17:24:36Z"
 }
