@@ -34,19 +34,10 @@
     const parts=q.replace(/^.*?(?:qu[eé]\s+pasar[ií]a\s+si|compara|simula|escenarios?|versus|vs\.?)\s*/i,"").split(/\s+(?:vs\.?|versus|o\s+si|frente\s+a)\s+/i);
     const optA=(parts[0]||"Actuar ahora con una versión mínima").replace(/[?]+$/,"").trim();
     const optB=(parts[1]||"Esperar a tener toda la estructura perfecta").replace(/[?]+$/,"").trim();
-    const matrix=`MATRIZ CONTRAFACTUAL (ESCENARIO A vs. B)
-
-`+
-      `? Escenario A (${optA}):
-  - Ventaja: Retroalimentación real inmediata y aprendizaje rápido.
-  - Riesgo: Ajustes sobre la marcha.
-
-`+
-      `? Escenario B (${optB}):
-  - Ventaja: Mayor acabado inicial.
-  - Riesgo: Parálisis por análisis y retraso en validar la realidad.
-
-`+
+    const matrix=`MATRIZ CONTRAFACTUAL (ESCENARIO A vs. B)\n\n`+
+      `? Escenario A (${optA}):\n  - Ventaja: Retroalimentación real inmediata y aprendizaje rápido.
+  - Riesgo: Ajustes sobre la marcha.\n\n`+
+      `? Escenario B (${optB}):\n  - Ventaja: Mayor acabado inicial.\n  - Riesgo: Parálisis por análisis y retraso en validar la realidad.\n\n`+
       `? Variable crítica que inclina la balanza: Si el coste de corregir un error es bajo, el Escenario A supera matemáticamente al B.`;
     if(window.AN01_WORKBENCH&&document.getElementById("dp-wb-panel")&&document.getElementById("dp-wb-panel").style.display!=="none"){window.AN01_WORKBENCH.appendDoc(matrix);}
     return matrix;
@@ -84,11 +75,7 @@
     const nm=q.match(/(?:me llamo|soy|mi nombre es)\s+([A-Za-z\u00c0-\u024f]{2,20})/i);if(nm){CTX.userName=nm[1];streamReply(`Encantado, ${CTX.userName}. Aqu\u00ed estoy contigo. \u00bfQu\u00e9 idea o proyecto quieres que construyamos hoy?`,null,["Dame ideas para crear","Analizar una idea"]);return;}
     
     if(window.AN01_WORKBENCH){
-      if(/mesa de trabajo|abre canvas|documento vivo|panel lateral/.test(low)){window.AN01_WORKBENCH.setDoc("Mesa de Trabajo ? "+(CTX.subject||"Nueva Idea"),"# "+ (CTX.subject||"Proyecto en Curso")+"
-
-1. Objetivo central:
-2. Desarrollo:
-3. Pr?ximo paso:");streamReply("He abierto la Mesa de Trabajo viva a la derecha. Puedes editarla directamente o pedirme que a?ada secciones mientras conversamos.",null,["A?ade an?lisis de riesgos","Nueva consulta"]);return;}
+      if(/mesa de trabajo|abre canvas|documento vivo|panel lateral/.test(low)){window.AN01_WORKBENCH.setDoc("Mesa de Trabajo ? "+(CTX.subject||"Nueva Idea"),"# "+ (CTX.subject||"Proyecto en Curso")+"\n\n1. Objetivo central:\n2. Desarrollo:\n3. Pr?ximo paso:");streamReply("He abierto la Mesa de Trabajo viva a la derecha. Puedes editarla directamente o pedirme que a?ada secciones mientras conversamos.",null,["A?ade an?lisis de riesgos","Nueva consulta"]);return;}
       if(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)/i.test(low)){const item=q.replace(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)\s*/i,"").trim();window.AN01_WORKBENCH.appendDoc("? "+item);streamReply("Actualizado en tu Mesa de Trabajo viva.",null,["Guardar documento","Seguir conversando"]);return;}
     }
 
