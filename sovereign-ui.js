@@ -9,7 +9,7 @@
     btn.style.background=bg;
   }
 
-  function pickBestSpanishVoice(){
+  function pickBestVoice(langCode){const lc=(langCode||window.__DP_ACTIVE_LANG||'es-ES').toLowerCase();const pref=lc.split('-')[0];const vs=window.speechSynthesis.getVoices()||[];const m=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(pref));return m.find(v=>/natural|neural|online|google|alvaro|elvira/i.test(v.name))||m[0]||null;}function pickBestSpanishVoice(){
     const vs=window.speechSynthesis.getVoices()||[];
     const es=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("es"));
     return es.find(v=>/natural|neural|online|alvaro|elvira|google/i.test(v.name))||es[0]||null;
@@ -29,10 +29,10 @@
     try{
       window.speechSynthesis.cancel();
       const chunks=clean.split(/(?<=[.!?])\s+/).filter(Boolean);
-      const voice=pickBestSpanishVoice();
+      const targetLang=window.__DP_ACTIVE_LANG||'es-ES';const voice=pickBestVoice(targetLang);
       chunks.forEach((part,idx)=>{
         const utt=new SpeechSynthesisUtterance(part);
-        utt.lang="es-ES";if(voice)utt.voice=voice;
+        utt.lang=targetLang;if(voice)utt.voice=voice;
         utt.rate=0.97;utt.pitch=1.02;utt.volume=1.0;
         if(idx===0){utt.onstart=()=>{speaking=true;setBtnState("HABLANDO...","rgba(14,165,233,0.42)");};}
         if(idx===chunks.length-1){
