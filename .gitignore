@@ -12,3 +12,5 @@ proposals/*.json
 silent_sync.vbs
 !engine/brain.db
 !.well-known/
+engine/.golden_code/
+.reactor_24_7.json

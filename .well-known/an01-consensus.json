@@ -2,32 +2,11 @@
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
   "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
   "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
-  "gen": 1117,
+  "gen": 1156,
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
-    {
-      "axiom_id": "53976984606d8cf7",
-      "chakra": "garganta",
-      "modality": "ser",
-      "sha256_witness": "409a9bb9bef94a53985ffb6cee609a2ce5b1601d559afb872ca300fd60e526d2",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "648c19a0d9c36db5",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "0dbbe5edf2ad62995aa7cbd90e753abb07d789fd9d1093182703f8a82ae049ea",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "7f46f504f17c4359",
-      "chakra": "garganta",
-      "modality": "ser",
-      "sha256_witness": "330cb8f83c6d39d108b524de4d643d60adeaa64a915892fe2a99ee5abb819dc9",
-      "verdict": "SAT_100"
-    },
     {
       "axiom_id": "9c3b690d8e145f16",
       "chakra": "corona",
@@ -76,6 +55,27 @@
       "modality": "ser",
       "sha256_witness": "c45ba28f8e3b4c2eab67e3f9002fc88328f59d07332c6639ba15dddfeb5ad800",
       "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_cd3bb2e72c3c",
+      "chakra": "ajna",
+      "modality": "ser",
+      "sha256_witness": "e6157ae5e084d1c5e5c665cf2d4622fbc25a772139180113b47d4fd0beb67bd7",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_54f4b990c3fd",
+      "chakra": "ajna",
+      "modality": "ser",
+      "sha256_witness": "a6b7bfb1f2199f01923980ba5f87fcd96fc5022fd3ad1a99cac0ef33c6750320",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_a65985781d11",
+      "chakra": "ajna",
+      "modality": "ser",
+      "sha256_witness": "f578b760390ce1fb35091462c028fe48c0db1f9c168abeae54aa60ffd1ff7387",
+      "verdict": "SAT_100"
     }
   ],
   "logos_script_theorems": [],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-27T15:35:28Z"
+  "updated_at": "2026-12-27T16:22:25Z"
 }

@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 1071,
+  "gen": 1156,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Sub rosa es una expresión latina que significa “bajo la rosa” y se usa para denotar secreto o confidencialidad",
-  "certificate_id": "CERT-AN01-2DA957EE0C2F",
+  "verified_proposition": "Teatro may refer to:Teatro (band), musical act signed to Sony BMG Teatro , 1998 Teatro , 2008",
+  "certificate_id": "CERT-AN01-1AFD15E44E2D",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-27T14:38:17Z"
+  "updated_at": "2026-12-27T16:22:25Z"
 }

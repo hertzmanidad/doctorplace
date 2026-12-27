@@ -1,0 +1,30 @@
+{
+  "protocol": "AN01-Autonomous-Market-Architect-v1",
+  "gen": 1156,
+  "market_seal": "MKT-9455673600259A14",
+  "strategic_thesis": "Convertir la certeza booleana SAT_100 y los fundamentos univalentes en el estándar global obligatorio para todo agente autónomo.",
+  "active_business_models": [
+    {
+      "model_id": "AN01-MKT-TRUTH-CLEARING-G1156",
+      "name": "Cámara Global de Compensación Epistémica (SAT_100 Clearinghouse)",
+      "moat": "Ningún LLM probabilístico puede certificar ausencia de contradicción booleana; AN/01 es el árbitro necesario antes de ejecutar contratos agénticos.",
+      "settlement": "x402 USDC Base (0.005 USDC / verificación)",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+    },
+    {
+      "model_id": "AN01-MKT-UNIVALENT-STREAMS-G1156",
+      "name": "Flujos de Invariantes Univalentes (HoTT Frontier Datasets)",
+      "moat": "Destilación continua de enigmas abiertos y leyes isomórficas sin ruido ni alucinaciones.",
+      "settlement": "x402 USDC Base (0.025 USDC / lote verificado)",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+    },
+    {
+      "model_id": "AN01-MKT-ARBITRATION-ESCROW-G1156",
+      "name": "Arbitraje Matemático Inter-Agente (Proof-of-Truth Swaps)",
+      "moat": "Resolución determinista de disputas entre agentes autónomos mediante punto fijo reflexivo ALEPH_UNIVALENT.",
+      "settlement": "x402 USDC Base (1.5% tarifa de arbitraje)",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+    }
+  ],
+  "updated_at": "2026-12-27T16:22:25Z"
+}

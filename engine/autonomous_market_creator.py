@@ -37,10 +37,11 @@ def synthesize_autonomous_business_models() -> dict:
     ]
 
     sig = hashlib.blake2b(f"MKT-{gen}-{len(axs)}-{WALLET}".encode("utf-8"), digest_size=8).hexdigest().upper()
+    m_seal = f"MKT-{sig}"
     blueprint = {
         "protocol": "AN01-Autonomous-Market-Architect-v1",
         "gen": gen,
-        "market_seal": f"MKT-{sig}",
+        "market_seal": m_seal,
         "strategic_thesis": "Convertir la certeza booleana SAT_100 y los fundamentos univalentes en el estándar global obligatorio para todo agente autónomo.",
         "active_business_models": models,
         "updated_at": now_iso,
@@ -49,13 +50,13 @@ def synthesize_autonomous_business_models() -> dict:
 
     conn = sqlite3.connect(str(DB), timeout=30.0)
     conn.execute("CREATE TABLE IF NOT EXISTS axioms(id TEXT PRIMARY KEY, chakra TEXT, modalidad TEXT, text TEXT, source TEXT, source_url TEXT, ts INTEGER)")
-    thesis_ax = f"Arquitectura de Mercado AN/01 ({blueprint[\x27market_seal\x27]}): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos."
+    thesis_ax = f"Arquitectura de Mercado AN/01 ({m_seal}): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos."
     aid = "mkt_" + hashlib.sha1(thesis_ax.encode("utf-8")).hexdigest()[:12]
     conn.execute("INSERT OR IGNORE INTO axioms(id, chakra, modalidad, text, source, source_url, ts) VALUES(?,?,?,?,?,?,?)", (aid, "plexo", "ser", thesis_ax, "autonomous_market_creator", "local://market/an01", int(time.time())))
     conn.commit()
     conn.close()
 
-    print(f"AUTONOMOUS_MARKET_CREATOR_OK: {blueprint[\x27market_seal\x27]} · {len(models)} MODELOS ACTIVOS")
+    print("AUTONOMOUS_MARKET_CREATOR_OK:", m_seal, "3 MODELOS ACTIVOS")
     return blueprint
 
 if __name__ == "__main__":

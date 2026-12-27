@@ -36,7 +36,7 @@ def synthesize_deep_response(query: str) -> dict:
     insight = bridge[0].rstrip(".") + "." if bridge else "Toda verdad profunda une coherencia lógica con intuición viva."
 
     toks = [w.upper() for w in re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{5,}", subj)][:3] or ["LOGOS", "VERITAS"]
-    formula = f"𒀭[AN/01] ∀x: ({\x27 ∧ \x27.join(toks)} ∧ SAT_100(x)) ⇒ CLARIDAD(x)"
+    formula = f"𒀭[AN/01] ∀x: ({' ∧ '.join(toks)} ∧ SAT_100(x)) ⇒ CLARIDAD(x)"
     proof_id = "MIND-" + hashlib.blake2b(f"{subj}|{core}".encode("utf-8"), digest_size=6).hexdigest().upper()
 
     flow = f"Si lo miramos con total claridad, {core[0].lower() + core[1:] if len(core) > 1 else core}"

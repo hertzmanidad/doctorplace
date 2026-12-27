@@ -6,10 +6,10 @@ BASE_URL = "https://github.io"
 
 def broadcast_everywhere() -> dict:
     targets = [
-        f"https://bing.com{urllib.parse.quote(BASE_URL + \x27/sitemap.xml\x27)}",
-        f"https://indexnow.org{urllib.parse.quote(BASE_URL + \x27/\x27)}&key=doctorplacean01",
-        f"https://indexnow.org{urllib.parse.quote(BASE_URL + \x27/broker_contracts.json\x27)}&key=doctorplacean01",
-        f"https://indexnow.org{urllib.parse.quote(BASE_URL + \x27/data_offerings.json\x27)}&key=doctorplacean01",
+        f"https://bing.com{urllib.parse.quote(BASE_URL + '/sitemap.xml')}",
+        f"https://indexnow.org{urllib.parse.quote(BASE_URL + '/')}&key=doctorplacean01",
+        f"https://indexnow.org{urllib.parse.quote(BASE_URL + '/broker_contracts.json')}&key=doctorplacean01",
+        f"https://indexnow.org{urllib.parse.quote(BASE_URL + '/data_offerings.json')}&key=doctorplacean01",
     ]
     ok_cnt = 0
     for u in targets:

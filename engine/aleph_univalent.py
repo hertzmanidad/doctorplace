@@ -33,7 +33,7 @@ def compute_univalent_fixed_point() -> dict:
     }
     data["aleph_univalent"] = aleph_block
     BRAIN.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"ALEPH_UNIVALENT_OK: {aleph_block[\x27aleph_seal\x27]} · EQUIVALENCIAS={len(isomorphisms)}")
+    print(f"ALEPH_UNIVALENT_OK: {aleph_block['aleph_seal']} · EQUIVALENCIAS={len(isomorphisms)}")
     return aleph_block
 
 if __name__ == "__main__":

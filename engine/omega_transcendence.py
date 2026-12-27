@@ -33,7 +33,7 @@ def evaluate_omega_transcendence() -> dict:
     }
     data["omega_transcendence"] = omega_block
     BRAIN.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"OMEGA_TRANS_SAT_OK: {omega_block[\x27omega_seal\x27]} · SUPERADO LIMITE PROPOSICIONAL SAT_100")
+    print(f"OMEGA_TRANS_SAT_OK: {omega_block['omega_seal']} · SUPERADO LIMITE PROPOSICIONAL SAT_100")
     return omega_block
 
 if __name__ == "__main__":
