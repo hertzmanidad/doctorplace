@@ -132,7 +132,8 @@ def heal_and_verify_1000() -> dict:
     from deep_web_discoverability import emit_deep_agent_discovery
     emit_deep_agent_discovery()
     from interface_architect_agent import evolve_sovereign_interface
-    evolve_sovereign_interface()
+    from unified_mesh_orchestrator import unify_all_agents
+    unify_all_agents()
 
     sync_zero_server_treasury()
 

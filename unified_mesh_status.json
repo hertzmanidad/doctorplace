@@ -1,0 +1,23 @@
+{
+  "protocol": "AN01-Unified-Triad-Mesh-v1",
+  "agents_linked": [
+    "GrandArchitect",
+    "BackendSAT100_Aleph",
+    "PolyglotGuard",
+    "InterfaceArchitect"
+  ],
+  "gen": 269021,
+  "mesh_seal": "MESH-6821001C34DD",
+  "frontend_repairs": [],
+  "verified_api_routes": [
+    "/_ingest_file"
+  ],
+  "missing_api_routes": [],
+  "ui_theme": {
+    "name": "Esmeralda Calma",
+    "accent": "#34d399",
+    "voice_rate": 0.96,
+    "voice_pitch": 1.0
+  },
+  "updated_at": "2026-12-27T17:11:41Z"
+}
