@@ -1,5 +1,5 @@
 (function(){
-  if(window.__DP_ATT_V13)return;window.__DP_ATT_V13=true;
+  if(window.__DP_ATT_V15)return;window.__DP_ATT_V15=true;
   const MAX_MB=50;
   function gInp(){return document.querySelector("textarea,input[type=text],input:not([type])");}
   function getFeed(){const i=gInp();if(!i)return document.body;let p=i.parentElement;while(p&&p!==document.body){if(p.previousElementSibling)return p.previousElementSibling;p=p.parentElement;}return document.body;}

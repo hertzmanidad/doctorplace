@@ -1,5 +1,5 @@
 (function(){
-  if(window.__DP_BRIDGE_V13)return;window.__DP_BRIDGE_V13=true;
+  if(window.__DP_BRIDGE_V15)return;window.__DP_BRIDGE_V15=true;
   function gInp(){return document.querySelector("textarea,input[type=text],input:not([type])");}
   function sVal(e,v){const pr=e.tagName==="TEXTAREA"?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,d=Object.getOwnPropertyDescriptor(pr,"value");if(d&&d.set)d.set.call(e,v);else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));}
   function getFeed(){const i=gInp();if(!i)return document.body;let p=i.parentElement;while(p&&p!==document.body){if(p.previousElementSibling)return p.previousElementSibling;p=p.parentElement;}return document.body;}
