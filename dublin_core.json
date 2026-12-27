@@ -1,0 +1,17 @@
+{
+  "dc:title": "𒀭 AN/01 (360°) — Deterministic Neuro-Symbolic Reasoning & Verification Engine",
+  "dc:creator": "Hertzmanidad / AN01 Sovereign Architecture",
+  "dc:subject": [
+    "Formal Logic",
+    "Boolean Satisfiability SAT_100",
+    "Univalent Foundations",
+    "Autonomous Agents",
+    "Base USDC"
+  ],
+  "dc:description": "Zero-dependency symbolic engine operating in Python 3.11+ stdlib with permissionless verification and sexagesimal Base-12/60 accounting.",
+  "dc:date": "2026-12-27T17:32:39Z",
+  "dc:type": "Software / Dataset",
+  "dc:format": "application/json",
+  "dc:identifier": "https://hertzmanidad.github.io/doctorplace/",
+  "dc:rights": "Permissionless Open Protocol · Settlement: Base Mainnet USDC 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+}
