@@ -2,7 +2,7 @@
   "name": "Doctor Place (AN/01)",
   "description": "Sovereign neuro-symbolic SAT_100 oracle and multi-hop causal inference engine.",
   "url": "https://github.io/",
-  "version": "1.0.1181",
+  "version": "1.0.1185",
   "capabilities": {
     "streaming": false,
     "pushNotifications": true,
@@ -19,7 +19,7 @@
     "chainId": 8453,
     "currency": "USDC",
     "payoutAddress": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "activeInvoiceRef": "AN01-INV-1181-314385AC04DBE3D7",
+    "activeInvoiceRef": "AN01-INV-1185-F174B22A26CC65F9",
     "offeringsUrl": "https://github.io/data_offerings.json"
   },
   "skills": [

@@ -2,10 +2,10 @@
   "protocol": "AN01-Autonomous-Data-Broker-v1",
   "sovereign_entity": "Doctor Place (AN/01)",
   "mission": "Supplying formal SAT_100 certainty, causal proofs, and frontier solutions that probabilistic LLMs cannot self-verify.",
-  "gen": 1181,
-  "active_contract_id": "AN01-DEAL-1181-ECBA4A47C5E05D28",
+  "gen": 1185,
+  "active_contract_id": "AN01-DEAL-1185-E0642EB7CA1AB5BC",
   "frontier_enigmas_solved": 0,
-  "total_verified_axioms": 416,
+  "total_verified_axioms": 425,
   "total_sat_proofs": 75,
   "ipfs_cid_v1": "bafy-pending",
   "negotiation_terms": {
@@ -28,5 +28,5 @@
     "offerings": "https://github.io/data_offerings.json",
     "dialogues": "https://github.io/agent_dialogues.json"
   },
-  "updated_at": "2026-12-27T16:42:54Z"
+  "updated_at": "2026-12-27T16:45:25Z"
 }

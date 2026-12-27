@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 1181,
+  "gen": 1185,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "El término real hace referencia a varias definiciones:",
-  "certificate_id": "CERT-AN01-6E4A24F1C63B",
+  "verified_proposition": "Development es el tercer álbum de la banda de Nu metal Nonpoint, también siendo su último álbum lanzado junto a MCA Records.",
+  "certificate_id": "CERT-AN01-E25B80C619DE",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-27T16:42:54Z"
+  "updated_at": "2026-12-27T16:45:26Z"
 }
