@@ -37,7 +37,7 @@
     }
     loop();
   }
-  function fmt(s){try{return new Date(s||Date.now()).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";}catch{return new Date().toISOString();}}
+  function fmt(s){try{return new Date((s||Date.now() < 1e12 ? (s||Date.now() * 1000 : (s||Date.now())).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";}catch{return new Date().toISOString();}}
   function cleanStr(s){return String(s||"").replace(/\?{2,}/g,"").replace(/\ufffd/g,"");}
   function render(){
     let ov=document.getElementById("dp-telemetry-overlay");
