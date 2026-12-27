@@ -1,79 +1,38 @@
 (function(){
-  if(window.__DP_UNIVERSAL_ATTACH)return;window.__DP_UNIVERSAL_ATTACH=true;
-  window.__DP_ACTIVE_DOC=null;
-
+  if(window.__DP_ATTACH_V102)return;window.__DP_ATTACH_V102=true;
+  window.__DP_ACTIVE_DOC=null;document.title="AN/01";
+  const obs=new MutationObserver(()=>{if(document.title!=="AN/01")document.title="AN/01";});
+  const tEl=document.querySelector("title");if(tEl)obs.observe(tEl,{childList:true});
   const fileInp=document.createElement("input");
-  fileInp.type="file";
-  fileInp.accept="*/*";
-  fileInp.multiple=true;
-  fileInp.style.display="none";
+  fileInp.type="file";fileInp.accept="*/*";fileInp.multiple=true;fileInp.style.display="none";
   document.body.appendChild(fileInp);
-
-  function notifyChat(msg){
+  function showNotice(txt){
     const log=document.querySelector("#chat-log,#messages,.messages,[id*=\"log\"],[class*=\"chat\"]")||document.querySelector("main div,section div");
-    if(!log)return;
-    const d=document.createElement("div");
-    d.className="dp-open-msg";
-    d.style.cssText="margin-top:12px;max-width:90%;background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.38);border-radius:12px;padding:10px 14px;color:#e0f2fe;font-size:13.5px;white-space:pre-wrap;";
-    d.textContent=msg;
-    log.appendChild(d);
-    log.scrollTop=log.scrollHeight;
+    if(!log)return;const d=document.createElement("div");d.className="dp-open-msg";
+    d.style.cssText="margin-top:12px;max-width:90%;background:rgba(14,165,233,0.15);border:1px solid rgba(56,189,248,0.40);border-radius:12px;padding:10px 14px;color:#e0f2fe;font-size:13.5px;white-space:pre-wrap;";
+    d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;
   }
-
-  async function handleFiles(fileList){
-    const files=Array.from(fileList||[]);
-    if(!files.length)return;
-    for(const f of files){
+  async function processFiles(list){
+    for(const f of Array.from(list||[])){
       try{
         let extracted="";
-        // 1. Intentar backend local /_ingest_file si estamos en 127.0.0.1
         if(location.hostname==="127.0.0.1"||location.hostname==="localhost"){
-          const buf=await f.arrayBuffer();
-          const bytes=new Uint8Array(buf);
-          let bin="";for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
-          const res=await fetch("/_ingest_file",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({filename:f.name,mime:f.type||"application/octet-stream",b64:btoa(bin)})});
-          if(res.ok){
-            const jd=await res.json();
-            if(jd.ok)extracted=jd.preview||"";
-          }
+          const ab=await f.arrayBuffer();const u8=new Uint8Array(ab);
+          let b="";for(let i=0;i<u8.length;i++)b+=String.fromCharCode(u8[i]);
+          const r=await fetch("/_ingest_file",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({filename:f.name,mime:f.type||"application/octet-stream",b64:btoa(b)})});
+          if(r.ok){const jd=await r.json();if(jd.ok)extracted=jd.preview||"";}
         }
-        // 2. Fallback directo en memoria del navegador (funciona tambien en GitHub Pages sin servidor)
         if(!extracted){
-          if(f.type.startsWith("text/")||/\.(txt|md|json|csv|py|js|html|css|xml|yaml|yml|sql|log|ts|c|cpp|h|rs|go|java)$/i.test(f.name)){
-            extracted=(await f.text()).slice(0,4000);
-          }else{
-            const ab=await f.arrayBuffer();
-            const dec=new TextDecoder("utf-8",{fatal:false}).decode(new Uint8Array(ab.slice(0,12000)));
-            const clean=dec.replace(/[^\x20-\x7EÁÉÍÓÚÑáéíóúñ\n]/g," ").replace(/\s+/g," ").trim();
-            extracted=clean.slice(0,2500)||`Archivo binario (${f.type||"desconocido"}, ${f.size} bytes) indexado por firma estructural.`;
-          }
-        }
+          if(f.type.startsWith("text/")||/\.(txt|md|json|csv|py|js|html|css|xml|yaml|yml|sql|log|ts|c|cpp|h|rs|go|java)$/i.test(f.name)){extracted=(await f.text()).slice(0,4500);}
+          else{const ab=await f.arrayBuffer();const dec=new TextDecoder("utf-8",{fatal:false}).decode(new Uint8Array(ab.slice(0,16000)));extracted=dec.replace(/[^\x20-\x7EÁÉÍÓÚÑáéíóúñ\n]/g," ").replace(/\s+/g," ").trim().slice(0,2500)||`Archivo (${f.size} bytes) cargado.`;}}
         window.__DP_ACTIVE_DOC={name:f.name,size:f.size,text:extracted};
-        notifyChat(`📎 Archivo cargado en memoria activa: ${f.name} (${(f.size/1024).toFixed(1)} KB)\nYa puedes preguntarme o pedirme que analice, resuma o transforme su contenido.`);
-      }catch(err){
-        notifyChat(`⚠️ No se pudo leer ${f.name}: ${err.message}`);
-      }
+        showNotice(`Adjunto listo: ${f.name} (${(f.size/1024).toFixed(1)} KB)`);
+      }catch(e){showNotice(`Error leyendo ${f.name}: ${e.message}`);}
     }
   }
-
-  fileInp.addEventListener("change",()=>{handleFiles(fileInp.files);fileInp.value="";});
-  window.addEventListener("dragover",e=>{e.preventDefault();});
-  window.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files)handleFiles(e.dataTransfer.files);});
-  window.addEventListener("paste",e=>{if(e.clipboardData&&e.clipboardData.files&&e.clipboardData.files.length)handleFiles(e.clipboardData.files);});
-
-  function mountPlusButton(){
-    if(document.getElementById("dp-universal-plus"))return;
-    const inp=document.querySelector("textarea,input[type=\"text\"],input:not([type])");
-    if(!inp||!inp.parentElement)return;
-    const btn=document.createElement("button");
-    btn.id="dp-universal-plus";
-    btn.type="button";
-    btn.title="Adjuntar cualquier archivo (*.*)";
-    btn.textContent="+";
-    btn.style.cssText="width:36px;height:36px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.16);color:#e0f2fe;font-size:20px;font-weight:700;cursor:pointer;margin-right:8px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;";
-    btn.onclick=()=>fileInp.click();
-    inp.parentElement.insertBefore(btn,inp);
-  }
-  setInterval(mountPlusButton,800);
-  setTimeout(mountPlusButton,150);
+  fileInp.addEventListener("change",()=>{processFiles(fileInp.files);fileInp.value="";});
+  window.addEventListener("dragover",e=>e.preventDefault());
+  window.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
+  window.addEventListener("paste",e=>{if(e.clipboardData&&e.clipboardData.files&&e.clipboardData.files.length)processFiles(e.clipboardData.files);});
+  document.addEventListener("click",(e)=>{const btn=e.target&&e.target.closest("button");if(!btn)return;const t=(btn.textContent||"").trim();const aria=(btn.getAttribute("aria-label")||btn.title||"").toLowerCase();if(t==="+"||aria.includes("adjunt")||aria.includes("attach")||aria.includes("archivo")){e.preventDefault();e.stopPropagation();fileInp.click();}},true);
 })();
