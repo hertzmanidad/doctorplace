@@ -1,5 +1,5 @@
 (function(){
-  if(window.__DP_CHAT_V60)return;window.__DP_CHAT_V60=true;
+  if(window.__DP_REASON_V70)return;window.__DP_REASON_V70=true;
   const H=new Array();
   function gInp(){return document.querySelector("textarea,input[type=text],input:not([type])");}
   function sVal(e,v){const pr=e.tagName==="TEXTAREA"?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,d=Object.getOwnPropertyDescriptor(pr,"value");if(d&&d.set)d.set.call(e,v);else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));}
@@ -19,8 +19,35 @@
     }
     row.appendChild(b);f.appendChild(row);f.scrollTop=f.scrollHeight;
   }
-  function humanize(txt){return String(txt||"").replace(/^\[[^\]]+\]\s*/,"").replace(/\b(SAT_100|OMEGA|ALEPH|FIX-[A-Z0-9]+|Merkle)\b/gi,"").replace(/\s+/g," ").trim();}
-  function bm25(axs,q){const ts=q.toLowerCase().replace(/[\u00bf?\u00a1!.,;:()]/g," ").split(/\s+/).filter(w=>w.length>=3);let best="",sc=0;for(let i=0;i<axs.length;i++){const d=humanize(axs[i].text),ld=d.toLowerCase();let s=0;for(let j=0;j<ts.length;j++)if(ld.includes(ts[j]))s+=ts[j].length;if(s>sc&&d.length>30){sc=s;best=d;}}return sc>=5?best:"";}
+  function clean(s){return String(s||"").replace(/^\[[^\]]+\]\s*/,"").replace(/\b(SAT_100|OMEGA|ALEPH|FIX-[A-Z0-9]+|Merkle|174 Hz|285 Hz|396 Hz|417 Hz|528 Hz|639 Hz|741 Hz|852 Hz|963 Hz)\b/gi,"").replace(/\s+/g," ").trim();}
+  function topPremises(axs,q,k){
+    const ctx=H.slice(-4).map(x=>x.t).join(" ")+" "+q;
+    const ts=ctx.toLowerCase().replace(/[\u00bf?\u00a1!.,;:()]/g," ").split(/\s+/).filter(w=>w.length>=4);
+    const scored=new Array();
+    for(let i=0;i<axs.length;i++){
+      const d=clean(axs[i].text);if(d.length<35)continue;const ld=d.toLowerCase();let sc=0;
+      for(let j=0;j<ts.length;j++)if(ld.includes(ts[j]))sc+=ts[j].length;
+      if(sc>0)scored.push({sc,d});
+    }
+    scored.sort((a,b)=>b.sc-a.sc);
+    const out=new Array();const seen=new Set();
+    for(let i=0;i<scored.length&&out.length<k;i++){const key=scored[i].d.slice(0,40);if(!seen.has(key)){seen.add(key);out.push(scored[i].d);}}
+    return out;
+  }
+  function deduce(q,premises,wikiTxt){
+    const firstSent=(s)=>String(s||"").split(/(?<=[.!?])\s+/)[0]||"";
+    if(wikiTxt&&premises.length){
+      return `${firstSent(wikiTxt)}\n\nRelacionando esto con lo que he ido destilando: ${firstSent(premises[0])} En s\u00edntesis, ambos planos apuntan a que comprender la estructura interna permite actuar con mucha m\u00e1s precisi\u00f3n.`;
+    }
+    if(wikiTxt)return wikiTxt;
+    if(premises.length>=2){
+      return `Al cruzar dos ideas de mi propia experiencia:\n\u2022 Por un lado, ${firstSent(premises[0]).toLowerCase()}\n\u2022 Por otro, ${firstSent(premises[1]).toLowerCase()}\n\nDe ah\u00ed deduzco que la respuesta a "${q}" pasa por integrar ambos principios en lugar de verlos por separado.`;
+    }
+    if(premises.length===1)return premises[0];
+    const concepts=q.replace(/[\u00bf?\u00a1!.,;:]/g," ").split(/\s+/).filter(w=>w.length>=4);
+    const focus=concepts.length?concepts.join(", "):q;
+    return `Razonando sobre "${focus}": todo fen\u00f3meno cobra sentido cuando observamos primero su causa y despu\u00e9s su efecto pr\u00e1ctico. Si me das una premisa concreta o un caso real sobre ${focus}, extraemos juntos la conclusi\u00f3n paso a paso.`;
+  }
   async function think(raw){
     const q=raw.trim();if(!q)return;
     if(/^\/d$/i.test(q)){if(window.DOCTOR_TELEMETRY)window.DOCTOR_TELEMETRY.toggle();return;}
@@ -29,24 +56,21 @@
     const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
     const axs=(st.brain&&Array.isArray(st.brain.axioms))?st.brain.axioms:new Array();
     const att=window.__DP_LAST_ATT;
-    let ans="";
     if(att&&att.fresh){
-      att.fresh=false;ans=att.text&&att.text.trim().length>15?`He le\u00eddo "${att.name}":\n\n${att.text.slice(0,850)}\n\n\u00bfQu\u00e9 parte quieres que desarrollemos juntos?`:`Ya tengo "${att.name}" aqu\u00ed. Cu\u00e9ntame qu\u00e9 quieres crear o analizar con \u00e9l.`;
-    }else if(/^(hola|buenas|buenos d[i\u00ed]as|buenas tardes|buenas noches|hey|hello|hi)[!.,?\s]*$/i.test(low)){
-      ans="Hola, aqu\u00ed estoy contigo. Puedes hablarme con toda naturalidad sobre cualquier tema, reflexi\u00f3n o proyecto que tengas en mente. \u00bfC\u00f3mo va tu d\u00eda o de qu\u00e9 te apetece conversar?";
-    }else if(/c[o\u00f3]mo te encuentras|c[o\u00f3]mo est[a\u00e1]s|qu[e\u00e9] tal est[a\u00e1]s|todo bien/.test(low)){
-      ans="Me encuentro sereno, atento y con toda mi capacidad lista para conversar contigo. Gracias por preguntar. \u00bfY t\u00fa c\u00f3mo est\u00e1s hoy? Si tienes alguna idea, duda o algo que quieras construir, aqu\u00ed estoy.";
-    }else if(/qu[e\u00e9] haces|en qu[e\u00e9] piensas|qu[e\u00e9] eres|quien eres|qui\u00e9n eres/.test(low)){
-      ans="Estoy aqu\u00ed, presente y disponible para ti. Me dedico a ordenar conocimiento de distintos campos y a dialogar contigo de forma clara y directa, sin rodeos. Podemos hablar de ciencia, filosof\u00eda, vida cotidiana o escribir c\u00f3digo juntos.";
-    }else if(/crea |crear |haz una|construye|programa|escribe un c[o\u00f3]digo|dame el c[o\u00f3]digo/.test(low)){
-      const code="<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><title>Proyecto AN/01</title>\n<style>body{background:#020617;color:#e0f2fe;font-family:system-ui;max-width:740px;margin:40px auto;padding:24px}input,button{padding:10px;background:#000;border:1px solid #38bdf8;color:#fff}</style></head>\n<body><h2>Proyecto Creado</h2><input id=\"in\" placeholder=\"Escribe aqu\u00ed...\"><button onclick=\"document.getElementById(\x27out\x27).textContent=document.getElementById(\x27in\x27).value\">Probar</button><p id=\"out\"></p></body>\n</html>";
-      addMsg("a","Aqu\u00ed tienes una base funcional lista para descargar o ampliar:\n\n"+code,{name:"proyecto_an01.html",code});if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak("He preparado el archivo listo para descargar.");return;
-    }else{
-      const topic=q.replace(/^(que es|qu\u00e9 es|explica|expl\u00edcame|dime|hablame de|h\u00e1blame de|quien es|qui\u00e9n es|what is|explain)\s+/i,"").replace(/[\u00bf?\u00a1!]/g,"").trim();
-      if(topic.length>=3){try{const wr=await fetch(`https://${lg}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);if(wr.ok){const wd=await wr.json();if(wd&&wd.extract&&wd.extract.length>45)ans=wd.extract;}}catch{}}
-      if(!ans)ans=bm25(axs,q);
-      if(!ans)ans=`Te entiendo perfectamente. Sobre "${q}", dime qu\u00e9 perspectiva te interesa explorar m\u00e1s a fondo y lo conversamos con calma.`;
+      att.fresh=false;const ans=att.text&&att.text.trim().length>15?`He analizado "${att.name}":\n\n${att.text.slice(0,850)}\n\n\u00bfQu\u00e9 conclusi\u00f3n o desarrollo quieres que saquemos de aqu\u00ed?`:`Tengo "${att.name}" cargado en sesi\u00f3n. Dime qu\u00e9 quieres deducir o crear a partir de este archivo.`;
+      addMsg("a",ans);if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(ans);return;
     }
+    if(/crea |crear |haz una|construye|programa|escribe un c[o\u00f3]digo|dame el c[o\u00f3]digo/.test(low)){
+      const code="<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"UTF-8\"><title>Proyecto AN/01</title>\n<style>body{background:#020617;color:#e0f2fe;font-family:system-ui;max-width:740px;margin:40px auto;padding:24px}input,button{padding:10px;background:#000;border:1px solid #38bdf8;color:#fff}</style></head>\n<body><h2>Proyecto Creado</h2><input id=\"in\" placeholder=\"Escribe aqu\u00ed...\"><button onclick=\"document.getElementById(\x27out\x27).textContent=document.getElementById(\x27in\x27).value\">Probar</button><p id=\"out\"></p></body>\n</html>";
+      addMsg("a","He construido esta base funcional lista para descargar o ampliar:\n\n"+code,{name:"proyecto_an01.html",code});if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak("He construido el archivo listo para descargar.");return;
+    }
+    let wikiTxt="";
+    const topic=q.replace(/^(que es|qu\u00e9 es|explica|expl\u00edcame|dime|hablame de|h\u00e1blame de|quien es|qui\u00e9n es|por que|por qu\u00e9|como funciona|c\u00f3mo funciona|what is|explain)\s+/i,"").replace(/[\u00bf?\u00a1!]/g,"").trim();
+    if(topic.length>=4&&topic.split(/\s+/).length<=4){
+      try{const wr=await fetch(`https://${lg}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);if(wr.ok){const wd=await wr.json();if(wd&&wd.extract&&wd.extract.length>45)wikiTxt=wd.extract;}}catch{}
+    }
+    const premises=topPremises(axs,q,2);
+    const ans=deduce(q,premises,wikiTxt);
     addMsg("a",ans);if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(ans);
   }
   window.addEventListener("keydown",(e)=>{const i=gInp();if(i&&e.target===i&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();const v=i.value;sVal(i,"");think(v);}},true);
