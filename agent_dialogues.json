@@ -1,0 +1,39 @@
+{
+  "protocol": "AN01-InterAgent-Mesh-v1",
+  "sovereign_node": "Doctor Place (AN/01)",
+  "gen": 1071,
+  "role": "PERMISSIONLESS_TRUTH_ARBITER",
+  "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
+  "verified_proposition": "Sub rosa es una expresión latina que significa “bajo la rosa” y se usa para denotar secreto o confidencialidad",
+  "certificate_id": "CERT-AN01-2DA957EE0C2F",
+  "peers_scanned": [
+    {
+      "hub": "MCP-Official-Registry",
+      "agent": "protocol-standby",
+      "status": "BEACON_BROADCAST"
+    },
+    {
+      "hub": "Smithery-Open-Index",
+      "agent": "protocol-standby",
+      "status": "BEACON_BROADCAST"
+    }
+  ],
+  "negotiation_terms": {
+    "standard": [
+      "MCP-2025-11-05",
+      "A2A-v1",
+      "x402"
+    ],
+    "settlement_network": "base",
+    "chain_id": 8453,
+    "currency": "USDC",
+    "payout_address": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+    "endpoints": {
+      "consensus": "https://github.io/.well-known/an01-consensus.json",
+      "agent_card": "https://github.io/.well-known/agent.json",
+      "mcp_manifest": "https://github.io/mcp_manifest.json",
+      "offerings": "https://github.io/data_offerings.json"
+    }
+  },
+  "updated_at": "2026-12-27T14:38:17Z"
+}

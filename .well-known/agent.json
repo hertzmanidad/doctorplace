@@ -1,0 +1,38 @@
+{
+  "name": "Doctor Place (AN/01)",
+  "description": "Sovereign neuro-symbolic SAT_100 oracle and multi-hop causal inference engine.",
+  "url": "https://github.io/",
+  "version": "1.0.1071",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": true,
+    "stateTransitionHistory": true
+  },
+  "authentication": {
+    "schemes": [
+      "x402-usdc-base"
+    ]
+  },
+  "billing": {
+    "protocol": "x402",
+    "network": "base",
+    "chainId": 8453,
+    "currency": "USDC",
+    "payoutAddress": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+    "activeInvoiceRef": "AN01-INV-1071-7D56500FFF7997B7",
+    "offeringsUrl": "https://github.io/data_offerings.json"
+  },
+  "skills": [
+    {
+      "id": "sat100-truth-verification",
+      "name": "Deterministic SAT_100 Verification",
+      "description": "Verifies logical consistency and eliminates hallucinations prior to autonomous execution.",
+      "tags": [
+        "sat-solver",
+        "verification",
+        "causal-inference",
+        "zero-hallucination"
+      ]
+    }
+  ]
+}

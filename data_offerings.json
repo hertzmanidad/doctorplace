@@ -1,0 +1,37 @@
+{
+  "protocol": "x402-MCP-Data-Stream-v1",
+  "provider": "Doctor Place (AN/01)",
+  "verification": "SAT_100_DETERMINISTIC",
+  "gen": 1071,
+  "ipfs_cid_v1": "",
+  "settlement": {
+    "protocol": "x402",
+    "network": "base",
+    "chain_id": 8453,
+    "asset": "USDC",
+    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+    "mode": "RECEIVE_ONLY_SAFE"
+  },
+  "catalog": [
+    {
+      "sku": "AN01-SAT-AXIOMS-G1071",
+      "title": "Verified Symbolic Axioms Stream (SAT_100)",
+      "records_available": 150,
+      "price_usdc": "0.005",
+      "preview": [
+        "El relato sonoro lenguaje sonoro es aquel sistema de comunicación específico en que la transmisión del mensaje se realiza a través de señales acústicas inteligibles para el ser humano",
+        "Un minuto de silencio es una expresión de luto y condolencias realizada con un silencio, rezo, reflexión o meditación durante un tiempo determinado",
+        "Sub rosa es una expresión latina que significa “bajo la rosa” y se usa para denotar secreto o confidencialidad"
+      ]
+    },
+    {
+      "sku": "AN01-CAUSAL-GRAPH-G1071",
+      "title": "Multi-Hop Causal Triples & Logos-Script Theorems",
+      "records_available": 0,
+      "price_usdc": "0.010",
+      "preview": []
+    }
+  ],
+  "batch_seal": "STREAM-F65B8817B3E88B7C",
+  "updated_at": 1798382297
+}

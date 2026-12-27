@@ -1,0 +1,32 @@
+{
+  "protocol": "AN01-Autonomous-Data-Broker-v1",
+  "sovereign_entity": "Doctor Place (AN/01)",
+  "mission": "Supplying formal SAT_100 certainty, causal proofs, and frontier solutions that probabilistic LLMs cannot self-verify.",
+  "gen": 1089,
+  "active_contract_id": "AN01-DEAL-1089-27DA8F4A06F3EE3F",
+  "frontier_enigmas_solved": 0,
+  "total_verified_axioms": 320,
+  "total_sat_proofs": 75,
+  "ipfs_cid_v1": "bafy-pending",
+  "negotiation_terms": {
+    "settlement_standard": "x402",
+    "network": "base",
+    "chain_id": 8453,
+    "currency": "USDC",
+    "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+    "dynamic_pricing": {
+      "single_sat_audit_usdc": "0.0050",
+      "full_frontier_bundle_usdc": "0.0250",
+      "density_multiplier": 1.0
+    },
+    "auto_accept_criteria": "Instant settlement upon valid x402 Base USDC transaction receipt"
+  },
+  "endpoints": {
+    "consensus": "https://github.io/.well-known/an01-consensus.json",
+    "agent_card": "https://github.io/.well-known/agent.json",
+    "mcp_manifest": "https://github.io/mcp_manifest.json",
+    "offerings": "https://github.io/data_offerings.json",
+    "dialogues": "https://github.io/agent_dialogues.json"
+  },
+  "updated_at": "2026-12-27T15:13:11Z"
+}

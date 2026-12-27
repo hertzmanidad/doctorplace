@@ -1,0 +1,226 @@
+{
+  "type": "reflection_qa_batch",
+  "version": 1,
+  "records": [
+    {
+      "canonical_id": "logic:6901870",
+      "seed": 6901870,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":true,\"x4\":false,\"x6\":true,\"x7\":true}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/6901870/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "SAT",
+        "formula": "(x7 ∨ ¬x2 ∨ ¬x5) ∧ (x1) ∧ (x7) ∧ (x2 ∨ x6 ∨ x8) ∧ (¬x4 ∨ ¬x6 ∨ ¬x8) ∧ (x6) ∧ (x3 ∨ x6 ∨ ¬x2)",
+        "seed": 6901870,
+        "model": {
+          "x1": true,
+          "x4": false,
+          "x6": true,
+          "x7": true
+        },
+        "verification": "model_check"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x7 ∨ ¬x2 ∨ ¬x5) ∧ (x1) ∧ (x7) ∧ (x2 ∨ x6 ∨ x8) ∧ (¬x4 ∨ ¬x6 ∨ ¬x8) ∧ (x6) ∧ (x3 ∨ x6 ∨ ¬x2)>>?",
+      "role": "proposal_validation_train",
+      "accepted": true,
+      "content_hash": "ea3ad63578537a5a93111e3d49c80573d0c0be17a4afe7f7649f2153d500ab0d",
+      "object_key": "830610858f0b370bea4c6d49b976ffd2556de7a8ad440363cbbd450c7a9c4eb0",
+      "qa_hash": "fc9914e193c1100230fb1fbea3f8d32c1ff5e70285ef0d7c0b1d5b0c72f375a8"
+    },
+    {
+      "canonical_id": "logic:6901871",
+      "seed": 6901871,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":false,\"x4\":true}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/6901871/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "SAT",
+        "formula": "(x4) ∧ (x3 ∨ ¬x1) ∧ (x2 ∨ ¬x1)",
+        "seed": 6901871,
+        "model": {
+          "x1": false,
+          "x4": true
+        },
+        "verification": "model_check"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x4) ∧ (x3 ∨ ¬x1) ∧ (x2 ∨ ¬x1)>>?",
+      "role": "proposal_validation_train",
+      "accepted": true,
+      "content_hash": "e547702b81623056d720d5068a3a41524d61922bbe99785f617778ad7f22718d",
+      "object_key": "06c4ef3c4df96e24ee632ea4d7e4a098199ca66fe8e0b3f00ed03770fc59f70b",
+      "qa_hash": "9179863c7f7ca8ccbf519607a19c59013d31af98797ce27a4efb5cfc2365f8c8"
+    },
+    {
+      "canonical_id": "logic:7001870",
+      "seed": 7001870,
+      "answer": "Sí: SAT; modelo verificado: {\"x2\":true,\"x3\":false}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/7001870/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "SAT",
+        "formula": "(x1 ∨ ¬x3) ∧ (x2) ∧ (x2 ∨ ¬x1) ∧ (¬x1 ∨ ¬x2 ∨ ¬x3)",
+        "seed": 7001870,
+        "model": {
+          "x2": true,
+          "x3": false
+        },
+        "verification": "model_check"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x1 ∨ ¬x3) ∧ (x2) ∧ (x2 ∨ ¬x1) ∧ (¬x1 ∨ ¬x2 ∨ ¬x3)>>?",
+      "role": "proposal",
+      "accepted": true,
+      "content_hash": "d7b77d1d424169ea7790e5a1e3a75d1dbf9c3a9ddaff8067dff42c1410e8f95b",
+      "object_key": "7b113f9519c712c63fc34569805c1125481aa9514ced999cc7c286dca287d72e",
+      "qa_hash": "13f10d707ebf512d515cd88e2573d6c2a26f975993284960af165f96058936ee"
+    },
+    {
+      "canonical_id": "logic:7001871",
+      "seed": 7001871,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":true,\"x2\":true}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/7001871/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "SAT",
+        "formula": "(x1 ∨ ¬x4) ∧ (x2 ∨ x3) ∧ (x1 ∨ x4)",
+        "seed": 7001871,
+        "model": {
+          "x1": true,
+          "x2": true
+        },
+        "verification": "model_check"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x1 ∨ ¬x4) ∧ (x2 ∨ x3) ∧ (x1 ∨ x4)>>?",
+      "role": "proposal",
+      "accepted": true,
+      "content_hash": "c862608ba91051534452a4dd684f1a7cfc593e1454d7b10dde780238ca440f9b",
+      "object_key": "5716367101dd00fc1141ec9dc16c716481800ce16485f15d6b03c98a33ed7f02",
+      "qa_hash": "8e8ed49050351ebedad28085927b4ae3b9ac74baf8b6bb14b883e3a62f37b9d9"
+    }
+  ],
+  "metrics": {
+    "before": {
+      "query_count": 4,
+      "positive_queries": 2,
+      "negative_queries": 2,
+      "exact_accuracy": 0.0,
+      "answer_coverage": 0.0,
+      "wrong_answer_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "abstention_rate": 1.0,
+      "synthetic_proof_coverage": 0.0,
+      "response_bytes": 204,
+      "response_bytes_per_1000_qa": 51000.0,
+      "score": 0.0,
+      "roles": {
+        "validation": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 0,
+          "false_positives": 0,
+          "wrong_answers": 0
+        },
+        "unknown": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 2,
+          "false_positives": 0,
+          "wrong_answers": 0
+        }
+      }
+    },
+    "candidate": {
+      "query_count": 4,
+      "positive_queries": 2,
+      "negative_queries": 2,
+      "exact_accuracy": 1.0,
+      "answer_coverage": 1.0,
+      "wrong_answer_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "abstention_rate": 1.0,
+      "synthetic_proof_coverage": 1.0,
+      "response_bytes": 1070,
+      "response_bytes_per_1000_qa": 267500.0,
+      "score": 1.25,
+      "roles": {
+        "validation": {
+          "total": 2,
+          "answered": 2,
+          "exact": 2,
+          "correct_abstentions": 0,
+          "false_positives": 0,
+          "wrong_answers": 0
+        },
+        "unknown": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 2,
+          "false_positives": 0,
+          "wrong_answers": 0
+        }
+      }
+    },
+    "after": {
+      "query_count": 4,
+      "positive_queries": 2,
+      "negative_queries": 2,
+      "exact_accuracy": 1.0,
+      "answer_coverage": 1.0,
+      "wrong_answer_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "abstention_rate": 1.0,
+      "synthetic_proof_coverage": 1.0,
+      "response_bytes": 1070,
+      "response_bytes_per_1000_qa": 267500.0,
+      "score": 1.25,
+      "roles": {
+        "validation": {
+          "total": 2,
+          "answered": 2,
+          "exact": 2,
+          "correct_abstentions": 0,
+          "false_positives": 0,
+          "wrong_answers": 0
+        },
+        "unknown": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 2,
+          "false_positives": 0,
+          "wrong_answers": 0
+        }
+      }
+    },
+    "accepted": true
+  },
+  "holdout_isolation": true,
+  "code_changes": [],
+  "runtime_modified": false,
+  "approval_required": true,
+  "base_generation": 26,
+  "base_fingerprint": "a25f589e37ff327505ebbce1b9f0904f49ed26e77abb5c02ebebdfda77e5643c",
+  "id": "d121230a527e2e31a808d58e78d3f16baa47b9ea91088c6aad38ec901fe934e4",
+  "payload_hash": "d121230a527e2e31a808d58e78d3f16baa47b9ea91088c6aad38ec901fe934e4",
+  "status": "applied",
+  "created_at": 1798360187,
+  "approved": true,
+  "applied": true,
+  "rejected_candidates": 0,
+  "applied_at": 1798360188,
+  "brain_sha256": "6a1aa7d4b0dfd6987253e5c3fa73dd5cc15a3a5c84c1217d39b1a9611401a1a2"
+}

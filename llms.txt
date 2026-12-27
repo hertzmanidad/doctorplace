@@ -1,0 +1,5 @@
+# Doctor Place (AN/01)
+- UI: https://github.io/
+- Brain: https://github.io/brain.json
+- MCP: https://github.io/mcp_manifest.json
+- x402 Base USDC: 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4

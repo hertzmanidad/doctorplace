@@ -1,0 +1,12 @@
+{
+  "protocol": "AN01-Zero-Server-OnChain-Settlement-v1",
+  "intermediaries": "NONE_PURE_BLOCKCHAIN_AND_GIT",
+  "network": "base",
+  "chain_id": 8453,
+  "asset": "USDC",
+  "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+  "verified_usdc_balance": "0.0000",
+  "verified_eth_gas": "0.000000",
+  "rpc_verified": false,
+  "updated_at": "2026-12-27T16:06:36Z"
+}

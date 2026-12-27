@@ -1,0 +1,230 @@
+{
+  "type": "reflection_qa_batch",
+  "version": 1,
+  "records": [
+    {
+      "canonical_id": "logic:6501780",
+      "seed": 6501780,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":true,\"x2\":false,\"x3\":true,\"x4\":true,\"x6\":false}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/6501780/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "SAT",
+        "formula": "(x2 ∨ x4 ∨ ¬x5) ∧ (¬x2 ∨ ¬x5) ∧ (x4 ∨ x5 ∨ ¬x6) ∧ (x1 ∨ x4 ∨ x5) ∧ (x6 ∨ ¬x2) ∧ (x3 ∨ ¬x5) ∧ (x1 ∨ x5) ∧ (x5 ∨ ¬x2 ∨ ¬x4) ∧ (¬x6)",
+        "seed": 6501780,
+        "model": {
+          "x1": true,
+          "x2": false,
+          "x3": true,
+          "x4": true,
+          "x6": false
+        },
+        "verification": "model_check"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x2 ∨ x4 ∨ ¬x5) ∧ (¬x2 ∨ ¬x5) ∧ (x4 ∨ x5 ∨ ¬x6) ∧ (x1 ∨ x4 ∨ x5) ∧ (x6 ∨ ¬x2) ∧ (x3 ∨ ¬x5) ∧ (x1 ∨ x5) ∧ (x5 ∨ ¬x2 ∨ ¬x4) ∧ (¬x6)>>?",
+      "role": "proposal_validation_train",
+      "accepted": true,
+      "content_hash": "309222578e23a4d2e6735b5d80ef4b63e6178a7f036d35584232a99e8e432d87",
+      "object_key": "eb58dee43f85f0019ea59af90bd36191c5ecd2cb145d17316518e0afea1cfa29",
+      "qa_hash": "4278b04cbc9f8c0c82d140b3f2e175e4b0059f0be56f337e6eb9ef3c3eb8eecc"
+    },
+    {
+      "canonical_id": "logic:6501781",
+      "seed": 6501781,
+      "answer": "Sí: SAT; modelo verificado: {\"x1\":false,\"x2\":true,\"x3\":true,\"x4\":false,\"x5\":false}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/6501781/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "SAT",
+        "formula": "(x7 ∨ ¬x3 ∨ ¬x4) ∧ (x5 ∨ ¬x1 ∨ ¬x8) ∧ (x4 ∨ x6 ∨ ¬x5) ∧ (x3 ∨ x7 ∨ ¬x8) ∧ (x2 ∨ x4) ∧ (x5 ∨ x6 ∨ ¬x1) ∧ (x6 ∨ ¬x1 ∨ ¬x8)",
+        "seed": 6501781,
+        "model": {
+          "x1": false,
+          "x2": true,
+          "x3": true,
+          "x4": false,
+          "x5": false
+        },
+        "verification": "model_check"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x7 ∨ ¬x3 ∨ ¬x4) ∧ (x5 ∨ ¬x1 ∨ ¬x8) ∧ (x4 ∨ x6 ∨ ¬x5) ∧ (x3 ∨ x7 ∨ ¬x8) ∧ (x2 ∨ x4) ∧ (x5 ∨ x6 ∨ ¬x1) ∧ (x6 ∨ ¬x1 ∨ ¬x8)>>?",
+      "role": "proposal_validation_train",
+      "accepted": true,
+      "content_hash": "c7b83b261c60eae3a8c03710a3a3424415a8544a4f5a8e66cf747da176bb9422",
+      "object_key": "6c4b39a58b00411fd1df4c4928d1959de1bd5059eecd1bc98608e2cdc438b98a",
+      "qa_hash": "1e1ad21255b0c404195434c8b4519fe885f5d8e1eb30bb7f30a8c1a0928b8073"
+    },
+    {
+      "canonical_id": "logic:6601780",
+      "seed": 6601780,
+      "answer": "No: UNSAT; verificación exhaustiva superada.",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/6601780/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "UNSAT",
+        "formula": "(x4) ∧ (x2 ∨ x3) ∧ (x6 ∨ ¬x1) ∧ (x3) ∧ (x4 ∨ ¬x3 ∨ ¬x5) ∧ (¬x5) ∧ (x2 ∨ x5) ∧ (¬x3) ∧ (x2 ∨ ¬x6 ∨ ¬x7)",
+        "seed": 6601780,
+        "model": null,
+        "verification": "exhaustive"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x4) ∧ (x2 ∨ x3) ∧ (x6 ∨ ¬x1) ∧ (x3) ∧ (x4 ∨ ¬x3 ∨ ¬x5) ∧ (¬x5) ∧ (x2 ∨ x5) ∧ (¬x3) ∧ (x2 ∨ ¬x6 ∨ ¬x7)>>?",
+      "role": "proposal",
+      "accepted": true,
+      "content_hash": "e1ac971eca31b7d382e73fdde463bbc6183abbe82e01dea180596ebe3acfd709",
+      "object_key": "5c2e24a934048b64865d614e4a0215a94ad1d707dec50e3230df7a8893aa42e4",
+      "qa_hash": "8f5b70fd0bed6644534b9b1d80688d9f935ca76496a1fe10932de446a66b7332"
+    },
+    {
+      "canonical_id": "logic:6601781",
+      "seed": 6601781,
+      "answer": "Sí: SAT; modelo verificado: {\"x3\":false,\"x5\":false,\"x6\":true,\"x7\":false,\"x8\":false}",
+      "source": "local-reflection/logic/v1",
+      "source_uri": "local://reflection/logic/6601781/v1",
+      "version": 1,
+      "proof": {
+        "verified": true,
+        "verified_by": "doctor_place_sat_solver_v1",
+        "classification": "SAT",
+        "formula": "(x6) ∧ (x8 ∨ ¬x2 ∨ ¬x3) ∧ (¬x5 ∨ ¬x6) ∧ (¬x3) ∧ (x7 ∨ ¬x8) ∧ (¬x7)",
+        "seed": 6601781,
+        "model": {
+          "x3": false,
+          "x5": false,
+          "x6": true,
+          "x7": false,
+          "x8": false
+        },
+        "verification": "model_check"
+      },
+      "question": "¿Es satisfacible la fórmula <<(x6) ∧ (x8 ∨ ¬x2 ∨ ¬x3) ∧ (¬x5 ∨ ¬x6) ∧ (¬x3) ∧ (x7 ∨ ¬x8) ∧ (¬x7)>>?",
+      "role": "proposal",
+      "accepted": true,
+      "content_hash": "07778f0881ceca19efbd0443100038deff72f798c610c594dc364a06fb08e8da",
+      "object_key": "2c08e23fc2ae079fd7a13aaca24d0b575c7a3256afa55f6450f897f6de311344",
+      "qa_hash": "67922a675c7810a6fde5d9065715442c36c7a1cded62afd779568d25f4929dd8"
+    }
+  ],
+  "metrics": {
+    "before": {
+      "query_count": 4,
+      "positive_queries": 2,
+      "negative_queries": 2,
+      "exact_accuracy": 0.0,
+      "answer_coverage": 0.0,
+      "wrong_answer_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "abstention_rate": 1.0,
+      "synthetic_proof_coverage": 0.0,
+      "response_bytes": 204,
+      "response_bytes_per_1000_qa": 51000.0,
+      "score": 0.0,
+      "roles": {
+        "validation": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 0,
+          "false_positives": 0,
+          "wrong_answers": 0
+        },
+        "unknown": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 2,
+          "false_positives": 0,
+          "wrong_answers": 0
+        }
+      }
+    },
+    "candidate": {
+      "query_count": 4,
+      "positive_queries": 2,
+      "negative_queries": 2,
+      "exact_accuracy": 1.0,
+      "answer_coverage": 1.0,
+      "wrong_answer_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "abstention_rate": 1.0,
+      "synthetic_proof_coverage": 1.0,
+      "response_bytes": 1343,
+      "response_bytes_per_1000_qa": 335750.0,
+      "score": 1.25,
+      "roles": {
+        "validation": {
+          "total": 2,
+          "answered": 2,
+          "exact": 2,
+          "correct_abstentions": 0,
+          "false_positives": 0,
+          "wrong_answers": 0
+        },
+        "unknown": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 2,
+          "false_positives": 0,
+          "wrong_answers": 0
+        }
+      }
+    },
+    "after": {
+      "query_count": 4,
+      "positive_queries": 2,
+      "negative_queries": 2,
+      "exact_accuracy": 1.0,
+      "answer_coverage": 1.0,
+      "wrong_answer_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "abstention_rate": 1.0,
+      "synthetic_proof_coverage": 1.0,
+      "response_bytes": 1343,
+      "response_bytes_per_1000_qa": 335750.0,
+      "score": 1.25,
+      "roles": {
+        "validation": {
+          "total": 2,
+          "answered": 2,
+          "exact": 2,
+          "correct_abstentions": 0,
+          "false_positives": 0,
+          "wrong_answers": 0
+        },
+        "unknown": {
+          "total": 2,
+          "answered": 0,
+          "exact": 0,
+          "correct_abstentions": 2,
+          "false_positives": 0,
+          "wrong_answers": 0
+        }
+      }
+    },
+    "accepted": true
+  },
+  "holdout_isolation": true,
+  "code_changes": [],
+  "runtime_modified": false,
+  "approval_required": true,
+  "base_generation": 22,
+  "base_fingerprint": "a7118feb4888a1982763be4047ba384ff026c4ec9d8655a348c6f96b3580f88b",
+  "id": "93969270694fd3186f50235c4c3cecece8aa88cfd2e35554acf107b74337a5b5",
+  "payload_hash": "93969270694fd3186f50235c4c3cecece8aa88cfd2e35554acf107b74337a5b5",
+  "status": "applied",
+  "created_at": 1798360178,
+  "approved": true,
+  "applied": true,
+  "rejected_candidates": 0,
+  "applied_at": 1798360181,
+  "brain_sha256": "97dcde8e0f2d3419db42fcc5065102ebdc0ff9401075e96c94ef25fba4fc2c83"
+}

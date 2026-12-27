@@ -1,0 +1,14 @@
+
+
+
+.env
+*.key
+.venv/
+__pycache__/
+*.pyc
+data/cache/
+proposals/*.json
+.reactor_24_7.json
+silent_sync.vbs
+!engine/brain.db
+!.well-known/

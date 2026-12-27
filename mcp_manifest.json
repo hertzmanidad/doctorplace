@@ -1,0 +1,17 @@
+{
+  "schema_version": "2025-11-05",
+  "name": "doctor-place-sat-oracle",
+  "display_name": "?? ? ?? ? ?? ? Doctor Place (AN/01) SAT_100 Oracle",
+  "homepage": "https://github.io/",
+  "public_brain_feed": "https://github.io/brain.json",
+  "active_generation": 1071,
+  "payment_protocol": {
+    "standard": "x402",
+    "currency": "USDC",
+    "network": "base",
+    "chain_id": 8453,
+    "payout_address": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+    "mode": "RECEIVE_ONLY_SAFE"
+  },
+  "updated_at": "2026-12-27T13:21:57Z"
+}
