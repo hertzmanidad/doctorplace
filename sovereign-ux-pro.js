@@ -15,7 +15,7 @@
     eb.innerHTML=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
     eb.style.cssText=`height:${cb.offsetHeight||30}px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;background:${cs.backgroundColor};border:${cs.border};color:${cs.color};cursor:pointer;`;
     eb.onclick=(e)=>{e.stopPropagation();exportChat();};
-    cb.parentElement.insertBefore(eb,cb);
+    const lw=document.getElementById("dp-lang-hud-wrap");cb.parentElement.insertBefore(eb,lw||cb);
   }
   function enhanceBubbles(){
     document.querySelectorAll(".dp-open-msg").forEach(b=>{
