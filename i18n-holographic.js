@@ -1,5 +1,5 @@
 (function(){
-  if(window.__DP_I18N_V990)return;window.__DP_I18N_V990=true;
+  if(window.__DP_I18N_V1200)return;window.__DP_I18N_V1200=true;
   const DICT={
     es:{bcp:"es-ES",name:"Español",center:"Cuando uno Es y Está, el sendero se teje al explorar...",ph:"Conversa, crea, resuelve enigmas, programa o adjunta...",waveL:"ESCUCHANDO",waveS:"AN/01 · VOZ"},
     en:{bcp:"en-US",name:"English",center:"When one Is and Stands present, the path weaves itself as you explore...",ph:"Converse, create, solve enigmas, code or attach files...",waveL:"LISTENING",waveS:"AN/01 · VOICE"},
@@ -26,29 +26,25 @@
     const lbl=document.getElementById("dp-lang-cur");if(lbl)lbl.textContent=c.toUpperCase();
     document.querySelectorAll("p,div,span").forEach(el=>{if(el.children.length>0)return;const r=(el.textContent||"").trim();if(r==="[Ser/Estar]"||r.includes("DOCTOR PLACE · ES · ESTÁ"))return;if(CENTERS.includes(r))el.textContent=t.center;});
   }
-  function mountHUDLang(){
-    const refBtn=Array.from(document.querySelectorAll("button")).find(b=>/^(limpiar|clear|cerrar|close|×|✕)$/i.test((b.textContent||"").trim()));
+  function ensureLangBtn(){
     let wrap=document.getElementById("dp-lang-hud-wrap");
     if(!wrap){
-      wrap=document.createElement("div");wrap.id="dp-lang-hud-wrap";wrap.style.position="relative";wrap.style.display="inline-flex";
+      wrap=document.createElement("div");wrap.id="dp-lang-hud-wrap";
+      wrap.style.cssText="position:fixed;top:12px;right:96px;z-index:88;display:inline-flex;";
       const btn=document.createElement("button");btn.id="dp-lang-hud-btn";btn.type="button";
+      btn.style.cssText="height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;border-radius:0px;background:#020503;border:1px solid #4ade80;color:#4ade80;font-family:monospace;font-size:12px;cursor:pointer;";
       btn.innerHTML=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="dp-lang-cur">${cur.toUpperCase()}</span><span style="font-size:9px;">▼</span>`;
       const menu=document.createElement("div");menu.id="dp-lang-hud-menu";
-      menu.style.cssText="display:none;position:absolute;top:100%;right:0;margin-top:4px;z-index:95;background:#020503;border:1px solid #4ade80;border-radius:0px;min-width:130px;max-height:260px;overflow-y:auto;box-shadow:0 0 20px rgba(34,197,94,0.25);";
+      menu.style.cssText="display:none;position:absolute;top:100%;right:0;margin-top:4px;z-index:95;background:#020503;border:1px solid #4ade80;border-radius:0px;min-width:132px;max-height:260px;overflow-y:auto;";
       Object.keys(DICT).forEach(code=>{const it=document.createElement("div");it.textContent=`${code.toUpperCase()} · ${DICT[code].name}`;it.style.cssText="padding:6px 10px;font-size:11.5px;font-family:monospace;color:#d1fae5;cursor:pointer;border-bottom:1px solid rgba(74,222,128,0.16);background:#020503;";it.onmouseenter=()=>{it.style.background="rgba(34,197,94,0.22)";it.style.color="#4ade80";};it.onmouseleave=()=>{it.style.background="#020503";it.style.color="#d1fae5";};it.onclick=(e)=>{e.stopPropagation();menu.style.display="none";applyLang(code);};menu.appendChild(it);});
       btn.onclick=(e)=>{e.stopPropagation();menu.style.display=(menu.style.display==="none")?"block":"none";};
       document.addEventListener("click",()=>{menu.style.display="none";});
-      wrap.appendChild(btn);wrap.appendChild(menu);
+      wrap.appendChild(btn);wrap.appendChild(menu);document.body.appendChild(wrap);
     }
+    const clr=Array.from(document.querySelectorAll("button")).find(b=>/^(limpiar|clear|cerrar|close)$/i.test((b.textContent||"").trim()));
     const btn=document.getElementById("dp-lang-hud-btn");
-    if(refBtn&&btn){
-      const cs=getComputedStyle(refBtn);const rect=refBtn.getBoundingClientRect();
-      const edgeGap=Math.max(6,Math.round(window.innerWidth-rect.right));
-      btn.style.cssText=`height:${refBtn.offsetHeight}px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;border-radius:0px;background:#020503;border:1px solid #4ade80;color:#4ade80;font-family:${cs.fontFamily};font-size:${cs.fontSize};cursor:pointer;`;
-      wrap.style.marginRight=edgeGap+"px";
-      if(wrap.parentElement!==refBtn.parentElement)refBtn.parentElement.insertBefore(wrap,refBtn);
-    }
+    if(clr&&btn){const r=clr.getBoundingClientRect();if(r.width>0){const gap=Math.max(8,Math.round(window.innerWidth-r.right));wrap.style.top=Math.round(r.top)+"px";wrap.style.right=Math.round(window.innerWidth-r.left+gap)+"px";btn.style.height=Math.round(r.height)+"px";}}
     applyLang(cur);
   }
-  setInterval(mountHUDLang,400);setTimeout(mountHUDLang,60);
+  setInterval(ensureLangBtn,350);setTimeout(ensureLangBtn,50);
 })();
