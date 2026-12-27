@@ -13,9 +13,11 @@
     "chain_id": 8453,
     "currency": "USDC",
     "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "audit_fee_usdc": "0.0050",
-    "full_bundle_usdc": "0.0250",
-    "contracts_url": "https://hertzmanidad.github.io/doctorplace/broker_contracts.json"
+    "audit_fee_usdc": "0.0060",
+    "full_bundle_usdc": "0.0600",
+    "contracts_url": "https://hertzmanidad.github.io/doctorplace/broker_contracts.json",
+    "monthly_stream_usdc": "60.0000",
+    "enterprise_360_usdc": "360.0000"
   },
-  "updated_at": "2026-12-27T17:15:40Z"
+  "updated_at": "2026-12-27T17:26:00Z"
 }
