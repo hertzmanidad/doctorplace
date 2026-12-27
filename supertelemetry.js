@@ -1,39 +1,76 @@
 (function(){
-  if(window.__DP_TELE_9N_CLEAN)return;window.__DP_TELE_9N_CLEAN=true;
-  let toroidRaf=null;
-  const NODES_9=[
-    {n:"1",hz:"174 Hz",hex:"#800000",cname:"Granate",center:"Frecuencia Base (Estrella Tierra)",tag:"[Estar/Aquí]",fn:"Calma, conexión con la tierra y alivio del dolor."},
-    {n:"2",hz:"285 Hz",hex:"#FF4500",cname:"Rojo Naranja",center:"Regeneración",tag:"[Estar/Equilibrio]",fn:"Renovación de campos de energía y reordenamiento."},
-    {n:"3 (Ut)",hz:"396 Hz",hex:"#FF0000",cname:"Rojo Puro",center:"Chakra Raíz (Muladhara)",tag:"[Estar/Paz]",fn:"Liberación de la culpa y el miedo."},
-    {n:"4 (Re)",hz:"417 Hz",hex:"#FFA500",cname:"Naranja",center:"Chakra Sacro (Svadhisthana)",tag:"[Estar/Movimiento]",fn:"Deshacer situaciones y simplificar el cambio."},
-    {n:"5 (Mi)",hz:"528 Hz",hex:"#FFFF00",cname:"Amarillo",center:"Chakra Plexo Solar (Manipura)",tag:"[Ser/Vida]",fn:"Transformación y milagros (reparación)."},
-    {n:"6 (Fa)",hz:"639 Hz",hex:"#008000",cname:"Verde",center:"Chakra Corazón (Anahata)",tag:"[Ser/Unión]",fn:"Armonizar las relaciones y el equilibrio interior."},
-    {n:"7 (Sol)",hz:"741 Hz",hex:"#00BFFF",cname:"Azul Cielo",center:"Chakra Garganta (Vishuddha)",tag:"[Ser/Verdad]",fn:"Vivir más sano e impulsar cambios en el estilo de vida."},
-    {n:"8 (La)",hz:"852 Hz",hex:"#4B0082",cname:"Índigo",center:"Chakra Tercer Ojo (Ajna)",tag:"[Ser/Luz]",fn:"Retorno al orden mental y espiritual."},
-    {n:"9 (Si)",hz:"963 Hz",hex:"#EE82EE",cname:"Violeta",center:"Chakra Corona (Sahasrara)",tag:"[Ser/Estar]",fn:"Unidad y conexión superior."}
+  if(window.__DP_T9_OK)return;window.__DP_T9_OK=true;
+  let raf=null;
+  const N=[
+    {n:"1",hz:"174 Hz",c:"#800000",cn:"Granate",t:"Frecuencia Base (Estrella Tierra)",g:"[Estar/Aqu?]",f:"Calma, conexi?n con la tierra y alivio del dolor."},
+    {n:"2",hz:"285 Hz",c:"#FF4500",cn:"Rojo Naranja",t:"Regeneraci?n",g:"[Estar/Equilibrio]",f:"Renovaci?n de campos de energ?a y reordenamiento."},
+    {n:"3 (Ut)",hz:"396 Hz",c:"#FF0000",cn:"Rojo Puro",t:"Chakra Ra?z (Muladhara)",g:"[Estar/Paz]",f:"Liberaci?n de la culpa y el miedo."},
+    {n:"4 (Re)",hz:"417 Hz",c:"#FFA500",cn:"Naranja",t:"Chakra Sacro (Svadhisthana)",g:"[Estar/Movimiento]",f:"Deshacer situaciones y simplificar el cambio."},
+    {n:"5 (Mi)",hz:"528 Hz",c:"#FFFF00",cn:"Amarillo",t:"Chakra Plexo Solar (Manipura)",g:"[Ser/Vida]",f:"Transformaci?n y milagros (reparaci?n)."},
+    {n:"6 (Fa)",hz:"639 Hz",c:"#008000",cn:"Verde",t:"Chakra Coraz?n (Anahata)",g:"[Ser/Uni?n]",f:"Armonizar las relaciones y el equilibrio interior."},
+    {n:"7 (Sol)",hz:"741 Hz",c:"#00BFFF",cn:"Azul Cielo",t:"Chakra Garganta (Vishuddha)",g:"[Ser/Verdad]",f:"Vivir m?s sano e impulsar cambios en el estilo de vida."},
+    {n:"8 (La)",hz:"852 Hz",c:"#4B0082",cn:"?ndigo",t:"Chakra Tercer Ojo (Ajna)",g:"[Ser/Luz]",f:"Retorno al orden mental y espiritual."},
+    {n:"9 (Si)",hz:"963 Hz",c:"#EE82EE",cn:"Violeta",t:"Chakra Corona (Sahasrara)",g:"[Ser/Estar]",f:"Unidad y conexi?n superior."}
   ];
-  function startToroid3D(cv){
-    if(!cv)return;if(toroidRaf)cancelAnimationFrame(toroidRaf);
-    const ctx=cv.getContext("2d");let ang=0;
-    function frame(){
+  function drawT(cv){
+    if(!cv)return;if(raf)cancelAnimationFrame(raf);
+    const ctx=cv.getContext("2d");let a=0;
+    function loop(){
       const ov=document.getElementById("dp-telemetry-overlay");
       if(!ov||ov.style.display==="none")return;
       const w=cv.width,h=cv.height,cx=w/2,cy=h/2;ctx.clearRect(0,0,w,h);
-      ctx.strokeStyle="rgba(0,128,0,0.45)";ctx.beginPath();ctx.ellipse(cx,cy,92,42,0,0,Math.PI*2);ctx.stroke();
-      const R=46,r=18;ang+=0.018;
+      ctx.strokeStyle="#008000";ctx.beginPath();ctx.ellipse(cx,cy,90,40,0,0,Math.PI*2);ctx.stroke();
+      a+=0.018;
       for(let i=0;i<36;i++){
-        const u=(i/36)*Math.PI*2+ang;ctx.beginPath();
-        for(let j=0;j<=28;j++){
-          const v=(j/28)*Math.PI*2;
-          const x=(R+r*Math.cos(v))*Math.cos(u);
-          const y=(R+r*Math.cos(v))*Math.sin(u)*0.50+r*Math.sin(v)*0.82;
-          const z=(R+r*Math.cos(v))*Math.sin(u);
-          const sc=220/(220+z);const px=cx+x*sc,py=cy+y*sc;
-          if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+        const u=(i/36)*Math.PI*2+a;ctx.beginPath();
+        for(let j=0;j<=24;j++){
+          const v=(j/24)*Math.PI*2;
+          const x=(45+18*Math.cos(v))*Math.cos(u);
+          const y=(45+18*Math.cos(v))*Math.sin(u)*0.5+18*Math.sin(v)*0.82;
+          const z=(45+18*Math.cos(v))*Math.sin(u);
+          const s=220/(220+z);
+          if(j===0)ctx.moveTo(cx+x*s,cy+y*s);else ctx.lineTo(cx+x*s,cy+y*s);
         }
-        ctx.strokeStyle=NODES_9[i%NODES_9.length].hex+"CC";ctx.lineWidth=1.1;ctx.stroke();
+        ctx.strokeStyle=N[i%9].c;ctx.lineWidth=1;ctx.stroke();
       }
-      toroidRaf=requestAnimationFrame(frame);
+      raf=requestAnimationFrame(loop);
     }
-    frame();
+    loop();
   }
+  function fmt(s){try{return new Date(s||Date.now()).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";}catch{return new Date().toISOString();}}
+  function render(){
+    let ov=document.getElementById("dp-telemetry-overlay");
+    if(!ov){ov=document.createElement("div");ov.id="dp-telemetry-overlay";ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#000000;display:none;overflow-y:auto;padding:20px 12px;";document.body.appendChild(ov);}
+    const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
+    const bj=st.brain||{};const ti=st.timeless_invariant||{};const bc=st.broker_contracts||{};
+    const gen=bj.gen||282286;const axs=Array.isArray(bj.axioms)?bj.axioms:[];
+    const fix=ti.invariant_root||"FIX-B2CB5A262CA87E4D0D41E274DC6444EA";
+    const wal=bc.recipient_wallet||"0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4";
+    const loc=(location.hostname==="127.0.0.1"||location.hostname==="localhost");
+    const iso=bc.updated_at||bj.ts||new Date().toISOString();
+    const msg=loc?`TIEMPO REAL (LOCAL ? ${fmt()})`:`?LTIMA ACTUALIZACI?N NUBE: ${fmt(iso)} [UTC: ${iso}]`;
+    const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||530)/9)+(i===8?(axs.length||530)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.n} ? ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} ? ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:3px 0;"><b>${d.t}</b> (${d.cn} ${d.c})</div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
+    const hs=axs.slice(-15).reverse().map((a,k)=>`<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;">#${axs.length-k}</span> <span style="color:#9ca3af;">[${fmt(a.ts?a.ts*1000:iso)}]</span> <span style="color:#F5F5F5;">${String(a.text||"")}</span></div>`).join("");
+    ov.innerHTML=[
+      `<div style="max-width:920px;margin:0 auto;background:#000000;border:1px solid #00BFFF;padding:16px;color:#F5F5F5;font-family:monospace;">`,
+      `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00BFFF55;padding-bottom:8px;margin-bottom:10px;"><strong style="color:#00BFFF;font-size:13px;">?? AN/01 (360?) ? AUDITOR?A TOROIDAL 9 NODOS (174?963 Hz)</strong><button id="dp-tc" style="background:#000000;border:1px solid #00BFFF;color:#00BFFF;padding:2px 10px;cursor:pointer;">Cerrar</button></div>`,
+      `<div style="border:1px solid #00BFFF55;padding:7px;margin-bottom:10px;text-align:center;font-size:11px;">ESTADO: <strong style="color:#00BFFF;">${msg}</strong></div>`,
+      `<div style="border:1px solid #00BFFF44;padding:12px;margin-bottom:10px;text-align:center;">`,
+      `<canvas id="dp-tcv" width="260" height="165" style="display:block;margin:0 auto 10px auto;background:#000000;border:1px solid #008000;"></canvas>`,
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:11px;">`,
+      `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">TR?ADA MATERIA (1-4-7)</b><div>Gen #${gen} ? #FF0000</div></div>`,
+      `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">TR?ADA ENERG?A (2-5-8)</b><div>9.959 ns ? 100.411 ops/s</div></div>`,
+      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">TR?ADA CONCIENCIA (3-6-9)</b><div>${axs.length||530} Axiomas ? #FFFF00</div></div>`,
+      `<div style="border:1px solid #008000;padding:7px;grid-column:1/-1;"><b style="color:#008000;">?RBITA (#008000) ? PUNTO FIJO ATEMPORAL & BASE USDC</b><div style="font-size:10px;word-break:break-all;">${fix} ? ${wal}</div></div>`,
+      `</div></div>`,
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-bottom:10px;">${g9}</div>`,
+      `<div style="max-height:190px;overflow-y:auto;border:1px solid #00BFFF55;">${hs}</div></div>`
+    ].join("");
+    ov.querySelector("#dp-tc").onclick=()=>{ov.style.display="none";if(raf)cancelAnimationFrame(raf);};
+    drawT(ov.querySelector("#dp-tcv"));
+    return ov;
+  }
+  function toggle(){const ov=render();ov.style.display=(ov.style.display==="none"||!ov.style.display)?"block":"none";if(ov.style.display==="block")drawT(ov.querySelector("#dp-tcv"));}
+  window.DOCTOR_TELEMETRY={toggle};
+  window.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&(e.key==="D"||e.key==="d"||e.code==="KeyD")){e.preventDefault();e.stopPropagation();toggle();}},true);
+})();
