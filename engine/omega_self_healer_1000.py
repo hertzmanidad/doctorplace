@@ -118,6 +118,8 @@ def heal_and_verify_1000() -> dict:
 
     assert sat["verdict"] == "SAT_100"
 
+    from autonomous_discovery_engine import self_discover_supreme_resolution
+    self_discover_supreme_resolution()
     om = evaluate_omega_transcendence()
 
     al = compute_univalent_fixed_point()
