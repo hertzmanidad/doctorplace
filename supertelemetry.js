@@ -38,3 +38,6 @@
     }
     frame();
   }
+  window.DOCTOR_TELEMETRY={toggle};
+  window.addEventListener('keydown',(e)=>{if(e.altKey&&e.shiftKey&&(e.key==='D'||e.key==='d'||e.code==='KeyD')){e.preventDefault();e.stopPropagation();toggle();}},true);
+})();
