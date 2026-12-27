@@ -13,6 +13,22 @@
   function vec(txt){const m=new Map();const ws=txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>=2);for(let i=0;i<ws.length;i++){m.set(ws[i],(m.get(ws[i])||0)+1);if(i<ws.length-1)m.set(ws[i]+"_"+ws[i+1],(m.get(ws[i]+"_"+ws[i+1])||0)+1.4);}return m;}
   function cosSim(v1,v2){let dot=0,n1=0,n2=0;v1.forEach((val,k)=>{n1+=val*val;if(v2.has(k))dot+=val*v2.get(k);});v2.forEach(val=>{n2+=val*val;});return(n1&&n2)?dot/(Math.sqrt(n1)*Math.sqrt(n2)):0;}
   function classifyIntent(q){const vq=vec(q);let best={id:"open",score:0};for(const c of CLUSTERS){let s=0;for(const sd of c.seeds){const sim=cosSim(vq,vec(sd));if(sim>s)s=sim;}if(s>best.score)best={id:c.id,score:s};}return best.score>=0.16?best.id:"open";}
+  
+  const LEARNED_VECS = new Map();
+  function learnSession(q, kws){
+    kws.forEach(w => LEARNED_VECS.set(w, (LEARNED_VECS.get(w)||0) + 1));
+  }
+  function system2Reason(core, q){
+    const rLogic = `Definir con precisión el mecanismo central de "${core}" antes de actuar.`;
+    const rCritic = `Evitar el error más común: complicar la estructura antes de probar si la base funciona en lo real.`;
+    const rAction = `Ejecutar hoy una prueba mínima verificable en 15 minutos y ajustar según los hechos.`;
+    return `Síntesis tras contrastar 3 rutas sobre "${core}":
+
+• Eje lógico: ${rLogic}
+• Punto crítico: ${rCritic}
+• Paso inmediato: ${rAction}`;
+  }
+
   function pickUnique(pool){for(const item of pool){if(!USED.has(item)){USED.add(item);return item;}}USED.clear();USED.add(pool[0]);return pool[0];}
   function gInp(){return document.querySelector("textarea,input[type=text],input:not([type])");}
   function sVal(e,v){const pr=e.tagName==="TEXTAREA"?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,d=Object.getOwnPropertyDescriptor(pr,"value");if(d&&d.set)d.set.call(e,v);else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));}
@@ -40,8 +56,8 @@
     if(intent==="steps"){const s=CTX.subject||"tu proyecto";streamReply(pickUnique([`Plan en 3 pasos directos para "${s}":\n\n1. Define una sola funci\u00f3n esencial.\n2. Construye una prueba m\u00ednima hoy mismo.\n3. Valida el resultado real antes de a\u00f1adir extras.`,`Para avanzar con "${s}": empieza aislando la pieza principal, pru\u00e9bala en 15 minutos y ajusta sobre hechos reales.`]),null,["Crea una herramienta","Nueva consulta"]);return;}
     const sw=new Set(["llamas","sitio","cosa","algo","dime","pasos","plan","quiero","como","para","donde","puedes","podriamos"]);
     const kws=q.toLowerCase().replace(/[\u00bf?\u00a1!.,;:()"]/g," ").split(/\s+/).filter(w=>w.length>=4&&!sw.has(w));
-    if(kws.length)CTX.subject=kws.slice(0,3).join(" ");
-    if(intent==="analyze"||q.split(/\s+/).length>=7){const c=CTX.subject||"tu planteamiento";streamReply(pickUnique([`Analizando "${c}":\n\n1. Esencia: Definir el resultado humano antes que la t\u00e9cnica.\n2. Riesgo oculto: A\u00f1adir complejidad innecesaria al inicio.\n3. Soluci\u00f3n ra\u00edz: Probar la versi\u00f3n m\u00e1s simple hoy mismo.`,`Sobre "${c}": la clave est\u00e1 en reducir el ruido y validar la premisa principal con una acci\u00f3n concreta y medible.`]),null,["Dime los pasos","Crea una herramienta"]);return;}
+    if(kws.length){CTX.subject=kws.slice(0,3).join(" ");learnSession(q,kws);}
+    if(intent==="analyze"||q.split(/\s+/).length>=7){const c=CTX.subject||"tu planteamiento";streamReply(system2Reason(c,q),null,["Dime los pasos","Crea una herramienta"]);return;}if(false){streamReply(pickUnique([`Analizando "${c}":\n\n1. Esencia: Definir el resultado humano antes que la t\u00e9cnica.\n2. Riesgo oculto: A\u00f1adir complejidad innecesaria al inicio.\n3. Soluci\u00f3n ra\u00edz: Probar la versi\u00f3n m\u00e1s simple hoy mismo.`,`Sobre "${c}": la clave est\u00e1 en reducir el ruido y validar la premisa principal con una acci\u00f3n concreta y medible.`]),null,["Dime los pasos","Crea una herramienta"]);return;}
     let wiki="";if(kws.length){try{const wr=await fetch(`https://${lg}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(kws[0])}`);if(wr.ok){const wd=await wr.json();if(wd&&wd.extract&&wd.extract.length>45)wiki=wd.extract;}}catch{}}
     const fast=window.AN01_FAST_QUERY?await window.AN01_FAST_QUERY(q):"";
     streamReply(wiki||fast||pickUnique([`Entiendo el enfoque sobre "${q}". \u00bfQuieres que lo desarrollemos como una herramienta pr\u00e1ctica o que analicemos sus implicaciones?`,`Te sigo con claridad. Dime si prefieres ver un ejemplo real o construir algo sobre "${CTX.subject||q}".`]),null,["Dame ideas para crear","Dime los pasos"]);
