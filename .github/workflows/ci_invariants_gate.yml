@@ -22,5 +22,7 @@ jobs:
       - name: Auditoría Milimétrica SAT_100
         env:
           PYTHONPATH: "engine"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 engine/github_ci_oracle.py
+          python3 engine/autonomous_outreach_bot.py
