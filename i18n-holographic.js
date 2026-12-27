@@ -33,8 +33,8 @@
     if(document.getElementById("dp-lang-switcher"))return;
     const box=document.createElement("div");
     box.id="dp-lang-switcher";
-    box.style.cssText="position:fixed;top:6px;right:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;background:rgba(10,15,28,0.82);backdrop-filter:blur(12px);border:1px solid rgba(56,189,248,0.35);border-radius:999px;padding:3px 10px;box-shadow:0 0 14px rgba(56,189,248,0.18);";
-    box.innerHTML=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+    box.style.cssText="position:fixed;top:6px;right:14px;z-index:60;display:inline-flex;align-items:center;gap:6px;background:rgba(10,15,28,0.82);backdrop-filter:blur(12px);border:1px solid rgba(34,197,94,0.35);border-radius:0px;padding:3px 10px;box-shadow:0 0 14px rgba(34,197,94,0.18);";
+    box.innerHTML=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
     const sel=document.createElement("select");
     sel.style.cssText="background:transparent;color:#e0f2fe;border:none;outline:none;font-size:11.5px;font-weight:600;cursor:pointer;font-family:monospace;";
     sel.innerHTML=`<option value="es" style="background:#0f172a">ES · Español</option><option value="en" style="background:#0f172a">EN · English</option><option value="fr" style="background:#0f172a">FR · Français</option><option value="de" style="background:#0f172a">DE · Deutsch</option><option value="it" style="background:#0f172a">IT · Italiano</option><option value="pt" style="background:#0f172a">PT · Português</option><option value="zh" style="background:#0f172a">ZH · 中文</option>`;

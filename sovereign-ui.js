@@ -22,8 +22,8 @@
     if(!hud){
       hud=document.createElement("div");
       hud.id="dp-holo-wave-hud";
-      hud.style.cssText="position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:55;display:none;align-items:center;gap:10px;background:rgba(8,14,26,0.88);backdrop-filter:blur(14px);border:1px solid rgba(56,189,248,0.45);border-radius:999px;padding:6px 16px;box-shadow:0 0 24px rgba(56,189,248,0.28);";
-      hud.innerHTML=`<span id="dp-wave-label" style="font-family:monospace;font-size:11px;color:#38bdf8;font-weight:700;letter-spacing:0.06em;">ESCUCHANDO</span><canvas id="dp-wave-canvas" width="150" height="26"></canvas>`;
+      hud.style.cssText="position:fixed;bottom:78px;left:50%;transform:translateX(-50%);z-index:55;display:none;align-items:center;gap:10px;background:rgba(8,14,26,0.88);backdrop-filter:blur(14px);border:1px solid rgba(34,197,94,0.45);border-radius:0px;padding:6px 16px;box-shadow:0 0 24px rgba(34,197,94,0.28);";
+      hud.innerHTML=`<span id="dp-wave-label" style="font-family:monospace;font-size:11px;color:#4ade80;font-weight:700;letter-spacing:0.06em;">ESCUCHANDO</span><canvas id="dp-wave-canvas" width="150" height="26"></canvas>`;
       document.body.appendChild(hud);
     }
     return hud;
@@ -41,7 +41,7 @@
     ctx.clearRect(0,0,w,h);
     let amp=0.18;
     if(speaking){
-      if(lbl){lbl.textContent="AN/01 · VOZ";lbl.style.color="#38bdf8";}
+      if(lbl){lbl.textContent="AN/01 · VOZ";lbl.style.color="#4ade80";}
       amp=0.35+0.45*Math.abs(Math.sin(Date.now()*0.012))*Math.abs(Math.cos(Date.now()*0.007));
     }else{
       if(lbl){lbl.textContent="ESCUCHANDO";lbl.style.color="#f87171";}
@@ -56,7 +56,7 @@
     for(let i=0;i<bars;i++){
       const phase=Math.sin((i*0.55)+(Date.now()*0.014));
       const bh=Math.max(3,Math.round(h*amp*Math.abs(phase)));
-      ctx.fillStyle=speaking?"#38bdf8":"#f87171";
+      ctx.fillStyle=speaking?"#4ade80":"#f87171";
       ctx.fillRect(i*(bw+gap),(h-bh)/2,bw,bh);
     }
     waveRaf=requestAnimationFrame(drawWave);
@@ -83,9 +83,9 @@
   function updateMicUI(){
     const btn=document.getElementById("dp-mic-icon-btn");
     if(!btn)return;
-    if(speaking){btn.style.background="rgba(14,165,233,0.35)";btn.style.borderColor="#38bdf8";btn.style.color="#38bdf8";btn.style.boxShadow="0 0 14px rgba(56,189,248,0.45)";}
+    if(speaking){btn.style.background="rgba(22,163,74,0.35)";btn.style.borderColor="#4ade80";btn.style.color="#4ade80";btn.style.boxShadow="0 0 14px rgba(34,197,94,0.45)";}
     else if(voiceSession||listening){btn.style.background="rgba(239,68,68,0.32)";btn.style.borderColor="#f87171";btn.style.color="#fca5a5";btn.style.boxShadow="0 0 14px rgba(248,113,113,0.45)";}
-    else{btn.style.background="rgba(255,255,255,0.06)";btn.style.borderColor="rgba(56,189,248,0.28)";btn.style.color="#cbd5e1";btn.style.boxShadow="none";}
+    else{btn.style.background="rgba(255,255,255,0.06)";btn.style.borderColor="rgba(34,197,94,0.28)";btn.style.color="#cbd5e1";btn.style.boxShadow="none";}
   }
 
   function speak(text){
@@ -152,7 +152,7 @@
     const sb=bar.querySelector("button[type=\"submit\"],button:last-of-type");
     const mic=document.createElement("button");
     mic.id="dp-mic-icon-btn";mic.type="button";
-    mic.style.cssText="width:36px;height:36px;border-radius:10px;border:1px solid rgba(56,189,248,0.28);background:rgba(255,255,255,0.06);color:#cbd5e1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:6px;flex-shrink:0;transition:all 0.2s ease;";
+    mic.style.cssText="width:36px;height:36px;border-radius:0px;border:1px solid rgba(34,197,94,0.28);background:rgba(255,255,255,0.06);color:#cbd5e1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:6px;flex-shrink:0;transition:all 0.2s ease;";
     mic.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>`;
     mic.onclick=(e)=>{e.preventDefault();e.stopPropagation();toggleVoice();};
     if(sb)bar.insertBefore(mic,sb);else bar.appendChild(mic);

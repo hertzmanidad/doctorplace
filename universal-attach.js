@@ -9,7 +9,7 @@
   function showNotice(txt){
     const log=document.querySelector("#chat-log,#messages,.messages,[id*=\"log\"],[class*=\"chat\"]")||document.querySelector("main div,section div");
     if(!log)return;const d=document.createElement("div");d.className="dp-open-msg";
-    d.style.cssText="margin-top:12px;max-width:90%;background:rgba(14,165,233,0.15);border:1px solid rgba(56,189,248,0.40);border-radius:12px;padding:10px 14px;color:#e0f2fe;font-size:13.5px;white-space:pre-wrap;";
+    d.style.cssText="margin-top:12px;max-width:90%;background:rgba(22,163,74,0.15);border:1px solid rgba(34,197,94,0.40);border-radius:0px;padding:10px 14px;color:#e0f2fe;font-size:13.5px;white-space:pre-wrap;";
     d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;
   }
   async function processFiles(list){

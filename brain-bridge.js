@@ -129,10 +129,10 @@
     const card=document.createElement('div');
     card.className='dp-open-msg';
     card.style.cssText=role==='user'
-      ?'align-self:flex-end;margin-left:auto;margin-top:14px;max-width:80%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:11px 16px;color:#f8fafc;font-size:15px;line-height:1.55;white-space:pre-wrap;'
-      :'margin-top:14px;max-width:92%;background:rgba(10,14,24,0.92);border:1px solid rgba(56,189,248,0.22);border-radius:14px;padding:15px 18px;color:#f1f5f9;font-size:15px;line-height:1.65;white-space:pre-wrap;box-shadow:0 10px 30px rgba(0,0,0,0.35);';
+      ?'align-self:flex-end;margin-left:auto;margin-top:14px;max-width:80%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:0px;padding:11px 16px;color:#f8fafc;font-size:15px;line-height:1.55;white-space:pre-wrap;'
+      :'margin-top:14px;max-width:92%;background:rgba(10,14,24,0.92);border:1px solid rgba(34,197,94,0.22);border-radius:0px;padding:15px 18px;color:#f1f5f9;font-size:15px;line-height:1.65;white-space:pre-wrap;box-shadow:0 10px 30px rgba(0,0,0,0.35);';
     const esc=String(text||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    card.innerHTML=`<div>${esc}</div>${meta?`<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.08);font-size:11.5px;color:#38bdf8;font-family:monospace;">${meta}</div>`:''}`;
+    card.innerHTML=`<div>${esc}</div>${meta?`<div style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.08);font-size:11.5px;color:#4ade80;font-family:monospace;">${meta}</div>`:''}`;
     log.appendChild(card);
     log.scrollTop=log.scrollHeight;
   }
@@ -181,7 +181,7 @@
       plusBtn.type='button';
       plusBtn.title='Adjuntar documento para destilar';
       plusBtn.textContent='+';
-      plusBtn.style.cssText='width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border-radius:10px!important;background:rgba(255,255,255,0.10)!important;border:1px solid rgba(255,255,255,0.18)!important;color:#f8fafc!important;font-size:22px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important;';
+      plusBtn.style.cssText='width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border-radius:0px;background:rgba(255,255,255,0.10)!important;border:1px solid rgba(255,255,255,0.18)!important;color:#f8fafc!important;font-size:22px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important;';
       inp.parentNode.insertBefore(plusBtn,inp);
 
       plusBtn.addEventListener('click',(e)=>{e.preventDefault();e.stopImmediatePropagation();fInp.click();},true);
