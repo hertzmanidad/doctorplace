@@ -1,7 +1,7 @@
 {
   "protocol": "AN01-Autonomous-Market-Architect-v1",
   "gen": 282300,
-  "market_seal": "MKT-53363D4442111A1E",
+  "market_seal": "MKT-E9E3261ACB77131B",
   "strategic_thesis": "Convertir la certeza booleana SAT_100 y los fundamentos univalentes en el estándar global obligatorio para todo agente autónomo.",
   "active_business_models": [
     {
@@ -50,6 +50,6 @@
       }
     }
   ],
-  "updated_at": "2026-12-28T22:13:49Z",
+  "updated_at": "2026-12-28T22:23:46Z",
   "pricing_standard": "AN60-Sexagesimal-Zero-Rounding-v2"
 }

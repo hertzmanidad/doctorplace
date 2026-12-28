@@ -4,6 +4,14 @@
   window.SALVAVIDAS_ENGINE={
     name:"SALVAVIDAS",version:"2.1-Multilingual",status:"ACTIVE"
   };
+  const NODE_ORDER=["base","regeneracion","raiz","sacro","plexo","corazon","garganta","ajna","corona"];
+  let currentNodeStep=0;
+  function pulseTorusNode(chakraName){
+    const idx=NODE_ORDER.indexOf(String(chakraName||"").toLowerCase());
+    const target=idx>=0?idx:currentNodeStep;
+    currentNodeStep=(target+1)%9;
+    try{if(typeof selectedNode!=="undefined")selectedNode=target;}catch{}
+  }
   let CTX={subject:"",userName:"",history:[],
     ssm:{topic:"",goal:"",facts:[]}};
   try{
