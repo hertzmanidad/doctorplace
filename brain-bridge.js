@@ -51,11 +51,11 @@
     BRAIN_AX.push(newAx);LIVE_SYNTH_COUNT++;
     if(SWARM_BUS)try{SWARM_BUS.postMessage({type:"NEW_AXIOM",axiom:newAx});}catch{}
   }
-  let DIALOG_RULES=[],BRAIN_AX=[],SLM_CHAIN={},SLM_SIGS=[];
+  let DIALOG_RULES=[],BRAIN_AX=[],SLM_CHAIN={},SLM_TRI={},SLM_SIGS=[],COMBINATORIAL_SPACE=0;
   fetch("dialog_rules.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.profiles))DIALOG_RULES=d.profiles;}).catch(()=>{});
   fetch("brain.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;}).catch(()=>{});
   fetch("slm_weights.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
-    if(d){if(d.chain)SLM_CHAIN=d.chain;if(Array.isArray(d.learned_signatures))SLM_SIGS=d.learned_signatures;}
+    if(d){if(d.chain)SLM_CHAIN=d.chain;if(d.trigrams)SLM_TRI=d.trigrams;if(d.combinatorial_states)COMBINATORIAL_SPACE=d.combinatorial_states;if(Array.isArray(d.learned_signatures))SLM_SIGS=d.learned_signatures;if(Array.isArray(d.holo_tensor_128d)&&d.holo_tensor_128d.length===128)HOLO_FIELD.set(d.holo_tensor_128d);}
   }).catch(()=>{});
 
   function getActiveLang(){
@@ -80,27 +80,39 @@
   }
 
   function generateSynapticContinuation(seedText){
-    const keys=Object.keys(SLM_CHAIN);
-    if(!keys.length)return "";
-    const wds=String(seedText||"").toLowerCase().replace(/[^a-záéíóúñü0-9\s]/gi,"").split(/\s+/).filter(Boolean);
-    let curKey="";
-    for(let i=wds.length-2;i>=0;i--){
-      const k=wds[i]+" "+wds[i+1];
-      if(SLM_CHAIN[k]){curKey=k;break;}
+    const keys2=Object.keys(SLM_CHAIN);
+    if(!keys2.length)return "";
+    const wds=String(seedText||"").toLowerCase().replace(/[^a-z???????0-9\s]/gi,"").split(/\s+/).filter(Boolean);
+    let out=[];
+    for(let i=wds.length-3;i>=0;i--){
+      const k3=wds[i]+" "+wds[i+1]+" "+wds[i+2];
+      if(SLM_TRI[k3]){out=[wds[i],wds[i+1],wds[i+2]];break;}
     }
-    if(!curKey){
-      const matchKey=keys.find(k=>wds.some(w=>w.length>=4&&k.includes(w)));
-      if(!matchKey)return "";
-      curKey=matchKey;
+    if(!out.length){
+      for(let i=wds.length-2;i>=0;i--){
+        const k2=wds[i]+" "+wds[i+1];
+        if(SLM_CHAIN[k2]){out=[wds[i],wds[i+1]];break;}
+      }
     }
-    const out=[curKey];
-    for(let step=0;step<14;step++){
-      const opts=SLM_CHAIN[curKey];
-      if(!opts||!opts.length)break;
-      const nxt=opts[Math.floor(Math.random()*opts.length)];
+    if(!out.length){
+      const mk=keys2.find(k=>wds.some(w=>w.length>=4&&k.includes(w)));
+      if(!mk)return "";
+      out=mk.split(" ");
+    }
+    for(let step=0;step<16;step++){
+      let nxt="";
+      if(out.length>=3){
+        const k3=out.slice(-3).map(x=>x.toLowerCase().replace(/[^a-z???????0-9]/gi,"")).join(" ");
+        const o3=SLM_TRI[k3];
+        if(o3&&o3.length)nxt=o3[Math.floor(Math.random()*o3.length)];
+      }
+      if(!nxt&&out.length>=2){
+        const k2=out.slice(-2).map(x=>x.toLowerCase().replace(/[^a-z???????0-9]/gi,"")).join(" ");
+        const o2=SLM_CHAIN[k2];
+        if(o2&&o2.length)nxt=o2[Math.floor(Math.random()*o2.length)];
+      }
+      if(!nxt)break;
       out.push(nxt);
-      const parts=curKey.split(" ");
-      curKey=parts[1]+" "+nxt.toLowerCase().replace(/[^a-záéíóúñü0-9]/gi,"");
     }
     const phrase=out.join(" ").trim();
     return phrase.length>22?(phrase.charAt(0).toUpperCase()+phrase.slice(1).replace(/[,;:\s]+$/,"")+"."):"";
