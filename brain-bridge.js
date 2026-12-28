@@ -1,4 +1,4 @@
-(function(){
+﻿(function(){
   if(window.__DP_VECTOR_V301)return;window.__DP_VECTOR_V301=true;
   const USED=new Set(),CTX={subject:"",userName:"",direct:false};
   const CLUSTERS=[
@@ -12,7 +12,7 @@
   ];
   function vec(txt){const m=new Map();const ws=txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>=2);for(let i=0;i<ws.length;i++){m.set(ws[i],(m.get(ws[i])||0)+1);if(i<ws.length-1)m.set(ws[i]+"_"+ws[i+1],(m.get(ws[i]+"_"+ws[i+1])||0)+1.4);}return m;}
   function cosSim(v1,v2){let dot=0,n1=0,n2=0;v1.forEach((val,k)=>{n1+=val*val;if(v2.has(k))dot+=val*v2.get(k);});v2.forEach(val=>{n2+=val*val;});return(n1&&n2)?dot/(Math.sqrt(n1)*Math.sqrt(n2)):0;}
-  function classifyIntent(q){const vq=vec(q);let best={id:"open",score:0};for(const c of CLUSTERS){let s=0;for(const sd of c.seeds){const sim=cosSim(vq,vec(sd));if(sim>s)s=sim;}if(s>best.score)best={id:c.id,score:s};}return best.score>=0.16?best.id:"open";}\n  
+  function classifyIntent(q){const vq=vec(q);let best={id:"open",score:0};for(const c of CLUSTERS){let s=0;for(const sd of c.seeds){const sim=cosSim(vq,vec(sd));if(sim>s)s=sim;}if(s>best.score)best={id:c.id,score:s};}return best.score>=0.16?best.id:"open";}
   const LEARNED_VECS = new Map();
   function learnSession(q, kws){
     kws.forEach(w => LEARNED_VECS.set(w, (LEARNED_VECS.get(w)||0) + 1));
@@ -46,7 +46,7 @@
     try{const r=await fetch("./did.json");if(r.ok){const d=await r.json();if(d&&d.id)did=d.id;}}catch{}
     const payload={protocol:"AN01-MCP-A2A/1.0",provider:did,topic:subj,settlement:"Base-USDC (12/60/360)",status:"VERIFIED"};
     const code=JSON.stringify(payload,null,2);
-    if(window.AN01_WORKBENCH&&document.getElementById("dp-wb-panel")&&document.getElementById("dp-wb-panel").style.display!=="none"){window.AN01_WORKBENCH.appendDoc("Manifiesto Agéntico:\n"+code);}\n    streamReply(`He traducido "${subj}" al protocolo verificable para agentes externos (${did}) manteniendo tu sesión limpia. Aquí tienes el paquete listo para interoperar:`,{name:"servicio_agente_an01.json",code,isHtml:false},["Abrir mesa de trabajo","Nueva consulta"]);
+    if(window.AN01_WORKBENCH&&document.getElementById("dp-wb-panel")&&document.getElementById("dp-wb-panel").style.display!=="none"){window.AN01_WORKBENCH.appendDoc("Manifiesto Agéntico:\n"+code);}  streamReply(`He traducido "${subj}" al protocolo verificable para agentes externos (${did}) manteniendo tu sesión limpia. Aquí tienes el paquete listo para interoperar:`,{name:"servicio_agente_an01.json",code,isHtml:false},["Abrir mesa de trabajo","Nueva consulta"]);
   }
 
   function pickUnique(pool){for(const item of pool){if(!USED.has(item)){USED.add(item);return item;}}USED.clear();USED.add(pool[0]);return pool[0];}
@@ -60,11 +60,11 @@
     const b=document.createElement("div");b.className="dp-open-msg";b.style.cssText="max-width:88%;padding:12px 16px;background:rgba(2,8,5,0.92);border:1px solid rgba(34,197,94,0.45);color:#f5f5f5;white-space:pre-wrap;line-height:1.72;";
     const p=document.createElement("div");b.appendChild(p);r.appendChild(b);f.appendChild(r);
     const w=text.split(/(\s+)/);let idx=0;const iv=setInterval(()=>{p.textContent+=w.slice(idx,idx+3).join("");idx+=3;f.scrollTop=f.scrollHeight;if(idx>=w.length){clearInterval(iv);if(svgHtml){const dv=document.createElement("div");dv.innerHTML=svgHtml;b.appendChild(dv);}if(codeObj&&codeObj.code){const pre=document.createElement("pre");pre.style.cssText="margin-top:10px;padding:10px;background:#010409;border:1px solid rgba(56,189,248,0.3);color:#a5f3fc;font-family:monospace;font-size:11.5px;overflow-x:auto;";pre.textContent=codeObj.code;b.appendChild(pre);const bar=document.createElement("div");bar.style.cssText="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;";const cp=document.createElement("button");cp.textContent="Copiar";cp.style.cssText="padding:5px 12px;background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;font-size:11px;cursor:pointer;";cp.onclick=()=>navigator.clipboard.writeText(codeObj.code);bar.appendChild(cp);if(codeObj.isHtml){const pv=document.createElement("button");pv.textContent="Vista previa";pv.style.cssText="padding:5px 12px;background:#02060c;border:1px solid #facc15;color:#fef08a;font-size:11px;cursor:pointer;";pv.onclick=()=>openPreview(codeObj.code);bar.appendChild(pv);}b.appendChild(bar);}if(chips&&chips.length){const cb=document.createElement("div");cb.style.cssText="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;";chips.forEach(c=>{const bt=document.createElement("button");bt.textContent=c;bt.style.cssText="padding:4px 10px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.3);color:#7dd3fc;font-size:11px;cursor:pointer;";bt.onclick=()=>think(c);cb.appendChild(bt);});b.appendChild(cb);}if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.speak(text);}},18);
-  }\n  async function think(raw){
+  }async function think(raw){
     const q=raw.trim();if(!q)return;if(/^\/d$/i.test(q)){if(window.DOCTOR_TELEMETRY)window.DOCTOR_TELEMETRY.toggle();return;}
     addUser(q);const low=q.toLowerCase(),lg=window.__DP_GET_LANG?window.__DP_GET_LANG():"es";
     if(window.AN01_OMNI){const mr=window.AN01_OMNI.evalMath(q);if(mr){streamReply(`C\u00e1lculo exacto: ${q.replace(/[=?]/g,"").trim()} = ${mr}`,null,["Nueva consulta"]);return;}if(/diagrama|visualiza|mapa mental|dibuja|esquema|toroide/.test(low)){streamReply(`Diagrama de 9 nodos para "${q}":`,null,["Nueva consulta"],window.AN01_OMNI.renderDiagram(q.slice(0,28)));return;}}
-    const nm=q.match(/(?:me llamo|soy|mi nombre es)\s+([A-Za-z\u00c0-\u024f]{2,20})/i);if(nm){CTX.userName=nm[1];streamReply(`Encantado, ${CTX.userName}. Aqu\u00ed estoy contigo. \u00bfQu\u00e9 idea o proyecto quieres que construyamos hoy?`,null,["Dame ideas para crear","Analizar una idea"]);return;}\n    
+    const nm=q.match(/(?:me llamo|soy|mi nombre es)\s+([A-Za-z\u00c0-\u024f]{2,20})/i);if(nm){CTX.userName=nm[1];streamReply(`Encantado, ${CTX.userName}. Aqu\u00ed estoy contigo. \u00bfQu\u00e9 idea o proyecto quieres que construyamos hoy?`,null,["Dame ideas para crear","Analizar una idea"]);return;}  
     if(window.AN01_WORKBENCH){
       if(/mesa de trabajo|abre canvas|documento vivo|panel lateral/.test(low)){window.AN01_WORKBENCH.setDoc("Mesa de Trabajo ? "+(CTX.subject||"Nueva Idea"),"# "+ (CTX.subject||"Proyecto en Curso")+"\n\n1. Objetivo central:\n2. Desarrollo:\n3. Pr?ximo paso:");streamReply("He abierto la Mesa de Trabajo viva a la derecha. Puedes editarla directamente o pedirme que a?ada secciones mientras conversamos.",null,["A?ade an?lisis de riesgos","Nueva consulta"]);return;}
       if(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)/i.test(low)){const item=q.replace(/^(añade|agrega|incluye|pon en la mesa|actualiza el borrador)\s*/i,"").trim();window.AN01_WORKBENCH.appendDoc("? "+item);streamReply("Actualizado en tu Mesa de Trabajo viva.",null,["Guardar documento","Seguir conversando"]);return;}
@@ -86,7 +86,7 @@
     let wiki="";if(kws.length){try{const wr=await fetch(`https://${lg}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(kws[0])}`);if(wr.ok){const wd=await wr.json();if(wd&&wd.extract&&wd.extract.length>45)wiki=wd.extract;}}catch{}}
     const fast=window.AN01_FAST_QUERY?await window.AN01_FAST_QUERY(q):"";
     streamReply(wiki||fast||pickUnique([`Entiendo el enfoque sobre "${q}". \u00bfQuieres que lo desarrollemos como una herramienta pr\u00e1ctica o que analicemos sus implicaciones?`,`Te sigo con claridad. Dime si prefieres ver un ejemplo real o construir algo sobre "${CTX.subject||q}".`]),null,["Dame ideas para crear","Dime los pasos"]);
-  }\n  document.addEventListener("click",(e)=>{const btn=e.target&&e.target.closest("button");if(btn&&/^(cerrar|limpiar|close|clear|fermer|chiudi|fechar|tancar)$/i.test((btn.textContent||"").trim())){CTX.subject="";USED.clear();window.__DP_LAST_ATT=null;if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.stop();document.querySelectorAll(".dp-user-msg,.dp-open-msg").forEach(el=>el.parentElement&&el.parentElement.remove());document.querySelectorAll("p,div,span").forEach(el=>{if(el.children.length===0&&/Cuando uno Es y Est|When one Is and Stands/i.test(el.textContent||""))el.style.display="";});}},true);
+  }document.addEventListener("click",(e)=>{const btn=e.target&&e.target.closest("button");if(btn&&/^(cerrar|limpiar|close|clear|fermer|chiudi|fechar|tancar)$/i.test((btn.textContent||"").trim())){CTX.subject="";USED.clear();window.__DP_LAST_ATT=null;if(window.DOCTOR_VOICE)window.DOCTOR_VOICE.stop();document.querySelectorAll(".dp-user-msg,.dp-open-msg").forEach(el=>el.parentElement&&el.parentElement.remove());document.querySelectorAll("p,div,span").forEach(el=>{if(el.children.length===0&&/Cuando uno Es y Est|When one Is and Stands/i.test(el.textContent||""))el.style.display="";});}},true);
   window.addEventListener("keydown",(e)=>{const i=gInp();if(i&&e.target===i&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();const v=i.value;sVal(i,"");think(v);}},true);
   window.addEventListener("click",(e)=>{const b=e.target&&e.target.closest("button");if(b&&((b.textContent||"").trim()==="\u2191"||b.type==="submit")){const i=gInp();if(i&&(i.value||"").trim()){e.preventDefault();e.stopImmediatePropagation();const v=i.value;sVal(i,"");think(v);}}},true);
 })();
