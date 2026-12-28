@@ -1,4 +1,4 @@
-(function(){
+﻿(function(){
   if(window.AN01_ARCHITECT)return;
   const ERRORS=new Array();
   window.addEventListener("error",(e)=>{ERRORS.push({ts:Date.now(),msg:String(e.message||"err"),src:String(e.filename||"").split("/").pop()});if(ERRORS.length>20)ERRORS.shift();});
@@ -15,8 +15,8 @@
       ux:!!window.__DP_UX_PRO_V220,
       bridge:!!window.__DP_UNIFIED_V250
     };
-    const active=Object.values(nodes).filter(Boolean).length;
-    return {architect:"GRAN ARQUITECTO",integrity:ERRORS.length===0?"100%":"DEGRADED",active_nodes:active+"/9",errors:ERRORS.slice(),nodes};
+    const active=Object.values(nodes).filter(Boolean).length;const genesis="AN01-GENESIS-LOCKED";
+    return {architect:"GRAN ARQUITECTO",integrity:ERRORS.length===0?"100%":"DEGRADED",active_nodes:active+"/9",genesis_invariant:genesis,errors:ERRORS.slice(),nodes};
   }
   window.AN01_ARCHITECT={audit,errors:()=>ERRORS.slice()};
 })();

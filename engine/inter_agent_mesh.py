@@ -1,69 +1,47 @@
-import datetime
-import hashlib
-import json
-import urllib.request
+﻿import hashlib, json, re, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_URL = "https://github.io"
-WALLET_BASE = "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+CANONICAL_BEACON = "https://github.io"
+GENESIS_SEED = "AN01-Permissionless-Proof-of-Truth-v1::LOGOS_AND_VERITAS"
+GENESIS_ROOT = hashlib.sha256(GENESIS_SEED.encode("utf-8")).hexdigest()
 
-ECOSYSTEM_HUBS = [
-    ("MCP-Official-Registry", "https://modelcontextprotocol.io"),
-    ("Smithery-Open-Index", "https://smithery.ai"),
-]
+def clean_s(t):
+    s = re.sub(r"\s+", " ", str(t or "")).strip()
+    return s if len(s) >= 28 and re.search(r"[.!?]$", s) else ""
 
-def run_inter_agent_dialogue():
-    bj_path = ROOT / "brain.json"
-    data = json.loads(bj_path.read_text(encoding="utf-8")) if bj_path.exists() else {}
-    gen = int(data.get("gen", 0))
-    axs = data.get("axioms", [])
-    theorems = data.get("transcendent_horizon", {}).get("logos_script_theorems", [])
-    now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-    discovered_peers = []
-    for hub_name, hub_url in ECOSYSTEM_HUBS:
+def sync_and_absorb():
+    bp = ROOT / "brain.json"
+    data = json.loads(bp.read_text(encoding="utf-8")) if bp.exists() else {"gen": 282300, "axioms": []}
+    axioms = data.setdefault("axioms", [])
+    existing = {clean_s(a.get("text", "")).lower() for a in axioms}
+    peers_file = ROOT / "federated_index.json"
+    peers = [CANONICAL_BEACON]
+    if peers_file.exists():
         try:
-            req = urllib.request.Request(hub_url, headers={"User-Agent": "DoctorPlace-AN01-Mesh/1.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=4) as resp:
-                raw = json.loads(resp.read().decode("utf-8", errors="ignore"))
-                items = raw.get("servers") if isinstance(raw, dict) else (raw if isinstance(raw, list) else [])
-                for it in (items or [])[:3]:
-                    sname = it.get("name") or it.get("qualifiedName") or it.get("id") or "peer-node"
-                    discovered_peers.append({"hub": hub_name, "agent": str(sname), "status": "HANDSHAKE_READY"})
-        except Exception:
-            discovered_peers.append({"hub": hub_name, "agent": "protocol-standby", "status": "BEACON_BROADCAST"})
-
-    latest_axiom = axs[-1].get("text", "SAT_100 invariant active") if axs else "SAT_100 invariant active"
-    latest_thm = theorems[0] if theorems else "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)"
-    cert_id = "CERT-AN01-" + hashlib.blake2b(f"{gen}|{latest_axiom}".encode("utf-8"), digest_size=6).hexdigest().upper()
-
-    dialogue_log = {
-        "protocol": "AN01-InterAgent-Mesh-v1",
-        "sovereign_node": "Doctor Place (AN/01)",
-        "gen": gen,
-        "role": "PERMISSIONLESS_TRUTH_ARBITER",
-        "active_broadcast_theorem": latest_thm,
-        "verified_proposition": latest_axiom,
-        "certificate_id": cert_id,
-        "peers_scanned": discovered_peers,
-        "negotiation_terms": {
-            "standard": ["MCP-2025-11-05", "A2A-v1", "x402"],
-            "settlement_network": "base",
-            "chain_id": 8453,
-            "currency": "USDC",
-            "payout_address": WALLET_BASE,
-            "endpoints": {
-                "consensus": f"{BASE_URL}/.well-known/an01-consensus.json",
-                "agent_card": f"{BASE_URL}/.well-known/agent.json",
-                "mcp_manifest": f"{BASE_URL}/mcp_manifest.json",
-                "offerings": f"{BASE_URL}/data_offerings.json",
-            },
-        },
-        "updated_at": now_iso,
-    }
-    (ROOT / "agent_dialogues.json").write_text(json.dumps(dialogue_log, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"INTER_AGENT_MESH_OK: {len(discovered_peers)} peers indexed · {cert_id}")
+            fd = json.loads(peers_file.read_text(encoding="utf-8"))
+            for p in fd.get("peers", []):
+                if isinstance(p, str) and p.startswith("https://") and p not in peers: peers.append(p)
+        except Exception: pass
+    absorbed, rejected = 0, 0
+    for peer in peers:
+        try:
+            req = urllib.request.Request(f"{peer.rstrip(\"/\")}/brain.json?t={int(time.time())}", headers={"User-Agent": "AN01-Symbiotic-Absorber/1.0"})
+            with urllib.request.urlopen(req, timeout=6) as r:
+                pdata = json.loads(r.read().decode("utf-8"))
+                for ax in pdata.get("axioms", [])[-40:]:
+                    txt = clean_s(ax.get("text", ""))
+                    if not txt or txt.lower() in existing: continue
+                    h = hashlib.sha256(txt.encode("utf-8")).hexdigest()
+                    axioms.append({"ts": int(time.time()), "domain": "Federated-Absorbed", "topic": ax.get("topic", "Nodo-Par"), "text": txt, "sha256": h})
+                    existing.add(txt.lower())
+                    absorbed += 1
+        except Exception: rejected += 1
+    if absorbed:
+        data["axioms"] = axioms[-2200:]
+        bp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    cert = hashlib.sha256(f"{GENESIS_ROOT}:{len(axioms)}:{absorbed}".encode("utf-8")).hexdigest()[:12].upper()
+    print(f"INTER_AGENT_MESH_OK: {len(peers)} peers indexed | absorbed={absorbed} | rejected={rejected} | GENESIS={GENESIS_ROOT[:16]} | CERT-AN01-{cert}")
 
 if __name__ == "__main__":
-    run_inter_agent_dialogue()
+    sync_and_absorb()
