@@ -29,11 +29,11 @@
     "currency": "USDC",
     "payout_address": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
     "endpoints": {
-      "consensus": "https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json",
-      "agent_card": "https://hertzmanidad.github.io/doctorplace/.well-known/agent.json",
-      "mcp_manifest": "https://hertzmanidad.github.io/doctorplace/mcp_manifest.json",
-      "offerings": "https://hertzmanidad.github.io/doctorplace/data_offerings.json"
+      "consensus": "https://github.io/.well-known/an01-consensus.json",
+      "agent_card": "https://github.io/.well-known/agent.json",
+      "mcp_manifest": "https://github.io/mcp_manifest.json",
+      "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-28T21:20:31Z"
+  "updated_at": "2026-12-28T21:22:28Z"
 }
