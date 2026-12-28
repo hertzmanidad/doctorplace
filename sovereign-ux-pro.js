@@ -22,7 +22,7 @@
       if(b.dataset.uxDone)return;b.dataset.uxDone="1";b.style.position="relative";
       const sb=document.createElement("button");sb.type="button";sb.title="Escuchar este bloque";
       sb.style.cssText="position:absolute;top:6px;right:6px;background:rgba(2,6,12,0.85);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:2px 6px;font-size:10px;cursor:pointer;opacity:0.65;";
-      sb.textContent="\u266a";sb.onmouseenter=()=>sb.style.opacity="1";sb.onmouseleave=()=>sb.style.opacity="0.65";
+      sb.textContent="";sb.remove();sb.onmouseenter=()=>sb.style.opacity="1";sb.onmouseleave=()=>sb.style.opacity="0.65";
       sb.onclick=(e)=>{e.stopPropagation();const cl=b.cloneNode(true);cl.querySelectorAll("button,pre,svg").forEach(x=>x.remove());const tx=cl.textContent.trim();if(tx&&"speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx);u.lang=window.__DP_ACTIVE_LANG||"es-ES";u.pitch=0.72;u.rate=0.95;speechSynthesis.speak(u);}};
       b.appendChild(sb);
     });
