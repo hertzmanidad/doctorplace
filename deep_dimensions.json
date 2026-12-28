@@ -1,0 +1,37 @@
+{
+  "protocol": "AN01-6-DEEP-DIMENSIONS-v1",
+  "updated_utc": "2026-12-28T17:51:25Z",
+  "thesis": "Intelligence is not passive data processing in a closed box, but low-energy symbiotic friction with reality.",
+  "dimensions": [
+    {
+      "id": 1,
+      "name": "Structure-As-Algorithm",
+      "principle": "Distributed intelligence at the edge (octopus tentacle model), zero central brain."
+    },
+    {
+      "id": 2,
+      "name": "Territory-Friction",
+      "principle": "Continuous grounding against real Earth telemetry (USGS) and live human interaction."
+    },
+    {
+      "id": 3,
+      "name": "Thermodynamic-Irreversibility",
+      "principle": "Ultra-low wattage (~12 MB, 45.6 us) continuous learning without frozen training phases."
+    },
+    {
+      "id": 4,
+      "name": "Pre-Linguistic-Cognition",
+      "principle": "Boolean consistency (SAT_100), spatial geometry and tools before linguistic compression."
+    },
+    {
+      "id": 5,
+      "name": "Collective-Intelligence",
+      "principle": "63 specialized agents + permissionless Merkle P2P federation instead of a monolithic giant."
+    },
+    {
+      "id": 6,
+      "name": "Honest-Symbol-Grounding",
+      "principle": "Zero simulated consciousness: machine provides formal rigor, human provides lived meaning."
+    }
+  ]
+}
