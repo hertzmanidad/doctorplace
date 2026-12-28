@@ -2,11 +2,10 @@
   if(window.__DP_SALVAVIDAS_V2)return;
   window.__DP_SALVAVIDAS_V2=true;
   window.SALVAVIDAS_ENGINE={
-    name:"SALVAVIDAS",version:"2.0-8Gen-Clean",status:"ACTIVE"
+    name:"SALVAVIDAS",version:"2.1-Multilingual",status:"ACTIVE"
   };
-  const USED=new Set();
-  let CTX={subject:"",userName:"",awaiting:"",lastReply:"",
-    history:[],ssm:{topic:"",goal:"",facts:[]},ttt:{}};
+  let CTX={subject:"",userName:"",history:[],
+    ssm:{topic:"",goal:"",facts:[]}};
   try{
     const sv=JSON.parse(sessionStorage.getItem("an01_ctx")||"null");
     if(sv&&typeof sv==="object")CTX=Object.assign(CTX,sv);
@@ -14,78 +13,85 @@
   function saveCtx(){
     try{sessionStorage.setItem("an01_ctx",JSON.stringify(CTX));}catch{}
   }
-  let SLM_CHAIN={},BRAIN_AX=[];
-  fetch("slm_weights.json?t="+Date.now())
-    .then(r=>r.ok?r.json():null)
-    .then(d=>{if(d&&d.chain)SLM_CHAIN=d.chain;}).catch(()=>{});
+  let BRAIN_AX=[];
   fetch("brain.json?t="+Date.now())
     .then(r=>r.ok?r.json():null)
     .then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;})
     .catch(()=>{});
-  const STOP=new Set(["que","como","para","pero","dime","crea",
-    "haz","sitio","quiero","hola","buenas","gracias","puedes",
-    "estoy","tengo","sobre","este","esta","esto","algo","mas",
-    "muy","todo","bien","mal","aqui","ahora","porque","cuando"]);
+
+  function getActiveLang(){
+    const btns=Array.from(document.querySelectorAll("#chat-header button"));
+    const lb=btns.find(b=>/\b(ES|EN|DE|FR|PT|IT|RU|ZH|JA|KO|AR|HI|NL|PL)\b/.test((b.textContent||"").trim()));
+    const raw=lb?lb.textContent:(document.documentElement.lang||"ES");
+    const m=raw.match(/\b(ES|EN|DE|FR|PT|IT|RU|ZH|JA|KO|AR|HI|NL|PL)\b/i);
+    return m?m[1].toLowerCase():"es";
+  }
+
+  const I18N={
+    es:{hi:"La paz sea contigo{u}. Soy Doctor Place (Motor SALVAVIDAS). Cuentame que llevas hoy en tu mente.",
+        steps:"Pasos claros sobre \"{t}\"{u}:\n1. Define lo esencial hoy.\n2. Ejecuta una prueba minima.\n3. Evalua el fruto con calma.",
+        cmp:"Contraste sobre \"{t}\"{u}:\n• Via Directa: estabilidad inmediata.\n• Via Sistemica: mayor alcance.",
+        core:"Acerca de \"{t}\"{u}:{ev}{mem}\n• Luz esencial: separa lo verdadero de lo accesorio.",
+        c1:"Dime los pasos",c2:"Contrastar escenarios",ev:"\n• Base verificada: ",mem:"\n• Contexto: "},
+    en:{hi:"Peace be with you{u}. I am Doctor Place (SALVAVIDAS Engine). Tell me what is on your mind today.",
+        steps:"Clear steps on \"{t}\"{u}:\n1. Define what is essential today.\n2. Run a minimal test.\n3. Observe the outcome calmly.",
+        cmp:"Contrast on \"{t}\"{u}:\n• Direct Path: immediate stability.\n• Systemic Path: broader scale.",
+        core:"Regarding \"{t}\"{u}:{ev}{mem}\n• Essential light: separate what is true from what is accessory.",
+        c1:"Show steps",c2:"Compare scenarios",ev:"\n• Verified base: ",mem:"\n• Context: "},
+    de:{hi:"Friede sei mit dir{u}. Ich bin Doctor Place (SALVAVIDAS-Engine). Erzahl mir, was dich heute bewegt.",
+        steps:"Klare Schritte zu \"{t}\"{u}:\n1. Definiere das Wesentliche.\n2. Fuhre einen minimalen Test durch.\n3. Bewerte das Ergebnis.",
+        cmp:"Gegenuberstellung zu \"{t}\"{u}:\n• Direkter Weg: sofortige Stabilitat.\n• Systemischer Weg: groBere Reichweite.",
+        core:"Zu \"{t}\"{u}:{ev}{mem}\n• Wesentliches Licht: Trenne das Wahre vom Nebensachlichen.",
+        c1:"Schritte zeigen",c2:"Szenarien vergleichen",ev:"\n• Verifizierte Basis: ",mem:"\n• Kontext: "},
+    fr:{hi:"La paix soit avec toi{u}. Je suis Doctor Place (Moteur SALVAVIDAS). Dis-moi ce qui t'occupe aujourd'hui.",
+        steps:"Etapes claires sur \"{t}\"{u}:\n1. Definis l'essentiel.\n2. Execute un test minimal.\n3. Evalue le resultat.",
+        cmp:"Contraste sur \"{t}\"{u}:\n• Voie Directe: stabilite immediate.\n• Voie Systemique: portee elargie.",
+        core:"A propos de \"{t}\"{u}:{ev}{mem}\n• Lumiere essentielle: separe le vrai de l'accessoire.",
+        c1:"Voir les etapes",c2:"Comparer les scenarios",ev:"\n• Base verifiee: ",mem:"\n• Contexte: "},
+    pt:{hi:"A paz esteja contigo{u}. Sou Doctor Place (Motor SALVAVIDAS). Conta-me o que trazes hoje.",
+        steps:"Passos claros sobre \"{t}\"{u}:\n1. Define o essencial.\n2. Executa um teste minimo.\n3. Avalia o fruto.",
+        cmp:"Contraste sobre \"{t}\"{u}:\n• Via Direta: estabilidade imediata.\n• Via Sistemica: maior alcance.",
+        core:"Sobre \"{t}\"{u}:{ev}{mem}\n• Luz essencial: separa o verdadeiro do acessorio.",
+        c1:"Diga os passos",c2:"Contrastar cenarios",ev:"\n• Base verificada: ",mem:"\n• Contexto: "},
+    it:{hi:"La pace sia con te{u}. Sono Doctor Place (Motore SALVAVIDAS). Raccontami cosa porti oggi.",
+        steps:"Passi chiari su \"{t}\"{u}:\n1. Definisci l'essenziale.\n2. Esegui un test minimo.\n3. Valuta il risultato.",
+        cmp:"Confronto su \"{t}\"{u}:\n• Via Diretta: stabilita immediata.\n• Via Sistemica: portata maggiore.",
+        core:"Riguardo a \"{t}\"{u}:{ev}{mem}\n• Luce essenziale: separa il vero dall'accessorio.",
+        c1:"Mostra i passi",c2:"Confronta scenari",ev:"\n• Base verificata: ",mem:"\n• Contesto: "}
+  };
+  const STOP=new Set(["que","como","para","pero","dime","crea","haz","quiero","hola","buenas","puedes","estoy","tengo","sobre","este","esta","esto","the","and","for","with","this","that","from","what","how","can","you","der","die","das","und","mit","wie","was","ist","les","des","pour","avec","dans"]);
   function gateTokens(t){
-    return String(t||"").toLowerCase().normalize("NFD")
-      .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ")
-      .split(/\s+/).filter(w=>w.length>=3&&!STOP.has(w));
+    return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>=3&&!STOP.has(w));
   }
   function attentionScore(qTks,docText){
-    if(!qTks.length)return 0;
-    const dTks=new Set(gateTokens(docText));
-    if(!dTks.size)return 0;
-    let hit=0;
-    for(const w of qTks)if(dTks.has(w))hit++;
-    return hit/Math.sqrt(qTks.length*dTks.size);
+    if(!qTks.length)return 0;const dTks=new Set(gateTokens(docText));if(!dTks.size)return 0;
+    let hit=0;for(const w of qTks)if(dTks.has(w))hit++;return hit/Math.sqrt(qTks.length*dTks.size);
   }
-  function updateSSM_TTT(q,tks){
+  function updateSSM(q,tks){
     const low=q.toLowerCase();
-    const nm=q.match(/(?:me llamo|soy|mi nombre es)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
-    if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui)$/i.test(nm[1])){
-      CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
-    }
-    const fm=q.match(/(?:recuerda que|mi proyecto es|mi objetivo es)\s+(.{6,120})/i);
-    if(fm){
-      const f=fm[1].replace(/[.!?]+$/,"").trim();
-      if(!CTX.ssm.facts.includes(f))CTX.ssm.facts.push(f);
-      if(CTX.ssm.facts.length>6)CTX.ssm.facts.shift();
-    }
-    const isPro=/^(eso|esto|lo anterior|dime los pasos|contrasta|por que|aplicalo)\b/i.test(low)||tks.length<=1;
-    if(!isPro&&tks.length>=2){
-      const cl=q.replace(/^(hola|buenas|dime|explica|que es|analiza)\s+/i,"").replace(/[?]+$/,"").trim();
-      if(cl.length>=3){CTX.subject=cl.slice(0,80);CTX.ssm.topic=CTX.subject;}
-    }
-    CTX.ssm.goal=/como|pasos|guia|implement|crear|hacer/i.test(low)?"accion"
-      :(/compara|contrasta|riesgo|ventaja/i.test(low)?"contraste":"sintesis");
+    const nm=q.match(/(?:me llamo|soy|my name is|i am|ich heiBe|je m'appelle)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
+    if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here|gut)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
+    const fm=q.match(/(?:recuerda que|mi proyecto es|remember that|my project is|merke dir)\s+(.{6,120})/i);
+    if(fm){const f=fm[1].replace(/[.!?]+$/,"").trim();if(!CTX.ssm.facts.includes(f))CTX.ssm.facts.push(f);if(CTX.ssm.facts.length>6)CTX.ssm.facts.shift();}
+    const isPro=/^(eso|esto|dime los pasos|contrasta|show steps|compare|schritte|szenarien|voir les etapes|comparer|mostra i passi|confronta)\b/i.test(low)||tks.length<=1;
+    if(!isPro&&tks.length>=2){const cl=q.replace(/^(hola|buenas|dime|explica|hello|hi|hallo|bonjour|ola|ciao)\s+/i,"").replace(/[?]+$/,"").trim();if(cl.length>=3)CTX.ssm.topic=cl.slice(0,80);}
+    CTX.ssm.goal=/como|pasos|steps|how|schritte|wie|etapes|comment|passi/i.test(low)?"accion":(/compara|contrasta|compare|szenarien|vergleich|scenarios|confronta/i.test(low)?"contraste":"sintesis");
   }
   function retrieveKnowledge(qTks){
-    if(!BRAIN_AX.length||!qTks.length)return "";
-    let best=null,bestS=0;
-    for(let i=BRAIN_AX.length-1;i>=Math.max(0,BRAIN_AX.length-400);i--){
-      const ax=BRAIN_AX[i];const txt=String(ax.text||"");
-      if(txt.length<30)continue;
-      const s=attentionScore(qTks,txt+(ax.topic?" "+ax.topic:""));
-      if(s>bestS){bestS=s;best=txt;}
-    }
+    if(!BRAIN_AX.length||!qTks.length)return "";let best=null,bestS=0;
+    for(let i=BRAIN_AX.length-1;i>=Math.max(0,BRAIN_AX.length-400);i--){const ax=BRAIN_AX[i];const txt=String(ax.text||"");if(txt.length<30)continue;const s=attentionScore(qTks,txt+(ax.topic?" "+ax.topic:""));if(s>bestS){bestS=s;best=txt;}}
     return bestS>=0.22?best:"";
   }
   function getStream(){
-    const host=document.getElementById("messages")||document.body;
-    const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
+    const host=document.getElementById("messages")||document.body;const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
     let box=document.getElementById("dp-salvavidas-stream");
-    if(!box){
-      box=document.createElement("div");box.id="dp-salvavidas-stream";
-      box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";
-      host.appendChild(box);
-    }
+    if(!box){box=document.createElement("div");box.id="dp-salvavidas-stream";box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";host.appendChild(box);}
     return box;
   }
   function appendUser(txt){
     const box=getStream();const u=document.createElement("div");
     u.style.cssText="margin:4px 0 4px auto;max-width:78%;padding:10px 14px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.85);color:#f8fafc;white-space:pre-wrap;font-size:14px;text-align:right;";
-    u.textContent=txt;box.appendChild(u);
-    const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
+    u.textContent=txt;box.appendChild(u);const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
   }
   function renderBot(text,chips){
     const box=getStream();const d=document.createElement("div");
@@ -93,43 +99,38 @@
     d.textContent=text;
     if(Array.isArray(chips)&&chips.length){
       const row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;";
-      chips.forEach(ch=>{
-        const c=document.createElement("button");c.textContent=ch;
-        c.style.cssText="padding:4px 10px;background:transparent;border:1px solid rgba(56,189,248,.5);color:#7dd3fc;cursor:pointer;font-size:12px;";
-        c.onclick=()=>{appendUser(ch);deliberateAndReply(ch);};row.appendChild(c);
-      });d.appendChild(row);
+      chips.forEach(ch=>{const c=document.createElement("button");c.textContent=ch;c.style.cssText="padding:4px 10px;background:transparent;border:1px solid rgba(56,189,248,.5);color:#7dd3fc;cursor:pointer;font-size:12px;";c.onclick=()=>{appendUser(ch);deliberateAndReply(ch);};row.appendChild(c);});
+      d.appendChild(row);
     }
     box.appendChild(d);const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
     if(window.__DP_MIC_TURN&&window.DOCTOR_VOICE&&window.DOCTOR_VOICE.speak){window.__DP_MIC_TURN=false;try{window.DOCTOR_VOICE.speak(text);}catch{}}
   }
   async function deliberateAndReply(rawQ){
     const q=String(rawQ||"").trim();if(!q)return;
-    CTX.history.push({r:"u",t:q,ts:Date.now()});const low=q.toLowerCase();const tks=gateTokens(q);updateSSM_TTT(q,tks);
+    const lang=getActiveLang();const L=I18N[lang]||I18N.en;
+    CTX.history.push({r:"u",t:q,ts:Date.now()});const low=q.toLowerCase();const tks=gateTokens(q);updateSSM(q,tks);
     const uName=CTX.userName?", "+CTX.userName:"";
-    if(/^(verifica|prueba|sella)\s*:?\s*/i.test(low)){
-      const prop=q.replace(/^(verifica|prueba|sella)\s*:?\s*/i,"").trim()||CTX.ssm.topic||"LOGOS AND VERITAS";
+    if(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:?\s*/i.test(low)){
+      const prop=q.replace(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:?\s*/i,"").trim()||CTX.ssm.topic||"LOGOS AND VERITAS";
       const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(prop));
       const hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
-      renderBot("CERTIFICADO SALVAVIDAS · SAT_100\n• Proposicion: "+prop+"\n• Veredicto: CONSISTENTE\n• SHA-256: "+hex,["Nueva consulta"]);return;
+      renderBot("SAT_100 · SHA-256\n• "+prop+"\n• "+hex,[L.c1]);return;
     }
-    if(/^(hola|buenas|hey|saludos|hello|hi)\b[!.,\s]*$/i.test(low)){
-      renderBot("La paz sea contigo"+uName+". Soy Doctor Place (Motor SALVAVIDAS bajo clubserestar). Cuentame que llevas hoy en tu mente o corazon.",["Dime los pasos","Contrastar escenarios"]);return;
+    if(/^(hola|buenas|hey|saludos|hello|hi|hallo|guten tag|bonjour|salut|ola|ciao)\b[!.,\s]*$/i.test(low)){
+      renderBot(L.hi.replace("{u}",uName),[L.c1,L.c2]);return;
     }
     const topic=CTX.ssm.topic||q;const axHit=retrieveKnowledge(gateTokens(topic+" "+q));
-    const mem=CTX.ssm.facts.length?"\n• Contexto retenido: "+CTX.ssm.facts[CTX.ssm.facts.length-1]:"";
-    const ev=axHit?"\n• Base verificada: "+axHit:"";
-    const rep=CTX.ssm.goal==="accion"
-      ?'Pasos claros sobre "'+topic+'"'+uName+':\n1. Define lo esencial hoy.\n2. Ejecuta una prueba minima sin dependencias.\n3. Evalua el fruto con calma.'+mem
-      :(CTX.ssm.goal==="contraste"
-        ?'Contraste sobre "'+topic+'"'+uName+':\n• Via Directa: estabilidad y control inmediato.\n• Via Sistemica: mayor alcance verificando invariantes.'+mem
-        :'Acerca de "'+topic+'"'+uName+':'+ev+mem+'\n• Luz esencial: separa lo verdadero de lo accesorio para avanzar con claridad.');
-    USED.add(rep.slice(0,80));saveCtx();renderBot(rep,["Dime los pasos","Contrastar escenarios"]);
+    const mem=CTX.ssm.facts.length?L.mem+CTX.ssm.facts[CTX.ssm.facts.length-1]:"";
+    const ev=axHit?L.ev+axHit:"";
+    const tpl=CTX.ssm.goal==="accion"?L.steps:(CTX.ssm.goal==="contraste"?L.cmp:L.core);
+    const rep=tpl.replace("{t}",topic).replace("{u}",uName).replace("{ev}",ev).replace("{mem}",mem);
+    saveCtx();renderBot(rep,[L.c1,L.c2]);
   }
   function sendFromUI(){
     const inp=document.getElementById("ta")||document.querySelector("textarea");if(!inp)return;
     const val=(inp.value||"").trim();if(!val)return;inp.value="";appendUser(val);deliberateAndReply(val);
   }
-  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX};
+  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang};
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&document.activeElement.value.trim()){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
   document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
 })();
