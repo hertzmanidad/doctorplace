@@ -110,7 +110,7 @@
       cv.toBlob(async(blob)=>{
         if(!blob)return;
         const hex=await sha256(await blob.arrayBuffer());
-        const url=URL.createObjectURL(blob);stop();
+        const url=cv.toDataURL("image/jpeg",0.92);stop();
         const im=document.createElement("img");im.src=url;im.style.cssText="display:block;max-width:100%;max-height:240px;margin-top:8px;border:1px solid #38bdf8;";
         pushMedia("foto.jpg",(blob.size/(1024*1024)).toFixed(2),hex,im);
       },"image/jpeg",0.88);
