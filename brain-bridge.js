@@ -73,5 +73,42 @@
     renderMsg(chosen,null,["Dime los pasos","Contrastar escenarios","Crea una herramienta"]);
   }
   window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,getContext:()=>CTX};
-  document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){const el=document.activeElement;if(el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&(!el.type||el.type==="text")))&&el.value.trim()){const v=el.value.trim();setTimeout(()=>{if(!el.value.trim())deliberateAndReply(v);},40);}}},true);
+
+  function appendUserBubble(txt){
+    const log=document.getElementById("chat-log")||document.querySelector("[class*=log],[class*=messages]")||document.body;
+    const u=document.createElement("div");
+    u.style.cssText="margin:10px 0 10px auto;max-width:78%;padding:10px 14px;border:1px solid rgba(56,189,248,.4);background:rgba(15,23,42,.85);color:#f8fafc;white-space:pre-wrap;font-size:14px;text-align:right;";
+    u.textContent=txt;
+    log.appendChild(u);
+    log.scrollTop=log.scrollHeight;
+  }
+  function interceptSend(e){
+    const inp=document.querySelector("textarea,input[type=text],input:not([type])");
+    if(!inp)return;
+    const val=(inp.value||"").trim();
+    if(!val)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    inp.value="";
+    inp.dispatchEvent(new Event("input",{bubbles:true}));
+    appendUserBubble(val);
+    deliberateAndReply(val);
+  }
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&!e.shiftKey){
+      const el=document.activeElement;
+      if(el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&(!el.type||el.type==="text")))&&el.value.trim()){
+        interceptSend(e);
+      }
+    }
+  },true);
+  document.addEventListener("click",e=>{
+    const btn=e.target&&e.target.closest("button");
+    if(!btn)return;
+    const t=(btn.textContent||"").trim();
+    if(t==="\u2191"||btn.type==="submit"){
+      interceptSend(e);
+    }
+  },true);
+
 })();
