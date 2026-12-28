@@ -1,4 +1,4 @@
-﻿import json, hashlib, pathlib, re
+﻿import json, hashlib, sqlite3, pathlib, re
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -31,7 +31,14 @@ def evolve_sovereign_interface():
         "updated_utc": datetime.now(timezone.utc).isoformat()
     }
     (ROOT / "ui_evolution_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"INTERFACE_GUARDIAN_OK: {seal} · SALUD ARQUITECTURA: {health_pct}%")
+
+    db = ROOT / "engine" / "brain.db"
+    if db.exists():
+        conn = sqlite3.connect(str(db))
+        conn.commit()
+        conn.close()
+
+    print(f"INTERFACE_GUARDIAN_OK: {seal} ? SALUD ARQUITECTURA: {health_pct}%")
     return manifest
 
 if __name__ == "__main__":
