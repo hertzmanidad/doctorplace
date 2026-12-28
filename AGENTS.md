@@ -32,3 +32,7 @@
 7. **Cierre Autónomo & Sincronización de `README.md`**
    - Reescribe `README.md` de forma milimétrica y técnica antes de cada commit reflejando la arquitectura verificada.
    - Ejecuta: `python self_heal.py && python validate_integration.py && python verify_gen.py && git add -A && git commit -m "feat(topology): <cambio>" && git push` (validado por `pre-push` `LF`).
+
+
+## ROL DE GUARDIANES DE ARQUITECTURA
+- Los agentes verifican en cada ciclo la salud al 100% de la arquitectura (integridad de scripts, CSP, nodos vitales del chat y coherencia con `engine/brain.db`) sin alterar la estetica ni reescribir archivos de interfaz.
