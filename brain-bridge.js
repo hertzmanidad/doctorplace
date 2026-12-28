@@ -88,37 +88,60 @@
 
   function synthesizeCodeSolution(q){
     const low=q.toLowerCase();
-    if(/(python|script|api|servidor|server|backend)/i.test(low)){
+    CTX.lastTopic=q.slice(0,80);saveCtx();
+    if(/(python|script|api|servidor|server|backend|sqlite|db)/i.test(low)){
       return {
-        intro:"Aquí tienes una arquitectura base en Python puro (sin dependencias externas) lista para ejecutar:",
+        intro:"Dise?emos el n?cleo en Python puro (stdlib, cero dependencias) con almacenamiento SQLite verificado:",
         lang:"python",
-        code:"from http.server import HTTPServer, BaseHTTPRequestHandler\nimport json\n\nclass SovereignHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/json; charset=utf-8')\n        self.end_headers()\n        payload = {'status': 'ACTIVO', 'sistema': 'Doctor Place AN/01'}\n        self.wfile.write(json.dumps(payload, ensure_ascii=False).encode('utf-8'))\n\nif __name__ == '__main__':\n    print('Servidor escuchando en http://127.0.0.1:8080')\n    HTTPServer(('127.0.0.1', 8080), SovereignHandler).serve_forever()",
-        outro:"¿Quieres que le añadamos persistencia en SQLite o rutas POST específicas para tu proyecto?"
+        code:"from http.server import HTTPServer, BaseHTTPRequestHandler\nimport json, sqlite3\n\nconn = sqlite3.connect('nodo_local.db', check_same_thread=False)\nconn.execute('CREATE TABLE IF NOT EXISTS registros(id INTEGER PRIMARY KEY, dato TEXT, ts DATETIME DEFAULT CURRENT_TIMESTAMP)')\n\nclass SovereignAPI(BaseHTTPRequestHandler):\n    def do_GET(self):\n        rows = conn.execute('SELECT id, dato, ts FROM registros ORDER BY id DESC LIMIT 20').fetchall()\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/json; charset=utf-8')\n        self.end_headers()\n        self.wfile.write(json.dumps({'estado': 'ACTIVO', 'registros': rows}, ensure_ascii=False).encode('utf-8'))\n\nif __name__ == '__main__':\n    print('N?cleo API activo en http://127.0.0.1:8080')\n    HTTPServer(('127.0.0.1', 8080), SovereignAPI).serve_forever()",
+        outro:"Siguiente paso: ?quieres que a?adamos el endpoint POST para recibir datos desde la interfaz o la capa HTML que lo consuma?"
       };
     }
-    if(/(html|web|interfaz|pagina|página|landing|boton|botón|css)/i.test(low)){
+    if(/(html|web|interfaz|pagina|p?gina|landing|boton|bot?n|css|panel|dashboard)/i.test(low)){
       return {
-        intro:"Aquí tienes una estructura limpia en HTML5 + JS nativo con estética geométrica oscura (0px):",
+        intro:"Aqu? tienes la estructura visual en HTML5 + CSS + JS nativo (est?tica geom?trica 0px, sin librer?as externas):",
         lang:"html",
-        code:"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Módulo Soberano</title>\n  <style>\n    body { margin:0; background:#02060c; color:#e0f2fe; font-family:system-ui,sans-serif; display:grid; place-items:center; min-height:100vh; }\n    .card { border:1px solid rgba(56,189,248,.4); padding:24px; max-width:480px; background:rgba(15,23,42,.85); }\n    button { background:#0284c7; color:#fff; border:1px solid #38bdf8; padding:8px 16px; cursor:pointer; }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h2>Núcleo Activo</h2>\n    <p id=\"estado\">Listo para operar.</p>\n    <button onclick=\"document.getElementById('estado').textContent='Verificado en tiempo real.'\">Ejecutar</button>\n  </div>\n</body>\n</html>",
-        outro:"Puedes copiar este bloque directamente y guardarlo como index.html para probarlo al instante."
+        code:"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Arquitectura Soberana</title>\n  <style>\n    body { margin:0; background:#02060c; color:#e0f2fe; font-family:system-ui,sans-serif; display:grid; place-items:center; min-height:100vh; }\n    .panel { border:1px solid rgba(56,189,248,.45); padding:24px; width:min(520px,92vw); background:rgba(15,23,42,.88); }\n    input { width:100%; box-sizing:border-box; padding:10px; margin:10px 0; background:#010409; border:1px solid #38bdf8; color:#fff; }\n    button { background:#0284c7; color:#fff; border:1px solid #38bdf8; padding:9px 18px; cursor:pointer; }\n  </style>\n</head>\n<body>\n  <div class=\"panel\">\n    <h3>Consola Modular</h3>\n    <input id=\"inp\" placeholder=\"Escribe una instrucci?n o dato...\">\n    <button onclick=\"procesar()\">Ejecutar</button>\n    <pre id=\"out\" style=\"margin-top:14px;color:#7dd3fc;\"></pre>\n  </div>\n  <script>\n    function procesar(){ const v=document.getElementById('inp').value.trim(); if(v) document.getElementById('out').textContent='Procesado en sesi?n: '+v; }\n  </script>\n</body>\n</html>",
+        outro:"Siguiente paso: ?qu? l?gica espec?fica conectamos al bot?n Ejecutar (c?lculo, filtrado de datos o validaci?n)?"
       };
     }
-    if(/(powershell|comando|terminal|windows|git)/i.test(low)){
+    if(/(powershell|comando|terminal|windows|git|automat)/i.test(low)){
       return {
-        intro:"Aquí tienes el bloque listo para ejecutar en PowerShell:",
+        intro:"Bloque listo para ejecutar directamente en PowerShell:",
         lang:"powershell",
-        code:"Get-ChildItem -File | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize",
-        outro:"Dime exactamente qué automatización quieres construir y ajustamos el script."
+        code:"Get-ChildItem -File | Select-Object Name, @{N='KB';E={[math]::Round($_.Length/1KB,2)}}, LastWriteTime | Format-Table -AutoSize",
+        outro:"Siguiente paso: dime qu? tarea exacta quieres automatizar en tu sistema y ensamblamos el script completo."
       };
     }
     return {
-      intro:"Para construir esa app de forma sólida y sin dependencias innecesarias, partamos de un núcleo mínimo verificable (HTML + JS + almacenamiento local):",
+      intro:"Para construir tu app con arquitectura limpia (100% c?digo nativo y sin rastros al cerrar), empecemos por este n?cleo modular en JavaScript:",
       lang:"javascript",
-      code:"const AppCore = {\n  state: JSON.parse(localStorage.getItem('app_state') || '{\"items\":[]}'),\n  add(item) {\n    this.state.items.push({ text: item, ts: Date.now() });\n    localStorage.setItem('app_state', JSON.stringify(this.state));\n    return this.state.items;\n  }\n};\nconsole.log('Núcleo inicializado:', AppCore.state);",
-      outro:"Cuéntame qué función principal tendrá tu app (gestión de datos, chat, panel de control o cálculo) y codificamos juntos cada módulo."
+      code:"const AppSession = {\n  items: [],\n  registrar(titulo, detalle) {\n    const nodo = { id: this.items.length + 1, titulo, detalle, hora: new Date().toLocaleTimeString() };\n    this.items.push(nodo);\n    return nodo;\n  },\n  resumen() { return this.items; }\n};\nconsole.log(AppSession.registrar('M?dulo 1', 'N?cleo operativo en sesi?n'));",
+      outro:"Siguiente paso: dime si prefieres que construyamos ahora la interfaz HTML conectada a este n?cleo o el backend en Python."
     };
   }
+  function inspectImageGeometry(url){
+    return new Promise(res=>{
+      if(!url)return res("");
+      const img=new Image();
+      img.onload=()=>{
+        try{
+          const c=document.createElement("canvas");c.width=32;c.height=32;
+          const x=c.getContext("2d");x.drawImage(img,0,0,32,32);
+          const d=x.getImageData(0,0,32,32).data;
+          let r=0,g=0,b=0,n=d.length/4;
+          for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];}
+          r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
+          const ratio=(img.naturalWidth/Math.max(1,img.naturalHeight)).toFixed(2);
+          const nodo=b>r&&b>g?"Ajna / Garganta (Luz y Verdad)":(g>r?"Coraz?n / Plexo (Vida y Uni?n)":"Ra?z / Corona (Estructura y S?ntesis)");
+          res(" ? Geometr?a "+img.naturalWidth+"x"+img.naturalHeight+" (ratio "+ratio+") ? Resonancia dominante: "+nodo);
+        }catch{res("");}
+      };
+      img.onerror=()=>res("");
+      img.src=url;
+    });
+  }
+
   function getStream(){
     const host=document.getElementById("messages")||document.body;
     const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
