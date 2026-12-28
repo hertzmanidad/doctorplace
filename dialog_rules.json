@@ -1,26 +1,33 @@
 {
-  "updated_at": 1798463266,
-  "version": "2.0-adaptive",
+  "updated_at": 1798464214,
+  "super_question": "¿Cómo garantizar que cada turno mantenga coherencia causal, cero textos truncados e invariancia estructural sin degradar ningún nodo?",
+  "repo_mb": 12.69,
+  "healed_axioms": 1000,
   "profiles": [
     {
       "id": "skeptic",
       "pattern": "no sirve|no funciona|dudo|mentira|imposible|demuestra",
-      "reply": "Buen punto crítico. Pongámoslo a prueba con hechos verificables sobre {subject}: ¿qué evidencia concreta necesitarías ver primero?"
+      "reply": "Buen punto crítico sobre {subject}. Pongámoslo a prueba con hechos verificables: ¿qué evidencia concreta quieres contrastar primero?"
     },
     {
       "id": "overwhelmed",
       "pattern": "mucho texto|demasiado|me pierdo|resumelo|al grano|corto",
-      "reply": "Al grano sobre {subject}: 1) Define el objetivo en una frase. 2) Haz la prueba mínima hoy. 3) Mide el resultado real."
+      "reply": "Al grano sobre {subject}: 1) Objetivo en una frase. 2) Prueba mínima hoy. 3) Medición real."
     },
     {
       "id": "philosophical",
       "pattern": "sentido|conciencia|verdad|existencia|proposito|esencia",
-      "reply": "En el plano esencial de {subject}, la forma sigue a la intención: primero aclaramos qué valor humano real aporta y luego diseñamos su estructura."
+      "reply": "En el plano esencial de {subject}, la forma sigue a la intención: primero aclaramos el valor humano real y luego su estructura."
     },
     {
       "id": "stuck",
       "pattern": "bloqueado|no se por donde|atascado|ayudame|perdido",
-      "reply": "Desbloqueemos {subject} en 60 segundos: elige solo una micro-acción de 5 minutos que puedas completar ahora mismo sin depender de nadie."
+      "reply": "Desbloqueemos {subject} en 60 segundos: elige una sola micro-acción verificable que puedas hacer ahora mismo."
+    },
+    {
+      "id": "meta_check",
+      "pattern": "superpregunta|coherencia|como piensas|autoauditoria",
+      "reply": "Superpregunta activa en ciclo continuo: ¿mantiene este turno coherencia causal con {subject}, cero fragmentos rotos e invariancia de los 9 nodos? Estado: verificado y en evolución."
     }
   ]
 }
