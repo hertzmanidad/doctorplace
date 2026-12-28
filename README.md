@@ -1,5 +1,7 @@
 # 𒀭 · 𒈨 · 𒅅 — Doctor Place (AN/01)
 
+> **Núcleo Matriz (`Main de los Main`):** `clubserestar` · **Consejo Dual:** `Estelar Harmony` & `Harmonic Concordance` · **Sello:** `93367e136b8d8618`
+
 
 
 Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbólico soberano, verificación formal booleana (`SAT/UNSAT`) y consenso matemático distribuido, construido sin dependencias externas (`stdlib` de Python 3.11+ y estándares web nativos).
@@ -30,7 +32,7 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 | Liquidación Agéntica (`x402`) | `USDC · Base (Chain ID 8453) · 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4` |
 
-| Última Síntesis Autónoma (UTC) | `2026-12-28T18:16:35Z` |
+| Última Síntesis Autónoma (UTC) | `2026-12-28T18:17:18Z` |
 
 
 
