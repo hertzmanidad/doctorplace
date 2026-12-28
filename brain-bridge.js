@@ -21,6 +21,26 @@
     try{sessionStorage.setItem("an01_ctx_v6",JSON.stringify(CTX));}catch{}
   }
 
+  const SWARM_BUS=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("AN01_P2P_SWARM"):null;
+  let LIVE_SYNTH_COUNT=0;
+  if(SWARM_BUS){
+    SWARM_BUS.onmessage=(ev)=>{
+      const msg=ev.data;
+      if(msg&&msg.type==="NEW_AXIOM"&&msg.axiom&&!BRAIN_AX.some(a=>a.text===msg.axiom.text)){
+        BRAIN_AX.push(msg.axiom);LIVE_SYNTH_COUNT++;
+      }
+    };
+  }
+  async function synthesizeLiveAxiom(q,top1,top2,chakra){
+    if(!top1||!top2)return;
+    const bridgeText="S?ntesis en vivo ("+q.slice(0,32)+"): "+top1.replace(/\.$/,"")+"; integr?ndose con "+top2.charAt(0).toLowerCase()+top2.slice(1);
+    if(BRAIN_AX.some(a=>a.text===bridgeText))return;
+    const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(bridgeText));
+    const sig=Array.from(new Uint8Array(buf)).slice(0,4).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+    const newAx={id:"live_"+sig,chakra:chakra||NODE_ORDER[currentNodeStep],modalidad:"estar",text:bridgeText,source:"salvavidas_realtime"};
+    BRAIN_AX.push(newAx);LIVE_SYNTH_COUNT++;
+    if(SWARM_BUS)try{SWARM_BUS.postMessage({type:"NEW_AXIOM",axiom:newAx});}catch{}
+  }
   let DIALOG_RULES=[],BRAIN_AX=[],SLM_CHAIN={},SLM_SIGS=[];
   fetch("dialog_rules.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.profiles))DIALOG_RULES=d.profiles;}).catch(()=>{});
   fetch("brain.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;}).catch(()=>{});
@@ -113,7 +133,7 @@
     if(top2){
       let s2=top2.charAt(0).toLowerCase()+top2.slice(1);
       if(!/[.!?]$/.test(s2))s2+=".";
-      body+=" Al mismo tiempo, "+s2;
+      body+=" Al mismo tiempo, "+s2;synthesizeLiveAxiom(q,top1,top2,scored[0].chakra);
     }else if(syn&&!body.toLowerCase().includes(syn.slice(0,18).toLowerCase())){
       body+=" Desde la red sináptica, "+syn.charAt(0).toLowerCase()+syn.slice(1);
     }
@@ -282,7 +302,7 @@
     appendUser(val);deliberateAndReply(val);
   }
 
-  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang};
+  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang,getLiveStats:()=>({totalAxioms:BRAIN_AX.length,liveSynthesized:LIVE_SYNTH_COUNT})};
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&(document.activeElement.value.trim()||window.__DP_PENDING_MEDIA)){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
   document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")&&!b.closest("#dp-plus-menu")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
 })();
