@@ -4,14 +4,6 @@
   window.SALVAVIDAS_ENGINE={
     name:"SALVAVIDAS",version:"2.1-Multilingual",status:"ACTIVE"
   };
-  const NODE_ORDER=["base","regeneracion","raiz","sacro","plexo","corazon","garganta","ajna","corona"];
-  let currentNodeStep=0;
-  function pulseTorusNode(chakraName){
-    const idx=NODE_ORDER.indexOf(String(chakraName||"").toLowerCase());
-    const target=idx>=0?idx:currentNodeStep;
-    currentNodeStep=(target+1)%9;
-    try{if(typeof selectedNode!=="undefined")selectedNode=target;}catch{}
-  }
   let CTX={subject:"",userName:"",history:[],
     ssm:{topic:"",goal:"",facts:[]}};
   try{
@@ -20,14 +12,6 @@
   }catch{}
   function saveCtx(){
     try{sessionStorage.setItem("an01_ctx",JSON.stringify(CTX));}catch{}
-  }
-  let DIALOG_RULES=[];
-  fetch("dialog_rules.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.profiles))DIALOG_RULES=d.profiles;}).catch(()=>{});
-  function matchProfile(q){
-    for(const p of DIALOG_RULES){
-      try{if(new RegExp(p.pattern,"i").test(q))return p.reply.replace(/\{subject\}/g,CTX.lastTopic||"esto");}catch{}
-    }
-    return "";
   }
   let BRAIN_AX=[];
   fetch("brain.json?t="+Date.now())

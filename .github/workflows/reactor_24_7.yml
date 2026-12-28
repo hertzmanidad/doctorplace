@@ -63,7 +63,7 @@ jobs:
           python3 engine/omega_transcendence.py || true
           python3 engine/aleph_univalent.py || true
           # autonomous_coder desactivado para preservar UI
-          python3 engine/hyper_core_1000.py
+          # hyper_core_1000 desactivado para preservar UI/JS
 
       - name: Sellar evolución en main sin colisiones
         run: |
