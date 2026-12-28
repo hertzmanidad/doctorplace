@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
-REAL_URL = "https://github.io"
+REAL_URL = "https://hertzmanidad.github.io/doctorplace"
 
 def sync_db_and_brain(fixes):
     bp = ROOT / "brain.json"

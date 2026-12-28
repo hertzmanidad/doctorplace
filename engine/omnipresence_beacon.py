@@ -1,8 +1,8 @@
-import json, urllib.parse, urllib.request
+﻿import json, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_URL = "https://github.io"
+BASE_URL = "https://hertzmanidad.github.io/doctorplace"
 
 def broadcast_everywhere() -> dict:
     targets = [

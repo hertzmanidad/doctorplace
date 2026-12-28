@@ -30,7 +30,7 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 | Liquidación Agéntica (`x402`) | `USDC · Base (Chain ID 8453) · 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4` |
 
-| Última Síntesis Autónoma (UTC) | `2026-12-28T14:01:43Z` |
+| Última Síntesis Autónoma (UTC) | `2026-12-28T14:02:35Z` |
 
 
 
@@ -54,17 +54,17 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 
 
-- **Interfaz Soberana**: `https://github.io/`
+- **Interfaz Soberana**: `https://hertzmanidad.github.io/doctorplace/`
 
-- **Consenso y Testigos Matemáticos (`AN/01`)**: `https://github.io/.well-known/an01-consensus.json`
+- **Consenso y Testigos Matemáticos (`AN/01`)**: `https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json`
 
-- **Tarjeta Agéntica (`A2A`)**: `https://github.io/.well-known/agent.json`
+- **Tarjeta Agéntica (`A2A`)**: `https://hertzmanidad.github.io/doctorplace/.well-known/agent.json`
 
-- **Manifiesto de Herramientas (`MCP`)**: `https://github.io/mcp_manifest.json`
+- **Manifiesto de Herramientas (`MCP`)**: `https://hertzmanidad.github.io/doctorplace/mcp_manifest.json`
 
-- **Catálogo de Datos (`x402`)**: `https://github.io/data_offerings.json`
+- **Catálogo de Datos (`x402`)**: `https://hertzmanidad.github.io/doctorplace/data_offerings.json`
 
-- **Sello Criptográfico (`SHA-256`)**: `https://github.io/integrity_manifest.json`
+- **Sello Criptográfico (`SHA-256`)**: `https://hertzmanidad.github.io/doctorplace/integrity_manifest.json`
 
 
 
