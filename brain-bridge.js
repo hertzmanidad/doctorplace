@@ -41,24 +41,16 @@
   function buildSmartApp(spec){return '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>'+spec+'</title><style>body{background:#020617;color:#e0f2fe;font-family:system-ui;max-width:720px;margin:40px auto;padding:24px;line-height:1.6}header{border-bottom:1px solid #38bdf8;padding-bottom:16px;margin-bottom:24px}h1{color:#38bdf8;margin:0}.card{border:1px solid rgba(56,189,248,.4);padding:16px;margin-bottom:12px;background:rgba(2,6,23,.8)}</style></head><body><header><h1>'+spec+'</h1><p>Generado por Motor SALVAVIDAS · Editable en vivo</p></header><div class="card" contenteditable="true"><h3>1. Objetivo</h3><p>Define aqui la meta principal.</p></div><div class="card" contenteditable="true"><h3>2. Ejecucion</h3><p>Detalla los pasos clave.</p></div><div class="card" contenteditable="true"><h3>3. Resultado</h3><p>Metricas verificables.</p></div></body></html>';}
 
   function getChatBox(){
+    const host=document.getElementById("messages")||document.body;
+    const emp=host.querySelector(".empty-msg");
+    if(emp)emp.remove();
     let box=document.getElementById("dp-salvavidas-stream");
-    if(box)return box;
-    const inp=document.querySelector("textarea,input[type=text],input:not([type])");
-    let host=null;
-    if(inp){
-      let p=inp.parentElement;
-      for(let i=0;i<5&&p;i++){
-        const cand=Array.from(p.children).find(el=>el!==inp.parentElement&&!el.contains(inp)&&el.offsetHeight>=60);
-        if(cand){host=cand;break;}
-        p=p.parentElement;
-      }
+    if(!box){
+      box=document.createElement("div");
+      box.id="dp-salvavidas-stream";
+      box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";
+      host.appendChild(box);
     }
-    if(!host)host=document.getElementById("chat-log")||document.querySelector("[class*=log],[class*=messages]")||document.body;
-    if(host&&/Cuando uno Es y Est/.test(host.textContent||""))host.innerHTML="";
-    box=document.createElement("div");
-    box.id="dp-salvavidas-stream";
-    box.style.cssText="display:flex;flex-direction:column;gap:10px;width:100%;max-height:340px;overflow-y:auto;padding:12px 16px;box-sizing:border-box;text-align:left;";
-    host.appendChild(box);
     return box;
   }
 
@@ -67,7 +59,7 @@
     const box=document.createElement("div");box.className="an01-msg-bot";box.style.cssText="margin:10px 0;padding:12px 14px;border-left:2px solid #38bdf8;background:rgba(2,6,23,.75);color:#e0f2fe;white-space:pre-wrap;line-height:1.55;font-size:14px;";box.textContent=text;
     if(code){const b=document.createElement("button");b.textContent="Vista previa interactiva";b.style.cssText="display:block;margin-top:10px;padding:6px 12px;background:#0284c7;border:1px solid #38bdf8;color:#fff;cursor:pointer;";b.onclick=()=>{const w=window.open("","_blank");if(w){w.document.write(code);w.document.close();}};box.appendChild(b);}
     if(Array.isArray(chips)&&chips.length){const row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;";chips.forEach(ch=>{const c=document.createElement("button");c.textContent=ch;c.style.cssText="padding:4px 10px;background:transparent;border:1px solid rgba(56,189,248,.5);color:#7dd3fc;cursor:pointer;font-size:12px;";c.onclick=()=>{const inp=document.querySelector("textarea,input[type=text],input:not([type])");if(inp){inp.value=ch;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));}};row.appendChild(c);});box.appendChild(row);}
-    log.appendChild(box);log.scrollTop=log.scrollHeight;
+    log.appendChild(box);if(log.parentElement)log.parentElement.scrollTop=log.parentElement.scrollHeight;
     if(window.__DP_MIC_TURN&&window.DOCTOR_VOICE&&window.DOCTOR_VOICE.speak){window.__DP_MIC_TURN=false;try{window.DOCTOR_VOICE.speak(text);}catch{}}
   }
   async function deliberateAndReply(rawQ){

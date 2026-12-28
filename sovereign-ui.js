@@ -21,7 +21,7 @@
   function mUI(){const b=document.getElementById("dp-mic-icon-btn");if(!b)return;b.style.background=spk?"rgba(0,191,255,0.22)":(lst?"rgba(255,255,0,0.18)":"rgba(255,255,255,0.03)");b.style.borderColor=spk?"#00BFFF":(lst?"#FFFF00":"rgba(56,189,248,0.35)");b.style.color=spk?"#00BFFF":(lst?"#FFFF00":"#7dd3fc");}
   function offMic(){lst=false;window.__DP_IS_LISTENING=false;if(tmr){clearTimeout(tmr);tmr=null;}if(rec){try{rec.onresult=null;rec.onend=null;rec.onerror=null;rec.abort();}catch{}rec=null;}mUI();if(!spk){const h=document.getElementById("dp-wave-hud");if(h)h.style.display="none";if(raf)cancelAnimationFrame(raf);}}
   function speak(tx){if(!want||!("speechSynthesis" in window)||!tx)return;offMic();want=false;const c=String(tx).replace(/```[\s\(\S\)]*?```/g,"").replace(/[\ud808\udc2d\u2022#*_`\[\]]/g,"").replace(/\s+/g," ").trim();if(!c)return;speechSynthesis.cancel();const l=window.__DP_ACTIVE_LANG||"es-ES",v=pMale(l),u=new SpeechSynthesisUtterance(c);u.lang=l;if(v)u.voice=v;u.pitch=0.72;u.rate=0.95;u.onstart=()=>{spk=true;mUI();wave();};u.onend=()=>{spk=false;mUI();const h=document.getElementById("dp-wave-hud");if(h)h.style.display="none";if(handsFree)setTimeout(()=>{if(handsFree&&!spk&&!lst)listen();},500);};u.onerror=()=>{spk=false;mUI();};speechSynthesis.speak(u);}
-  function listen(){if(spk)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;offMic();speechSynthesis.cancel();fin="";rec=new SR();rec.lang=window.__DP_ACTIVE_LANG||"es-ES";rec.interimResults=true;rec.continuous=true;rec.onstart=()=>{lst=true;window.__DP_IS_LISTENING=true;mUI();wave();};rec.onresult=(e)=>{if(spk)return;let inter="";for(let i=e.resultIndex;i<e.results.length;i++){const tr=e.results.item(i).item(0).transcript;if(e.results.item(i).isFinal)fin+=" "+tr;else inter+=tr;}const live=(fin+" "+inter).replace(/\s+/g," ").trim();const inp=gInp();if(inp&&live)sVal(inp,live);if(tmr)clearTimeout(tmr);if(live){tmr=setTimeout(()=>{fin="";offMic();want=true;const i2=gInp();if(i2&&(i2.value||"").trim()){const sb=Array.from(document.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="\u2191"||b.type==="submit");if(sb)sb.click();}},1300);}};rec.onend=()=>{if(lst){try{rec.start();}catch{}}};rec.onerror=()=>{};try{rec.start();}catch{offMic();}}
+  function listen(){if(spk)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;offMic();speechSynthesis.cancel();fin="";rec=new SR();rec.lang=window.__DP_ACTIVE_LANG||"es-ES";rec.interimResults=true;rec.continuous=true;rec.onstart=()=>{lst=true;window.__DP_IS_LISTENING=true;mUI();wave();};rec.onresult=(e)=>{if(spk)return;let inter="";for(let i=e.resultIndex;i<e.results.length;i++){const tr=e.results.item(i).item(0).transcript;if(e.results.item(i).isFinal)fin+=" "+tr;else inter+=tr;}const live=(fin+" "+inter).replace(/\s+/g," ").trim();const inp=gInp();if(inp&&live)sVal(inp,live);if(tmr)clearTimeout(tmr);if(live){tmr=setTimeout(()=>{fin="";offMic();want=true;const i2=gInp();if(i2&&(i2.value||"").trim()){window.__DP_MIC_TURN=true;const sb=Array.from(document.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="\u2191"||b.type==="submit");if(sb)sb.click();}},1300);}};rec.onend=()=>{if(lst){try{rec.start();}catch{}}};rec.onerror=()=>{};try{rec.start();}catch{offMic();}}
   function tog(){if(!unl){unl=true;try{speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance("");u.volume=0;speechSynthesis.speak(u);}catch{}}if(lst||spk||handsFree){handsFree=false;want=false;spk=false;offMic();speechSynthesis.cancel();}else{handsFree=true;listen();}}
   function inj(){if(document.getElementById("dp-mic-icon-btn"))return;const i=gInp();if(!i||!i.parentElement)return;const bar=i.parentElement,sb=Array.from(bar.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="\u2191"||b.type==="submit"),m=document.createElement("button");m.id="dp-mic-icon-btn";m.type="button";m.style.cssText="width:36px;height:36px;border:1px solid rgba(56,189,248,0.35);background:rgba(255,255,255,0.03);color:#7dd3fc;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0 6px;flex-shrink:0;";m.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>`;m.onclick=(e)=>{e.preventDefault();e.stopPropagation();tog();};if(sb)bar.insertBefore(m,sb);else bar.appendChild(m);mUI();}
   setInterval(inj,250);setTimeout(inj,40);window.DOCTOR_VOICE={speak,listen:tog,stop:()=>{want=false;spk=false;offMic();},isSpeaking:()=>spk,isListening:()=>lst,isActive:()=>want||spk};
@@ -57,6 +57,80 @@
     }
     setInterval(polishBar,300);
     setTimeout(polishBar,50);
+  
+  (function refineChatInterface(){
+    function applyLayout(){
+      const closeBtn=Array.from(document.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="Cerrar");
+      const langBtn=Array.from(document.querySelectorAll("button")).find(b=>b!==closeBtn&&/\b(ES|EN|FR|PT|DE|IT|RU|ZH|JA|KO|AR|HI)\b/.test((b.textContent||"").trim()));
+      if(closeBtn&&langBtn&&closeBtn.parentElement){
+        const bar=closeBtn.parentElement;
+        bar.style.display="flex";
+        bar.style.alignItems="center";
+        Array.from(bar.querySelectorAll("button")).forEach(b=>{
+          const txt=(b.textContent||"").trim();
+          if(b!==closeBtn&&b!==langBtn&&!txt.includes("DOCTOR PLACE")){
+            b.style.display="none";
+          }
+        });
+        langBtn.style.marginLeft="auto";
+        langBtn.style.marginRight="12px";
+        closeBtn.style.marginLeft="0px";
+        const cs=getComputedStyle(closeBtn);
+        langBtn.style.height=cs.height||"34px";
+        langBtn.style.padding=cs.padding||"6px 14px";
+        langBtn.style.border=cs.border||"1px solid rgba(56,189,248,0.4)";
+        langBtn.style.borderRadius="0px";
+        langBtn.style.background=cs.background||"transparent";
+      }
+      Array.from(document.querySelectorAll("button")).forEach(b=>{
+        const t=(b.textContent||"").trim();
+        const al=(b.getAttribute("aria-label")||"").toLowerCase();
+        if(t==="\u266a"||t==="\u266b"||al.includes("musica")||al.includes("sonido")||al.includes("audio")||al.includes("descargar")){
+          b.style.display="none";
+        }
+      });
+    }
+    setInterval(applyLayout,250);
+    setTimeout(applyLayout,30);
+  })();
+
+})();
+
+
+  (function refineChatInterface(){
+    function applyLayout(){
+      const closeBtn=Array.from(document.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="Cerrar");
+      const langBtn=Array.from(document.querySelectorAll("button")).find(b=>b!==closeBtn&&/\b(ES|EN|FR|PT|DE|IT|RU|ZH|JA|KO|AR|HI)\b/.test((b.textContent||"").trim()));
+      if(closeBtn&&langBtn&&closeBtn.parentElement){
+        const bar=closeBtn.parentElement;
+        bar.style.display="flex";
+        bar.style.alignItems="center";
+        Array.from(bar.querySelectorAll("button")).forEach(b=>{
+          const txt=(b.textContent||"").trim();
+          if(b!==closeBtn&&b!==langBtn&&!txt.includes("DOCTOR PLACE")){
+            b.style.display="none";
+          }
+        });
+        langBtn.style.marginLeft="auto";
+        langBtn.style.marginRight="12px";
+        closeBtn.style.marginLeft="0px";
+        const cs=getComputedStyle(closeBtn);
+        langBtn.style.height=cs.height||"34px";
+        langBtn.style.padding=cs.padding||"6px 14px";
+        langBtn.style.border=cs.border||"1px solid rgba(56,189,248,0.4)";
+        langBtn.style.borderRadius="0px";
+        langBtn.style.background=cs.background||"transparent";
+      }
+      Array.from(document.querySelectorAll("button")).forEach(b=>{
+        const t=(b.textContent||"").trim();
+        const al=(b.getAttribute("aria-label")||"").toLowerCase();
+        if(t==="\u266a"||t==="\u266b"||al.includes("musica")||al.includes("sonido")||al.includes("audio")||al.includes("descargar")){
+          b.style.display="none";
+        }
+      });
+    }
+    setInterval(applyLayout,250);
+    setTimeout(applyLayout,30);
   })();
 
 })();
