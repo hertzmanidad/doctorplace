@@ -70,6 +70,7 @@ jobs:
           git config user.name "DoctorPlace-Architect[bot]"
           git config user.email "architect@doctorplace.local"
           git checkout -- index.html *.js 2>/dev/null || true
+          git checkout -- *.html *.js 2>/dev/null || true
           git add -A
           if ! git diff --cached --quiet; then
             GEN=$(python3 -c "import json; print(json.load(open('brain.json')).get('gen', 0))")

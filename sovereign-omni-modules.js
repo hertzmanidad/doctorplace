@@ -2,16 +2,7 @@
   if(window.AN01_OMNI)return;
   let actx=null,osc=null,gain=null,freqIdx=0;
   const FREQS=[174,285,396,417,528,639,741,852,963];
-  function toggleAudio(){
-    const b=document.getElementById("dp-audio-btn");
-    if(osc){try{osc.stop();osc.disconnect();actx.close();}catch{}osc=null;actx=null;if(b){b.style.color="#7dd3fc";b.textContent="\u266a";}return;}
-    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-    actx=new AC();osc=actx.createOscillator();gain=actx.createGain();
-    const f=FREQS[freqIdx%FREQS.length];freqIdx++;
-    osc.type="sine";osc.frequency.value=f;gain.gain.value=0.035;
-    osc.connect(gain);gain.connect(actx.destination);osc.start();
-    if(b){b.style.color="#22c55e";b.textContent=f+"Hz";}
-  }
+  
   async function captureVision(){
     try{
       const stream=await navigator.mediaDevices.getUserMedia({video:true});
@@ -45,5 +36,5 @@
     if(false&&!document.getElementById("dp-audio-btn")){const ab=document.createElement("button");ab.id="dp-audio-btn";ab.type="button";ab.title="Resonancia arm\u00f3nica 174-963 Hz";ab.style.cssText="min-width:36px;height:36px;padding:0 6px;border:1px solid rgba(56,189,248,0.35);background:rgba(255,255,255,0.03);color:#7dd3fc;font-family:monospace;font-size:12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:6px;flex-shrink:0;";ab.textContent="\u266a";ab.onclick=toggleAudio;bar.insertBefore(ab,inp);}
   }
   setInterval(mountControls,300);setTimeout(mountControls,60);
-  window.AN01_OMNI={renderDiagram,evalMath,toggleAudio,captureVision};
+  window.AN01_OMNI={renderDiagram,evalMath,captureVision};
 })();
