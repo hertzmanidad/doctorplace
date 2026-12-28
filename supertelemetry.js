@@ -1,4 +1,4 @@
-(function(){
+﻿(function(){
   if(window.__DP_T9_OK)return;window.__DP_T9_OK=true;
   let raf=null;
   const N=[
@@ -49,7 +49,7 @@
     const wal=cleanStr(bc.recipient_wallet||"0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4");
     const loc=(location.hostname==="127.0.0.1"||location.hostname==="localhost");
     const iso=bc.updated_at||bj.ts||new Date().toISOString();
-    const msg=loc?`TIEMPO REAL (LOCAL \u00b7 ${fmt()})`:`\u00daLTIMA ACTUALIZACI\u00d3N NUBE: ${fmt(iso)} [UTC: ${iso}]`;
+    const msg=loc?`TIEMPO REAL (LOCAL \u00b7 ${fmt()})`:`\u00daLTIMA ACTUALIZACI\u00d3N NUBE: ${fmt(typeof iso==="number"&&iso<1e12?iso*1000:iso)} [UTC: ${iso}]`;
     const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||530)/9)+(i===8?(axs.length||530)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.n} \u00b7 ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} \u00b7 ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:4px 0;"><b>${d.t}</b></div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
     const hs=axs.slice(-15).reverse().map((a,k)=>`<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;">#${axs.length-k}</span> <span style="color:#9ca3af;">[${fmt(a.ts?a.ts*1000:iso)}]</span> <span style="color:#F5F5F5;">${cleanStr(a.text)}</span></div>`).join("");
     ov.innerHTML=[
