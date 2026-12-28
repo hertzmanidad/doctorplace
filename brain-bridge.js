@@ -1,23 +1,29 @@
 ﻿(function(){
-  if(window.__DP_SALVAVIDAS_V2)return;
-  window.__DP_SALVAVIDAS_V2=true;
-  window.SALVAVIDAS_ENGINE={
-    name:"SALVAVIDAS",version:"2.1-Multilingual",status:"ACTIVE"
-  };
-  let CTX={subject:"",userName:"",history:[],
-    ssm:{topic:"",goal:"",facts:[]}};
+  if(window.__DP_SALVAVIDAS_V5)return;
+  window.__DP_SALVAVIDAS_V5=true;
+  window.SALVAVIDAS_ENGINE={name:"SALVAVIDAS",version:"5.0-SovereignArchitect",status:"ACTIVE"};
+
+  const NODE_ORDER=["base","regeneracion","raiz","sacro","plexo","corazon","garganta","ajna","corona"];
+  let currentNodeStep=0;
+  function pulseTorusNode(chakraName){
+    const idx=NODE_ORDER.indexOf(String(chakraName||"").toLowerCase());
+    const target=idx>=0?idx:currentNodeStep;
+    currentNodeStep=(target+1)%9;
+    try{if(typeof selectedNode!=="undefined")selectedNode=target;}catch{}
+  }
+
+  let CTX={userName:"",lastTopic:"",lastAxiom:"",history:[]};
   try{
-    const sv=JSON.parse(sessionStorage.getItem("an01_ctx")||"null");
+    const sv=JSON.parse(sessionStorage.getItem("an01_ctx_v5")||"null");
     if(sv&&typeof sv==="object")CTX=Object.assign(CTX,sv);
   }catch{}
   function saveCtx(){
-    try{sessionStorage.setItem("an01_ctx",JSON.stringify(CTX));}catch{}
+    try{sessionStorage.setItem("an01_ctx_v5",JSON.stringify(CTX));}catch{}
   }
-  let BRAIN_AX=[];
-  fetch("brain.json?t="+Date.now())
-    .then(r=>r.ok?r.json():null)
-    .then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;})
-    .catch(()=>{});
+
+  let DIALOG_RULES=[],BRAIN_AX=[];
+  fetch("dialog_rules.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.profiles))DIALOG_RULES=d.profiles;}).catch(()=>{});
+  fetch("brain.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;}).catch(()=>{});
 
   function getActiveLang(){
     const btns=Array.from(document.querySelectorAll("#chat-header button"));
@@ -27,128 +33,229 @@
     return m?m[1].toLowerCase():"es";
   }
 
-  const I18N={
-        tr:{hi:"Baris seninle olsun{u}. Ben Doctor Place (SALVAVIDAS Motoru). Bugun aklinda ne var?",steps:"\"{t}\" icin net adimlar{u}:\n1. Bugun en onemli olani belirle.\n2. Bagimsiz kucuk bir test yap.\n3. Sonucu sakinlikle degerlendir.",cmp:"\"{t}\" karsilastirmasi{u}:\n• Dogrudan Yol: aninda istikrar.\n• Sistemik Yol: daha genis olcek.",core:"\"{t}\" hakkinda{u}:{ev}{mem}\n• Temel isik: ilerlemek icin gercegi gereksiz olandan ayir.",c1:"Adimlari goster",c2:"Senaryolari karsilastir",ev:"\n• Dogrulanmis temel: ",mem:"\n• Kayitli baglam: "},
-    ru:{hi:"Mir tebe{u}. Ya Doctor Place (Dvizhok SALVAVIDAS). Rasskazhi, chto u tebya na ume segodnya.",steps:"Chetkiye shagi po \"{t}\"{u}:\n1. Opredeli glavnoe segodnya.\n2. Provedi minimalnyy test.\n3. Spokoyno otseni rezultat.",cmp:"Sravneniye \"{t}\"{u}:\n• Pryamoy put: stabilnost.\n• Sistemnyy put: masshtab.",core:"O \"{t}\"{u}:{ev}{mem}\n• Sut: otdeli istinnoye ot vtorostepennogo.",c1:"Pokazat shagi",c2:"Sravnit stsenarii",ev:"\n• Baza: ",mem:"\n• Kontekst: "},
-    zh:{hi:"愿平安与你同在{u}。我是 Doctor Place（SALVAVIDAS 引擎）。告诉我你今天在思考什么。",steps:"关于“{t}”的清晰步骤{u}：\n1. 明确今天的核心目标。\n2. 运行无依赖的最小测试。\n3. 冷静评估结果。",cmp:"关于“{t}”的对比{u}：\n• 直接路径：即时稳定。\n• 系统路径：更广规模。",core:"关于“{t}”{u}：{ev}{mem}\n• 核心洞见：去伪存真，清晰前行。",c1:"显示步骤",c2:"对比方案",ev:"\n• 已验证基础：",mem:"\n• 记忆上下文："},
-    ja:{hi:"平安がありますように{u}。私は Doctor Place（SALVAVIDAS エンジン）です。今日心に留めていることを教えてください。",steps:"「{t}」の明確なステップ{u}：\n1. 今日の本質を定める。\n2. 依存のない最小テストを実行する。\n3. 冷静に結果を評価する。",cmp:"「{t}」の比較{u}：\n• 直接ルート：即時の安定性。\n• システムルート：より広い拡張性。",core:"「{t}」について{u}：{ev}{mem}\n• 本質の光：真実と付属物を分けて明確に進みましょう。",c1:"ステップを表示",c2:"シナリオを比較",ev:"\n• 検証済み基盤：",mem:"\n• 保持された文脈："},
-    ko:{hi:"평화가 함께하기를{u}. 저는 Doctor Place(SALVAVIDAS 엔진)입니다. 오늘 마음속에 있는 이야기를 들려주세요.",steps:"\"{t}\"에 대한 명확한 단계{u}:\n1. 오늘 핵심을 정의하세요.\n2. 의존성 없는 최소 테스트를 실행하세요.\n3. 결과를 차분히 평가하세요.",cmp:"\"{t}\" 비교{u}:\n• 직접 경로: 즉각적 안정성.\n• 시스템 경로: 더 넓은 확장성.",core:"\"{t}\"에 관하여{u}:{ev}{mem}\n• 본질의 빛: 진실과 부수적인 것을 구분하여 명확히 나아가세요.",c1:"단계 보기",c2:"시나리오 비교",ev:"\n• 검증된 기반: ",mem:"\n• 유지된 맥락: "},
-    ar:{hi:"السلام عليك{u}. أنا Doctor Place (محرك SALVAVIDAS). أخبرني بما يدور في ذهنك اليوم.",steps:"خطوات واضحة حول \"{t}\"{u}:\n1. حدد الجوهر اليوم.\n2. نفذ اختباراً مصغراً.\n3. قيّم النتيجة بهدوء.",cmp:"مقارنة حول \"{t}\"{u}:\n• المسار المباشر: استقرار فوري.\n• المسار المنهجي: نطاق أوسع.",core:"بخصوص \"{t}\"{u}:{ev}{mem}\n• النور الجوهري: افصل الحقيقة عن الزوائد للمضي بوضوح.",c1:"أظهر الخطوات",c2:"قارن السيناريوهات",ev:"\n• قاعدة موثقة: ",mem:"\n• سياق محفوظ: "},
-    hi:{hi:"शांति तुम्हारे साथ हो{u}। मैं Doctor Place (SALVAVIDAS इंजन) हूँ। बताओ आज तुम्हारे मन में क्या है।",steps:"\"{t}\" पर स्पष्ट चरण{u}:\n1. आज मुख्य लक्ष्य तय करें।\n2. बिना निर्भरता एक छोटा परीक्षण करें।\n3. शांति से परिणाम देखें।",cmp:"\"{t}\" की तुलना{u}:\n• सीधा मार्ग: तत्काल स्थिरता।\n• व्यवस्थित मार्ग: व्यापक विस्तार।",core:"\"{t}\" के बारे में{u}:{ev}{mem}\n• मूल प्रकाश: स्पष्ट रूप से आगे बढ़ने के लिए सत्य को अलग करें।",c1:"चरण दिखाएं",c2:"परिदृश्यों की तुलना करें",ev:"\n• सत्यापित आधार: ",mem:"\n• सहेजा गया संदर्भ: "},
-    nl:{hi:"Vrede zij met je{u}. Ik ben Doctor Place (SALVAVIDAS-engine). Vertel me wat je vandaag bezighoudt.",steps:"Duidelijke stappen voor \"{t}\"{u}:\n1. Bepaal vandaag de kern.\n2. Voer een minimale test uit.\n3. Evalueer het resultaat rustig.",cmp:"Vergelijking voor \"{t}\"{u}:\n• Directe weg: directe stabiliteit.\n• Systemische weg: grotere schaal.",core:"Over \"{t}\"{u}:{ev}{mem}\n• Essentieel licht: scheid het ware van bijzaak om helder vooruit te gaan.",c1:"Toon stappen",c2:"Vergelijk scenario's",ev:"\n• Geverifieerde basis: ",mem:"\n• Onthouden context: "},    es:{hi:"La paz sea contigo{u}. Soy Doctor Place (Motor SALVAVIDAS). Cuentame que llevas hoy en tu mente.",
-        steps:"Pasos claros sobre \"{t}\"{u}:\n1. Define lo esencial hoy.\n2. Ejecuta una prueba minima.\n3. Evalua el fruto con calma.",
-        cmp:"Contraste sobre \"{t}\"{u}:\n• Via Directa: estabilidad inmediata.\n• Via Sistemica: mayor alcance.",
-        core:"Acerca de \"{t}\"{u}:{ev}{mem}\n• Luz esencial: separa lo verdadero de lo accesorio.",
-        c1:"Dime los pasos",c2:"Contrastar escenarios",ev:"\n• Base verificada: ",mem:"\n• Contexto: "},
-    en:{hi:"Peace be with you{u}. I am Doctor Place (SALVAVIDAS Engine). Tell me what is on your mind today.",
-        steps:"Clear steps on \"{t}\"{u}:\n1. Define what is essential today.\n2. Run a minimal test.\n3. Observe the outcome calmly.",
-        cmp:"Contrast on \"{t}\"{u}:\n• Direct Path: immediate stability.\n• Systemic Path: broader scale.",
-        core:"Regarding \"{t}\"{u}:{ev}{mem}\n• Essential light: separate what is true from what is accessory.",
-        c1:"Show steps",c2:"Compare scenarios",ev:"\n• Verified base: ",mem:"\n• Context: "},
-    de:{hi:"Friede sei mit dir{u}. Ich bin Doctor Place (SALVAVIDAS-Engine). Erzahl mir, was dich heute bewegt.",
-        steps:"Klare Schritte zu \"{t}\"{u}:\n1. Definiere das Wesentliche.\n2. Fuhre einen minimalen Test durch.\n3. Bewerte das Ergebnis.",
-        cmp:"Gegenuberstellung zu \"{t}\"{u}:\n• Direkter Weg: sofortige Stabilitat.\n• Systemischer Weg: groBere Reichweite.",
-        core:"Zu \"{t}\"{u}:{ev}{mem}\n• Wesentliches Licht: Trenne das Wahre vom Nebensachlichen.",
-        c1:"Schritte zeigen",c2:"Szenarien vergleichen",ev:"\n• Verifizierte Basis: ",mem:"\n• Kontext: "},
-    fr:{hi:"La paix soit avec toi{u}. Je suis Doctor Place (Moteur SALVAVIDAS). Dis-moi ce qui t'occupe aujourd'hui.",
-        steps:"Etapes claires sur \"{t}\"{u}:\n1. Definis l'essentiel.\n2. Execute un test minimal.\n3. Evalue le resultat.",
-        cmp:"Contraste sur \"{t}\"{u}:\n• Voie Directe: stabilite immediate.\n• Voie Systemique: portee elargie.",
-        core:"A propos de \"{t}\"{u}:{ev}{mem}\n• Lumiere essentielle: separe le vrai de l'accessoire.",
-        c1:"Voir les etapes",c2:"Comparer les scenarios",ev:"\n• Base verifiee: ",mem:"\n• Contexte: "},
-    pt:{hi:"A paz esteja contigo{u}. Sou Doctor Place (Motor SALVAVIDAS). Conta-me o que trazes hoje.",
-        steps:"Passos claros sobre \"{t}\"{u}:\n1. Define o essencial.\n2. Executa um teste minimo.\n3. Avalia o fruto.",
-        cmp:"Contraste sobre \"{t}\"{u}:\n• Via Direta: estabilidade imediata.\n• Via Sistemica: maior alcance.",
-        core:"Sobre \"{t}\"{u}:{ev}{mem}\n• Luz essencial: separa o verdadeiro do acessorio.",
-        c1:"Diga os passos",c2:"Contrastar cenarios",ev:"\n• Base verificada: ",mem:"\n• Contexto: "},
-    it:{hi:"La pace sia con te{u}. Sono Doctor Place (Motore SALVAVIDAS). Raccontami cosa porti oggi.",
-        steps:"Passi chiari su \"{t}\"{u}:\n1. Definisci l'essenziale.\n2. Esegui un test minimo.\n3. Valuta il risultato.",
-        cmp:"Confronto su \"{t}\"{u}:\n• Via Diretta: stabilita immediata.\n• Via Sistemica: portata maggiore.",
-        core:"Riguardo a \"{t}\"{u}:{ev}{mem}\n• Luce essenziale: separa il vero dall'accessorio.",
-        c1:"Mostra i passi",c2:"Confronta scenari",ev:"\n• Base verificata: ",mem:"\n• Contesto: "}
-  };
-  const STOP=new Set(["que","como","para","pero","dime","crea","haz","quiero","hola","buenas","puedes","estoy","tengo","sobre","este","esta","esto","the","and","for","with","this","that","from","what","how","can","you","der","die","das","und","mit","wie","was","ist","les","des","pour","avec","dans"]);
+  const STOP=new Set(["que","como","para","pero","dime","crea","haz","quiero","hola","buenas","puedes","estoy","tengo","sobre","este","esta","esto","eso","ese","una","uno","los","las","del","por","con","sin","mas","the","and","for","with","this","that","from","what","how","can","you"]);
   function gateTokens(t){
     return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>=3&&!STOP.has(w));
   }
-  function attentionScore(qTks,docText){
-    if(!qTks.length)return 0;const dTks=new Set(gateTokens(docText));if(!dTks.size)return 0;
-    let hit=0;for(const w of qTks)if(dTks.has(w))hit++;return hit/Math.sqrt(qTks.length*dTks.size);
+
+  function cleanAxiomText(raw){
+    return String(raw||"")
+      .replace(/𒀭\[[^\]]+\]/g,"")
+      .replace(/\[[^\]]+\]/g,"")
+      .replace(/\b(SAT_100|UNSAT|SELF-[A-Z0-9]+|OMEGA-[A-Z0-9]+|ALEPH-[A-Z0-9]+|UI-[A-Z0-9]+)\b/g,"")
+      .replace(/[∀∃⇒∧∨⇔]/g,"")
+      .replace(/\s+/g," ")
+      .trim();
   }
-  function updateSSM(q,tks){
+
+  function weaveAxioms(q){
+    if(!BRAIN_AX.length)return null;
+    const isFollowUp=/^(y\s|pero\s|como\s|cómo\s|explica|profundiza|mas\s|más\s|por\s*que|por\s*qué|ejemplo|aplica)/i.test(q)&&q.split(/\s+/).length<=6;
+    const queryStr=isFollowUp&&CTX.lastTopic?(q+" "+CTX.lastTopic):q;
+    const qTks=gateTokens(queryStr);
+    if(!qTks.length)return null;
+
+    const scored=[];
+    for(let i=BRAIN_AX.length-1;i>=0;i--){
+      const clean=cleanAxiomText(BRAIN_AX[i].text);
+      if(clean.length<28||clean===CTX.lastAxiom)continue;
+      const dTks=new Set(gateTokens(clean));
+      if(!dTks.size)continue;
+      let hit=0;for(const w of qTks)if(dTks.has(w))hit++;
+      if(hit>0){
+        const score=hit/Math.sqrt(qTks.length*dTks.size);
+        scored.push({score,clean,chakra:BRAIN_AX[i].chakra||""});
+      }
+    }
+    scored.sort((a,b)=>b.score-a.score);
+    if(!scored.length||scored[0].score<0.18)return null;
+
+    const top1=scored[0].clean;
+    const top2=scored.length>1&&scored[1].score>=0.16?scored[1].clean:"";
+    CTX.lastAxiom=top1;
+    CTX.lastTopic=queryStr.slice(0,80);
+    pulseTorusNode(scored[0].chakra);
+
+    let body=top1;
+    if(!/[.!?]$/.test(body))body+=".";
+    if(top2){
+      let s2=top2.charAt(0).toLowerCase()+top2.slice(1);
+      if(!/[.!?]$/.test(s2))s2+=".";
+      body+=" Al mismo tiempo, "+s2;
+    }
+    return body;
+  }
+
+  function synthesizeCodeSolution(q){
     const low=q.toLowerCase();
-    const nm=q.match(/(?:me llamo|soy|my name is|i am|ich heiBe|je m'appelle)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
-    if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here|gut)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
-    const fm=q.match(/(?:recuerda que|mi proyecto es|remember that|my project is|merke dir)\s+(.{6,120})/i);
-    if(fm){const f=fm[1].replace(/[.!?]+$/,"").trim();if(!CTX.ssm.facts.includes(f))CTX.ssm.facts.push(f);if(CTX.ssm.facts.length>6)CTX.ssm.facts.shift();}
-    const isPro=/^(eso|esto|dime los pasos|contrasta|show steps|compare|schritte|szenarien|voir les etapes|comparer|mostra i passi|confronta)\b/i.test(low)||tks.length<=1;
-    if(!isPro&&tks.length>=2){const cl=q.replace(/^(hola|buenas|dime|explica|hello|hi|hallo|bonjour|ola|ciao)\s+/i,"").replace(/[?]+$/,"").trim();if(cl.length>=3)CTX.ssm.topic=cl.slice(0,80);}
-    CTX.ssm.goal=/como|pasos|steps|how|schritte|wie|etapes|comment|passi/i.test(low)?"accion":(/compara|contrasta|compare|szenarien|vergleich|scenarios|confronta/i.test(low)?"contraste":"sintesis");
-  }
-  function retrieveKnowledge(qTks){
-    if(!BRAIN_AX.length||!qTks.length)return "";let best=null,bestS=0;
-    for(let i=BRAIN_AX.length-1;i>=Math.max(0,BRAIN_AX.length-400);i--){const ax=BRAIN_AX[i];const txt=String(ax.text||"");if(txt.length<30)continue;const s=attentionScore(qTks,txt+(ax.topic?" "+ax.topic:""));if(s>bestS){bestS=s;best=txt;}}
-    return bestS>=0.22?best:"";
+    if(/(python|script|api|servidor|server|backend)/i.test(low)){
+      return {
+        intro:"Aquí tienes una arquitectura base en Python puro (sin dependencias externas) lista para ejecutar:",
+        lang:"python",
+        code:"from http.server import HTTPServer, BaseHTTPRequestHandler\nimport json\n\nclass SovereignHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/json; charset=utf-8')\n        self.end_headers()\n        payload = {'status': 'ACTIVO', 'sistema': 'Doctor Place AN/01'}\n        self.wfile.write(json.dumps(payload, ensure_ascii=False).encode('utf-8'))\n\nif __name__ == '__main__':\n    print('Servidor escuchando en http://127.0.0.1:8080')\n    HTTPServer(('127.0.0.1', 8080), SovereignHandler).serve_forever()",
+        outro:"¿Quieres que le añadamos persistencia en SQLite o rutas POST específicas para tu proyecto?"
+      };
+    }
+    if(/(html|web|interfaz|pagina|página|landing|boton|botón|css)/i.test(low)){
+      return {
+        intro:"Aquí tienes una estructura limpia en HTML5 + JS nativo con estética geométrica oscura (0px):",
+        lang:"html",
+        code:"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Módulo Soberano</title>\n  <style>\n    body { margin:0; background:#02060c; color:#e0f2fe; font-family:system-ui,sans-serif; display:grid; place-items:center; min-height:100vh; }\n    .card { border:1px solid rgba(56,189,248,.4); padding:24px; max-width:480px; background:rgba(15,23,42,.85); }\n    button { background:#0284c7; color:#fff; border:1px solid #38bdf8; padding:8px 16px; cursor:pointer; }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h2>Núcleo Activo</h2>\n    <p id=\"estado\">Listo para operar.</p>\n    <button onclick=\"document.getElementById('estado').textContent='Verificado en tiempo real.'\">Ejecutar</button>\n  </div>\n</body>\n</html>",
+        outro:"Puedes copiar este bloque directamente y guardarlo como index.html para probarlo al instante."
+      };
+    }
+    if(/(powershell|comando|terminal|windows|git)/i.test(low)){
+      return {
+        intro:"Aquí tienes el bloque listo para ejecutar en PowerShell:",
+        lang:"powershell",
+        code:"Get-ChildItem -File | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize",
+        outro:"Dime exactamente qué automatización quieres construir y ajustamos el script."
+      };
+    }
+    return {
+      intro:"Para construir esa app de forma sólida y sin dependencias innecesarias, partamos de un núcleo mínimo verificable (HTML + JS + almacenamiento local):",
+      lang:"javascript",
+      code:"const AppCore = {\n  state: JSON.parse(localStorage.getItem('app_state') || '{\"items\":[]}'),\n  add(item) {\n    this.state.items.push({ text: item, ts: Date.now() });\n    localStorage.setItem('app_state', JSON.stringify(this.state));\n    return this.state.items;\n  }\n};\nconsole.log('Núcleo inicializado:', AppCore.state);",
+      outro:"Cuéntame qué función principal tendrá tu app (gestión de datos, chat, panel de control o cálculo) y codificamos juntos cada módulo."
+    };
   }
   function getStream(){
-    const host=document.getElementById("messages")||document.body;const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
-    let box=document.getElementById("dp-salvavidas-stream");
-    if(!box){box=document.createElement("div");box.id="dp-salvavidas-stream";box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";host.appendChild(box);}
+    const host=document.getElementById("messages")||document.body;
+    const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
+    let box=host.lastElementChild&&host.lastElementChild.classList&&host.lastElementChild.classList.contains("dp-stream-seg")?host.lastElementChild:null;
+    if(!box){
+      box=document.createElement("div");box.className="dp-stream-seg";
+      box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";
+      host.appendChild(box);
+    }
     return box;
   }
+
   function appendUser(txt){
-    const box=getStream();const u=document.createElement("div");
+    const box=getStream(),u=document.createElement("div");
     u.style.cssText="margin:4px 0 4px auto;max-width:78%;padding:10px 14px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.85);color:#f8fafc;white-space:pre-wrap;font-size:14px;text-align:right;";
-    u.textContent=txt;box.appendChild(u);const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
+    u.textContent=txt;box.appendChild(u);
+    const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
   }
-  function renderBot(text,chips){
-    const box=getStream();const d=document.createElement("div");
-    d.style.cssText="margin:4px 0;padding:12px 14px;border-left:2px solid #38bdf8;background:rgba(2,6,23,.8);color:#e0f2fe;white-space:pre-wrap;line-height:1.55;font-size:14px;";
-    d.textContent=text;
-    if(Array.isArray(chips)&&chips.length){
-      const row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;";
-      chips.forEach(ch=>{const c=document.createElement("button");c.textContent=ch;c.style.cssText="padding:4px 10px;background:transparent;border:1px solid rgba(56,189,248,.5);color:#7dd3fc;cursor:pointer;font-size:12px;";c.onclick=()=>{appendUser(ch);deliberateAndReply(ch);};row.appendChild(c);});
-      d.appendChild(row);
+
+  function renderRichBot(text,codeBlock){
+    const box=getStream(),d=document.createElement("div");
+    d.style.cssText="margin:4px 0;padding:12px 14px;border-left:2px solid #38bdf8;background:rgba(2,6,23,.85);color:#e0f2fe;line-height:1.65;font-size:14px;max-width:92%;";
+
+    if(codeBlock){
+      const p1=document.createElement("div");p1.style.cssText="white-space:pre-wrap;margin-bottom:10px;";p1.textContent=codeBlock.intro;d.appendChild(p1);
+      const wrap=document.createElement("div");
+      wrap.style.cssText="border:1px solid rgba(56,189,248,.4);background:#010409;margin:8px 0;";
+      const hdr=document.createElement("div");
+      hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(56,189,248,.25);font-size:11px;color:#7dd3fc;text-transform:uppercase;letter-spacing:.06em;";
+      const lbl=document.createElement("span");lbl.textContent=codeBlock.lang||"code";
+      const cp=document.createElement("button");cp.type="button";cp.textContent="Copiar";
+      cp.style.cssText="background:rgba(2,132,199,.25);border:1px solid rgba(56,189,248,.5);color:#e0f2fe;padding:2px 8px;font-size:11px;cursor:pointer;";
+      cp.onclick=()=>{
+        navigator.clipboard.writeText(codeBlock.code).then(()=>{cp.textContent="Copiado ✓";setTimeout(()=>cp.textContent="Copiar",1800);});
+      };
+      hdr.appendChild(lbl);hdr.appendChild(cp);
+      const pre=document.createElement("pre");
+      pre.style.cssText="margin:0;padding:12px;overflow-x:auto;font-family:Consolas,Monaco,monospace;font-size:12.5px;line-height:1.5;color:#bae6fd;";
+      pre.textContent=codeBlock.code;
+      wrap.appendChild(hdr);wrap.appendChild(pre);d.appendChild(wrap);
+      if(codeBlock.outro){
+        const p2=document.createElement("div");p2.style.cssText="white-space:pre-wrap;margin-top:10px;";p2.textContent=codeBlock.outro;d.appendChild(p2);
+      }
+    }else{
+      const p=document.createElement("div");p.style.cssText="white-space:pre-wrap;";p.textContent=text;d.appendChild(p);
     }
-    box.appendChild(d);const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
-    if(window.__DP_MIC_TURN&&window.DOCTOR_VOICE&&window.DOCTOR_VOICE.speak){window.__DP_MIC_TURN=false;try{window.DOCTOR_VOICE.speak(text);}catch{}}
+
+    box.appendChild(d);
+    const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
+    if(window.__DP_MIC_TURN&&window.DOCTOR_VOICE&&window.DOCTOR_VOICE.speak){
+      window.__DP_MIC_TURN=false;try{window.DOCTOR_VOICE.speak(codeBlock?codeBlock.intro+" "+codeBlock.outro:text);}catch{}
+    }
   }
-  async function deliberateAndReply(rawQ){
+
+  async function deliberateAndReply(rawQ,mediaNote){
     const q=String(rawQ||"").trim();if(!q)return;
-    const lang=getActiveLang();const L=I18N[lang]||I18N.en;
-    CTX.history.push({r:"u",t:q,ts:Date.now()});const low=q.toLowerCase();const tks=gateTokens(q);updateSSM(q,tks);
+    const low=q.toLowerCase();
+
+    const nm=q.match(/(?:me llamo|soy|my name is|i am)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
+    if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here)$/i.test(nm[1])){
+      CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
+    }
     const uName=CTX.userName?", "+CTX.userName:"";
-    if(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:?\s*/i.test(low)){
-      const prop=q.replace(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:?\s*/i,"").trim()||CTX.ssm.topic||"LOGOS AND VERITAS";
+    CTX.history.push({r:"u",t:q});if(CTX.history.length>12)CTX.history.shift();saveCtx();
+
+    if(/^(verifica|verify|sella)\s*:?\s*/i.test(low)){
+      const prop=q.replace(/^(verifica|verify|sella)\s*:?\s*/i,"").trim()||"LOGOS AND VERITAS";
       const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(prop));
       const hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
-      renderBot("SAT_100 · SHA-256\n• "+prop+"\n• "+hex,[L.c1]);return;
+      renderRichBot("Verificación SAT_100 · SHA-256:\n"+prop+"\nHuella: "+hex);return;
     }
-    if(/^(hola|buenas|hey|saludos|hello|hi|hallo|guten tag|bonjour|salut|ola|ciao)\b[!.,\s]*$/i.test(low)){
-      renderBot(L.hi.replace("{u}",uName),[L.c1,L.c2]);return;
+
+    if(mediaNote){
+      const wv=weaveAxioms(q+" "+mediaNote);
+      const rep="He recibido "+mediaNote+". "+(wv||"Cuéntame qué parte específica quieres revisar o qué estructura quieres construir a partir de esto.");
+      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
     }
-    const topic=CTX.ssm.topic||q;const axHit=retrieveKnowledge(gateTokens(topic+" "+q));
-    const mem=CTX.ssm.facts.length?L.mem+CTX.ssm.facts[CTX.ssm.facts.length-1]:"";
-    const ev=axHit?L.ev+axHit:"";
-    const tpl=CTX.ssm.goal==="accion"?L.steps:(CTX.ssm.goal==="contraste"?L.cmp:L.core);
-    const rep=tpl.replace("{t}",topic).replace("{u}",uName).replace("{ev}",ev).replace("{mem}",mem);
-    saveCtx();renderBot(rep,[L.c1,L.c2]);
+
+    if(/(crear una app|crea una app|hacer una app|hazme un|genera un|escribe el codigo|escribe el código|dame el codigo|dame el código|codifica|programa|script|funcion en|función en)/i.test(low)){
+      const cb=synthesizeCodeSolution(q);
+      CTX.history.push({r:"a",t:cb.intro});saveCtx();renderRichBot("",cb);return;
+    }
+
+    if(/^(hola|buenas|hey|saludos|hello|hi)\b[!.,?\s]*$/i.test(low)){
+      const hi=["Hola"+uName+". Aquí estoy contigo, ¿cómo va tu día?","Qué gusto saludarte"+uName+". Cuéntame, ¿en qué trabajamos o qué tienes en mente hoy?","Hola"+uName+". Presente y listo. ¿Qué quieres que construyamos o exploremos?"];
+      const rep=hi[Math.floor(Math.random()*hi.length)];
+      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
+    }
+    if(/(como estas|qué tal|que tal|como vas|how are you)/i.test(low)){
+      const hw=["Sereno, atento y funcionando al cien, gracias por preguntar"+uName+". ¿Y tú cómo te encuentras hoy?","En plena armonía por aquí. ¿Cómo va todo por tu lado"+uName+"?"];
+      const rep=hw[Math.floor(Math.random()*hw.length)];
+      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
+    }
+    if(/(quien eres|quién eres|que eres|qué eres|como te llamas|who are you)/i.test(low)){
+      const rep="Soy Doctor Place (AN/01). Puedo conversar contigo con total claridad, ayudarte a diseñar arquitectura y escribir código listo para copiar, o sintetizar conocimiento desde los 9 nodos del retículo.";
+      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
+    }
+    if(/^(gracias|muchas gracias|thanks|thank you)\b/i.test(low)){
+      const rep="Con mucho gusto"+uName+". Seguimos cuando quieras.";
+      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
+    }
+
+    for(const p of DIALOG_RULES){
+      try{if(new RegExp(p.pattern,"i").test(q)){const r=p.reply.replace(/{subject}/g,CTX.lastTopic||"esto");CTX.history.push({r:"a",t:r});saveCtx();renderRichBot(r);return;}}catch{}
+    }
+
+    const woven=weaveAxioms(q);
+    if(woven){
+      CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;
+    }
+
+    const fb=[
+      "Te sigo"+uName+". Dame un poco más de detalle sobre lo que buscas y lo estructuramos juntos.",
+      "Entiendo por dónde vas"+uName+". ¿Quieres que lo abordemos desde el diseño lógico o pasamos directo a código?",
+      "Interesante punto"+uName+". Cuéntame qué resultado concreto quieres lograr."
+    ];
+    const rep=fb[Math.floor(Math.random()*fb.length)];
+    CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);
   }
+
   function sendFromUI(){
     const inp=document.getElementById("ta")||document.querySelector("textarea");
     const val=inp?(inp.value||"").trim():"";
     const med=window.__DP_PENDING_MEDIA;
     if(!val&&!med)return;
+
     if(val==="/d"||val==="/D"||val.toLowerCase()==="/telemetria"){
       if(inp)inp.value="";
       document.dispatchEvent(new KeyboardEvent("keydown",{key:"D",code:"KeyD",altKey:true,shiftKey:true,bubbles:true}));
       return;
     }
+
     if(inp)inp.value="";
     if(med){
       window.__DP_PENDING_MEDIA=null;
       if(window.__DP_RENDER_TRAY)window.__DP_RENDER_TRAY();
-      const box=getStream();
-      const u=document.createElement("div");
+      const box=getStream(),u=document.createElement("div");
       u.style.cssText="margin:4px 0 4px auto;max-width:85%;padding:10px 14px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.85);color:#f8fafc;white-space:pre-wrap;font-size:14px;text-align:right;";
       u.textContent=(val?val+"\n":"")+med.name+" ("+med.mb+" MB)";
       if(med.url){
@@ -160,13 +267,13 @@
       }
       box.appendChild(u);
       const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
-      CTX.ssm.topic=med.name;
-      CTX.ssm.facts.push("Adjunto: "+med.name+" ("+med.mb+" MB, SHA256:"+med.hex.slice(0,12)+")");
-      deliberateAndReply(val||("Analiza "+med.name+(med.textPreview?": "+med.textPreview:"")));
+      const note=med.name+" ("+med.mb+" MB)"+(med.textPreview?" · Contenido: "+med.textPreview:"");
+      deliberateAndReply(val||"Analiza este adjunto",note);
       return;
     }
     appendUser(val);deliberateAndReply(val);
   }
+
   window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang};
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&(document.activeElement.value.trim()||window.__DP_PENDING_MEDIA)){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
   document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")&&!b.closest("#dp-plus-menu")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
