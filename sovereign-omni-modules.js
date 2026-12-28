@@ -22,7 +22,7 @@
       stream.getTracks().forEach(t=>t.stop());
       window.__DP_LAST_ATT={name:"captura_vision_efimera.jpg",size:"RAM",kind:"image",type:"image/jpeg",text:"Captura visual directa desde c\u00e1mara en RAM ef\u00edmera.",url:durl,fresh:true};
       const inp=document.querySelector("textarea,input[type=text],input:not([type])");
-      if(inp){inp.value="Analiza esta captura visual que acabo de mostrarte";inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus();}
+      if(inp){inp.value="";inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus();}
     }catch{alert("Permiso de c\u00e1mara no disponible en este navegador.");}
   }
   function renderDiagram(title){
