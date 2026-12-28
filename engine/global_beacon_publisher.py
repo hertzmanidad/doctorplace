@@ -1,8 +1,8 @@
 ﻿import json, os, pathlib, time, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-WEB_URL = "https://github.io"
-REPO_API = "https://github.com"
+WEB_URL = "https://hertzmanidad.github.io/doctorplace/"
+REPO_API = "https://https://github.com"
 
 def rj(name):
     p = ROOT / name

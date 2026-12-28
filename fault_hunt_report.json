@@ -1,11 +1,9 @@
 {
-  "ts": 1798466555,
+  "ts": 1798481551,
   "status": "NOMINAL_HARMONY",
   "auto_fixes": [
     "url_fixed:README.md",
-    "url_fixed:agent_dialogues.json",
-    "url_fixed:mcp_manifest.json",
     "url_fixed:syndicate_feed.xml",
-    "url_fixed:index.html"
+    "cascade_warn:'SovereignSLM' object has no attribute 'export_weights'"
   ]
 }
