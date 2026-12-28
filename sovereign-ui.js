@@ -99,7 +99,61 @@
     }
     setInterval(applyLayout,200);
     setTimeout(applyLayout,20);
-  })();
+  
+  setInterval(()=>{
+    const btns=Array.from(document.querySelectorAll("button"));
+    const closeB=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
+    const langB=btns.find(b=>b!==closeB&&/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim()));
+    if(closeB&&langB){
+      const hdr=closeB.parentElement;
+      if(hdr){
+        hdr.style.display="flex";hdr.style.alignItems="center";hdr.style.gap="12px";
+        Array.from(hdr.querySelectorAll("button")).forEach(x=>{
+          if(x!==closeB&&x!==langB&&!(x.textContent||"").includes("DOCTOR PLACE"))x.style.setProperty("display","none","important");
+        });
+      }
+      const cs=getComputedStyle(closeB);
+      langB.style.setProperty("margin-left","auto","important");
+      langB.style.setProperty("margin-right","0px","important");
+      langB.style.setProperty("height",cs.height,"important");
+      langB.style.setProperty("padding",cs.padding,"important");
+      langB.style.setProperty("border",cs.border,"important");
+      langB.style.setProperty("border-radius","0px","important");
+    }
+    btns.forEach(b=>{
+      const t=(b.textContent||"").trim();
+      if(t==="\u266a"||t==="\u266b"||t==="\u2193"||t==="\u2b07")b.style.setProperty("display","none","important");
+    });
+  },150);
+
+})();
+
+
+  setInterval(()=>{
+    const btns=Array.from(document.querySelectorAll("button"));
+    const closeB=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
+    const langB=btns.find(b=>b!==closeB&&/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim()));
+    if(closeB&&langB){
+      const hdr=closeB.parentElement;
+      if(hdr){
+        hdr.style.display="flex";hdr.style.alignItems="center";hdr.style.gap="12px";
+        Array.from(hdr.querySelectorAll("button")).forEach(x=>{
+          if(x!==closeB&&x!==langB&&!(x.textContent||"").includes("DOCTOR PLACE"))x.style.setProperty("display","none","important");
+        });
+      }
+      const cs=getComputedStyle(closeB);
+      langB.style.setProperty("margin-left","auto","important");
+      langB.style.setProperty("margin-right","0px","important");
+      langB.style.setProperty("height",cs.height,"important");
+      langB.style.setProperty("padding",cs.padding,"important");
+      langB.style.setProperty("border",cs.border,"important");
+      langB.style.setProperty("border-radius","0px","important");
+    }
+    btns.forEach(b=>{
+      const t=(b.textContent||"").trim();
+      if(t==="\u266a"||t==="\u266b"||t==="\u2193"||t==="\u2b07")b.style.setProperty("display","none","important");
+    });
+  },150);
 
 })();
 
@@ -177,7 +231,61 @@
     }
     setInterval(applyLayout,200);
     setTimeout(applyLayout,20);
-  })();
+  
+  setInterval(()=>{
+    const btns=Array.from(document.querySelectorAll("button"));
+    const closeB=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
+    const langB=btns.find(b=>b!==closeB&&/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim()));
+    if(closeB&&langB){
+      const hdr=closeB.parentElement;
+      if(hdr){
+        hdr.style.display="flex";hdr.style.alignItems="center";hdr.style.gap="12px";
+        Array.from(hdr.querySelectorAll("button")).forEach(x=>{
+          if(x!==closeB&&x!==langB&&!(x.textContent||"").includes("DOCTOR PLACE"))x.style.setProperty("display","none","important");
+        });
+      }
+      const cs=getComputedStyle(closeB);
+      langB.style.setProperty("margin-left","auto","important");
+      langB.style.setProperty("margin-right","0px","important");
+      langB.style.setProperty("height",cs.height,"important");
+      langB.style.setProperty("padding",cs.padding,"important");
+      langB.style.setProperty("border",cs.border,"important");
+      langB.style.setProperty("border-radius","0px","important");
+    }
+    btns.forEach(b=>{
+      const t=(b.textContent||"").trim();
+      if(t==="\u266a"||t==="\u266b"||t==="\u2193"||t==="\u2b07")b.style.setProperty("display","none","important");
+    });
+  },150);
+
+})();
+
+
+  setInterval(()=>{
+    const btns=Array.from(document.querySelectorAll("button"));
+    const closeB=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
+    const langB=btns.find(b=>b!==closeB&&/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim()));
+    if(closeB&&langB){
+      const hdr=closeB.parentElement;
+      if(hdr){
+        hdr.style.display="flex";hdr.style.alignItems="center";hdr.style.gap="12px";
+        Array.from(hdr.querySelectorAll("button")).forEach(x=>{
+          if(x!==closeB&&x!==langB&&!(x.textContent||"").includes("DOCTOR PLACE"))x.style.setProperty("display","none","important");
+        });
+      }
+      const cs=getComputedStyle(closeB);
+      langB.style.setProperty("margin-left","auto","important");
+      langB.style.setProperty("margin-right","0px","important");
+      langB.style.setProperty("height",cs.height,"important");
+      langB.style.setProperty("padding",cs.padding,"important");
+      langB.style.setProperty("border",cs.border,"important");
+      langB.style.setProperty("border-radius","0px","important");
+    }
+    btns.forEach(b=>{
+      const t=(b.textContent||"").trim();
+      if(t==="\u266a"||t==="\u266b"||t==="\u2193"||t==="\u2b07")b.style.setProperty("display","none","important");
+    });
+  },150);
 
 })();
 
@@ -220,6 +328,60 @@
     }
     setInterval(applyLayout,200);
     setTimeout(applyLayout,20);
-  })();
+  
+  setInterval(()=>{
+    const btns=Array.from(document.querySelectorAll("button"));
+    const closeB=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
+    const langB=btns.find(b=>b!==closeB&&/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim()));
+    if(closeB&&langB){
+      const hdr=closeB.parentElement;
+      if(hdr){
+        hdr.style.display="flex";hdr.style.alignItems="center";hdr.style.gap="12px";
+        Array.from(hdr.querySelectorAll("button")).forEach(x=>{
+          if(x!==closeB&&x!==langB&&!(x.textContent||"").includes("DOCTOR PLACE"))x.style.setProperty("display","none","important");
+        });
+      }
+      const cs=getComputedStyle(closeB);
+      langB.style.setProperty("margin-left","auto","important");
+      langB.style.setProperty("margin-right","0px","important");
+      langB.style.setProperty("height",cs.height,"important");
+      langB.style.setProperty("padding",cs.padding,"important");
+      langB.style.setProperty("border",cs.border,"important");
+      langB.style.setProperty("border-radius","0px","important");
+    }
+    btns.forEach(b=>{
+      const t=(b.textContent||"").trim();
+      if(t==="\u266a"||t==="\u266b"||t==="\u2193"||t==="\u2b07")b.style.setProperty("display","none","important");
+    });
+  },150);
+
+})();
+
+
+  setInterval(()=>{
+    const btns=Array.from(document.querySelectorAll("button"));
+    const closeB=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
+    const langB=btns.find(b=>b!==closeB&&/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim()));
+    if(closeB&&langB){
+      const hdr=closeB.parentElement;
+      if(hdr){
+        hdr.style.display="flex";hdr.style.alignItems="center";hdr.style.gap="12px";
+        Array.from(hdr.querySelectorAll("button")).forEach(x=>{
+          if(x!==closeB&&x!==langB&&!(x.textContent||"").includes("DOCTOR PLACE"))x.style.setProperty("display","none","important");
+        });
+      }
+      const cs=getComputedStyle(closeB);
+      langB.style.setProperty("margin-left","auto","important");
+      langB.style.setProperty("margin-right","0px","important");
+      langB.style.setProperty("height",cs.height,"important");
+      langB.style.setProperty("padding",cs.padding,"important");
+      langB.style.setProperty("border",cs.border,"important");
+      langB.style.setProperty("border-radius","0px","important");
+    }
+    btns.forEach(b=>{
+      const t=(b.textContent||"").trim();
+      if(t==="\u266a"||t==="\u266b"||t==="\u2193"||t==="\u2b07")b.style.setProperty("display","none","important");
+    });
+  },150);
 
 })();
