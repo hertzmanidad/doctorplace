@@ -1,6 +1,14 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
 <head>
+<script id="dp-anti-cache">
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
+  }
+  if("caches" in window){
+    caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
+  }
+</script>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://hertzmanidad.github.io/doctorplace https://base.org; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1057,7 +1065,7 @@ function frame(now) {
 updateUI();
 requestAnimationFrame(frame);
 </script>
-<script src="brain-bridge.js?v=282300"></script>
+<script src="brain-bridge.js?v=1798488030"></script>
 <script>
 (function () {
   if (location.protocol === 'file:' || (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost')) return;
@@ -1075,19 +1083,19 @@ requestAnimationFrame(frame);
 })();
 </script>
 
-<script src="./sovereign-memory.js?v=282300"></script>
-<script src="./sovereign-omni-modules.js?v=282300"></script>
-<script src="./sovereign-workbench.js?v=282300"></script>
+<script src="./sovereign-memory.js?v=1798488030"></script>
+<script src="./sovereign-omni-modules.js?v=1798488030"></script>
+<script src="./sovereign-workbench.js?v=1798488030"></script>
 
-<script src="./sovereign-ui.js?v=282300"></script>
-<script src="./supertelemetry.js?v=282300"></script>
-<script src="./universal-attach.js?v=282300"></script>
-<script src="./live-pulse-client.js?v=282300"></script>
-<script src="./i18n-holographic.js?v=282300"></script>
-<script src="./super-mesh-connector.js?v=282300"></script>
-<script src="./sovereign-ux-pro.js?v=282300"></script>
-<script src="./sovereign-sentinel.js?v=282300"></script>
-<script src="sovereign-worker.js?v=282300" defer></script>
-<script src="sovereign-multimodal.js?v=282300" defer></script>
+<script src="./sovereign-ui.js?v=1798488030"></script>
+<script src="./supertelemetry.js?v=1798488030"></script>
+<script src="./universal-attach.js?v=1798488030"></script>
+<script src="./live-pulse-client.js?v=1798488030"></script>
+<script src="./i18n-holographic.js?v=1798488030"></script>
+<script src="./super-mesh-connector.js?v=1798488030"></script>
+<script src="./sovereign-ux-pro.js?v=1798488030"></script>
+<script src="./sovereign-sentinel.js?v=1798488030"></script>
+<script src="sovereign-worker.js?v=1798488030" defer></script>
+<script src="sovereign-multimodal.js?v=1798488030" defer></script>
 </body>
 </html>
