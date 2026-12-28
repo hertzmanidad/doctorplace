@@ -1,6 +1,79 @@
 {
-  "ts": 1798465259,
-  "merkle_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "total_axioms": 0,
-  "shards": []
+  "ts": 1798465923,
+  "merkle_root": "903b1be4faa62ff06226f5497c7e5c27595f2f336d19649612abed3c89f32b7c",
+  "total_axioms": 584,
+  "shards": [
+    {
+      "shard": 0,
+      "count": 50,
+      "sha256": "dcf9de992f391c2fcb9200b3778bfb3e88fc4043d54b24a0b6f9d4e758cf871c",
+      "cid_ref": "ipfs://bafy-dcf9de992f391c2fcb9200b3778bfb3e"
+    },
+    {
+      "shard": 1,
+      "count": 50,
+      "sha256": "ba51d8ad41e153870ad6be7760cde0da2e5686d7d919cac10579f3e8fcb6d0a1",
+      "cid_ref": "ipfs://bafy-ba51d8ad41e153870ad6be7760cde0da"
+    },
+    {
+      "shard": 2,
+      "count": 50,
+      "sha256": "baec2bc4f5cf831fdd8f959486156439e9eb1ab3623fb6e7c80a04396fd0425c",
+      "cid_ref": "ipfs://bafy-baec2bc4f5cf831fdd8f959486156439"
+    },
+    {
+      "shard": 3,
+      "count": 50,
+      "sha256": "4cc99eb9c7abea64e5ca5d568acfb4bbf7ae9106731a2c22118364dcc97a7a72",
+      "cid_ref": "ipfs://bafy-4cc99eb9c7abea64e5ca5d568acfb4bb"
+    },
+    {
+      "shard": 4,
+      "count": 50,
+      "sha256": "708065191c2c3f4fe9ff20743ee11a952feef4dfc4dbdcf717960ff84f410779",
+      "cid_ref": "ipfs://bafy-708065191c2c3f4fe9ff20743ee11a95"
+    },
+    {
+      "shard": 5,
+      "count": 50,
+      "sha256": "3b159247813855e7ceb3a3a2e2898811145a89e7591adc5b6af15e7e8a535e28",
+      "cid_ref": "ipfs://bafy-3b159247813855e7ceb3a3a2e2898811"
+    },
+    {
+      "shard": 6,
+      "count": 50,
+      "sha256": "25b563e101259cec3b25864774ba17f8b113b18b517fa3d685b07f2458841fbf",
+      "cid_ref": "ipfs://bafy-25b563e101259cec3b25864774ba17f8"
+    },
+    {
+      "shard": 7,
+      "count": 50,
+      "sha256": "c05d5cd1db1796057a79ee8cf97226beaf7cd3537262f3422ab167121172a432",
+      "cid_ref": "ipfs://bafy-c05d5cd1db1796057a79ee8cf97226be"
+    },
+    {
+      "shard": 8,
+      "count": 50,
+      "sha256": "8eb5f4e686c86a390981fe347066b69070c6d6b02985095bc6fdec7f5815b3e5",
+      "cid_ref": "ipfs://bafy-8eb5f4e686c86a390981fe347066b690"
+    },
+    {
+      "shard": 9,
+      "count": 50,
+      "sha256": "17d82aba08fd1c85d62e3276b0a6c7e9909a4fab52a282ba8aa39ef2a1d2defb",
+      "cid_ref": "ipfs://bafy-17d82aba08fd1c85d62e3276b0a6c7e9"
+    },
+    {
+      "shard": 10,
+      "count": 50,
+      "sha256": "ff7f83ba765b6d60b9a419fd98e739b6568f7def6aa832d5eefe78d93e5dd70d",
+      "cid_ref": "ipfs://bafy-ff7f83ba765b6d60b9a419fd98e739b6"
+    },
+    {
+      "shard": 11,
+      "count": 34,
+      "sha256": "43fdfdf07f3bdcf4b4d45386874b12be76407f0e04d9120b3442197a9f435872",
+      "cid_ref": "ipfs://bafy-43fdfdf07f3bdcf4b4d45386874b12be"
+    }
+  ]
 }
