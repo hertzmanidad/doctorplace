@@ -45,7 +45,6 @@
       stopStream();
       const ta=document.getElementById("ta");
       if(!sendIt){
-        if(ta&&spoken){ta.value=(ta.value?ta.value+" ":"")+spoken;ta.focus();}
         return;
       }
       if(spoken&&ta){
@@ -56,7 +55,6 @@
         const url=URL.createObjectURL(blob);
         const host=document.getElementById("messages")||document.body;
         const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
-        let box=host.lastElementChild&&host.lastElementChild.classList&&host.lastElementChild.classList.contains("dp-stream-seg")?host.lastElementChild:document.getElementById("dp-salvavidas-stream");
         if(!box){box=document.createElement("div");box.id="dp-salvavidas-stream";box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";host.appendChild(box);}
         const u=document.createElement("div");u.style.cssText="margin:4px 0 4px auto;max-width:85%;padding:10px 14px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.85);color:#f8fafc;font-size:14px;text-align:right;";
         const au=document.createElement("audio");au.src=url;au.controls=true;au.style.cssText="display:block;max-width:240px;height:32px;";
@@ -122,8 +120,6 @@
       for(let i=0;i<count;i++){
         const norm=i/Math.max(1,count-1);
         const edge=Math.sin(norm*Math.PI);
-        const raw=data?data[Math.min(data.length-1,Math.floor(norm*data.length*0.65))]/255:0;
-        const level=raw>0.04?raw:0;
         const r=Math.max(1.2,Math.min(4.2,1.2+level*4.5*edge));
         ctx.beginPath();
         ctx.arc(i*step+4,cy,r,0,Math.PI*2);

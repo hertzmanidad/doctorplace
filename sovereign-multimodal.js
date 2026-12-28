@@ -14,7 +14,6 @@
     pt:{title:"C\u00e2mera",photo:"Foto",video:"V\u00eddeo",stop:"Parar",file:"Arquivo",limit:"M\u00e1x "+MAX_MB+" MB",over:"Excede "+MAX_MB+" MB."}
   };
   function getL(){
-    const c=(window.__DP_GET_LANG?window.__DP_GET_LANG():"es").toLowerCase();
     return CAM_I18N[c]||CAM_I18N.es;
   }
   async function sha256(buf){
@@ -81,8 +80,6 @@
     if(f.size>MAX_BYTES){alert(getL().over);return;}
     const buf=await f.arrayBuffer(),hex=await sha256(buf);
     const mb=(f.size/(1024*1024)).toFixed(2),type=f.type||"";
-    const kind=type.startsWith("image/")?"img":(type.startsWith("video/")?"video":"file");
-    const url=(kind==="img"||kind==="video")?URL.createObjectURL(f):"";
     let textPreview="";
     if(kind==="file"&&(/text|json|xml|csv|javascript|markdown/.test(type)||/\.(txt|md|json|py|js|html|css|csv)$/i.test(name))){
       textPreview=new TextDecoder().decode(buf).slice(0,500).replace(/\s+/g," ").trim();
@@ -145,7 +142,6 @@
         menu.innerHTML='<button type="button" id="dp-opt-file">+ '+L.file+'</button><button type="button" id="dp-opt-cam">'+L.title+'</button>';
         menu.querySelector("#dp-opt-file").onclick=(ev)=>{ev.stopPropagation();menu.style.display="none";fileInp.click();};
         menu.querySelector("#dp-opt-cam").onclick=(ev)=>{ev.stopPropagation();menu.style.display="none";if(isMobile)mobInp.click();else openDesktopCam();};
-        menu.style.display=menu.style.display==="block"?"none":"block";
       }else{fileInp.click();}
     }else if(isCam){
       e.preventDefault();e.stopImmediatePropagation();

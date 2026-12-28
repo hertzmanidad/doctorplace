@@ -16,7 +16,6 @@
       bridge:!!window.__DP_UNIFIED_V250
     };
     const active=Object.values(nodes).filter(Boolean).length;const genesis="AN01-GENESIS-LOCKED";
-    return {architect:"GRAN ARQUITECTO",integrity:ERRORS.length===0?"100%":"DEGRADED",active_nodes:active+"/9",genesis_invariant:genesis,errors:ERRORS.slice(),nodes};
   }
   window.AN01_ARCHITECT={audit,errors:()=>ERRORS.slice()};
 })();
