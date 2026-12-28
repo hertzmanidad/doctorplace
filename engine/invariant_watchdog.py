@@ -16,7 +16,7 @@ def sync_db_and_brain(fixes):
     if len(axs) == 0 and db.exists():
         try:
             conn = sqlite3.connect(str(db))
-            tbls = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type="table"").fetchall()]
+            tbls = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()]
             for t in tbls:
                 cols = [c[1] for c in conn.execute(f"PRAGMA table_info({t})").fetchall()]
                 tcol = next((c for c in cols if c in ("text","axiom","content","statement")), None)

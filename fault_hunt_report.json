@@ -1,5 +1,7 @@
 {
-  "ts": 1798465573,
-  "status": "NOMINAL",
-  "auto_fixes": []
+  "ts": 1798466039,
+  "status": "NOMINAL_HARMONY",
+  "auto_fixes": [
+    "cascade_warn:'SovereignSLM' object has no attribute 'export_weights'"
+  ]
 }
