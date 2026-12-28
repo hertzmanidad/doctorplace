@@ -1,4 +1,4 @@
-﻿import ast, datetime, hashlib, json, re, shutil, sqlite3, sys, time
+import ast, datetime, hashlib, json, re, shutil, sqlite3, sys, time
 
 
 
@@ -26,7 +26,7 @@ WALLET = "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
 
 
 
-BASE_URL = "https://hertzmanidad.github.io/doctorplace"
+BASE_URL = "https://github.io"
 
 
 
