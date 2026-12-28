@@ -1,4 +1,4 @@
-name: Doctor Place · Reactor Inmortal 24/7
+﻿name: Doctor Place · Reactor Inmortal 24/7
 
 on:
   schedule:
@@ -62,7 +62,7 @@ jobs:
           python3 engine/onchain_settlement_oracle.py || true
           python3 engine/omega_transcendence.py || true
           python3 engine/aleph_univalent.py || true
-          python3 engine/autonomous_coder.py
+          # autonomous_coder desactivado para preservar UI
           python3 engine/hyper_core_1000.py
 
       - name: Sellar evolución en main sin colisiones
