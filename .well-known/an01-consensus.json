@@ -6,78 +6,7 @@
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
-  "verifiable_witnesses": [
-    {
-      "axiom_id": "hdl_1ec7c77e9661",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "8614e35bda905bfebe0c699ee22ada58a4c245816df05d07f0f208918cf26a9a",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_a2c015d32544",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "15758f56aa8c283f05391b673f461d046f9dc42ed0e605904da33ce259590b70",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_3435ba3b68c5",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "99e1924613eafed70fafff8f8e28d953b7cca8bb1f46f27e5c2f128ac58788f7",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_24b9a02b733f",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "eb7046c6e89ce376ddfd55e2d49637871c6aab640d367157bf56bb8232a7e57a",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_50e19337ec33",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "54157266f48bc523982f3273a85a24bffc3ac1e010521b114b0e441a5dcc3796",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_622be1470010",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "9011c2a5ad002276b8539514be98c16d36185857fce7461d8c37a09de7c2bbb6",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_f79d1d57448c",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "38279582f6c8d96def1ef63d5c3b11de43a97adbf9fc6c1859944ce77126eed5",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_f84f8969ffa4",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "939ad24fb11aea4ee71ff8b7af0c8f663d4b0cbefc43e438e77ebe97bc7a5c2a",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_55ca12ed27da",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "6c89fa16d24f7cdc0f4db67c4c2898113ba9255d4785286251fa2ab8e6168887",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "hdl_097fd93767ea",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "64769d1347e31d66fca10b9ac7eb1bcb972742077b9b5ff5260e05a8ee4dac0e",
-      "verdict": "SAT_100"
-    }
-  ],
+  "verifiable_witnesses": [],
   "logos_script_theorems": [],
   "settlement": {
     "protocol": "x402",
@@ -86,5 +15,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-28T13:22:17Z"
+  "updated_at": "2026-12-28T13:23:37Z"
 }

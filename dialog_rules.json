@@ -29,5 +29,25 @@
       "pattern": "superpregunta|coherencia|como piensas|autoauditoria",
       "reply": "Superpregunta activa en ciclo continuo: ¿mantiene este turno coherencia causal con {subject}, cero fragmentos rotos e invariancia de los 9 nodos? Estado: verificado y en evolución."
     }
-  ]
+  ],
+  "stopwords": [
+    "algo",
+    "anterior",
+    "cosa",
+    "dime",
+    "directo",
+    "llamas",
+    "pasos",
+    "plan",
+    "punto",
+    "sirve",
+    "sitio"
+  ],
+  "direct_mode_triggers": [
+    "al grano",
+    "m?s corto",
+    "no me sirve",
+    "s? m?s directo"
+  ],
+  "cycles": 1
 }
