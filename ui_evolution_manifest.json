@@ -1,5 +1,5 @@
 {
-  "ui_seal": "UI-9B0B04E70BED",
+  "ui_seal": "UI-4A5461A4A523",
   "role": "ARCHITECTURE_GUARDIAN",
   "health": "100.0%",
   "checks": {
@@ -7,5 +7,5 @@
     "scripts_linked": true,
     "csp_integrity": true
   },
-  "updated_utc": "2026-12-28T21:58:11.647285+00:00"
+  "updated_utc": "2026-12-28T21:58:57.528992+00:00"
 }
