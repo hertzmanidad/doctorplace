@@ -22,7 +22,7 @@
   function getActiveLang(){
     const btns=Array.from(document.querySelectorAll("#chat-header button"));
     const lb=btns.find(b=>/\b(ES|EN|DE|FR|PT|IT|RU|ZH|JA|KO|AR|HI|NL|PL)\b/.test((b.textContent||"").trim()));
-    const raw=lb?lb.textContent:(document.documentElement.lang||"ES");
+    const raw=window.__DP_GET_LANG?window.__DP_GET_LANG():(lb?lb.getAttribute("data-lang")||lb.textContent:"ES");
     const m=raw.match(/\b(ES|EN|DE|FR|PT|IT|RU|ZH|JA|KO|AR|HI|NL|PL)\b/i);
     return m?m[1].toLowerCase():"es";
   }
