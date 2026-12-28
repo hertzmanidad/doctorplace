@@ -6,16 +6,16 @@
     "PolyglotGuard",
     "InterfaceArchitect"
   ],
-  "gen": 269021,
-  "mesh_seal": "MESH-6821001C34DD",
+  "gen": 282300,
+  "mesh_seal": "MESH-3137D7917304",
   "frontend_repairs": [],
   "verified_api_routes": [],
   "missing_api_routes": [],
   "ui_theme": {
-    "name": "Esmeralda Calma",
-    "accent": "#34d399",
+    "name": "Ser/Estar Geometr?a Pura (0px)",
+    "accent": "#38bdf8",
     "voice_rate": 0.96,
-    "voice_pitch": 1.0
+    "voice_pitch": 1.02
   },
-  "updated_at": "2026-12-28T13:48:54Z"
+  "updated_at": "2026-12-28T13:52:07Z"
 }

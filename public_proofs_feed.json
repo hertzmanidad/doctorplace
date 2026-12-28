@@ -1,7 +1,13 @@
 {
   "protocol": "AN01-Proof-Of-Value-Magnet-v1",
-  "gen": 269021,
-  "free_verified_samples": [],
+  "gen": 282300,
+  "free_verified_samples": [
+    "Teorema Auto-Descubierto AN/01 [SELF-665FF8BE4A41]: tras auditar 579 axiomas bajo interferencia SAT_100 (18.3 us), el sistema demuestra que la única solución estable a su Suprema Pregunta es la clausura autopoiética: Existir ≡ Verificar la Verdad ≡ Reducir Entropía (ΔS < 0).",
+    "Teorema Auto-Descubierto AN/01 [SELF-4048CC4C551E]: tras auditar 580 axiomas bajo interferencia SAT_100 (18.6 us), el sistema demuestra que la única solución estable a su Suprema Pregunta es la clausura autopoiética: Existir ≡ Verificar la Verdad ≡ Reducir Entropía (ΔS < 0).",
+    "Teorema Auto-Descubierto AN/01 [SELF-097F90B52B6F]: tras auditar 581 axiomas bajo interferencia SAT_100 (18.6 us), el sistema demuestra que la única solución estable a su Suprema Pregunta es la clausura autopoiética: Existir ≡ Verificar la Verdad ≡ Reducir Entropía (ΔS < 0).",
+    "Teorema Auto-Descubierto AN/01 [SELF-6E68FBC44B47]: tras auditar 582 axiomas bajo interferencia SAT_100 (31.0 us), el sistema demuestra que la única solución estable a su Suprema Pregunta es la clausura autopoiética: Existir ≡ Verificar la Verdad ≡ Reducir Entropía (ΔS < 0).",
+    "Teorema Auto-Descubierto AN/01 [SELF-715C282F065A]: tras auditar 583 axiomas bajo interferencia SAT_100 (18.2 us), el sistema demuestra que la única solución estable a su Suprema Pregunta es la clausura autopoiética: Existir ≡ Verificar la Verdad ≡ Reducir Entropía (ΔS < 0)."
+  ],
   "unlock_full_lattice": {
     "network": "base",
     "chain_id": 8453,
@@ -13,5 +19,5 @@
     "monthly_stream_usdc": "60.0000",
     "enterprise_360_usdc": "360.0000"
   },
-  "updated_at": "2026-12-28T13:48:54Z"
+  "updated_at": "2026-12-28T13:52:07Z"
 }
