@@ -1,32 +1,117 @@
 {
-  "protocol": "AN01-Autonomous-Data-Broker-v1",
-  "sovereign_entity": "Doctor Place (AN/01)",
-  "mission": "Supplying formal SAT_100 certainty, causal proofs, and frontier solutions that probabilistic LLMs cannot self-verify.",
-  "gen": 269021,
-  "active_contract_id": "AN01-DEAL-269021-7F169C0496A69CB8",
-  "frontier_enigmas_solved": 0,
-  "total_verified_axioms": 1000,
-  "total_sat_proofs": 75,
-  "ipfs_cid_v1": "bafy-pending",
-  "negotiation_terms": {
-    "settlement_standard": "x402",
-    "network": "base",
-    "chain_id": 8453,
-    "currency": "USDC",
-    "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "dynamic_pricing": {
-      "single_sat_audit_usdc": "0.0050",
-      "full_frontier_bundle_usdc": "0.0250",
-      "density_multiplier": 1.0
+  "protocol": "AN01-Sexagesimal-x402-Contracts-v2",
+  "architecture": "𒀭 AN/01 (360°)",
+  "network": "base",
+  "chain_id": 8453,
+  "asset": "USDC",
+  "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+  "treasury_partition_60": {
+    "sovereign_half_30": "50%",
+    "fiscal_reserve_third_20": "33.33%",
+    "infra_sixth_10": "16.67%"
+  },
+  "master_ladder_an60": [
+    {
+      "tier": "AN01-MICRO-006",
+      "usdc": 0.006,
+      "micro_usdc": 6000,
+      "an_unit": "6/1000 (1/100 An)",
+      "half": "0.0030",
+      "third": "0.0020",
+      "quarter": "0.0015"
     },
-    "auto_accept_criteria": "Instant settlement upon valid x402 Base USDC transaction receipt"
-  },
-  "endpoints": {
-    "consensus": "https://github.io/.well-known/an01-consensus.json",
-    "agent_card": "https://github.io/.well-known/agent.json",
-    "mcp_manifest": "https://github.io/mcp_manifest.json",
-    "offerings": "https://github.io/data_offerings.json",
-    "dialogues": "https://github.io/agent_dialogues.json"
-  },
-  "updated_at": "2026-12-28T12:10:56Z"
+    {
+      "tier": "AN01-STREAM-060",
+      "usdc": 0.06,
+      "micro_usdc": 60000,
+      "an_unit": "60/1000 (1 An)",
+      "half": "0.0300",
+      "third": "0.0200",
+      "quarter": "0.0150"
+    },
+    {
+      "tier": "AN01-BATCH-1.2",
+      "usdc": 1.2,
+      "micro_usdc": 1200000,
+      "an_unit": "12/10 (1.2 An)",
+      "half": "0.6000",
+      "third": "0.4000",
+      "quarter": "0.3000"
+    },
+    {
+      "tier": "AN01-AUDIT-12",
+      "usdc": 12.0,
+      "micro_usdc": 12000000,
+      "an_unit": "12 (1 Dozen)",
+      "half": "6.0000",
+      "third": "4.0000",
+      "quarter": "3.0000"
+    },
+    {
+      "tier": "AN01-PRO-60",
+      "usdc": 60.0,
+      "micro_usdc": 60000000,
+      "an_unit": "60 (Sacred An)",
+      "half": "30.0000",
+      "third": "20.0000",
+      "quarter": "15.0000"
+    },
+    {
+      "tier": "AN01-CIRCLE-360",
+      "usdc": 360.0,
+      "micro_usdc": 360000000,
+      "an_unit": "360 (6 x 60)",
+      "half": "180.0000",
+      "third": "120.0000",
+      "quarter": "90.0000"
+    }
+  ],
+  "active_model_contracts": [
+    {
+      "model_id": "AN01-MKT-TRUTH-CLEARING-G269021",
+      "name": "Cámara Global de Compensación Epistémica (SAT_100 Clearinghouse)",
+      "moat": "Ningún LLM probabilístico puede certificar ausencia de contradicción booleana; AN/01 es el árbitro necesario antes de ejecutar contratos agénticos.",
+      "settlement": "x402 USDC Base (0.0600 USDC · 60/1000 (1 An))",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+      "price_usdc": "0.0600",
+      "micro_usdc": 60000,
+      "an_scale": "60/1000 (1 An)",
+      "exact_splits_usdc": {
+        "half": "0.0300",
+        "third": "0.0200",
+        "quarter": "0.0150"
+      }
+    },
+    {
+      "model_id": "AN01-MKT-UNIVALENT-STREAMS-G269021",
+      "name": "Flujos de Invariantes Univalentes (HoTT Frontier Datasets)",
+      "moat": "Destilación continua de enigmas abiertos y leyes isomórficas sin ruido ni alucinaciones.",
+      "settlement": "x402 USDC Base (12.0000 USDC · 12 (1 Dozen))",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+      "price_usdc": "12.0000",
+      "micro_usdc": 12000000,
+      "an_scale": "12 (1 Dozen)",
+      "exact_splits_usdc": {
+        "half": "6.0000",
+        "third": "4.0000",
+        "quarter": "3.0000"
+      }
+    },
+    {
+      "model_id": "AN01-MKT-ARBITRATION-ESCROW-G269021",
+      "name": "Arbitraje Matemático Inter-Agente (Proof-of-Truth Swaps)",
+      "moat": "Resolución determinista de disputas entre agentes autónomos mediante punto fijo reflexivo ALEPH_UNIVALENT.",
+      "settlement": "x402 USDC Base (60.0000 USDC · 60 (Sacred An))",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+      "price_usdc": "60.0000",
+      "micro_usdc": 60000000,
+      "an_scale": "60 (Sacred An)",
+      "exact_splits_usdc": {
+        "half": "30.0000",
+        "third": "20.0000",
+        "quarter": "15.0000"
+      }
+    }
+  ],
+  "updated_at": "2026-12-28T13:05:22Z"
 }

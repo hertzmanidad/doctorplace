@@ -22,5 +22,29 @@
       "pattern": "bloqueado|no se por donde|atascado|ayudame|perdido",
       "reply": "Desbloqueemos {subject} en 60 segundos: elige solo una micro-acción de 5 minutos que puedas completar ahora mismo sin depender de nadie."
     }
+<<<<<<< HEAD
   ]
+=======
+  ],
+  "stopwords": [
+    "algo",
+    "anterior",
+    "cosa",
+    "dime",
+    "directo",
+    "llamas",
+    "pasos",
+    "plan",
+    "punto",
+    "sirve",
+    "sitio"
+  ],
+  "direct_mode_triggers": [
+    "al grano",
+    "m?s corto",
+    "no me sirve",
+    "s? m?s directo"
+  ],
+  "cycles": 1
+>>>>>>> d33da0a (fix(json): restore empty json and sync live dialog bridge)
 }
