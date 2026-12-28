@@ -3,7 +3,7 @@
   let liveGen=0,cycles=0;
   const ops=["SAT_100","OMEGA_□","ALEPH_≃","ME_INVARIANTE","LOGOS_PROOF"];
   function continuumFrame(){
-    const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
+    const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)window.DOCTOR_BRAIN.get():null;
     if(b&&Array.isArray(b.axioms)&&b.axioms.length>=2){
       if(!liveGen)liveGen=Number(b.gen||1185);
       liveGen++;cycles++;

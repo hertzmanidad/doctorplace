@@ -36,7 +36,7 @@
     if(closeB)closeB.textContent=dict.cl;
     Array.from(document.querySelectorAll("button")).forEach(b=>{
       const t=(b.textContent||"").trim();
-      if(t==="\u266a"||t==="\u266b")b.style.setProperty("display","none","important");
+      if(t==="\u266a"||t==="\u266b"||t==="")b.remove();
     });
   }
 

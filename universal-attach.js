@@ -3,7 +3,7 @@
   const MAX_MB=50;
   function gInp(){return document.querySelector("textarea,input[type=text],input:not([type])");}
   function getFeed(){const i=gInp();if(!i)return document.body;let p=i.parentElement;while(p&&p!==document.body){if(p.previousElementSibling)return p.previousElementSibling;p=p.parentElement;}return document.body;}
-  function fmtSize(b){return b<1048576?(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(2)+" MB";}
+  function fmtSize(b){return b<1048576(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(2)+" MB";}
   function kindOf(f){
     const n=(f.name||"").toLowerCase(),t=(f.type||"").toLowerCase();
     if(t.startsWith("audio/")||/\.(mp3|wav|ogg|m4a|flac)$/.test(n))return "audio";

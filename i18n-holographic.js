@@ -32,7 +32,7 @@
       const m=document.createElement("div");m.id="dp-lang-hud-menu";
       m.style.cssText="display:none;position:absolute;top:100%;right:0;margin-top:4px;z-index:9999;background:#02060c;border:1px solid rgba(56,189,248,0.45);min-width:130px;max-height:240px;overflow-y:auto;";
       Object.keys(D).forEach(k=>{const it=document.createElement("div");it.textContent=`${k.toUpperCase()} \u00b7 ${D[k].n}`;it.style.cssText="padding:6px 10px;font-size:11.5px;color:#7dd3fc;cursor:pointer;border-bottom:1px solid rgba(56,189,248,0.16);background:#02060c;";it.onclick=(e)=>{e.stopPropagation();m.style.display="none";cur=k;localStorage.setItem("dp_ui_lang",k);window.__DP_ACTIVE_LANG=D[k].b;document.getElementById("dp-lang-cur").textContent=k.toUpperCase();mount();};m.appendChild(it);});
-      b.onclick=(e)=>{e.stopPropagation();m.style.display=m.style.display==="none"?"block":"none";};
+      b.onclick=(e)=>{e.stopPropagation();m.style.display=m.style.display==="none""block":"none";};
       document.addEventListener("click",()=>m.style.display="none");w.appendChild(b);w.appendChild(m);cb.parentElement.style.display="flex";cb.parentElement.style.alignItems="center";cb.parentElement.style.gap="10px";w.style.marginRight="0px";cb.parentElement.insertBefore(w,cb);
     }
     const cs=getComputedStyle(cb),r=cb.getBoundingClientRect(),pr=cb.parentElement.getBoundingClientRect();
