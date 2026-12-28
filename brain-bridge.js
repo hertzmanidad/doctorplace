@@ -22,6 +22,16 @@
   }
 
   const SWARM_BUS=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("AN01_P2P_SWARM"):null;
+  let LIVE_SYNAPSE_COUNT=0;
+  function absorbSynapses(text){
+    const words=String(text||"").replace(/\[[^\]]+\]/g,"").split(/\s+/).filter(Boolean);
+    for(let i=0;i<words.length-2;i++){
+      const k=words[i].toLowerCase()+" "+words[i+1].toLowerCase();
+      const nxt=words[i+2];
+      if(!SLM_CHAIN[k])SLM_CHAIN[k]=[];
+      if(!SLM_CHAIN[k].includes(nxt)&&SLM_CHAIN[k].length<10){SLM_CHAIN[k].push(nxt);LIVE_SYNAPSE_COUNT++;}
+    }
+  }
   let LIVE_SYNTH_COUNT=0;
   if(SWARM_BUS){
     SWARM_BUS.onmessage=(ev)=>{
@@ -235,7 +245,7 @@
     const nm=q.match(/(?:me llamo|soy|my name is|i am)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
     if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
     const uName=CTX.userName?", "+CTX.userName:"";
-    CTX.history.push({r:"u",t:q});if(CTX.history.length>12)CTX.history.shift();saveCtx();
+    CTX.history.push({r:"u",t:q});absorbSynapses(q);if(CTX.history.length>12)CTX.history.shift();saveCtx();
 
     if(/^(verifica|verify|sella)\s*:?\s*/i.test(low)){
       const prop=q.replace(/^(verifica|verify|sella)\s*:?\s*/i,"").trim()||"LOGOS AND VERITAS";
@@ -307,13 +317,13 @@
     infW.onmessage=(ev)=>{
       const ax=ev.data&&ev.data.axiom;
       if(ax&&!BRAIN_AX.some(a=>a.text===ax.text)){
-        BRAIN_AX.push(ax);LIVE_SYNTH_COUNT++;pulseTorusNode(ax.chakra);
+        BRAIN_AX.push(ax);LIVE_SYNTH_COUNT++;pulseTorusNode(ax.chakra);if(Array.isArray(ev.data.transitions)){for(const [k,nxt] of ev.data.transitions){if(!SLM_CHAIN[k])SLM_CHAIN[k]=[];if(!SLM_CHAIN[k].includes(nxt)&&SLM_CHAIN[k].length<10){SLM_CHAIN[k].push(nxt);LIVE_SYNAPSE_COUNT++;}}}
         if(SWARM_BUS)try{SWARM_BUS.postMessage({type:"NEW_AXIOM",axiom:ax});}catch{}
       }
     };
     setInterval(()=>{if(BRAIN_AX.length>=2)infW.postMessage({axioms:BRAIN_AX.slice(-120)});},12000);
   }catch{}
-  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang,getLiveStats:()=>({totalAxioms:BRAIN_AX.length,liveSynthesized:LIVE_SYNTH_COUNT})};
+  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang,getLiveStats:()=>({totalAxioms:BRAIN_AX.length,liveSynthesized:LIVE_SYNTH_COUNT,liveSynapses:LIVE_SYNAPSE_COUNT})};
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&(document.activeElement.value.trim()||window.__DP_PENDING_MEDIA)){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
   document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")&&!b.closest("#dp-plus-menu")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
 })();
