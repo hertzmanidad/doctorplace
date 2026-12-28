@@ -183,6 +183,35 @@
     flex-direction: column !important;
   }
 </style>
+<style id="dp-apex-lock">
+  /* 1. Ocultar definitivamente nota musical y descarga en toda la app */
+  #sound-btn, #music-btn, [id*="music"], [id*="sound"], #download-btn, [id*="download"] {
+    display: none !important;
+  }
+  /* 2. Ocultar cualquier selector de idiomas duplicado dentro de telemetria */
+  #dp-tele-ov .dp-lang-wrap, #dp-tele-ov #lang-btn {
+    display: none !important;
+  }
+  /* 3. Fijar barra superior del chat simetrica con borde 0px */
+  #chat-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  #chat-header > *:first-child {
+    margin-right: auto !important;
+  }
+  #chat-header .dp-lang-wrap, #chat-header #lang-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    border-radius: 0px !important;
+  }
+  #close-ritual {
+    margin-left: 0px !important;
+    border-radius: 0px !important;
+  }
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
