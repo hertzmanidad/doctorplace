@@ -48,6 +48,7 @@
         };
         m.appendChild(it);
       });
+      b.onclick=(e)=>{e.stopPropagation();m.style.display=m.style.display==="none"?"block":"none";};
       document.addEventListener("click",()=>{m.style.display="none";});
       w.appendChild(b);w.appendChild(m);
       hdr.style.display="flex";hdr.style.alignItems="center";hdr.style.gap="8px";

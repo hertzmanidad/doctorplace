@@ -7,6 +7,7 @@
     const ts=Date.now();
     for(const ep of ENDPOINTS){
       try{
+        const r=await fetch(`${ep}?t=${ts}`,{cache:"no-store"});
         if(r.ok){
           const key=ep.replace("./","").replace(".json","");
           window.__DP_LIVE_STATE[key]=await r.json();
@@ -35,11 +36,13 @@
 
   // Reactor Paralelo Web Worker (Destilacion continua en microsegundos)
   try {
+    const w = new Worker("./sovereign-worker.js?v=200000");
     const pending = new Map();
     w.onmessage = (e) => {
       const d = e.data || {};
       if(d.type === "RESULT" && pending.has(d.id)){ pending.get(d.id)(d.answer || ""); pending.delete(d.id); }
     };
+    fetch("./brain.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(b => {
       if(b && Array.isArray(b.axioms)) w.postMessage({type:"INIT", axioms:b.axioms});
     }).catch(()=>{});
     window.AN01_FAST_QUERY = (q) => new Promise((res) => {
@@ -56,6 +59,7 @@
   let state={connected:true,axiomsCount:0,cycles:0,brain:{axioms:new Array()}};
   async function syncBrain(){
     try{
+      const [rb,rs]=await Promise.all([fetch("./brain.json?t="+Date.now()),fetch("./swarm_reactor_status.json?t="+Date.now())]);
       if(rb.ok){const b=await rb.json();if(b&&Array.isArray(b.axioms)){state.brain=b;state.axiomsCount=b.axioms.length;}}
       if(rs.ok){const s=await rs.json();if(s)state.cycles=s.active_agents||54;}
       window.dispatchEvent(new CustomEvent("an01-mesh-sync",{detail:state}));

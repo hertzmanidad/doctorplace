@@ -4,6 +4,7 @@
     const msgs=Array.from(document.querySelectorAll(".dp-user-msg,.dp-open-msg"));
     if(!msgs.length){alert("No hay mensajes en esta sesi\u00f3n para exportar.");return;}
     const lines=["# Sesi\u00f3n AN/01 (360\u00b0) - "+new Date().toLocaleString(),""];
+    msgs.forEach(m=>{const isU=m.classList.contains("dp-user-msg");const clone=m.cloneNode(true);clone.querySelectorAll("button").forEach(b=>b.remove());lines.push((isU?"**T\u00fa:** ":"**AN/01:** ")+clone.textContent.trim(),"");});
     const bl=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
     const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="sesion_an01_"+Date.now()+".md";a.click();
   }
@@ -27,6 +28,7 @@
     });
     document.querySelectorAll(".dp-user-msg").forEach(u=>{
       if(u.dataset.uxEdit)return;u.dataset.uxEdit="1";u.title="Clic para editar y reenviar desde aqu\u00ed";u.style.cursor="pointer";
+      u.onclick=()=>{const inp=document.querySelector("textarea,input[type=text],input:not([type])");if(!inp)return;const pr=inp.tagName==="TEXTAREA"?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,d=Object.getOwnPropertyDescriptor(pr,"value");if(d&&d.set)d.set.call(inp,u.textContent.trim());else inp.value=u.textContent.trim();inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus();let row=u.parentElement;while(row){const nxt=row.nextElementSibling;row.remove();row=nxt;}};
     });
   }
   document.addEventListener("input",(e)=>{const el=e.target;if(el&&(el.tagName==="TEXTAREA"||el.tagName==="INPUT")){el.style.boxShadow="0 0 12px rgba(56,189,248,0.28)";clearTimeout(el.__pt);el.__pt=setTimeout(()=>{el.style.boxShadow="none";},450);}},true);
