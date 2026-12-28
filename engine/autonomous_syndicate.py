@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-BASE_URL = "https://github.io/"
+BASE_URL = "https://hertzmanidad.github.io/doctorplace/"
 
 WALLET_BASE = "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
 
