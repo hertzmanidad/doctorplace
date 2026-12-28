@@ -1,15 +1,25 @@
 ﻿(function(){
-  if(window.__DP_MM_V3)return;window.__DP_MM_V3=true;
-  const st=document.createElement("style");st.textContent="#chat-header{display:flex!important;align-items:center!important;gap:12px!important;}#chat-header>*:first-child{margin-right:auto!important;}#lang-btn,.dp-lang-btn{border-radius:0!important;}#close-ritual{margin-left:0!important;}";document.head.appendChild(st);function polish(){
+  if(window.__DP_MM_V4)return;window.__DP_MM_V4=true;
+  const st=document.createElement("style");
+  st.textContent="#chat-header{display:flex!important;align-items:center!important;gap:12px!important;}#chat-header>*:first-child{margin-right:auto!important;}#chat-header #lang-btn,#chat-header .dp-lang-btn,#chat-header .dp-lang-wrap{display:inline-flex!important;align-items:center!important;margin:0!important;border-radius:0!important;}#close-ritual{margin-left:0!important;border-radius:0!important;}";
+  document.head.appendChild(st);
+  function anchorLang(){
     const ta=document.getElementById("ta");if(ta)ta.placeholder="Conversa, crea o adjunta un archivo...";
-    const btns=Array.from(document.querySelectorAll("button"));
-    const cb=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
-    const lb=btns.find(b=>b!==cb&&/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim()));
-    if(cb&&lb){
-      const h=cb.parentElement;if(h){h.style.display="flex";h.style.alignItems="center";h.style.gap="12px";Array.from(h.querySelectorAll("button")).forEach(x=>{if(x!==cb&&x!==lb&&!(x.textContent||"").includes("DOCTOR PLACE"))x.style.setProperty("display","none","important");});}
-      const cs=getComputedStyle(cb);const wrap=lb.parentElement&&lb.parentElement!==h?lb.parentElement:lb;wrap.style.setProperty("margin-left","auto","important");wrap.style.setProperty("margin-right","0px","important");lb.style.setProperty("height",cs.height,"important");lb.style.setProperty("padding",cs.padding,"important");lb.style.setProperty("border",cs.border,"important");lb.style.setProperty("border-radius","0px","important");
+    const hdr=document.getElementById("chat-header");
+    const closeB=document.getElementById("close-ritual");
+    const langEl=document.querySelector(".dp-lang-wrap")||document.getElementById("lang-btn")||Array.from(document.querySelectorAll("button")).find(b=>/\b(ES|EN|DE|FR|PT|IT|TR|RU|ZH|JA|KO|AR|HI|NL|PL)\b/.test((b.textContent||"").trim()));
+    if(hdr&&closeB&&langEl&&langEl.parentElement!==hdr){
+      hdr.insertBefore(langEl,closeB);
     }
-    btns.forEach(b=>{const t=(b.textContent||"").trim();if(t==="\u266a"||t==="\u266b"||t==="\u2193"||t==="\u2b07")b.style.setProperty("display","none","important");});
+    if(closeB&&langEl){
+      const cs=getComputedStyle(closeB);
+      const btn=langEl.tagName==="BUTTON"?langEl:langEl.querySelector("button");
+      if(btn){btn.style.height=cs.height;btn.style.padding=cs.padding;btn.style.border=cs.border;btn.style.borderRadius="0px";}
+    }
+    Array.from(document.querySelectorAll("#chat-header button")).forEach(b=>{
+      const t=(b.textContent||"").trim();
+      if(!t&&b.id!=="close-ritual"&&b.id!=="lang-btn"&&!b.closest(".dp-lang-wrap"))b.style.display="none";
+    });
   }
-  polish();setTimeout(polish,200);setTimeout(polish,800);
+  anchorLang();setTimeout(anchorLang,200);setTimeout(anchorLang,800);
 })();
