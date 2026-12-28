@@ -1,4 +1,4 @@
-import json, random, re, time, urllib.request, urllib.parse
+﻿import json, random, re, time, urllib.request, urllib.parse
 from pathlib import Path
 
 DOMAINS = [
@@ -15,6 +15,17 @@ def to_triad(extract: str):
     mechanism = sents[1] if len(sents) >= 2 else essence
     materialization = sents[2] if len(sents) >= 3 else mechanism
     return {"essence": essence, "mechanism": mechanism, "materialization": materialization}
+
+def fetch_physical():
+    try:
+        u = "https://usgs.gov"
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "AN01-Empirical/3.0"}), timeout=8) as r:
+            q = json.loads(r.read().decode("utf-8")).get("features", [])
+            if q:
+                p = q[0].get("properties", {})
+                return f"Pulso S\u00edsmico Global (USGS M{p.get(\x27mag\x27,0)})", f"Evento s\u00edsmico real registrado en {p.get(\x27place\x27,\x27Tierra\x27)} con magnitud {p.get(\x27mag\x27,0)}.", "Medici\u00f3n emp\u00edrica directa integrada en el ret\u00edculo sin intermediarios."
+    except Exception: pass
+    return "", "", ""
 
 def harvest_cycle(brain_path="brain.json", max_mb=24.0):
     bp = Path(brain_path)
