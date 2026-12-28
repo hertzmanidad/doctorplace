@@ -220,12 +220,12 @@
       CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
     }
 
-    if(/(crear una app|crea una app|hacer una app|hazme un|genera un|escribe el codigo|escribe el código|dame el codigo|dame el código|codifica|programa|script|funcion en|función en)/i.test(low)){
+    if(/(crea|crear|haz|hazme|hacer|genera|generar|escribe|dame|codifica|programa|script|código|codigo|servidor|api|app|html|python|powershell)/i.test(low)){
       const cb=synthesizeCodeSolution(q);
       CTX.history.push({r:"a",t:cb.intro});saveCtx();renderRichBot("",cb);return;
     }
 
-    if(/^(hola|buenas|hey|saludos|hello|hi)\b[!.,?\s]*$/i.test(low)){
+    if(/^(hola|buenas|hey|saludos|hello|hi)(\s+(doctor|doctor\s*place|an01|amigo))?[!.,?\s]*$/i.test(low)){
       const hi=["Hola"+uName+". Aquí estoy contigo, ¿cómo va tu día?","Qué gusto saludarte"+uName+". Cuéntame, ¿en qué trabajamos o qué tienes en mente hoy?","Hola"+uName+". Presente y listo. ¿Qué quieres que construyamos o exploremos?"];
       const rep=hi[Math.floor(Math.random()*hi.length)];
       CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
