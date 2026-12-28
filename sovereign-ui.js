@@ -58,40 +58,47 @@
     setInterval(polishBar,300);
     setTimeout(polishBar,50);
   
+  
+
+
   (function refineChatInterface(){
     function applyLayout(){
-      const closeBtn=Array.from(document.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="Cerrar");
-      const langBtn=Array.from(document.querySelectorAll("button")).find(b=>b!==closeBtn&&/\b(ES|EN|FR|PT|DE|IT|RU|ZH|JA|KO|AR|HI)\b/.test((b.textContent||"").trim()));
-      if(closeBtn&&langBtn&&closeBtn.parentElement){
-        const bar=closeBtn.parentElement;
-        bar.style.display="flex";
-        bar.style.alignItems="center";
-        Array.from(bar.querySelectorAll("button")).forEach(b=>{
-          const txt=(b.textContent||"").trim();
-          if(b!==closeBtn&&b!==langBtn&&!txt.includes("DOCTOR PLACE")){
-            b.style.display="none";
-          }
-        });
-        langBtn.style.marginLeft="auto";
-        langBtn.style.marginRight="12px";
-        closeBtn.style.marginLeft="0px";
+      const allBtns=Array.from(document.querySelectorAll("button"));
+      const closeBtn=allBtns.find(b=>(b.textContent||"").trim()==="Cerrar");
+      const langBtn=allBtns.find(b=>b!==closeBtn&&(b.id==="lang-btn"||/\b(ES|EN|FR|PT|DE|IT|RU|ZH|JA|KO|AR|HI)\b/.test((b.textContent||"").trim())));
+      if(closeBtn&&langBtn){
+        const header=closeBtn.closest("header")||closeBtn.parentElement;
+        if(header){
+          header.style.display="flex";
+          header.style.alignItems="center";
+          Array.from(header.querySelectorAll("button")).forEach(b=>{
+            const t=(b.textContent||"").trim();
+            if(b!==closeBtn&&b!==langBtn&&!t.includes("DOCTOR PLACE")){
+              b.style.setProperty("display","none","important");
+            }
+          });
+        }
         const cs=getComputedStyle(closeBtn);
-        langBtn.style.height=cs.height||"34px";
-        langBtn.style.padding=cs.padding||"6px 14px";
-        langBtn.style.border=cs.border||"1px solid rgba(56,189,248,0.4)";
-        langBtn.style.borderRadius="0px";
-        langBtn.style.background=cs.background||"transparent";
+        langBtn.style.setProperty("margin-left","auto","important");
+        langBtn.style.setProperty("margin-right","12px","important");
+        closeBtn.style.setProperty("margin-left","0px","important");
+        langBtn.style.setProperty("height",cs.height||"36px","important");
+        langBtn.style.setProperty("padding",cs.padding||"6px 14px","important");
+        langBtn.style.setProperty("border",cs.border||"1px solid rgba(56,189,248,0.45)","important");
+        langBtn.style.setProperty("border-radius","0px","important");
+        langBtn.style.setProperty("background",cs.background||"transparent","important");
       }
-      Array.from(document.querySelectorAll("button")).forEach(b=>{
+      allBtns.forEach(b=>{
         const t=(b.textContent||"").trim();
+        const id=(b.id||"").toLowerCase();
         const al=(b.getAttribute("aria-label")||"").toLowerCase();
-        if(t==="\u266a"||t==="\u266b"||al.includes("musica")||al.includes("sonido")||al.includes("audio")||al.includes("descargar")){
-          b.style.display="none";
+        if(t==="\u266a"||t==="\u266b"||id.includes("sound")||id.includes("audio")||id.includes("music")||id.includes("download")||al.includes("sonido")||al.includes("audio")||al.includes("musica")||al.includes("descargar")){
+          b.style.setProperty("display","none","important");
         }
       });
     }
-    setInterval(applyLayout,250);
-    setTimeout(applyLayout,30);
+    setInterval(applyLayout,200);
+    setTimeout(applyLayout,20);
   })();
 
 })();
@@ -131,6 +138,88 @@
     }
     setInterval(applyLayout,250);
     setTimeout(applyLayout,30);
+  
+  (function refineChatInterface(){
+    function applyLayout(){
+      const allBtns=Array.from(document.querySelectorAll("button"));
+      const closeBtn=allBtns.find(b=>(b.textContent||"").trim()==="Cerrar");
+      const langBtn=allBtns.find(b=>b!==closeBtn&&(b.id==="lang-btn"||/\b(ES|EN|FR|PT|DE|IT|RU|ZH|JA|KO|AR|HI)\b/.test((b.textContent||"").trim())));
+      if(closeBtn&&langBtn){
+        const header=closeBtn.closest("header")||closeBtn.parentElement;
+        if(header){
+          header.style.display="flex";
+          header.style.alignItems="center";
+          Array.from(header.querySelectorAll("button")).forEach(b=>{
+            const t=(b.textContent||"").trim();
+            if(b!==closeBtn&&b!==langBtn&&!t.includes("DOCTOR PLACE")){
+              b.style.setProperty("display","none","important");
+            }
+          });
+        }
+        const cs=getComputedStyle(closeBtn);
+        langBtn.style.setProperty("margin-left","auto","important");
+        langBtn.style.setProperty("margin-right","12px","important");
+        closeBtn.style.setProperty("margin-left","0px","important");
+        langBtn.style.setProperty("height",cs.height||"36px","important");
+        langBtn.style.setProperty("padding",cs.padding||"6px 14px","important");
+        langBtn.style.setProperty("border",cs.border||"1px solid rgba(56,189,248,0.45)","important");
+        langBtn.style.setProperty("border-radius","0px","important");
+        langBtn.style.setProperty("background",cs.background||"transparent","important");
+      }
+      allBtns.forEach(b=>{
+        const t=(b.textContent||"").trim();
+        const id=(b.id||"").toLowerCase();
+        const al=(b.getAttribute("aria-label")||"").toLowerCase();
+        if(t==="\u266a"||t==="\u266b"||id.includes("sound")||id.includes("audio")||id.includes("music")||id.includes("download")||al.includes("sonido")||al.includes("audio")||al.includes("musica")||al.includes("descargar")){
+          b.style.setProperty("display","none","important");
+        }
+      });
+    }
+    setInterval(applyLayout,200);
+    setTimeout(applyLayout,20);
+  })();
+
+})();
+
+
+  (function refineChatInterface(){
+    function applyLayout(){
+      const allBtns=Array.from(document.querySelectorAll("button"));
+      const closeBtn=allBtns.find(b=>(b.textContent||"").trim()==="Cerrar");
+      const langBtn=allBtns.find(b=>b!==closeBtn&&(b.id==="lang-btn"||/\b(ES|EN|FR|PT|DE|IT|RU|ZH|JA|KO|AR|HI)\b/.test((b.textContent||"").trim())));
+      if(closeBtn&&langBtn){
+        const header=closeBtn.closest("header")||closeBtn.parentElement;
+        if(header){
+          header.style.display="flex";
+          header.style.alignItems="center";
+          Array.from(header.querySelectorAll("button")).forEach(b=>{
+            const t=(b.textContent||"").trim();
+            if(b!==closeBtn&&b!==langBtn&&!t.includes("DOCTOR PLACE")){
+              b.style.setProperty("display","none","important");
+            }
+          });
+        }
+        const cs=getComputedStyle(closeBtn);
+        langBtn.style.setProperty("margin-left","auto","important");
+        langBtn.style.setProperty("margin-right","12px","important");
+        closeBtn.style.setProperty("margin-left","0px","important");
+        langBtn.style.setProperty("height",cs.height||"36px","important");
+        langBtn.style.setProperty("padding",cs.padding||"6px 14px","important");
+        langBtn.style.setProperty("border",cs.border||"1px solid rgba(56,189,248,0.45)","important");
+        langBtn.style.setProperty("border-radius","0px","important");
+        langBtn.style.setProperty("background",cs.background||"transparent","important");
+      }
+      allBtns.forEach(b=>{
+        const t=(b.textContent||"").trim();
+        const id=(b.id||"").toLowerCase();
+        const al=(b.getAttribute("aria-label")||"").toLowerCase();
+        if(t==="\u266a"||t==="\u266b"||id.includes("sound")||id.includes("audio")||id.includes("music")||id.includes("download")||al.includes("sonido")||al.includes("audio")||al.includes("musica")||al.includes("descargar")){
+          b.style.setProperty("display","none","important");
+        }
+      });
+    }
+    setInterval(applyLayout,200);
+    setTimeout(applyLayout,20);
   })();
 
 })();

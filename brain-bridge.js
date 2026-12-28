@@ -53,7 +53,6 @@
     }
     return box;
   }
-
   function renderMsg(text,code,chips){
     const log=getChatBox();
     const box=document.createElement("div");box.className="an01-msg-bot";box.style.cssText="margin:10px 0;padding:12px 14px;border-left:2px solid #38bdf8;background:rgba(2,6,23,.75);color:#e0f2fe;white-space:pre-wrap;line-height:1.55;font-size:14px;";box.textContent=text;
