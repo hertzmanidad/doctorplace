@@ -1,15 +1,11 @@
 {
-  "agent": "AN01-Interface-Architect-v1",
-  "tab_title": "AN/01",
-  "gen": 282300,
-  "ui_seal": "UI-EE41C3C91347",
-  "active_theme": {
-    "name": "Ser/Estar Geometr?a Pura (0px)",
-    "accent": "#38bdf8",
-    "voice_rate": 0.96,
-    "voice_pitch": 1.02
+  "ui_seal": "UI-594CB8E5184E",
+  "role": "ARCHITECTURE_GUARDIAN",
+  "health": "100.0%",
+  "checks": {
+    "index.html": true,
+    "scripts_linked": true,
+    "csp_integrity": true
   },
-  "voice_profile": "Neural-Natural-Cadence",
-  "chat_style": "Human-Fluid-Prose",
-  "updated_at": "2026-12-28T21:49:14Z"
+  "updated_utc": "2026-12-28T21:56:25.631878+00:00"
 }

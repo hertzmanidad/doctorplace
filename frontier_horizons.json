@@ -1,6 +1,6 @@
 {
   "protocol": "AN01-6-FRONTIER-HORIZONS-v1",
-  "updated_utc": "2026-12-28T21:56:22Z",
+  "updated_utc": "2026-12-28T21:57:37Z",
   "horizons_active": [
     "1:Neuromorphic-SNN-EventDriven",
     "2:NeuroSymbolic-SLM-SAT100",

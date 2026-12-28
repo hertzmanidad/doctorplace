@@ -1,4 +1,4 @@
-import json, hashlib, sqlite3, pathlib, re
+﻿import json, hashlib, sqlite3, pathlib, re
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
