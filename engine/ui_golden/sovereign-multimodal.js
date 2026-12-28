@@ -157,7 +157,7 @@
 })();
 (
 (function(){
-  if(window.__DP_VOICE_WAVE_V2)return;window.__DP_VOICE_WAVE_V2=true;
+  if(window.__DP_VOICE_WAVE_V3)return;window.__DP_VOICE_WAVE_V3=true;
 
   function buildWaveBar(){
     const box=document.getElementById("dp-composer-box");
@@ -189,37 +189,35 @@
     if(bar)bar.style.display="none";
     if(row)row.style.display="flex";
 
-    if(rec&&rec.state!=="inactive"){
-      rec.onstop=async()=>{
-        stopStream();
-        if(!sendIt){const ta=document.getElementById("ta");if(ta&&spoken){ta.value=(ta.value?ta.value+" ":"")+spoken;ta.focus();}return;}
-        const ta=document.getElementById("ta");
-        if(spoken&&ta){
-          ta.value=spoken;window.__DP_MIC_TURN=true;
-          if(window.AN01_BRAIN_BRIDGE?.sendFromUI)window.AN01_BRAIN_BRIDGE.sendFromUI();
-        }else if(chunks.length){
-          const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
-          const url=URL.createObjectURL(blob);
-          const host=document.getElementById("messages")||document.body;
-          const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
-          let box=host.lastElementChild?.classList?.contains("dp-stream-seg")?host.lastElementChild:document.getElementById("dp-salvavidas-stream");
-          if(!box){box=document.createElement("div");box.id="dp-salvavidas-stream";box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";host.appendChild(box);}
-          const u=document.createElement("div");u.style.cssText="margin:4px 0 4px auto;max-width:85%;padding:10px 14px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.85);color:#f8fafc;font-size:14px;text-align:right;";
-          const au=document.createElement("audio");au.src=url;au.controls=true;au.style.cssText="display:block;max-width:240px;height:32px;";
-          u.appendChild(au);box.appendChild(u);
-          window.__DP_MIC_TURN=true;
-          if(window.AN01_BRAIN_BRIDGE?.send)window.AN01_BRAIN_BRIDGE.send("Audio grabado ("+(blob.size/1024).toFixed(1)+" KB)");
-        }
-      };
-      try{rec.stop();}catch{stopStream();}
-    }else{
+    const deliver=()=>{
       stopStream();
       const ta=document.getElementById("ta");
-      if(!sendIt){if(spoken&&ta){ta.value=(ta.value?ta.value+" ":"")+spoken;ta.focus();}return;}if(sendIt&&spoken&&ta){
+      if(!sendIt){
+        if(ta&&spoken){ta.value=(ta.value?ta.value+" ":"")+spoken;ta.focus();}
+        return;
+      }
+      if(spoken&&ta){
         ta.value=spoken;window.__DP_MIC_TURN=true;
         if(window.AN01_BRAIN_BRIDGE?.sendFromUI)window.AN01_BRAIN_BRIDGE.sendFromUI();
+      }else if(chunks.length){
+        const blob=new Blob(chunks,{type:rec?.mimeType||"audio/webm"});
+        const url=URL.createObjectURL(blob);
+        const host=document.getElementById("messages")||document.body;
+        const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
+        let box=host.lastElementChild?.classList?.contains("dp-stream-seg")?host.lastElementChild:document.getElementById("dp-salvavidas-stream");
+        if(!box){box=document.createElement("div");box.id="dp-salvavidas-stream";box.style.cssText="display:flex;flex-direction:column;gap:12px;width:100%;padding:8px 0;box-sizing:border-box;text-align:left;";host.appendChild(box);}
+        const u=document.createElement("div");u.style.cssText="margin:4px 0 4px auto;max-width:85%;padding:10px 14px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.85);color:#f8fafc;font-size:14px;text-align:right;";
+        const au=document.createElement("audio");au.src=url;au.controls=true;au.style.cssText="display:block;max-width:240px;height:32px;";
+        u.appendChild(au);box.appendChild(u);
+        window.__DP_MIC_TURN=true;
+        if(window.AN01_BRAIN_BRIDGE?.send)window.AN01_BRAIN_BRIDGE.send("Audio grabado ("+(blob.size/1024).toFixed(1)+" KB)");
       }
-    }
+    };
+
+    if(rec&&rec.state!=="inactive"){
+      rec.onstop=deliver;
+      try{rec.stop();}catch{deliver();}
+    }else{deliver();}
     rec=null;recog=null;finalTxt="";interimTxt="";
   }
 
