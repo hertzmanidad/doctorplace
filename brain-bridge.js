@@ -10,7 +10,7 @@
       "4:SSM-Mamba-State","5:Hybrid-Router","6:Test-Time-Compute",
       "7:Titans-TTT-Memory","8:WorldModel-Diffusion"
     ],
-    status:"ACTIVE"
+    horizons:["1:Neuromorphic-SNN","2:NeuroSymbolic-SAT","3:Recursive-SelfDesign","4:Active-Inference","5:Optical-WebHardware","6:Embodied-World"],status:"ACTIVE"
   };
   const USED=new Set();
   let CTX={subject:"",userName:"",awaiting:"",lastReply:"",history:[],ssm:{topic:"",goal:"",facts:[]},ttt:{}};

@@ -1,0 +1,21 @@
+{
+  "protocol": "AN01-6-FRONTIER-HORIZONS-v1",
+  "updated_utc": "2026-12-28T17:48:31Z",
+  "horizons_active": [
+    "1:Neuromorphic-SNN-EventDriven",
+    "2:NeuroSymbolic-SLM-SAT100",
+    "3:Recursive-Self-Evolution",
+    "4:Active-Inference-FreeEnergy",
+    "5:Physical-Optical-WebHardware",
+    "6:Embodied-World-Telemetry"
+  ],
+  "active_inference": {
+    "shannon_entropy_bits": -0.0,
+    "free_energy_curiosity_target": "Core-DB",
+    "domain_distribution": {
+      "Core-DB": 584
+    }
+  },
+  "neuromorphic_mode": "EVENT_DRIVEN_ZERO_IDLE",
+  "embodied_bridge": "USGS_REALTIME + WEBHARDWARE_READY"
+}
