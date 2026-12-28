@@ -16,6 +16,6 @@
     p.querySelector("#dp-wb-cl").onclick=()=>{p.style.display="none";};
   }
   function setDoc(newTitle,newText){if(newTitle)title=newTitle;content=newText;render();}
-  function appendDoc(line){content=(contentcontent+"\n\n":"")+line;render();}
+  function appendDoc(line){content=(content?content+"\n\n":"")+line;render();}
   window.AN01_WORKBENCH={setDoc,appendDoc,get:()=>content,open:render};
 })();

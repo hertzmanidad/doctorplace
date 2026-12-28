@@ -14,21 +14,21 @@
     try{sessionStorage.setItem("an01_ctx",JSON.stringify(CTX));}catch{}
   }
   let BRAIN_AX=[];
-  fetch("brain.jsont="+Date.now())
-    .then(r=>r.okr.json():null)
+  fetch("brain.json?t="+Date.now())
+    .then(r=>r.ok?r.json():null)
     .then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;})
     .catch(()=>{});
 
   function getActiveLang(){
     const btns=Array.from(document.querySelectorAll("#chat-header button"));
     const lb=btns.find(b=>/\b(ES|EN|DE|FR|PT|IT|RU|ZH|JA|KO|AR|HI|NL|PL)\b/.test((b.textContent||"").trim()));
-    const raw=lblb.textContent:(document.documentElement.lang||"ES");
+    const raw=lb?lb.textContent:(document.documentElement.lang||"ES");
     const m=raw.match(/\b(ES|EN|DE|FR|PT|IT|RU|ZH|JA|KO|AR|HI|NL|PL)\b/i);
-    return mm[1].toLowerCase():"es";
+    return m?m[1].toLowerCase():"es";
   }
 
   const I18N={
-        tr:{hi:"Baris seninle olsun{u}. Ben Doctor Place (SALVAVIDAS Motoru). Bugun aklinda ne var",steps:"\"{t}\" icin net adimlar{u}:\n1. Bugun en onemli olani belirle.\n2. Bagimsiz kucuk bir test yap.\n3. Sonucu sakinlikle degerlendir.",cmp:"\"{t}\" karsilastirmasi{u}:\n• Dogrudan Yol: aninda istikrar.\n• Sistemik Yol: daha genis olcek.",core:"\"{t}\" hakkinda{u}:{ev}{mem}\n• Temel isik: ilerlemek icin gercegi gereksiz olandan ayir.",c1:"Adimlari goster",c2:"Senaryolari karsilastir",ev:"\n• Dogrulanmis temel: ",mem:"\n• Kayitli baglam: "},
+        tr:{hi:"Baris seninle olsun{u}. Ben Doctor Place (SALVAVIDAS Motoru). Bugun aklinda ne var?",steps:"\"{t}\" icin net adimlar{u}:\n1. Bugun en onemli olani belirle.\n2. Bagimsiz kucuk bir test yap.\n3. Sonucu sakinlikle degerlendir.",cmp:"\"{t}\" karsilastirmasi{u}:\n• Dogrudan Yol: aninda istikrar.\n• Sistemik Yol: daha genis olcek.",core:"\"{t}\" hakkinda{u}:{ev}{mem}\n• Temel isik: ilerlemek icin gercegi gereksiz olandan ayir.",c1:"Adimlari goster",c2:"Senaryolari karsilastir",ev:"\n• Dogrulanmis temel: ",mem:"\n• Kayitli baglam: "},
     ru:{hi:"Mir tebe{u}. Ya Doctor Place (Dvizhok SALVAVIDAS). Rasskazhi, chto u tebya na ume segodnya.",steps:"Chetkiye shagi po \"{t}\"{u}:\n1. Opredeli glavnoe segodnya.\n2. Provedi minimalnyy test.\n3. Spokoyno otseni rezultat.",cmp:"Sravneniye \"{t}\"{u}:\n• Pryamoy put: stabilnost.\n• Sistemnyy put: masshtab.",core:"O \"{t}\"{u}:{ev}{mem}\n• Sut: otdeli istinnoye ot vtorostepennogo.",c1:"Pokazat shagi",c2:"Sravnit stsenarii",ev:"\n• Baza: ",mem:"\n• Kontekst: "},
     zh:{hi:"愿平安与你同在{u}。我是 Doctor Place（SALVAVIDAS 引擎）。告诉我你今天在思考什么。",steps:"关于“{t}”的清晰步骤{u}：\n1. 明确今天的核心目标。\n2. 运行无依赖的最小测试。\n3. 冷静评估结果。",cmp:"关于“{t}”的对比{u}：\n• 直接路径：即时稳定。\n• 系统路径：更广规模。",core:"关于“{t}”{u}：{ev}{mem}\n• 核心洞见：去伪存真，清晰前行。",c1:"显示步骤",c2:"对比方案",ev:"\n• 已验证基础：",mem:"\n• 记忆上下文："},
     ja:{hi:"平安がありますように{u}。私は Doctor Place（SALVAVIDAS エンジン）です。今日心に留めていることを教えてください。",steps:"「{t}」の明確なステップ{u}：\n1. 今日の本質を定める。\n2. 依存のない最小テストを実行する。\n3. 冷静に結果を評価する。",cmp:"「{t}」の比較{u}：\n• 直接ルート：即時の安定性。\n• システムルート：より広い拡張性。",core:"「{t}」について{u}：{ev}{mem}\n• 本質の光：真実と付属物を分けて明確に進みましょう。",c1:"ステップを表示",c2:"シナリオを比較",ev:"\n• 検証済み基盤：",mem:"\n• 保持された文脈："},
@@ -76,18 +76,18 @@
   }
   function updateSSM(q,tks){
     const low=q.toLowerCase();
-    const nm=q.match(/(:me llamo|soy|my name is|i am|ich heiBe|je m'appelle)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
+    const nm=q.match(/(?:me llamo|soy|my name is|i am|ich heiBe|je m'appelle)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
     if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here|gut)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
-    const fm=q.match(/(:recuerda que|mi proyecto es|remember that|my project is|merke dir)\s+(.{6,120})/i);
-    if(fm){const f=fm[1].replace(/[.!]+$/,"").trim();if(!CTX.ssm.facts.includes(f))CTX.ssm.facts.push(f);if(CTX.ssm.facts.length>6)CTX.ssm.facts.shift();}
+    const fm=q.match(/(?:recuerda que|mi proyecto es|remember that|my project is|merke dir)\s+(.{6,120})/i);
+    if(fm){const f=fm[1].replace(/[.!?]+$/,"").trim();if(!CTX.ssm.facts.includes(f))CTX.ssm.facts.push(f);if(CTX.ssm.facts.length>6)CTX.ssm.facts.shift();}
     const isPro=/^(eso|esto|dime los pasos|contrasta|show steps|compare|schritte|szenarien|voir les etapes|comparer|mostra i passi|confronta)\b/i.test(low)||tks.length<=1;
-    if(!isPro&&tks.length>=2){const cl=q.replace(/^(hola|buenas|dime|explica|hello|hi|hallo|bonjour|ola|ciao)\s+/i,"").replace(/[]+$/,"").trim();if(cl.length>=3)CTX.ssm.topic=cl.slice(0,80);}
-    CTX.ssm.goal=/como|pasos|steps|how|schritte|wie|etapes|comment|passi/i.test(low)"accion":(/compara|contrasta|compare|szenarien|vergleich|scenarios|confronta/i.test(low)"contraste":"sintesis");
+    if(!isPro&&tks.length>=2){const cl=q.replace(/^(hola|buenas|dime|explica|hello|hi|hallo|bonjour|ola|ciao)\s+/i,"").replace(/[?]+$/,"").trim();if(cl.length>=3)CTX.ssm.topic=cl.slice(0,80);}
+    CTX.ssm.goal=/como|pasos|steps|how|schritte|wie|etapes|comment|passi/i.test(low)?"accion":(/compara|contrasta|compare|szenarien|vergleich|scenarios|confronta/i.test(low)?"contraste":"sintesis");
   }
   function retrieveKnowledge(qTks){
     if(!BRAIN_AX.length||!qTks.length)return "";let best=null,bestS=0;
-    for(let i=BRAIN_AX.length-1;i>=Math.max(0,BRAIN_AX.length-400);i--){const ax=BRAIN_AX[i];const txt=String(ax.text||"");if(txt.length<30)continue;const s=attentionScore(qTks,txt+(ax.topic" "+ax.topic:""));if(s>bestS){bestS=s;best=txt;}}
-    return bestS>=0.22best:"";
+    for(let i=BRAIN_AX.length-1;i>=Math.max(0,BRAIN_AX.length-400);i--){const ax=BRAIN_AX[i];const txt=String(ax.text||"");if(txt.length<30)continue;const s=attentionScore(qTks,txt+(ax.topic?" "+ax.topic:""));if(s>bestS){bestS=s;best=txt;}}
+    return bestS>=0.22?best:"";
   }
   function getStream(){
     const host=document.getElementById("messages")||document.body;const emp=host.querySelector(".empty-msg");if(emp)emp.remove();
@@ -116,9 +116,9 @@
     const q=String(rawQ||"").trim();if(!q)return;
     const lang=getActiveLang();const L=I18N[lang]||I18N.en;
     CTX.history.push({r:"u",t:q,ts:Date.now()});const low=q.toLowerCase();const tks=gateTokens(q);updateSSM(q,tks);
-    const uName=CTX.userName", "+CTX.userName:"";
-    if(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:\s*/i.test(low)){
-      const prop=q.replace(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:\s*/i,"").trim()||CTX.ssm.topic||"LOGOS AND VERITAS";
+    const uName=CTX.userName?", "+CTX.userName:"";
+    if(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:?\s*/i.test(low)){
+      const prop=q.replace(/^(verifica|verify|prufen|verifier|prueba|sella)\s*:?\s*/i,"").trim()||CTX.ssm.topic||"LOGOS AND VERITAS";
       const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(prop));
       const hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
       renderBot("SAT_100 · SHA-256\n• "+prop+"\n• "+hex,[L.c1]);return;
@@ -127,9 +127,9 @@
       renderBot(L.hi.replace("{u}",uName),[L.c1,L.c2]);return;
     }
     const topic=CTX.ssm.topic||q;const axHit=retrieveKnowledge(gateTokens(topic+" "+q));
-    const mem=CTX.ssm.facts.lengthL.mem+CTX.ssm.facts[CTX.ssm.facts.length-1]:"";
-    const ev=axHitL.ev+axHit:"";
-    const tpl=CTX.ssm.goal==="accion"L.steps:(CTX.ssm.goal==="contraste"L.cmp:L.core);
+    const mem=CTX.ssm.facts.length?L.mem+CTX.ssm.facts[CTX.ssm.facts.length-1]:"";
+    const ev=axHit?L.ev+axHit:"";
+    const tpl=CTX.ssm.goal==="accion"?L.steps:(CTX.ssm.goal==="contraste"?L.cmp:L.core);
     const rep=tpl.replace("{t}",topic).replace("{u}",uName).replace("{ev}",ev).replace("{mem}",mem);
     saveCtx();renderBot(rep,[L.c1,L.c2]);
   }
@@ -138,6 +138,6 @@
     const val=(inp.value||"").trim();if(!val)return;inp.value="";appendUser(val);deliberateAndReply(val);
   }
   window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang};
-  document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement.id==="ta"&&document.activeElement.value.trim()){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
-  document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
+  document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&document.activeElement.value.trim()){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
+  document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
 })();
