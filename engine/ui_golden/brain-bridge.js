@@ -138,6 +138,11 @@
     const val=inp?(inp.value||"").trim():"";
     const med=window.__DP_PENDING_MEDIA;
     if(!val&&!med)return;
+    if(val==="/d"||val==="/D"||val.toLowerCase()==="/telemetria"){
+      if(inp)inp.value="";
+      document.dispatchEvent(new KeyboardEvent("keydown",{key:"D",code:"KeyD",altKey:true,shiftKey:true,bubbles:true}));
+      return;
+    }
     if(inp)inp.value="";
     if(med){
       window.__DP_PENDING_MEDIA=null;
