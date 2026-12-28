@@ -1,7 +1,7 @@
 ﻿(function(){
   if(window.__DP_MM_V7)return;window.__DP_MM_V7=true;
   const st=document.createElement("style");
-  st.textContent="#chat-header{display:flex!important;align-items:center!important;gap:12px!important;}#chat-header>*:first-child{margin-right:auto!important;}#chat-header #lang-btn,#chat-header .dp-lang-btn,#chat-header .dp-lang-wrap{display:inline-flex!important;align-items:center!important;margin:0!important;border-radius:0!important;position:relative!important;z-index:9999!important;}#close-ritual{margin-left:0!important;border-radius:0!important;}#sound-btn,#music-btn,[id*='music'],[id*='sound']{display:none!important;}";
+  st.textContent="#chat-header{display:flex!important;align-items:center!important;gap:12px!important;}#chat-header>*:first-child{margin-right:auto!important;}#chat-header #lang-btn,#chat-header .dp-lang-btn,#chat-header .dp-lang-wrap{display:inline-flex!important;align-items:center!important;margin:0!important;border-radius:0!important;position:relative!important;z-index:9999!important;}#close-ritual{margin-left:0!important;border-radius:0!important;}#input-row>button:nth-child(3),#sound-btn,#music-btn,[id*='music'],[id*='sound']{display:none!important;}";
   document.head.appendChild(st);
 
   const PH={
