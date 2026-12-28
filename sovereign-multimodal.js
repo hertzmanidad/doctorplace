@@ -39,7 +39,7 @@
     if(hdr&&cb&&le&&le.parentElement!==hdr)hdr.insertBefore(le,cb);
     const d=SER[getCode()]||SER.es;
     const ta=document.getElementById("ta");if(ta)origSetAttr.call(ta,"placeholder",d.ph);
-    if(cb)cb.textContent=d.cl;
+    if(cb)cb.textContent="\u2715";
   }
 
   mountAndSync();
