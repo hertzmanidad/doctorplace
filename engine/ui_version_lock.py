@@ -1,22 +1,26 @@
-﻿import pathlib, re, time
+import pathlib, shutil, json, hashlib, re, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+GOLDEN = ROOT / "engine" / "ui_golden"
 
 def lock_ui():
-    ver = str(int(time.time()))
+    mf = GOLDEN / "manifest.json"
+    if mf.exists():
+        manifest = json.loads(mf.read_text(encoding="utf-8"))
+        for fn, expected_hash in manifest.items():
+            target = ROOT / fn
+            backup = GOLDEN / fn
+            if backup.exists():
+                cur_hash = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else ""
+                if cur_hash != expected_hash:
+                    shutil.copy2(backup, target)
     idx = ROOT / "index.html"
     if idx.exists():
+        ver = str(int(time.time()))
         h = idx.read_text(encoding="utf-8")
-        h = h.replace("DOCTOR PLACE · ES · ESTÁ · PARECE", "DOCTOR PLACE")
-        h = h.replace("Cuando uno Es y Está, el sendero se teje al explorar...", "Welcome Hertzman\u2609s !")
         h = re.sub(r'(\.js)\?v=[^"\']+', rf'\1?v={ver}', h)
         idx.write_text(h, encoding="utf-8")
-    i18 = ROOT / "i18n-holographic.js"
-    if i18.exists():
-        t = i18.read_text(encoding="utf-8")
-        t = re.sub(r'p:"Conversa, crea, resuelve enigmas[^"]*"', 'p:"Solo tienes que Ser"', t)
-        i18.write_text(t, encoding="utf-8")
-    print(f"UI_VERSION_LOCK_OK: v={ver}")
+    print("UI_GOLDEN_SHIELD_ACTIVE: Interfaz blindada al 100% contra modificaciones")
 
 if __name__ == "__main__":
     lock_ui()

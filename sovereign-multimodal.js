@@ -155,3 +155,124 @@
 
   window.__DP_RENDER_TRAY=renderTray;
 })();
+(function(){
+  if(window.__DP_VOICE_WAVE_V1)return;window.__DP_VOICE_WAVE_V1=true;
+
+  function buildWaveBar(){
+    const box=document.getElementById("dp-composer-box");
+    const row=document.getElementById("input-row");
+    if(!box||!row)return null;
+    let bar=document.getElementById("dp-voice-wave-bar");
+    if(bar)return bar;
+    bar=document.createElement("div");
+    bar.id="dp-voice-wave-bar";
+    bar.style.cssText="display:none;align-items:center;gap:10px;padding:10px 12px;width:100%;box-sizing:border-box;";
+    const cv=document.createElement("canvas");
+    cv.id="dp-wave-cv";cv.height=28;
+    cv.style.cssText="flex:1 1 auto;min-width:0;height:28px;display:block;";
+    const stopB=document.createElement("button");
+    stopB.id="dp-wave-stop";stopB.type="button";stopB.innerHTML="&#9632;";
+    stopB.style.cssText="width:32px;height:32px;background:rgba(15,23,42,.9);border:1px solid rgba(56,189,248,.5);color:#e0f2fe;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;";
+    const sendB=document.createElement("button");
+    sendB.id="dp-wave-send";sendB.type="button";sendB.innerHTML="&#8593;";
+    sendB.style.cssText="width:32px;height:32px;background:#0284c7;border:1px solid #38bdf8;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;";
+    bar.appendChild(cv);bar.appendChild(stopB);bar.appendChild(sendB);
+    box.appendChild(bar);
+    return bar;
+  }
+
+  let active=false,raf=0,actx=null,micStream=null,recog=null,transcript="";
+
+  function closeWave(sendIt){
+    active=false;window.__DP_IS_LISTENING=false;
+    if(raf)cancelAnimationFrame(raf);
+    if(recog)try{recog.stop();}catch{}
+    if(micStream)micStream.getTracks().forEach(t=>t.stop());
+    if(actx)try{actx.close();}catch{}
+    recog=null;micStream=null;actx=null;
+    const bar=document.getElementById("dp-voice-wave-bar");
+    const row=document.getElementById("input-row");
+    if(bar)bar.style.display="none";
+    if(row)row.style.display="flex";
+    const ta=document.getElementById("ta");
+    if(sendIt&&transcript.trim()&&ta){
+      ta.value=transcript.trim();
+      window.__DP_MIC_TURN=true;
+      if(window.AN01_BRAIN_BRIDGE&&window.AN01_BRAIN_BRIDGE.sendFromUI){
+        window.AN01_BRAIN_BRIDGE.sendFromUI();
+      }
+    }
+    transcript="";
+  }
+  async function openWave(){
+    if(active)return;
+    const bar=buildWaveBar(),row=document.getElementById("input-row");
+    if(!bar||!row)return;
+    active=true;window.__DP_IS_LISTENING=true;transcript="";
+    row.style.display="none";bar.style.display="flex";
+
+    const cv=document.getElementById("dp-wave-cv");
+    cv.width=cv.offsetWidth||280;
+    const ctx=cv.getContext("2d");
+
+    bar.querySelector("#dp-wave-stop").onclick=(e)=>{e.stopPropagation();closeWave(false);};
+    bar.querySelector("#dp-wave-send").onclick=(e)=>{e.stopPropagation();closeWave(true);};
+
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR){
+      recog=new SR();
+      recog.lang=window.__DP_ACTIVE_LANG||"es-ES";
+      recog.continuous=true;recog.interimResults=true;
+      recog.onresult=(ev)=>{
+        let full="";
+        for(let i=0;i<ev.results.length;i++)full+=ev.results[i][0].transcript;
+        transcript=full;
+      };
+      try{recog.start();}catch{}
+    }
+
+    let analyser=null,data=null;
+    try{
+      micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      actx=new (window.AudioContext||window.webkitAudioContext)();
+      const src=actx.createMediaStreamSource(micStream);
+      analyser=actx.createAnalyser();analyser.fftSize=128;
+      src.connect(analyser);data=new Uint8Array(analyser.frequencyBinCount);
+    }catch{}
+
+    let phase=0;
+    function draw(){
+      if(!active)return;
+      raf=requestAnimationFrame(draw);
+      phase+=0.12;
+      const w=cv.width,h=cv.height,cy=h/2;
+      ctx.clearRect(0,0,w,h);
+      if(analyser&&data)analyser.getByteFrequencyData(data);
+      const step=7,count=Math.floor(w/step);
+      for(let i=0;i<count;i++){
+        const norm=i/Math.max(1,count-1);
+        const edge=Math.sin(norm*Math.PI);
+        const amp=data?data[i%data.length]/255:0.15;
+        const pulse=0.25+amp*0.85+Math.sin(phase+i*0.35)*0.12;
+        const r=Math.max(1.2,Math.min(3.4,1.3+pulse*2.0*edge));
+        ctx.beginPath();
+        ctx.arc(i*step+4,cy,r,0,Math.PI*2);
+        ctx.fillStyle="rgba(56,189,248,"+(0.22+edge*Math.min(0.78,pulse*0.75))+")";
+        ctx.fill();
+      }
+    }
+    draw();
+  }
+
+  document.addEventListener("click",e=>{
+    const b=e.target&&e.target.closest("button");if(!b)return;
+    const row=document.getElementById("input-row");if(!row||!row.contains(b))return;
+    const t=(b.textContent||"").trim();
+    const al=(b.getAttribute("aria-label")||b.title||"").toLowerCase();
+    const isMic=b.id==="dp-mic-icon-btn"||al.includes("voz")||al.includes("mic")||(b.querySelector("svg")&&!t&&b.id!=="send-btn"&&b!==row.querySelectorAll("button")[1]);
+    if(isMic){
+      e.preventDefault();e.stopImmediatePropagation();
+      openWave();
+    }
+  },true);
+})();
