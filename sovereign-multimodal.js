@@ -1,5 +1,5 @@
 ﻿(function(){
-  if(window.__DP_MM_V10)return;window.__DP_MM_V10=true;
+  if(window.__DP_MM_V11)return;window.__DP_MM_V11=true;
   const SER={
     es:{ph:"Solo tienes que Ser",cl:"Cerrar"},
     en:{ph:"You just have to Be",cl:"Close"},
@@ -17,39 +17,37 @@
     nl:{ph:"Je hoeft alleen maar te Zijn",cl:"Sluiten"}
   };
 
-  function getCode(forced){
-    const le=document.querySelector(".dp-lang-wrap,#lang-btn");
-    const raw=forced||(le?le.textContent:document.documentElement.lang||"ES");
+  function getCode(){
+    const le=document.querySelector("#chat-header .dp-lang-wrap,#chat-header #lang-btn");
+    const raw=(le?le.textContent:document.documentElement.lang||"ES");
     const m=String(raw).match(/\b(ES|EN|FR|DE|PT|IT|TR|RU|ZH|JA|KO|AR|HI|NL)\b/i);
     return m?m[1].toLowerCase():"es";
   }
 
-  const desc=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,"placeholder");
-  if(desc&&desc.set){
-    Object.defineProperty(HTMLTextAreaElement.prototype,"placeholder",{
-      get:function(){return desc.get.call(this);},
-      set:function(v){
-        const d=SER[getCode()]||SER.es;
-        const val=(this.id==="ta"&&String(v||"").length>24)?d.ph:v;
-        desc.set.call(this,val);
-      }
-    });
-  }
+  const origSetAttr=Element.prototype.setAttribute;
+  Element.prototype.setAttribute=function(name,val){
+    if(this.id==="ta"&&String(name).toLowerCase()==="placeholder"&&String(val||"").length>24){
+      const d=SER[getCode()]||SER.es;
+      return origSetAttr.call(this,name,d.ph);
+    }
+    return origSetAttr.call(this,name,val);
+  };
 
-  function syncAll(forced){
+  function mountAndSync(){
     const hdr=document.getElementById("chat-header"),cb=document.getElementById("close-ritual");
     const le=document.querySelector(".dp-lang-wrap")||document.getElementById("lang-btn");
     if(hdr&&cb&&le&&le.parentElement!==hdr)hdr.insertBefore(le,cb);
-    const d=SER[getCode(forced)]||SER.es;
-    const ta=document.getElementById("ta");if(ta)ta.placeholder=d.ph;
+    const d=SER[getCode()]||SER.es;
+    const ta=document.getElementById("ta");if(ta)origSetAttr.call(ta,"placeholder",d.ph);
     if(cb)cb.textContent=d.cl;
   }
 
-  syncAll();setTimeout(syncAll,250);setTimeout(syncAll,900);
+  mountAndSync();
+  setTimeout(mountAndSync,250);
   document.addEventListener("click",e=>{
-    const item=e.target&&e.target.closest("[data-lang], .dp-lang-item, .dp-lang-wrap button, #lang-btn");
-    if(!item)return;
-    const c=item.getAttribute("data-lang")||item.textContent;
-    setTimeout(()=>syncAll(c),40);setTimeout(()=>syncAll(c),200);
-  },true);
+    if(e.target&&e.target.closest(".dp-lang-wrap,#lang-btn")){
+      setTimeout(mountAndSync,50);
+      setTimeout(mountAndSync,200);
+    }
+  },false);
 })();
