@@ -1,4 +1,4 @@
-(function(){
+﻿(function(){
   if(window.__DP_I18N_V18)return;window.__DP_I18N_V18=true;
   const D={
     es:{b:"es-ES",n:"Espa\u00f1ol",c:"Cerrar",p:"Conversa, crea o adjunta un archivo..."},
