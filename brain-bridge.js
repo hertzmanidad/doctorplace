@@ -302,6 +302,17 @@
     appendUser(val);deliberateAndReply(val);
   }
 
+  try{
+    const infW=new Worker("sovereign-worker.js?t="+Date.now());
+    infW.onmessage=(ev)=>{
+      const ax=ev.data&&ev.data.axiom;
+      if(ax&&!BRAIN_AX.some(a=>a.text===ax.text)){
+        BRAIN_AX.push(ax);LIVE_SYNTH_COUNT++;pulseTorusNode(ax.chakra);
+        if(SWARM_BUS)try{SWARM_BUS.postMessage({type:"NEW_AXIOM",axiom:ax});}catch{}
+      }
+    };
+    setInterval(()=>{if(BRAIN_AX.length>=2)infW.postMessage({axioms:BRAIN_AX.slice(-120)});},12000);
+  }catch{}
   window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang,getLiveStats:()=>({totalAxioms:BRAIN_AX.length,liveSynthesized:LIVE_SYNTH_COUNT})};
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&(document.activeElement.value.trim()||window.__DP_PENDING_MEDIA)){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
   document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")&&!b.closest("#dp-plus-menu")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
