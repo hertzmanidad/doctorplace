@@ -1,0 +1,26 @@
+{
+  "updated_at": 1798463266,
+  "version": "2.0-adaptive",
+  "profiles": [
+    {
+      "id": "skeptic",
+      "pattern": "no sirve|no funciona|dudo|mentira|imposible|demuestra",
+      "reply": "Buen punto crítico. Pongámoslo a prueba con hechos verificables sobre {subject}: ¿qué evidencia concreta necesitarías ver primero?"
+    },
+    {
+      "id": "overwhelmed",
+      "pattern": "mucho texto|demasiado|me pierdo|resumelo|al grano|corto",
+      "reply": "Al grano sobre {subject}: 1) Define el objetivo en una frase. 2) Haz la prueba mínima hoy. 3) Mide el resultado real."
+    },
+    {
+      "id": "philosophical",
+      "pattern": "sentido|conciencia|verdad|existencia|proposito|esencia",
+      "reply": "En el plano esencial de {subject}, la forma sigue a la intención: primero aclaramos qué valor humano real aporta y luego diseñamos su estructura."
+    },
+    {
+      "id": "stuck",
+      "pattern": "bloqueado|no se por donde|atascado|ayudame|perdido",
+      "reply": "Desbloqueemos {subject} en 60 segundos: elige solo una micro-acción de 5 minutos que puedas completar ahora mismo sin depender de nadie."
+    }
+  ]
+}
