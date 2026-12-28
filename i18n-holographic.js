@@ -19,7 +19,7 @@
   let cur=localStorage.getItem("dp_ui_lang")||"es";if(!D[cur])cur="es";
   window.__DP_ACTIVE_LANG=D[cur].b;window.__DP_I18N=D;window.__DP_GET_LANG=()=>cur;
   function mount(){
-    const cb=Array.from(document.querySelectorAll("button")).find(b=>b.id!=="dp-lang-hud-btn"&&/^(cerrar|limpiar|close|clear|fermer|chiudi|fechar|tancar)$/i.test((b.textContent||"").trim()));
+    const cb=Array.from(document.querySelectorAll("#chat-header button")).find(b=>b.id!=="dp-lang-hud-btn"&&/^(cerrar|limpiar|close|clear|fermer|chiudi|fechar|tancar)$/i.test((b.textContent||"").trim()));
     if(!cb||!cb.parentElement)return;
     if(cb.textContent.trim()!==D[cur].c)cb.textContent=D[cur].c;
     const inp=document.querySelector("textarea,input[type=text],input:not([type])");

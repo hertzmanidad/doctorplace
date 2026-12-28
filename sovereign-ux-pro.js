@@ -1,4 +1,4 @@
-(function(){
+﻿(function(){
   if(window.__DP_UX_PRO_V220)return;window.__DP_UX_PRO_V220=true;
   function exportChat(){
     const msgs=Array.from(document.querySelectorAll(".dp-user-msg,.dp-open-msg"));
@@ -8,7 +8,7 @@
     const bl=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
     const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="sesion_an01_"+Date.now()+".md";a.click();
   }
-  function mountExportBtn(){
+  function mountExportBtn(){return;
     const cb=Array.from(document.querySelectorAll("button")).find(b=>/^(cerrar|limpiar|close|clear|fermer|chiudi|fechar|tancar)$/i.test((b.textContent||"").trim()));
     if(!cb||!cb.parentElement||document.getElementById("dp-export-btn"))return;
     const cs=getComputedStyle(cb),eb=document.createElement("button");eb.id="dp-export-btn";eb.type="button";eb.title="Descargar sesi\u00f3n limpia (.md)";
