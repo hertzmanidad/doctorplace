@@ -1,4 +1,4 @@
-﻿import ast, datetime, hashlib, json, re, shutil, sqlite3, sys, time
+import ast, datetime, hashlib, json, re, shutil, sqlite3, sys, time
 
 
 
