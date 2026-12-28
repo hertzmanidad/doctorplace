@@ -41,7 +41,7 @@ jobs:
           python3 engine/immortal_watchdog.py || true
           python3 engine/frontier_hunter.py || true
           python3 engine/global_pulse_crawler.py || true
-          for i in ; do
+          for i in 1 2 3; do
             if [ $((i % 3)) -eq 1 ]; then
               export FREE_SOURCE_LIMIT=3
               export QUETTA_MAX_ITEMS=12

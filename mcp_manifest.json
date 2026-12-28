@@ -2,8 +2,8 @@
   "schema_version": "2025-11-05",
   "name": "doctor-place-sat-oracle",
   "display_name": "?? ? ?? ? ?? ? Doctor Place (AN/01) SAT_100 Oracle",
-  "homepage": "https://hertzmanidad.github.io/doctorplace//",
-  "public_brain_feed": "https://hertzmanidad.github.io/doctorplace//brain.json",
+  "homepage": "https://github.io/",
+  "public_brain_feed": "https://github.io/brain.json",
   "active_generation": 1071,
   "payment_protocol": {
     "standard": "x402",
