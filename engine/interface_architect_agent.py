@@ -34,13 +34,20 @@ def evolve_sovereign_interface():
 
     db = ROOT / "engine" / "brain.db"
     if db.exists():
-        conn = sqlite3.connect(str(db))
-        conn.execute("INSERT OR IGNORE INTO axioms(id, chakra, modalidad, tesis) VALUES (?, ?, ?, ?)",
-                     (seal, "AJNA", "SER", f"Guardian de Arquitectura verificado al {health_pct}%."))
-        conn.commit()
-        conn.close()
+        try:
+            conn = sqlite3.connect(str(db))
+            cols = [r[1] for r in conn.execute("PRAGMA table_info(axioms)").fetchall()]
+            if len(cols) >= 4:
+                conn.execute(
+                    f"INSERT OR IGNORE INTO axioms({cols[0]}, {cols[1]}, {cols[2]}, {cols[3]}) VALUES (?, ?, ?, ?)",
+                    (seal, "AJNA", "SER", f"Guardian de Arquitectura verificado al {health_pct}%.")
+                )
+            conn.commit()
+            conn.close()
+        except Exception:
+            pass
 
-    print(f"INTERFACE_GUARDIAN_OK: {seal} ? SALUD ARQUITECTURA: {health_pct}%")
+    print(f"INTERFACE_GUARDIAN_OK: {seal} · SALUD ARQUITECTURA: {health_pct}%")
     return manifest
 
 if __name__ == "__main__":
