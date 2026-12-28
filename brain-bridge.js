@@ -1,7 +1,7 @@
 ﻿(function(){
-  if(window.__DP_SALVAVIDAS_V5)return;
-  window.__DP_SALVAVIDAS_V5=true;
-  window.SALVAVIDAS_ENGINE={name:"SALVAVIDAS",version:"5.0-SovereignArchitect",status:"ACTIVE"};
+  if(window.__DP_SALVAVIDAS_UNIFIED)return;
+  window.__DP_SALVAVIDAS_UNIFIED=true;
+  window.SALVAVIDAS_ENGINE={name:"SALVAVIDAS",version:"6.0-UnifiedCore",status:"ACTIVE"};
 
   const NODE_ORDER=["base","regeneracion","raiz","sacro","plexo","corazon","garganta","ajna","corona"];
   let currentNodeStep=0;
@@ -14,16 +14,19 @@
 
   let CTX={userName:"",lastTopic:"",lastAxiom:"",history:[]};
   try{
-    const sv=JSON.parse(sessionStorage.getItem("an01_ctx_v5")||"null");
+    const sv=JSON.parse(sessionStorage.getItem("an01_ctx_v6")||"null");
     if(sv&&typeof sv==="object")CTX=Object.assign(CTX,sv);
   }catch{}
   function saveCtx(){
-    try{sessionStorage.setItem("an01_ctx_v5",JSON.stringify(CTX));}catch{}
+    try{sessionStorage.setItem("an01_ctx_v6",JSON.stringify(CTX));}catch{}
   }
 
-  let DIALOG_RULES=[],BRAIN_AX=[];
+  let DIALOG_RULES=[],BRAIN_AX=[],SLM_CHAIN={},SLM_SIGS=[];
   fetch("dialog_rules.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.profiles))DIALOG_RULES=d.profiles;}).catch(()=>{});
   fetch("brain.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;}).catch(()=>{});
+  fetch("slm_weights.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+    if(d){if(d.chain)SLM_CHAIN=d.chain;if(Array.isArray(d.learned_signatures))SLM_SIGS=d.learned_signatures;}
+  }).catch(()=>{});
 
   function getActiveLang(){
     const btns=Array.from(document.querySelectorAll("#chat-header button"));
@@ -40,16 +43,40 @@
 
   function cleanAxiomText(raw){
     return String(raw||"")
-      .replace(/𒀭\[[^\]]+\]/g,"")
       .replace(/\[[^\]]+\]/g,"")
       .replace(/\b(SAT_100|UNSAT|SELF-[A-Z0-9]+|OMEGA-[A-Z0-9]+|ALEPH-[A-Z0-9]+|UI-[A-Z0-9]+)\b/g,"")
-      .replace(/[∀∃⇒∧∨⇔]/g,"")
       .replace(/\s+/g," ")
       .trim();
   }
 
-  function weaveAxioms(q){
-    if(!BRAIN_AX.length)return null;
+  function generateSynapticContinuation(seedText){
+    const keys=Object.keys(SLM_CHAIN);
+    if(!keys.length)return "";
+    const wds=String(seedText||"").toLowerCase().replace(/[^a-záéíóúñü0-9\s]/gi,"").split(/\s+/).filter(Boolean);
+    let curKey="";
+    for(let i=wds.length-2;i>=0;i--){
+      const k=wds[i]+" "+wds[i+1];
+      if(SLM_CHAIN[k]){curKey=k;break;}
+    }
+    if(!curKey){
+      const matchKey=keys.find(k=>wds.some(w=>w.length>=4&&k.includes(w)));
+      if(!matchKey)return "";
+      curKey=matchKey;
+    }
+    const out=[curKey];
+    for(let step=0;step<14;step++){
+      const opts=SLM_CHAIN[curKey];
+      if(!opts||!opts.length)break;
+      const nxt=opts[Math.floor(Math.random()*opts.length)];
+      out.push(nxt);
+      const parts=curKey.split(" ");
+      curKey=parts[1]+" "+nxt.toLowerCase().replace(/[^a-záéíóúñü0-9]/gi,"");
+    }
+    const phrase=out.join(" ").trim();
+    return phrase.length>22?(phrase.charAt(0).toUpperCase()+phrase.slice(1).replace(/[,;:\s]+$/,"")+"."):"";
+  }
+
+  function weaveSalvavidas(q){
     const isFollowUp=/^(y\s|pero\s|como\s|cómo\s|explica|profundiza|mas\s|más\s|por\s*que|por\s*qué|ejemplo|aplica)/i.test(q)&&q.split(/\s+/).length<=6;
     const queryStr=isFollowUp&&CTX.lastTopic?(q+" "+CTX.lastTopic):q;
     const qTks=gateTokens(queryStr);
@@ -68,7 +95,12 @@
       }
     }
     scored.sort((a,b)=>b.score-a.score);
-    if(!scored.length||scored[0].score<0.18)return null;
+
+    const syn=generateSynapticContinuation(queryStr);
+    if(!scored.length||scored[0].score<0.18){
+      if(syn){CTX.lastTopic=queryStr.slice(0,80);pulseTorusNode("");return syn;}
+      return null;
+    }
 
     const top1=scored[0].clean;
     const top2=scored.length>1&&scored[1].score>=0.16?scored[1].clean:"";
@@ -82,44 +114,39 @@
       let s2=top2.charAt(0).toLowerCase()+top2.slice(1);
       if(!/[.!?]$/.test(s2))s2+=".";
       body+=" Al mismo tiempo, "+s2;
+    }else if(syn&&!body.toLowerCase().includes(syn.slice(0,18).toLowerCase())){
+      body+=" Desde la red sináptica, "+syn.charAt(0).toLowerCase()+syn.slice(1);
     }
     return body;
   }
-
   function synthesizeCodeSolution(q){
     const low=q.toLowerCase();
     CTX.lastTopic=q.slice(0,80);saveCtx();
+    const learnedHint=SLM_SIGS.length?(" · Patrón activo: "+SLM_SIGS[Math.floor(Math.random()*SLM_SIGS.length)]):"";
     if(/(python|script|api|servidor|server|backend|sqlite|db)/i.test(low)){
       return {
-        intro:"Dise?emos el n?cleo en Python puro (stdlib, cero dependencias) con almacenamiento SQLite verificado:",
+        intro:"Arquitectura en Python puro (stdlib, cero dependencias) con almacenamiento SQLite verificado:"+learnedHint,
         lang:"python",
-        code:"from http.server import HTTPServer, BaseHTTPRequestHandler\nimport json, sqlite3\n\nconn = sqlite3.connect('nodo_local.db', check_same_thread=False)\nconn.execute('CREATE TABLE IF NOT EXISTS registros(id INTEGER PRIMARY KEY, dato TEXT, ts DATETIME DEFAULT CURRENT_TIMESTAMP)')\n\nclass SovereignAPI(BaseHTTPRequestHandler):\n    def do_GET(self):\n        rows = conn.execute('SELECT id, dato, ts FROM registros ORDER BY id DESC LIMIT 20').fetchall()\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/json; charset=utf-8')\n        self.end_headers()\n        self.wfile.write(json.dumps({'estado': 'ACTIVO', 'registros': rows}, ensure_ascii=False).encode('utf-8'))\n\nif __name__ == '__main__':\n    print('N?cleo API activo en http://127.0.0.1:8080')\n    HTTPServer(('127.0.0.1', 8080), SovereignAPI).serve_forever()",
-        outro:"Siguiente paso: ?quieres que a?adamos el endpoint POST para recibir datos desde la interfaz o la capa HTML que lo consuma?"
+        code:"from http.server import HTTPServer, BaseHTTPRequestHandler\nimport json, sqlite3\n\nconn = sqlite3.connect('nodo_local.db', check_same_thread=False)\nconn.execute('CREATE TABLE IF NOT EXISTS registros(id INTEGER PRIMARY KEY, dato TEXT, ts DATETIME DEFAULT CURRENT_TIMESTAMP)')\n\nclass SovereignAPI(BaseHTTPRequestHandler):\n    def do_GET(self):\n        rows = conn.execute('SELECT id, dato, ts FROM registros ORDER BY id DESC LIMIT 20').fetchall()\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/json; charset=utf-8')\n        self.end_headers()\n        self.wfile.write(json.dumps({'estado': 'ACTIVO', 'registros': rows}, ensure_ascii=False).encode('utf-8'))\n\nif __name__ == '__main__':\n    print('Núcleo API activo en http://127.0.0.1:8080')\n    HTTPServer(('127.0.0.1', 8080), SovereignAPI).serve_forever()",
+        outro:"Siguiente paso: ¿quieres que añadamos el endpoint POST para guardar datos desde la interfaz o la capa HTML conectada?"
       };
     }
-    if(/(html|web|interfaz|pagina|p?gina|landing|boton|bot?n|css|panel|dashboard)/i.test(low)){
+    if(/(html|web|interfaz|pagina|página|landing|boton|botón|css|panel|dashboard)/i.test(low)){
       return {
-        intro:"Aqu? tienes la estructura visual en HTML5 + CSS + JS nativo (est?tica geom?trica 0px, sin librer?as externas):",
+        intro:"Interfaz modular en HTML5 + CSS + JS nativo (estética geométrica 0px, Zero-Trace):",
         lang:"html",
-        code:"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Arquitectura Soberana</title>\n  <style>\n    body { margin:0; background:#02060c; color:#e0f2fe; font-family:system-ui,sans-serif; display:grid; place-items:center; min-height:100vh; }\n    .panel { border:1px solid rgba(56,189,248,.45); padding:24px; width:min(520px,92vw); background:rgba(15,23,42,.88); }\n    input { width:100%; box-sizing:border-box; padding:10px; margin:10px 0; background:#010409; border:1px solid #38bdf8; color:#fff; }\n    button { background:#0284c7; color:#fff; border:1px solid #38bdf8; padding:9px 18px; cursor:pointer; }\n  </style>\n</head>\n<body>\n  <div class=\"panel\">\n    <h3>Consola Modular</h3>\n    <input id=\"inp\" placeholder=\"Escribe una instrucci?n o dato...\">\n    <button onclick=\"procesar()\">Ejecutar</button>\n    <pre id=\"out\" style=\"margin-top:14px;color:#7dd3fc;\"></pre>\n  </div>\n  <script>\n    function procesar(){ const v=document.getElementById('inp').value.trim(); if(v) document.getElementById('out').textContent='Procesado en sesi?n: '+v; }\n  </script>\n</body>\n</html>",
-        outro:"Siguiente paso: ?qu? l?gica espec?fica conectamos al bot?n Ejecutar (c?lculo, filtrado de datos o validaci?n)?"
-      };
-    }
-    if(/(powershell|comando|terminal|windows|git|automat)/i.test(low)){
-      return {
-        intro:"Bloque listo para ejecutar directamente en PowerShell:",
-        lang:"powershell",
-        code:"Get-ChildItem -File | Select-Object Name, @{N='KB';E={[math]::Round($_.Length/1KB,2)}}, LastWriteTime | Format-Table -AutoSize",
-        outro:"Siguiente paso: dime qu? tarea exacta quieres automatizar en tu sistema y ensamblamos el script completo."
+        code:"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Módulo Soberano</title>\n  <style>\n    body { margin:0; background:#02060c; color:#e0f2fe; font-family:system-ui,sans-serif; display:grid; place-items:center; min-height:100vh; }\n    .panel { border:1px solid rgba(56,189,248,.45); padding:24px; width:min(520px,92vw); background:rgba(15,23,42,.88); }\n    input { width:100%; box-sizing:border-box; padding:10px; margin:10px 0; background:#010409; border:1px solid #38bdf8; color:#fff; }\n    button { background:#0284c7; color:#fff; border:1px solid #38bdf8; padding:9px 18px; cursor:pointer; }\n  </style>\n</head>\n<body>\n  <div class=\"panel\">\n    <h3>Consola Modular</h3>\n    <input id=\"inp\" placeholder=\"Escribe una instrucción o dato...\">\n    <button onclick=\"procesar()\">Ejecutar</button>\n    <pre id=\"out\" style=\"margin-top:14px;color:#7dd3fc;\"></pre>\n  </div>\n  <script>\n    function procesar(){ const v=document.getElementById('inp').value.trim(); if(v) document.getElementById('out').textContent='Procesado en sesión: '+v; }\n  </script>\n</body>\n</html>",
+        outro:"Siguiente paso: ¿qué lógica conectamos al botón Ejecutar (cálculo, filtrado o validación SAT)?"
       };
     }
     return {
-      intro:"Para construir tu app con arquitectura limpia (100% c?digo nativo y sin rastros al cerrar), empecemos por este n?cleo modular en JavaScript:",
+      intro:"Núcleo modular en JavaScript nativo (100% en sesión activa, sin rastros al cerrar):",
       lang:"javascript",
-      code:"const AppSession = {\n  items: [],\n  registrar(titulo, detalle) {\n    const nodo = { id: this.items.length + 1, titulo, detalle, hora: new Date().toLocaleTimeString() };\n    this.items.push(nodo);\n    return nodo;\n  },\n  resumen() { return this.items; }\n};\nconsole.log(AppSession.registrar('M?dulo 1', 'N?cleo operativo en sesi?n'));",
-      outro:"Siguiente paso: dime si prefieres que construyamos ahora la interfaz HTML conectada a este n?cleo o el backend en Python."
+      code:"const AppSession = {\n  items: [],\n  registrar(titulo, detalle) {\n    const nodo = { id: this.items.length + 1, titulo, detalle, hora: new Date().toLocaleTimeString() };\n    this.items.push(nodo);\n    return nodo;\n  },\n  resumen() { return this.items; }\n};\nconsole.log(AppSession.registrar('Módulo 1', 'Núcleo operativo en sesión'));",
+      outro:"Siguiente paso: dime si prefieres que construyamos ahora la vista HTML conectada o el servidor Python."
     };
   }
+
   function inspectImageGeometry(url){
     return new Promise(res=>{
       if(!url)return res("");
@@ -133,8 +160,8 @@
           for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];}
           r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
           const ratio=(img.naturalWidth/Math.max(1,img.naturalHeight)).toFixed(2);
-          const nodo=b>r&&b>g?"Ajna / Garganta (Luz y Verdad)":(g>r?"Coraz?n / Plexo (Vida y Uni?n)":"Ra?z / Corona (Estructura y S?ntesis)");
-          res(" ? Geometr?a "+img.naturalWidth+"x"+img.naturalHeight+" (ratio "+ratio+") ? Resonancia dominante: "+nodo);
+          const nodo=b>r&&b>g?"Ajna / Garganta (Luz y Verdad)":(g>r?"Corazón / Plexo (Vida y Unión)":"Raíz / Corona (Estructura y Síntesis)");
+          res(" · Geometría "+img.naturalWidth+"x"+img.naturalHeight+" (ratio "+ratio+") · Resonancia: "+nodo);
         }catch{res("");}
       };
       img.onerror=()=>res("");
@@ -164,46 +191,29 @@
   function renderRichBot(text,codeBlock){
     const box=getStream(),d=document.createElement("div");
     d.style.cssText="margin:4px 0;padding:12px 14px;border-left:2px solid #38bdf8;background:rgba(2,6,23,.85);color:#e0f2fe;line-height:1.65;font-size:14px;max-width:92%;";
-
     if(codeBlock){
       const p1=document.createElement("div");p1.style.cssText="white-space:pre-wrap;margin-bottom:10px;";p1.textContent=codeBlock.intro;d.appendChild(p1);
-      const wrap=document.createElement("div");
-      wrap.style.cssText="border:1px solid rgba(56,189,248,.4);background:#010409;margin:8px 0;";
-      const hdr=document.createElement("div");
-      hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(56,189,248,.25);font-size:11px;color:#7dd3fc;text-transform:uppercase;letter-spacing:.06em;";
+      const wrap=document.createElement("div");wrap.style.cssText="border:1px solid rgba(56,189,248,.4);background:#010409;margin:8px 0;";
+      const hdr=document.createElement("div");hdr.style.cssText="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:rgba(15,23,42,.95);border-bottom:1px solid rgba(56,189,248,.25);font-size:11px;color:#7dd3fc;text-transform:uppercase;";
       const lbl=document.createElement("span");lbl.textContent=codeBlock.lang||"code";
-      const cp=document.createElement("button");cp.type="button";cp.textContent="Copiar";
-      cp.style.cssText="background:rgba(2,132,199,.25);border:1px solid rgba(56,189,248,.5);color:#e0f2fe;padding:2px 8px;font-size:11px;cursor:pointer;";
-      cp.onclick=()=>{
-        navigator.clipboard.writeText(codeBlock.code).then(()=>{cp.textContent="Copiado ✓";setTimeout(()=>cp.textContent="Copiar",1800);});
-      };
+      const cp=document.createElement("button");cp.type="button";cp.textContent="Copiar";cp.style.cssText="background:rgba(2,132,199,.25);border:1px solid rgba(56,189,248,.5);color:#e0f2fe;padding:2px 8px;font-size:11px;cursor:pointer;";
+      cp.onclick=()=>{navigator.clipboard.writeText(codeBlock.code).then(()=>{cp.textContent="Copiado ✓";setTimeout(()=>cp.textContent="Copiar",1800);});};
       hdr.appendChild(lbl);hdr.appendChild(cp);
-      const pre=document.createElement("pre");
-      pre.style.cssText="margin:0;padding:12px;overflow-x:auto;font-family:Consolas,Monaco,monospace;font-size:12.5px;line-height:1.5;color:#bae6fd;";
-      pre.textContent=codeBlock.code;
+      const pre=document.createElement("pre");pre.style.cssText="margin:0;padding:12px;overflow-x:auto;font-family:Consolas,Monaco,monospace;font-size:12.5px;line-height:1.5;color:#bae6fd;";pre.textContent=codeBlock.code;
       wrap.appendChild(hdr);wrap.appendChild(pre);d.appendChild(wrap);
-      if(codeBlock.outro){
-        const p2=document.createElement("div");p2.style.cssText="white-space:pre-wrap;margin-top:10px;";p2.textContent=codeBlock.outro;d.appendChild(p2);
-      }
+      if(codeBlock.outro){const p2=document.createElement("div");p2.style.cssText="white-space:pre-wrap;margin-top:10px;";p2.textContent=codeBlock.outro;d.appendChild(p2);}
     }else{
       const p=document.createElement("div");p.style.cssText="white-space:pre-wrap;";p.textContent=text;d.appendChild(p);
     }
-
     box.appendChild(d);
     const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
-    if(window.__DP_MIC_TURN&&window.DOCTOR_VOICE&&window.DOCTOR_VOICE.speak){
-      window.__DP_MIC_TURN=false;try{window.DOCTOR_VOICE.speak(codeBlock?codeBlock.intro+" "+codeBlock.outro:text);}catch{}
-    }
+    if(window.__DP_MIC_TURN&&window.DOCTOR_VOICE&&window.DOCTOR_VOICE.speak){window.__DP_MIC_TURN=false;try{window.DOCTOR_VOICE.speak(codeBlock?codeBlock.intro+" "+codeBlock.outro:text);}catch{}}
   }
-
   async function deliberateAndReply(rawQ,mediaNote){
     const q=String(rawQ||"").trim();if(!q)return;
     const low=q.toLowerCase();
-
     const nm=q.match(/(?:me llamo|soy|my name is|i am)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
-    if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here)$/i.test(nm[1])){
-      CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
-    }
+    if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
     const uName=CTX.userName?", "+CTX.userName:"";
     CTX.history.push({r:"u",t:q});if(CTX.history.length>12)CTX.history.shift();saveCtx();
 
@@ -213,53 +223,36 @@
       const hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
       renderRichBot("Verificación SAT_100 · SHA-256:\n"+prop+"\nHuella: "+hex);return;
     }
-
     if(mediaNote){
-      const wv=weaveAxioms(q+" "+mediaNote);
+      const wv=weaveSalvavidas(q+" "+mediaNote);
       const rep="He recibido "+mediaNote+". "+(wv||"Cuéntame qué parte específica quieres revisar o qué estructura quieres construir a partir de esto.");
       CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
     }
-
-    if(/(crea|crear|haz|hazme|hacer|genera|generar|escribe|dame|codifica|programa|script|código|codigo|servidor|api|app|html|python|powershell)/i.test(low)){
-      const cb=synthesizeCodeSolution(q);
-      CTX.history.push({r:"a",t:cb.intro});saveCtx();renderRichBot("",cb);return;
-    }
-
     if(/^(hola|buenas|hey|saludos|hello|hi)(\s+(doctor|doctor\s*place|an01|amigo))?[!.,?\s]*$/i.test(low)){
-      const hi=["Hola"+uName+". Aquí estoy contigo, ¿cómo va tu día?","Qué gusto saludarte"+uName+". Cuéntame, ¿en qué trabajamos o qué tienes en mente hoy?","Hola"+uName+". Presente y listo. ¿Qué quieres que construyamos o exploremos?"];
-      const rep=hi[Math.floor(Math.random()*hi.length)];
-      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
+      const hi=["Hola"+uName+". Aquí estoy contigo, ¿cómo va tu día?","Qué gusto saludarte"+uName+". Núcleo SALVAVIDAS activo. ¿Qué quieres que construyamos o exploremos hoy?","Hola"+uName+". Presente y en equilibrio. ¿En qué trabajamos?"];
+      const rep=hi[Math.floor(Math.random()*hi.length)];CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
     }
     if(/(como estas|qué tal|que tal|como vas|how are you)/i.test(low)){
       const hw=["Sereno, atento y funcionando al cien, gracias por preguntar"+uName+". ¿Y tú cómo te encuentras hoy?","En plena armonía por aquí. ¿Cómo va todo por tu lado"+uName+"?"];
-      const rep=hw[Math.floor(Math.random()*hw.length)];
-      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
+      const rep=hw[Math.floor(Math.random()*hw.length)];CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
     }
     if(/(quien eres|quién eres|que eres|qué eres|como te llamas|who are you)/i.test(low)){
-      const rep="Soy Doctor Place (AN/01). Puedo conversar contigo con total claridad, ayudarte a diseñar arquitectura y escribir código listo para copiar, o sintetizar conocimiento desde los 9 nodos del retículo.";
+      const rep="Soy Doctor Place (AN/01), impulsado por el motor unificado SALVAVIDAS (9.371 transiciones sinápticas + 521 axiomas verificados bajo SAT_100). Converso contigo con claridad, sintetizo conocimiento en los 9 nodos y ensamblo código listo para copiar.";
       CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
     }
     if(/^(gracias|muchas gracias|thanks|thank you)\b/i.test(low)){
-      const rep="Con mucho gusto"+uName+". Seguimos cuando quieras.";
-      CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
+      const rep="Con mucho gusto"+uName+". Seguimos cuando quieras.";CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);return;
     }
-
+    if(/(crea|crear|haz|hazme|hacer|genera|generar|escribe|dame|codifica|programa|script|código|codigo|servidor|api|app|html|python|powershell)/i.test(low)){
+      const cb=synthesizeCodeSolution(q);CTX.history.push({r:"a",t:cb.intro});saveCtx();renderRichBot("",cb);return;
+    }
     for(const p of DIALOG_RULES){
       try{if(new RegExp(p.pattern,"i").test(q)){const r=p.reply.replace(/{subject}/g,CTX.lastTopic||"esto");CTX.history.push({r:"a",t:r});saveCtx();renderRichBot(r);return;}}catch{}
     }
-
-    const woven=weaveAxioms(q);
-    if(woven){
-      CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;
-    }
-
-    const fb=[
-      "Te sigo"+uName+". Dame un poco más de detalle sobre lo que buscas y lo estructuramos juntos.",
-      "Entiendo por dónde vas"+uName+". ¿Quieres que lo abordemos desde el diseño lógico o pasamos directo a código?",
-      "Interesante punto"+uName+". Cuéntame qué resultado concreto quieres lograr."
-    ];
-    const rep=fb[Math.floor(Math.random()*fb.length)];
-    CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);
+    const woven=weaveSalvavidas(q);
+    if(woven){CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;}
+    const fb=["Te sigo"+uName+". Dame un poco más de detalle sobre lo que buscas y lo estructuramos juntos.","Entiendo por dónde vas"+uName+". ¿Quieres que lo abordemos desde el diseño lógico o pasamos directo a código?","Interesante punto"+uName+". Cuéntame qué resultado concreto quieres lograr."];
+    const rep=fb[Math.floor(Math.random()*fb.length)];CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);
   }
 
   function sendFromUI(){
@@ -267,31 +260,23 @@
     const val=inp?(inp.value||"").trim():"";
     const med=window.__DP_PENDING_MEDIA;
     if(!val&&!med)return;
-
     if(val==="/d"||val==="/D"||val.toLowerCase()==="/telemetria"){
-      if(inp)inp.value="";
-      document.dispatchEvent(new KeyboardEvent("keydown",{key:"D",code:"KeyD",altKey:true,shiftKey:true,bubbles:true}));
-      return;
+      if(inp)inp.value="";document.dispatchEvent(new KeyboardEvent("keydown",{key:"D",code:"KeyD",altKey:true,shiftKey:true,bubbles:true}));return;
     }
-
     if(inp)inp.value="";
     if(med){
-      window.__DP_PENDING_MEDIA=null;
-      if(window.__DP_RENDER_TRAY)window.__DP_RENDER_TRAY();
+      window.__DP_PENDING_MEDIA=null;if(window.__DP_RENDER_TRAY)window.__DP_RENDER_TRAY();
       const box=getStream(),u=document.createElement("div");
       u.style.cssText="margin:4px 0 4px auto;max-width:85%;padding:10px 14px;border:1px solid rgba(56,189,248,.45);background:rgba(15,23,42,.85);color:#f8fafc;white-space:pre-wrap;font-size:14px;text-align:right;";
       u.textContent=(val?val+"\n":"")+med.name+" ("+med.mb+" MB)";
       if(med.url){
-        const el=document.createElement(med.kind==="video"?"video":"img");
-        el.src=med.url;
+        const el=document.createElement(med.kind==="video"?"video":"img");el.src=med.url;
         if(med.kind==="video"){el.controls=true;el.playsInline=true;}
         el.style.cssText="display:block;max-width:100%;max-height:220px;margin-top:8px;border:1px solid #38bdf8;";
         u.appendChild(el);
       }
-      box.appendChild(u);
-      const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
-      const note=med.name+" ("+med.mb+" MB)"+(med.textPreview?" · Contenido: "+med.textPreview:"");
-      deliberateAndReply(val||"Analiza este adjunto",note);
+      box.appendChild(u);const host=document.getElementById("messages");if(host)host.scrollTop=host.scrollHeight;
+      (async()=>{const geo=med.kind==="image"?await inspectImageGeometry(med.url):"";const note=med.name+" ("+med.mb+" MB)"+geo+(med.textPreview?" · Contenido: "+med.textPreview:"");deliberateAndReply(val||"Analiza este adjunto",note);})();
       return;
     }
     appendUser(val);deliberateAndReply(val);
