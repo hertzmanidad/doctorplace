@@ -1,5 +1,5 @@
 ﻿(function(){
-  if(window.__DP_MM_V9)return;window.__DP_MM_V9=true;
+  if(window.__DP_MM_V10)return;window.__DP_MM_V10=true;
   const SER={
     es:{ph:"Solo tienes que Ser",cl:"Cerrar"},
     en:{ph:"You just have to Be",cl:"Close"},
@@ -17,31 +17,39 @@
     nl:{ph:"Je hoeft alleen maar te Zijn",cl:"Sluiten"}
   };
 
-  function applyLangUI(forcedCode){
-    const hdr=document.getElementById("chat-header"),cb=document.getElementById("close-ritual");
-    const le=document.querySelector(".dp-lang-wrap")||document.getElementById("lang-btn");
-    if(hdr&&cb&&le&&le.parentElement!==hdr)hdr.insertBefore(le,cb);
-    const raw=forcedCode||(le?le.textContent:document.documentElement.lang||"ES");
+  function getCode(forced){
+    const le=document.querySelector(".dp-lang-wrap,#lang-btn");
+    const raw=forced||(le?le.textContent:document.documentElement.lang||"ES");
     const m=String(raw).match(/\b(ES|EN|FR|DE|PT|IT|TR|RU|ZH|JA|KO|AR|HI|NL)\b/i);
-    const code=m?m[1].toLowerCase():"es";
-    const d=SER[code]||SER.es;
-    const ta=document.getElementById("ta");if(ta)ta.placeholder=d.ph;
-    if(cb)cb.textContent=d.cl;
-    Array.from(document.querySelectorAll("button")).forEach(b=>{
-      const t=(b.textContent||"").trim();
-      if(t==="\u266a"||t==="\u266b")b.remove();
+    return m?m[1].toLowerCase():"es";
+  }
+
+  const desc=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,"placeholder");
+  if(desc&&desc.set){
+    Object.defineProperty(HTMLTextAreaElement.prototype,"placeholder",{
+      get:function(){return desc.get.call(this);},
+      set:function(v){
+        const d=SER[getCode()]||SER.es;
+        const val=(this.id==="ta"&&String(v||"").length>24)?d.ph:v;
+        desc.set.call(this,val);
+      }
     });
   }
 
-  applyLangUI();
-  setTimeout(applyLangUI,200);
-  setTimeout(applyLangUI,700);
+  function syncAll(forced){
+    const hdr=document.getElementById("chat-header"),cb=document.getElementById("close-ritual");
+    const le=document.querySelector(".dp-lang-wrap")||document.getElementById("lang-btn");
+    if(hdr&&cb&&le&&le.parentElement!==hdr)hdr.insertBefore(le,cb);
+    const d=SER[getCode(forced)]||SER.es;
+    const ta=document.getElementById("ta");if(ta)ta.placeholder=d.ph;
+    if(cb)cb.textContent=d.cl;
+  }
 
+  syncAll();setTimeout(syncAll,250);setTimeout(syncAll,900);
   document.addEventListener("click",e=>{
     const item=e.target&&e.target.closest("[data-lang], .dp-lang-item, .dp-lang-wrap button, #lang-btn");
     if(!item)return;
-    const code=item.getAttribute("data-lang")||item.textContent;
-    setTimeout(()=>applyLangUI(code),30);
-    setTimeout(()=>applyLangUI(code),160);
+    const c=item.getAttribute("data-lang")||item.textContent;
+    setTimeout(()=>syncAll(c),40);setTimeout(()=>syncAll(c),200);
   },true);
 })();
