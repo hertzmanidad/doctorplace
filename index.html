@@ -119,6 +119,68 @@
     cursor:pointer;font-size:19px}
   #send-btn:hover{filter:brightness(1.15)}
   #send-btn:disabled{opacity:.4;cursor:default}
+
+  .dp-badge {
+    white-space: nowrap !important;
+  }
+  #dp-plus-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    background: #02060c;
+    border: 1px solid rgba(56,189,248,0.45);
+    z-index: 99999;
+    min-width: 145px;
+  }
+  #dp-plus-menu button {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 12px;
+    background: #02060c;
+    border: none;
+    border-bottom: 1px solid rgba(56,189,248,0.16);
+    color: #7dd3fc;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+  @media (max-width: 640px) {
+    #chat-panel {
+      width: 96vw !important;
+      max-width: 96vw !important;
+    }
+    #chat-header {
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
+    .dp-badge {
+      font-size: 11px !important;
+      padding: 6px 8px !important;
+      letter-spacing: 0.08em !important;
+    }
+    #dp-lang-hud-btn, #close-ritual {
+      padding: 0 8px !important;
+      font-size: 11px !important;
+    }
+    #input-row {
+      padding: 8px !important;
+      gap: 6px !important;
+      position: relative !important;
+    }
+    #input-row > button:nth-child(2) {
+      display: none !important;
+    }
+    #ta {
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+      font-size: 14px !important;
+      padding: 8px 10px !important;
+    }
+  }
+
 </style>
 
 <style id="dp-ser-estar-geometry">
@@ -216,7 +278,7 @@
 <div id="center"><div id="prompt"></div></div>
 <div id="chat-panel">
   <div id="chat-header">
-    <span class="dp-badge">DOCTOR PLACE · ES · ESTÁ · PARECE</span>
+    <span class="dp-badge">DOCTOR PLACE</span>
     <button id="close-ritual">Limpiar</button>
   </div>
   <div id="messages"></div>

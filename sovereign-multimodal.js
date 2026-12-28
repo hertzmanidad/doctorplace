@@ -50,4 +50,27 @@
       setTimeout(mountAndSync,200);
     }
   },false);
+
+  (function initMobilePlusMenu(){
+    const row=document.getElementById("input-row");
+    if(!row)return;
+    const plusBtn=Array.from(row.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="+");
+    const camBtn=row.querySelectorAll("button")[1];
+    if(!plusBtn||!camBtn)return;
+    const menu=document.createElement("div");
+    menu.id="dp-plus-menu";
+    menu.innerHTML='<button type="button" id="dp-opt-file">+ Archivo</button><button type="button" id="dp-opt-cam">Camara</button>';
+    row.style.position="relative";
+    row.appendChild(menu);
+    plusBtn.addEventListener("click",e=>{
+      if(window.innerWidth<=640){
+        e.preventDefault();e.stopImmediatePropagation();
+        menu.style.display=menu.style.display==="block"?"none":"block";
+      }
+    },true);
+    menu.querySelector("#dp-opt-file").onclick=(e)=>{e.stopPropagation();menu.style.display="none";window.__DP_FORCE_FILE=true;plusBtn.click();};
+    menu.querySelector("#dp-opt-cam").onclick=(e)=>{e.stopPropagation();menu.style.display="none";camBtn.click();};
+    document.addEventListener("click",()=>{menu.style.display="none";});
+  })();
+
 })();
