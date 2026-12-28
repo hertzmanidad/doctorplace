@@ -38,7 +38,7 @@
   }
   const swarm=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("AN01_P2P_SWARM"):null;
   if(swarm){swarm.onmessage=(e)=>{if(e.data&&e.data.type==="PING")swarm.postMessage({type:"PONG",ts:Date.now()});};swarm.postMessage({type:"PING"});}
-  function mountControls(){
+  function mountControls(){return;
     const inp=document.querySelector("textarea,input[type=text],input:not([type])");if(!inp||!inp.parentElement)return;
     const bar=inp.parentElement;
     if(!document.getElementById("dp-cam-btn")){const cb=document.createElement("button");cb.id="dp-cam-btn";cb.type="button";cb.title="Visi\u00f3n ef\u00edmera por c\u00e1mara";cb.style.cssText="width:36px;height:36px;border:1px solid rgba(56,189,248,0.35);background:rgba(255,255,255,0.03);color:#7dd3fc;font-size:14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:6px;flex-shrink:0;";cb.innerHTML=`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`;cb.onclick=captureVision;bar.insertBefore(cb,inp);}
