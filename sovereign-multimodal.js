@@ -1,6 +1,6 @@
 ﻿(function(){
   if(window.__DP_MM_V3)return;window.__DP_MM_V3=true;
-  const st=document.createElement("style");st.textContent="#chat-header{display:flex!important;align-items:center!important;gap:12px!important;}#chat-header>*:nth-child(2),#lang-btn,.dp-lang-btn{margin-left:auto!important;margin-right:0!important;border-radius:0!important;}#close-ritual{margin-left:0!important;}";document.head.appendChild(st);function polish(){
+  const st=document.createElement("style");st.textContent="#chat-header{display:flex!important;align-items:center!important;gap:12px!important;}#chat-header>*:first-child{margin-right:auto!important;}#lang-btn,.dp-lang-btn{border-radius:0!important;}#close-ritual{margin-left:0!important;}";document.head.appendChild(st);function polish(){
     const ta=document.getElementById("ta");if(ta)ta.placeholder="Conversa, crea o adjunta un archivo...";
     const btns=Array.from(document.querySelectorAll("button"));
     const cb=btns.find(b=>(b.textContent||"").trim()==="Cerrar");
