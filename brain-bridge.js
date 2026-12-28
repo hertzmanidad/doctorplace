@@ -92,5 +92,15 @@
     }
   },true);
 
-  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,getContext:()=>CTX};
+  function sendFromUI(){
+    const inp=document.getElementById("ta")||document.querySelector("textarea,input[type=text]");
+    if(!inp)return;
+    const val=(inp.value||"").trim();
+    if(!val)return;
+    inp.value="";
+    inp.dispatchEvent(new Event("input",{bubbles:true}));
+    appendUserBubble(val);
+    deliberateAndReply(val);
+  }
+  window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX};
 })();

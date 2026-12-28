@@ -156,12 +156,32 @@
   #sound-btn, #music-btn, [id*="sound"], [id*="music"], [aria-label*="Sonido"], [aria-label*="Musica"] {
     display: none !important;
   }
-  #lang-btn {
+  #chat-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  #lang-btn, .dp-lang-btn {
     margin-left: auto !important;
-    margin-right: 12px !important;
+    margin-right: 0px !important;
+    border-radius: 0px !important;
+    border: 1px solid rgba(56,189,248,0.45) !important;
+  }
+  #close-ritual {
+    margin-left: 0px !important;
     border-radius: 0px !important;
   }
-  #messages { overflow-y: auto !important; display: flex !important; flex-direction: column !important; }
+  #ta {
+    resize: none !important;
+    line-height: 1.4 !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  #messages {
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
 </style>
 </head>
 <body>
@@ -174,7 +194,7 @@
   </div>
   <div id="messages"></div>
   <div id="input-row">
-    <textarea id="ta" rows="1" placeholder="¿Cómo vienes hoy?" autocomplete="off"></textarea>
+    <textarea id="ta" rows="1" placeholder="Conversa, crea o adjunta un archivo..." autocomplete="off"></textarea>
     <button id="send-btn">↑</button>
   </div>
 </div>
@@ -764,7 +784,7 @@ c.addEventListener("click", e => {
     setState("IDLE");
   }
 });
-function sendMessage() {
+function sendMessage() { if(window.AN01_BRAIN_BRIDGE&&window.AN01_BRAIN_BRIDGE.sendFromUI){window.AN01_BRAIN_BRIDGE.sendFromUI();return;}
   const ta = document.getElementById("ta");
   const val = ta.value.trim();
   if (!val) return;
