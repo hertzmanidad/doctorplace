@@ -25,4 +25,38 @@
   function tog(){if(!unl){unl=true;try{speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance("");u.volume=0;speechSynthesis.speak(u);}catch{}}if(lst||spk||handsFree){handsFree=false;want=false;spk=false;offMic();speechSynthesis.cancel();}else{handsFree=true;listen();}}
   function inj(){if(document.getElementById("dp-mic-icon-btn"))return;const i=gInp();if(!i||!i.parentElement)return;const bar=i.parentElement,sb=Array.from(bar.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="\u2191"||b.type==="submit"),m=document.createElement("button");m.id="dp-mic-icon-btn";m.type="button";m.style.cssText="width:36px;height:36px;border:1px solid rgba(56,189,248,0.35);background:rgba(255,255,255,0.03);color:#7dd3fc;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0 6px;flex-shrink:0;";m.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>`;m.onclick=(e)=>{e.preventDefault();e.stopPropagation();tog();};if(sb)bar.insertBefore(m,sb);else bar.appendChild(m);mUI();}
   setInterval(inj,250);setTimeout(inj,40);window.DOCTOR_VOICE={speak,listen:tog,stop:()=>{want=false;spk=false;offMic();},isSpeaking:()=>spk,isListening:()=>lst,isActive:()=>want||spk};
+
+  (function cleanChatChromeAndVoice(){
+    function polishBar(){
+      const closeBtn=Array.from(document.querySelectorAll("button")).find(b=>(b.textContent||"").trim()==="Cerrar");
+      const langBtn=Array.from(document.querySelectorAll("button")).find(b=>/ES|EN|FR|PT|DE|IT/.test((b.textContent||"").trim())&&b!==closeBtn);
+      if(closeBtn&&langBtn&&closeBtn.parentElement){
+        const topBar=closeBtn.parentElement;
+        topBar.style.display="flex";
+        topBar.style.alignItems="center";
+        topBar.style.justifyContent="flex-end";
+        topBar.style.gap="12px";
+        Array.from(topBar.querySelectorAll("button")).forEach(b=>{
+          if(b!==closeBtn&&b!==langBtn&&!(b.textContent||"").includes("DOCTOR PLACE")){
+            b.style.display="none";
+          }
+        });
+        const cs=getComputedStyle(closeBtn);
+        langBtn.style.height=cs.height||"34px";
+        langBtn.style.padding=cs.padding||"6px 14px";
+        langBtn.style.border=cs.border||"1px solid rgba(56,189,248,0.4)";
+        langBtn.style.borderRadius="0px";
+        langBtn.style.margin="0px";
+      }
+      Array.from(document.querySelectorAll("button")).forEach(b=>{
+        const t=(b.textContent||"").trim();
+        if(t==="\u266a"||t==="\u266b"||t==="\ud83d\udd0a"||t==="\ud83d\udd08"||b.getAttribute("aria-label")?.toLowerCase().includes("audio")||b.getAttribute("aria-label")?.toLowerCase().includes("sonido")){
+          b.style.display="none";
+        }
+      });
+    }
+    setInterval(polishBar,300);
+    setTimeout(polishBar,50);
+  })();
+
 })();
