@@ -39,12 +39,12 @@
     const ta=document.getElementById("ta");
     if(ta&&!document.getElementById("dp-plus-btn")){
       const pb=document.createElement("button");pb.id="dp-plus-btn";pb.type="button";pb.textContent="+";
-      pb.style.cssText="width:36px;height:42px;border:1px solid #1e324a;background:rgba(0,0,0,.5);color:#7dd3fc;font-size:18px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;";
+      pb.style.cssText="width:42px;height:42px;border:1px solid rgba(56,189,248,.35);background:rgba(255,255,255,.03);color:#7dd3fc;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;margin:0;box-sizing:border-box;border-radius:0;font-size:18px;line-height:1;";
       row.insertBefore(pb,ta);
     }
     if(ta&&!document.getElementById("dp-cam-btn")){
       const cb=document.createElement("button");cb.id="dp-cam-btn";cb.type="button";
-      cb.style.cssText="width:36px;height:42px;border:1px solid #1e324a;background:rgba(0,0,0,.5);color:#7dd3fc;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;";
+      cb.style.cssText="width:42px;height:42px;border:1px solid rgba(56,189,248,.35);background:rgba(255,255,255,.03);color:#7dd3fc;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;margin:0;box-sizing:border-box;border-radius:0;";
       cb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>';
       row.insertBefore(cb,ta);
     }
