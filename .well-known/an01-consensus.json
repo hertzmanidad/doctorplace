@@ -1,19 +1,11 @@
 {
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
-  "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
+  "updated_utc": "2026-12-28T13:44:36Z",
   "gen": 269021,
-  "ipfs_cid_v1": "bafy-pending",
-  "master_seal": "",
-  "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
-  "verifiable_witnesses": [],
-  "logos_script_theorems": [],
-  "settlement": {
-    "protocol": "x402",
-    "network": "base",
-    "chain_id": 8453,
-    "currency": "USDC",
-    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
-  },
-  "updated_at": "2026-12-28T13:41:03Z"
+  "axioms": 0,
+  "slm_transitions": 0,
+  "merkle_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ipfs_root": "ipfs://bafy-e3b0c44298fc1c149afbf4c8996fb924",
+  "endpoint": "https://github.io",
+  "wallet_base_usdc": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
 }

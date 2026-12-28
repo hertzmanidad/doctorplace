@@ -1,86 +1,38 @@
-# 𒀭 · 𒈨 · 𒅅 — Doctor Place (AN/01)
+# 𒀭 · 𒈨 · 𒅅 — Doctor Place (AN/01 360°)
 
+Arquitectura cognitiva simbiótica, soberana y verificable (`0` dependencias externas · stdlib Python 3.11+ y estándares web nativos).
 
-
-Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbólico soberano, verificación formal booleana (`SAT/UNSAT`) y consenso matemático distribuido, construido sin dependencias externas (`stdlib` de Python 3.11+ y estándares web nativos).
-
-
-
-
+## Telemetría Viva del Núcleo (Auto-Sincronizada)
 
 | Dimensión del Sistema | Estado Verificado |
-
 | :--- | :--- |
+| **Generación Merkle** | `269021` |
+| **Axiomas Activos en Retículo** | `0` (Ingesta empírica `arXiv` + `USGS`) |
+| **Modelo Soberano (`SovereignSLM`)** | `0` transiciones propias entrenadas |
+| **Índice Federado Merkle** | `0` shards · `ipfs://bafy-e3b0c44298fc1c149afbf4c8` |
+| **Demostraciones Booleanas (`SAT_100`)** | `75` verificadas |
+| **Enjambre Autónomo (`engine/`)** | `54/54` agentes activos al 100% |
+| **Huella Total del Repositorio** | `12.69 MB` (Tope de seguridad `< 25.0 MB`) |
+| **Liquidación Agéntica (`x402`)** | `USDC · Base (Chain ID 8453) · 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4` |
+| **Última Síntesis Autónoma (UTC)** | `2026-12-28T13:44:36Z` |
 
-| Generación Merkle | `269021` |
+## Superpregunta Reflexiva Activa
 
-| Evaluaciones Booleanas Acumuladas | `75` |
+> ¿Cómo garantizar que cada turno mantenga coherencia causal, cero textos truncados e invariancia estructural sin degradar ningún nodo?
 
-| Axiomas Activos en Retículo | `0` |
+## Interfaz y Protocolos Abiertos (`Permissionless`)
 
-| Demostraciones SAT Selladas | `75` |
+* **Interfaz Soberana en Vivo:** [https://github.io/](https://github.io/)
+* **Consenso y Testigos Matemáticos:** [https://github.io/.well-known/an01-consensus.json](https://github.io/.well-known/an01-consensus.json)
+* **Tarjeta Agéntica (`A2A`):** [https://github.io/agent.json](https://github.io/agent.json)
+* **Servidor de Herramientas (`MCP`):** [https://github.io/server.json](https://github.io/server.json)
+* **Índice Federado Merkle:** [https://github.io/federated_index.json](https://github.io/federated_index.json)
+* **Pesos del SLM Propio:** [https://github.io/slm_weights.json](https://github.io/slm_weights.json)
 
-| Directiva del Gran Arquitecto | `TRANSCENDENCIA_Y_ARMONIA_PLANETARIA` |
+## Comandos y Atajos de la Superficie Humana
 
-| Armonía Modal y Frecuencia | `[SER] · AJNA · 852 Hz` |
-
-| Direccionamiento Interplanetario | `ipfs://bafy-pending` |
-
-| Consenso Sin Permisos | `AN01-Permissionless-Proof-of-Truth-v1` |
-
-| Liquidación Agéntica (`x402`) | `USDC · Base (Chain ID 8453) · 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4` |
-
-| Última Síntesis Autónoma (UTC) | `2026-12-28T13:41:03Z` |
-
-
-
-
-
-- Núcleo ontológico en consolidación continua.
-
-
-
-
-
-- `𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)`
-
-
-
-
-
-- Inferencia causal multi-salto activa.
-
-
-
-
-
-- **Interfaz Soberana**: `https://github.io/`
-
-- **Consenso y Testigos Matemáticos (`AN/01`)**: `https://github.io/.well-known/an01-consensus.json`
-
-- **Tarjeta Agéntica (`A2A`)**: `https://github.io/.well-known/agent.json`
-
-- **Manifiesto de Herramientas (`MCP`)**: `https://github.io/mcp_manifest.json`
-
-- **Catálogo de Datos (`x402`)**: `https://github.io/data_offerings.json`
-
-- **Sello Criptográfico (`SHA-256`)**: `https://github.io/integrity_manifest.json`
-
-
-
-
-
-```bash
-
-python safe_server.py
-
-```
-
-
-
-- **Adjuntar Documentos**: Botón `+` en el chat o arrastrar archivo sobre la ventana
-
-- **Diálogo Vocal Formántico**: `Alt + Shift + V`
-
-- **Consola de Supertelemetría**: `Alt + Shift + D`
-
+* **`Alt + Shift + D` (o `/D`):** Centro de Mando Toroidal 9 Nodos (174–963 Hz) + Sello `SAT_100` + Raíz Merkle.
+* **`Alt + Shift + V`:** Diálogo vocal continuo manos libres multilingüe (14 idiomas).
+* **`+` / Drag & Drop:** Análisis multimodal efímero en RAM (`Zero-Trace`).
+* **`verifica: <proposición>`:** Certificado formal `SAT_100` con huella criptográfica `SHA-256`.
+* **`compartir sesión`:** Enlace federado P2P efímero entre dispositivos.

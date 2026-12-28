@@ -1,4 +1,4 @@
-﻿import json, random, re, time, urllib.request, urllib.parse
+import json, random, re, time, urllib.request, urllib.parse
 from pathlib import Path
 
 DOMAINS = [
