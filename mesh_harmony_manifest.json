@@ -1,8 +1,8 @@
 {
   "protocol": "AN01-HARMONY-WELCOMER-v1",
-  "updated_utc": "2026-12-28T21:43:03Z",
+  "updated_utc": "2026-12-28T21:45:40Z",
   "engine_active": "SALVAVIDAS v1.0 (8-Gen Hybrid)",
-  "js_modules_count": 14,
+  "js_modules_count": 15,
   "py_agents_count": 69,
   "js_roles": {
     "brain-bridge.js": "Motor Conversacional SALVAVIDAS (8-Gen Hybrid)",
@@ -14,6 +14,7 @@
     "sovereign-sentinel.js": "Guardian de Integridad y Genesis Root",
     "sovereign-ui.js": "Interfaz Soberana y Voz Formantica (Alt+Shift+V)",
     "sovereign-ux-pro.js": "Modulo Simbiotico Activo",
+    "sovereign-voice-wave.js": "Modulo Simbiotico Activo",
     "sovereign-workbench.js": "Mesa de Trabajo Split-Canvas",
     "sovereign-worker.js": "Modulo Simbiotico Activo",
     "super-mesh-connector.js": "Modulo Simbiotico Activo",
