@@ -1,7 +1,7 @@
 (function(){
   if(window.__DP_I18N_V18)return;window.__DP_I18N_V18=true;
   const D={
-    es:{b:"es-ES",n:"Espa\u00f1ol",c:"Cerrar",p:"Conversa, crea, resuelve enigmas, programa o adjunta cualquier archivo"},
+    es:{b:"es-ES",n:"Espa\u00f1ol",c:"Cerrar",p:"Conversa, crea o adjunta un archivo..."},
     en:{b:"en-US",n:"English",c:"Close",p:"Converse, create, solve enigmas, code or attach any file"},
     fr:{b:"fr-FR",n:"Fran\u00e7ais",c:"Fermer",p:"\u00c9changez, cr\u00e9ez, r\u00e9solvez des \u00e9nigmes ou joignez un fichier"},
     de:{b:"de-DE",n:"Deutsch",c:"Schlie\u00dfen",p:"Sprechen, erschaffen, R\u00e4tsel l\u00f6sen oder Datei anh\u00e4ngen"},
