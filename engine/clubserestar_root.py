@@ -19,7 +19,7 @@ def anchor_clubserestar():
         "subordinate_council": ["Estelar Harmony", "Harmonic Concordance"],
         "active_engine": "SALVAVIDAS v1.0 (8-Gen + 6-Horizons + 6-Dimensions)",
         "endpoints": {
-            "web": "https://github.io",
+            "web": "https://hertzmanidad.github.io/doctorplace",
             "repo": "https://github.com"
         },
         "status": "SOVEREIGN_ROOT_ACTIVE"
