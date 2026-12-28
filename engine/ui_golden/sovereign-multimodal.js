@@ -192,7 +192,7 @@
     if(rec&&rec.state!=="inactive"){
       rec.onstop=async()=>{
         stopStream();
-        if(!sendIt)return;
+        if(!sendIt){const ta=document.getElementById("ta");if(ta&&spoken){ta.value=(ta.value?ta.value+" ":"")+spoken;ta.focus();}return;}
         const ta=document.getElementById("ta");
         if(spoken&&ta){
           ta.value=spoken;window.__DP_MIC_TURN=true;
@@ -215,7 +215,7 @@
     }else{
       stopStream();
       const ta=document.getElementById("ta");
-      if(sendIt&&spoken&&ta){
+      if(!sendIt){if(spoken&&ta){ta.value=(ta.value?ta.value+" ":"")+spoken;ta.focus();}return;}if(sendIt&&spoken&&ta){
         ta.value=spoken;window.__DP_MIC_TURN=true;
         if(window.AN01_BRAIN_BRIDGE?.sendFromUI)window.AN01_BRAIN_BRIDGE.sendFromUI();
       }
