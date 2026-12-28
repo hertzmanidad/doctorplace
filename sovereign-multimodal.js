@@ -2,6 +2,15 @@
   if(window.__DP_MULTIMODAL_V1)return;
   window.__DP_MULTIMODAL_V1=true;
 
+  function fixPlaceholder(){
+    const ta=document.getElementById("ta")||document.querySelector("textarea");
+    if(ta&&ta.placeholder!=="Conversa, crea o adjunta un archivo..."){
+      ta.placeholder="Conversa, crea o adjunta un archivo...";
+    }
+  }
+  fixPlaceholder();
+  window.addEventListener("load",fixPlaceholder);
+
   async function sha256Hex(buf){
     const h=await crypto.subtle.digest("SHA-256",buf);
     return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,"0")).join("");
@@ -33,7 +42,6 @@
     host.scrollTop=host.scrollHeight;
   }
 
-  // 1. Adjuntar archivo (+) en RAM Zero-Trace
   const fileInp=document.createElement("input");
   fileInp.type="file";
   fileInp.style.display="none";
@@ -50,41 +58,32 @@
       preview=new TextDecoder().decode(buf).slice(0,400).replace(/\s+/g," ").trim();
     }
     const imgUrl=f.type.startsWith("image/")?URL.createObjectURL(f):"";
-    showBubble("u",`Archivo adjunto en RAM: ${f.name} (${sizeKB} KB)`,imgUrl);
-    const rep=`ARCHIVO ABSORBIDO EN MEMORIA ZERO-TRACE
-
-? Nombre: ${f.name} (${sizeKB} KB)
-? Huella SHA-256: ${hex.slice(0,24)}...
-`
-      +(preview?`? Extracto: "${preview}..."
-
-`:"
-")
-      +`Estoy listo: dime que quieres analizar, verificar o construir a partir de este archivo.`;
+    showBubble("u","Archivo adjunto en RAM: "+f.name+" ("+sizeKB+" KB)",imgUrl);
+    const rep="ARCHIVO ABSORBIDO EN MEMORIA ZERO-TRACE\n\n? Nombre: "+f.name+" ("+sizeKB+" KB)\n? Huella SHA-256: "+hex.slice(0,24)+"...\n"
+      +(preview?"? Extracto: \""+preview+"...\"\n\n":"\n")
+      +"Estoy listo: dime que quieres analizar, verificar o construir a partir de este archivo.";
     if(window.AN01_BRAIN_BRIDGE&&window.AN01_BRAIN_BRIDGE.getContext){
       const c=window.AN01_BRAIN_BRIDGE.getContext();
       c.ssm.topic=f.name;
-      c.ssm.facts.push(`Archivo cargado: ${f.name} (SHA256:${hex.slice(0,12)})`);
+      c.ssm.facts.push("Archivo cargado: "+f.name+" (SHA256:"+hex.slice(0,12)+")");
     }
     showBubble("b",rep);
     fileInp.value="";
   };
 
-  // 2. Camara Optica en Vivo (Zero-Trace)
   async function openOpticalCamera(){
     let modal=document.getElementById("dp-cam-modal");
     if(modal){modal.remove();return;}
     modal=document.createElement("div");
     modal.id="dp-cam-modal";
     modal.style.cssText="position:fixed;inset:0;background:rgba(2,6,23,.92);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;";
-    modal.innerHTML=`<div style="border:1px solid #38bdf8;background:#000;padding:16px;max-width:480px;width:100%;text-align:center;">
-      <div style="color:#38bdf8;font-family:monospace;margin-bottom:10px;font-size:13px;">SENSOR OPTICO SOBERANO ? ZERO-TRACE RAM</div>
-      <video id="dp-cam-vid" autoplay playsinline style="width:100%;border:1px solid rgba(56,189,248,.4);background:#020617;"></video>
-      <div style="display:flex;gap:10px;margin-top:12px;justify-content:center;">
-        <button id="dp-cam-snap" style="background:#0284c7;border:1px solid #38bdf8;color:#fff;padding:8px 16px;cursor:pointer;font-weight:bold;">Capturar y Analizar</button>
-        <button id="dp-cam-close" style="background:transparent;border:1px solid #38bdf8;color:#7dd3fc;padding:8px 16px;cursor:pointer;">Cerrar</button>
-      </div>
-    </div>`;
+    modal.innerHTML='<div style="border:1px solid #38bdf8;background:#000;padding:16px;max-width:480px;width:100%;text-align:center;">'
+      +'<div style="color:#38bdf8;font-family:monospace;margin-bottom:10px;font-size:13px;">SENSOR OPTICO SOBERANO ? ZERO-TRACE RAM</div>'
+      +'<video id="dp-cam-vid" autoplay playsinline style="width:100%;border:1px solid rgba(56,189,248,.4);background:#020617;"></video>'
+      +'<div style="display:flex;gap:10px;margin-top:12px;justify-content:center;">'
+      +'<button id="dp-cam-snap" style="background:#0284c7;border:1px solid #38bdf8;color:#fff;padding:8px 16px;cursor:pointer;font-weight:bold;">Capturar y Analizar</button>'
+      +'<button id="dp-cam-close" style="background:transparent;border:1px solid #38bdf8;color:#7dd3fc;padding:8px 16px;cursor:pointer;">Cerrar</button>'
+      +'</div></div>';
     document.body.appendChild(modal);
     let stream=null;
     const stopCam=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());modal.remove();};
@@ -101,14 +100,8 @@
         const blob=await (await fetch(dataUrl)).blob();
         const hex=await sha256Hex(await blob.arrayBuffer());
         stopCam();
-        showBubble("u",`Captura optica (${cv.width}x${cv.height} px)`,dataUrl);
-        showBubble("b",`FOTOGRAMA OPTICO SELLADO EN RAM
-
-? Resolucion: ${cv.width}x${cv.height} px
-? Huella SHA-256: ${hex.slice(0,24)}...
-? Estado: Procesado localmente sin subir a ningun servidor.
-
-?Que deseas que evaluemos sobre esta captura?`);
+        showBubble("u","Captura optica ("+cv.width+"x"+cv.height+" px)",dataUrl);
+        showBubble("b","FOTOGRAMA OPTICO SELLADO EN RAM\n\n? Resolucion: "+cv.width+"x"+cv.height+" px\n? Huella SHA-256: "+hex.slice(0,24)+"...\n? Estado: Procesado localmente sin subir a ningun servidor.\n\n?Que deseas que evaluemos sobre esta captura?");
       };
     }catch(err){
       stopCam();
@@ -116,7 +109,6 @@
     }
   }
 
-  // 3. Interceptar botones +, Camara y Cerrar de forma limpia por delegacion de eventos
   document.addEventListener("click",e=>{
     const btn=e.target&&e.target.closest("button");
     if(!btn)return;
@@ -125,7 +117,7 @@
     if(txt==="+"){
       e.preventDefault();e.stopImmediatePropagation();
       fileInp.click();
-    }else if(html.includes("camera")||html.includes("rect")&&html.includes("circle")&&btn.id!=="dp-mic-icon-btn"){
+    }else if(html.includes("camera")||(html.includes("rect")&&html.includes("circle")&&btn.id!=="dp-mic-icon-btn")){
       e.preventDefault();e.stopImmediatePropagation();
       openOpticalCamera();
     }else if(txt==="Cerrar"||txt==="Limpiar"){
