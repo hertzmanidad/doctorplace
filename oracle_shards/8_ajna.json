@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 120,
-  "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-  "updated_utc": "2026-12-29T03:03:20.631471+00:00",
+  "count": 124,
+  "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+  "updated_utc": "2026-12-29T05:03:51.482734+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -844,6 +844,34 @@
       "theorem": "[Euclides · Elementos] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
       "sat": "SAT_100",
       "sha256": "23e0dfdaef099b5fcdad9e274422745a09e138a5841893c4bbd1e16b98c77c3f"
+    },
+    {
+      "id": "tr_20B902F11706",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F.",
+      "sat": "SAT_100",
+      "sha256": "b020a2411c657f52a40d64092f174a6adc9549508e7e182b1d021d03f7b71baa"
+    },
+    {
+      "id": "tr_0AA6FD6D1854",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
+      "sat": "SAT_100",
+      "sha256": "91bc743dfad83861c050d1691b943daf4ca109265350f03c067fd1e7188c9ba2"
+    },
+    {
+      "id": "tr_F132E9551029",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
+      "sat": "SAT_100",
+      "sha256": "6391232582ea2f91d9ddcf91076f72a1c1b92918f580305dd5e2431d1c0b1638"
+    },
+    {
+      "id": "tr_8E8AE11F2E20",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
+      "sat": "SAT_100",
+      "sha256": "63285b03fe3a6ba1b96fe84585f1445ac7481d65e0c7a4e503eca4e2f6b57319"
     }
   ]
 }

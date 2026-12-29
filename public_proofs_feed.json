@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T03:03:20.631471+00:00",
+  "updated_utc": "2026-12-29T05:03:51.482734+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-    "pure_axioms": 553,
+    "merkle_root_sha256": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+    "pure_axioms": 565,
     "purity": "100.0%",
-    "synapses": 19762,
-    "combinatorial_states_128d": 10547832960,
+    "synapses": 19871,
+    "combinatorial_states_128d": 10666936320,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -40,7 +40,7 @@
       {
         "node": "plexo",
         "hz": 528,
-        "count": 69,
+        "count": 73,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
       },
       {
@@ -58,13 +58,13 @@
       {
         "node": "ajna",
         "hz": 852,
-        "count": 120,
+        "count": 124,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
       },
       {
         "node": "corona",
         "hz": 963,
-        "count": 97,
+        "count": 101,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
       }
     ],
@@ -82,32 +82,32 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "tr_711B73A62374",
+      "id": "tr_2B006ADE2914",
       "node": "plexo",
-      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "leaf_sha256": "2b0e2cdd8a78a29d2c251860d156d11df10cf1d4c69657e4eaefe24ff5b04e88",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee"
+          "hash": "2b0e2cdd8a78a29d2c251860d156d11df10cf1d4c69657e4eaefe24ff5b04e88"
         },
         {
           "position": "right",
-          "hash": "97a4a8c1a1b8f437461420f5d463961a04b17ee8cb8d6de7c6dbecceb2a68cba"
-        },
-        {
-          "position": "right",
-          "hash": "756a5f76b0a184a75b8de2411b9ce1cc259916f0608e619de59a15bb845b7085"
+          "hash": "d04cd2399161866bd4bdd3ba7784644bebc4f6a68d77314ddc0c9c5674bc0d3f"
         },
         {
           "position": "left",
-          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+          "hash": "ac46834c298e3043f7745ad0948c63ff3c4008ebabf87223781e5077b52e0dff"
         },
         {
           "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+          "hash": "af8c41369ad1d02d7f4ce074985b51ac2a971302422db41d2669a34bedeaa26a"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
         },
         {
           "position": "left",
@@ -115,15 +115,615 @@
         },
         {
           "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
         },
         {
           "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
         },
         {
           "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_8D32466FA222",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "3c068649a6e03d0701b3384ca190f70dd52ac4889874dcfe21146696334f0f9d",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "4fa1b5daa8285805f28802c9367274ee04ebdfbf11974f830557509608109a93"
+        },
+        {
+          "position": "left",
+          "hash": "9fc8773d5e0794aa5d6662be0e586b3824e7a7fda96eba4a70f2119a9e2bbed9"
+        },
+        {
+          "position": "right",
+          "hash": "547e67f6c9e559b9fc02d8d32054864ad94ce40240933dd7b37ff39aa821051c"
+        },
+        {
+          "position": "right",
+          "hash": "af8c41369ad1d02d7f4ce074985b51ac2a971302422db41d2669a34bedeaa26a"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_DEBB6DAED328",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "4fa1b5daa8285805f28802c9367274ee04ebdfbf11974f830557509608109a93",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "3c068649a6e03d0701b3384ca190f70dd52ac4889874dcfe21146696334f0f9d"
+        },
+        {
+          "position": "left",
+          "hash": "9fc8773d5e0794aa5d6662be0e586b3824e7a7fda96eba4a70f2119a9e2bbed9"
+        },
+        {
+          "position": "right",
+          "hash": "547e67f6c9e559b9fc02d8d32054864ad94ce40240933dd7b37ff39aa821051c"
+        },
+        {
+          "position": "right",
+          "hash": "af8c41369ad1d02d7f4ce074985b51ac2a971302422db41d2669a34bedeaa26a"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_F06B56374ABC",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "686610a83e48ea83ba29792d7db63a6ab480b7cec333ff802a78391233fdfa7e",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "63285b03fe3a6ba1b96fe84585f1445ac7481d65e0c7a4e503eca4e2f6b57319"
+        },
+        {
+          "position": "right",
+          "hash": "d5b2217c1e4286605a61190973b7e14d399246ec4d4fab9dd766b6d0678f86c7"
+        },
+        {
+          "position": "right",
+          "hash": "547e67f6c9e559b9fc02d8d32054864ad94ce40240933dd7b37ff39aa821051c"
+        },
+        {
+          "position": "right",
+          "hash": "af8c41369ad1d02d7f4ce074985b51ac2a971302422db41d2669a34bedeaa26a"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_8E8AE11F2E20",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "63285b03fe3a6ba1b96fe84585f1445ac7481d65e0c7a4e503eca4e2f6b57319",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "686610a83e48ea83ba29792d7db63a6ab480b7cec333ff802a78391233fdfa7e"
+        },
+        {
+          "position": "right",
+          "hash": "d5b2217c1e4286605a61190973b7e14d399246ec4d4fab9dd766b6d0678f86c7"
+        },
+        {
+          "position": "right",
+          "hash": "547e67f6c9e559b9fc02d8d32054864ad94ce40240933dd7b37ff39aa821051c"
+        },
+        {
+          "position": "right",
+          "hash": "af8c41369ad1d02d7f4ce074985b51ac2a971302422db41d2669a34bedeaa26a"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_F132E9551029",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "6391232582ea2f91d9ddcf91076f72a1c1b92918f580305dd5e2431d1c0b1638",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "91bc743dfad83861c050d1691b943daf4ca109265350f03c067fd1e7188c9ba2"
+        },
+        {
+          "position": "left",
+          "hash": "e53e3a9db9c28ef343cbaef3acbfdc87122d59ffa54de61bae093b2f1d8f25c4"
+        },
+        {
+          "position": "left",
+          "hash": "5324b848520a2044f4ae8aeac26ca5fc160c82a3ea398da157dfb23309b81385"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_0AA6FD6D1854",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "91bc743dfad83861c050d1691b943daf4ca109265350f03c067fd1e7188c9ba2",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "6391232582ea2f91d9ddcf91076f72a1c1b92918f580305dd5e2431d1c0b1638"
+        },
+        {
+          "position": "left",
+          "hash": "e53e3a9db9c28ef343cbaef3acbfdc87122d59ffa54de61bae093b2f1d8f25c4"
+        },
+        {
+          "position": "left",
+          "hash": "5324b848520a2044f4ae8aeac26ca5fc160c82a3ea398da157dfb23309b81385"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_20B902F11706",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "b020a2411c657f52a40d64092f174a6adc9549508e7e182b1d021d03f7b71baa",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "e3a8c89eb70768f3d555f7bde56cc8d2bc61a7249f4eed02324989912739c87b"
+        },
+        {
+          "position": "right",
+          "hash": "f10c4e6dda8cac58bd5ce578a88d7fb238108fc79f2bab24e61ed4582f3c637a"
+        },
+        {
+          "position": "left",
+          "hash": "5324b848520a2044f4ae8aeac26ca5fc160c82a3ea398da157dfb23309b81385"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_164A2C79A475",
+      "node": "corona",
+      "theorem": "[Platón · La República] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "e3a8c89eb70768f3d555f7bde56cc8d2bc61a7249f4eed02324989912739c87b",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "b020a2411c657f52a40d64092f174a6adc9549508e7e182b1d021d03f7b71baa"
+        },
+        {
+          "position": "right",
+          "hash": "f10c4e6dda8cac58bd5ce578a88d7fb238108fc79f2bab24e61ed4582f3c637a"
+        },
+        {
+          "position": "left",
+          "hash": "5324b848520a2044f4ae8aeac26ca5fc160c82a3ea398da157dfb23309b81385"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_A952FAE77563",
+      "node": "corona",
+      "theorem": "[Platón · La República] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "fb304c6f71f92eeef647bd4892d4a024f543ed674b117c096b2f97515e00530d",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "0c138e5c00885b1335e10ce14ac236f5e0f57217267c5be53c1ec88054269698"
+        },
+        {
+          "position": "left",
+          "hash": "3f95334770c496270f023020598a91a9f2a356e7e833846145763cc583f88f79"
+        },
+        {
+          "position": "right",
+          "hash": "0a1c447af95594e853ab7663c4645b7520a7d703bdf3769a71438eae25bc08d4"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_4272243234BC",
+      "node": "corona",
+      "theorem": "[Platón · La República] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "0c138e5c00885b1335e10ce14ac236f5e0f57217267c5be53c1ec88054269698",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "fb304c6f71f92eeef647bd4892d4a024f543ed674b117c096b2f97515e00530d"
+        },
+        {
+          "position": "left",
+          "hash": "3f95334770c496270f023020598a91a9f2a356e7e833846145763cc583f88f79"
+        },
+        {
+          "position": "right",
+          "hash": "0a1c447af95594e853ab7663c4645b7520a7d703bdf3769a71438eae25bc08d4"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_1386C2A161E2",
+      "node": "corona",
+      "theorem": "[Platón · La República] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "bf2e14a537ebe3b08012c06af41d5764e7fc2dd8a6b135783be26bf9cf2368e0",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee"
+        },
+        {
+          "position": "right",
+          "hash": "79eadabf6644084ed04e356337bf3c6d842f85ebdc5d2114889c3280ee909953"
+        },
+        {
+          "position": "right",
+          "hash": "0a1c447af95594e853ab7663c4645b7520a7d703bdf3769a71438eae25bc08d4"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_711B73A62374",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "bf2e14a537ebe3b08012c06af41d5764e7fc2dd8a6b135783be26bf9cf2368e0"
+        },
+        {
+          "position": "right",
+          "hash": "79eadabf6644084ed04e356337bf3c6d842f85ebdc5d2114889c3280ee909953"
+        },
+        {
+          "position": "right",
+          "hash": "0a1c447af95594e853ab7663c4645b7520a7d703bdf3769a71438eae25bc08d4"
+        },
+        {
+          "position": "left",
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
+        },
+        {
+          "position": "right",
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
+        },
+        {
+          "position": "right",
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
+        },
+        {
+          "position": "right",
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
         },
         {
           "position": "left",
@@ -137,7 +737,7 @@
       "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
       "leaf_sha256": "d544343b9f0887c86345ef0e570a6287cccbc29696e2bed0a104165e08a7e6c4",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
       "merkle_proof": [
         {
           "position": "left",
@@ -153,11 +753,11 @@
         },
         {
           "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+          "hash": "046b75234219eb372ac36e3561e8100df5fdc7f6a237704e43c8af9f59f19c4f"
         },
         {
           "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
         },
         {
           "position": "left",
@@ -165,15 +765,15 @@
         },
         {
           "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
         },
         {
           "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
         },
         {
           "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
         },
         {
           "position": "left",
@@ -187,7 +787,7 @@
       "theorem": "[Adam Smith · Riqueza de las Naciones] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
       "leaf_sha256": "69b5ec921ea1e5d677c439ce92c9de2902d5b3e0f1d4ae9b6ff1829bc7ff0544",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
       "merkle_proof": [
         {
           "position": "right",
@@ -203,61 +803,11 @@
         },
         {
           "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+          "hash": "046b75234219eb372ac36e3561e8100df5fdc7f6a237704e43c8af9f59f19c4f"
         },
         {
           "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_6FBFE086D8C3",
-      "node": "plexo",
-      "theorem": "[Adam Smith · Riqueza de las Naciones] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "86532207ccef3fb5d741abc65d648ba4b26b39e25f298c5dd0ec2c16d334f984",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "23e0dfdaef099b5fcdad9e274422745a09e138a5841893c4bbd1e16b98c77c3f"
-        },
-        {
-          "position": "right",
-          "hash": "595ca59d7a037df8939353c1cf8633bd796759c1a01187fc815b6d6c4e0ec504"
-        },
-        {
-          "position": "left",
-          "hash": "86706e231128641d85e424cc86868ba92ad2c6475a127a222f05aab1435e7b87"
-        },
-        {
-          "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
-        },
-        {
-          "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+          "hash": "9c6103b8b9b43491e10070915819e45b48af815ffb531ead796608b42ff23e0c"
         },
         {
           "position": "left",
@@ -265,565 +815,15 @@
         },
         {
           "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+          "hash": "15a230174ed59ba05fc7a061163ad9f0c723c1d762b8551680198c2e5f894262"
         },
         {
           "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+          "hash": "f2bdc43807147d8b8a937d03dd55b931a952663beef10ba545afe31a6e663528"
         },
         {
           "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_D450EA9A681F",
-      "node": "ajna",
-      "theorem": "[Euclides · Elementos] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "23e0dfdaef099b5fcdad9e274422745a09e138a5841893c4bbd1e16b98c77c3f",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "86532207ccef3fb5d741abc65d648ba4b26b39e25f298c5dd0ec2c16d334f984"
-        },
-        {
-          "position": "right",
-          "hash": "595ca59d7a037df8939353c1cf8633bd796759c1a01187fc815b6d6c4e0ec504"
-        },
-        {
-          "position": "left",
-          "hash": "86706e231128641d85e424cc86868ba92ad2c6475a127a222f05aab1435e7b87"
-        },
-        {
-          "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
-        },
-        {
-          "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_0F23459A20F1",
-      "node": "ajna",
-      "theorem": "[Euclides · Elementos] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "7d88724cb3fd40ed67e9b35be92328ce5b1db6f43439f59c3662381137119739",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "610ca2bc0ede8e638486d9f39457ca27f4a74d47b8c7ae4f42f19d59fe575310"
-        },
-        {
-          "position": "left",
-          "hash": "d2a1aa21f62ff6f990f37d466fbbb3a6db654b84d93f447fb49d3711c4267997"
-        },
-        {
-          "position": "right",
-          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
-        },
-        {
-          "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
-        },
-        {
-          "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_76AA726458A6",
-      "node": "ajna",
-      "theorem": "[Euclides · Elementos] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "610ca2bc0ede8e638486d9f39457ca27f4a74d47b8c7ae4f42f19d59fe575310",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "7d88724cb3fd40ed67e9b35be92328ce5b1db6f43439f59c3662381137119739"
-        },
-        {
-          "position": "left",
-          "hash": "d2a1aa21f62ff6f990f37d466fbbb3a6db654b84d93f447fb49d3711c4267997"
-        },
-        {
-          "position": "right",
-          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
-        },
-        {
-          "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
-        },
-        {
-          "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_62FEEF3E55E1",
-      "node": "ajna",
-      "theorem": "[Euclides · Elementos] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "d62c25f747f51bdb2d0fedd671fa2fac190c5d311aae833476403e6635efedd8",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "c31a7a3e943291cd8947e4ebb4fc6fe3e5380faa713f85fd9b95c7119407f246"
-        },
-        {
-          "position": "right",
-          "hash": "94cc4111d55b5a5bcdd9ca7576e3fc797e597db93baeaffdfc15827e1ce9b7bc"
-        },
-        {
-          "position": "right",
-          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
-        },
-        {
-          "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
-        },
-        {
-          "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_4D7E54160E9E",
-      "node": "corona",
-      "theorem": "[Platón · La República] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "c31a7a3e943291cd8947e4ebb4fc6fe3e5380faa713f85fd9b95c7119407f246",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "d62c25f747f51bdb2d0fedd671fa2fac190c5d311aae833476403e6635efedd8"
-        },
-        {
-          "position": "right",
-          "hash": "94cc4111d55b5a5bcdd9ca7576e3fc797e597db93baeaffdfc15827e1ce9b7bc"
-        },
-        {
-          "position": "right",
-          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
-        },
-        {
-          "position": "right",
-          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
-        },
-        {
-          "position": "right",
-          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_CB6A7CF97231",
-      "node": "corona",
-      "theorem": "[Platón · La República] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "ca4c5c9d1be5f37a3ec542c4c931d0ea267311d5e9f515f1d8de968e0d31d8d3",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "63066941dd5459f604f860c7b7d74be8bcd625a913b6791865a4f210b206c0b8"
-        },
-        {
-          "position": "left",
-          "hash": "41fe4cdfe68482a262198c0f853f302dd631b497bb6346f64872d671f7175551"
-        },
-        {
-          "position": "left",
-          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
-        },
-        {
-          "position": "left",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
-        },
-        {
-          "position": "right",
-          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_0175EA4BB925",
-      "node": "corona",
-      "theorem": "[Platón · La República] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "63066941dd5459f604f860c7b7d74be8bcd625a913b6791865a4f210b206c0b8",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "ca4c5c9d1be5f37a3ec542c4c931d0ea267311d5e9f515f1d8de968e0d31d8d3"
-        },
-        {
-          "position": "left",
-          "hash": "41fe4cdfe68482a262198c0f853f302dd631b497bb6346f64872d671f7175551"
-        },
-        {
-          "position": "left",
-          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
-        },
-        {
-          "position": "left",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
-        },
-        {
-          "position": "right",
-          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_5A6C79F7CE95",
-      "node": "corona",
-      "theorem": "[Platón · La República] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "125fa7115ba38fbb55b182314428c65a24bd4277a288085d12131683dee5575f",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "bf667ecb8da6aae9455a26dc5aeea056bfc28ee9e740fcd93559d799af6d67cb"
-        },
-        {
-          "position": "right",
-          "hash": "6d341e7e651ded3d149e5c6249e9b8049d96ef076d0c69ca678bc81839011fde"
-        },
-        {
-          "position": "left",
-          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
-        },
-        {
-          "position": "left",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
-        },
-        {
-          "position": "right",
-          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "deep_BFC5B105D849",
-      "node": "corona",
-      "theorem": "Frontera Semantic Scholar (2016): Automated Reasoning : 8th International Joint Conference, IJCAR 2016, Coimbra, Portugal, June 27 July 2, 2016, Proceedings.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "bf667ecb8da6aae9455a26dc5aeea056bfc28ee9e740fcd93559d799af6d67cb",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "125fa7115ba38fbb55b182314428c65a24bd4277a288085d12131683dee5575f"
-        },
-        {
-          "position": "right",
-          "hash": "6d341e7e651ded3d149e5c6249e9b8049d96ef076d0c69ca678bc81839011fde"
-        },
-        {
-          "position": "left",
-          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
-        },
-        {
-          "position": "left",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
-        },
-        {
-          "position": "right",
-          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "deep_FA91E8B79FB4",
-      "node": "corona",
-      "theorem": "Frontera Semantic Scholar (2006): Efficient Solving of Large Non-linear Arithmetic Constraint Systems with Complex Boolean Structure.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "78a5278a1304f0c1b42fb95210dc052b8807eb315b0bd451f1ccb4957cbc3e87",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "94584dba018f7363aed54e8ab6b45cabd46a06b3fa41181f183219513c5d3c8a"
-        },
-        {
-          "position": "left",
-          "hash": "e3abcf1bf4e87be3ca480120e53ee60dbf35be0787dd4fed3175ea29dffd67d7"
-        },
-        {
-          "position": "right",
-          "hash": "32dd30a3555eabbb1068c02043f19430f066f8abed61ff793188f378e72334cf"
-        },
-        {
-          "position": "left",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
-        },
-        {
-          "position": "right",
-          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "deep_3CDD124B1E74",
-      "node": "corona",
-      "theorem": "Frontera Semantic Scholar (2002): Lazy Theorem Proving for Bounded Model Checking over Infinite Domains.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "94584dba018f7363aed54e8ab6b45cabd46a06b3fa41181f183219513c5d3c8a",
-      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "78a5278a1304f0c1b42fb95210dc052b8807eb315b0bd451f1ccb4957cbc3e87"
-        },
-        {
-          "position": "left",
-          "hash": "e3abcf1bf4e87be3ca480120e53ee60dbf35be0787dd4fed3175ea29dffd67d7"
-        },
-        {
-          "position": "right",
-          "hash": "32dd30a3555eabbb1068c02043f19430f066f8abed61ff793188f378e72334cf"
-        },
-        {
-          "position": "left",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
-        },
-        {
-          "position": "right",
-          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
-        },
-        {
-          "position": "right",
-          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
-        },
-        {
-          "position": "right",
-          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
-        },
-        {
-          "position": "right",
-          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+          "hash": "e8afb35f9b18dbb9a0cbe78fdba287ef20592e89c7ac1970d466ca2f723590b6"
         },
         {
           "position": "left",
