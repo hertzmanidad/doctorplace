@@ -74,6 +74,17 @@
       return {text:"Sonda Doctor Place · AN/01 · Motor SALVAVIDAS al 100%: Razonamiento en Cadena de 3 fases activo, 11/11 subsistemas convergidos, "+st.axioms+" axiomas en 128D y 105 idiomas listos.",mode:"CoT-Probe"};
     }
 
+        // Comprension humana profunda: subtexto emocional, peticion de criterio propio y "ve al grano"
+    if(/(bloqueado|frustrado|cansado|perdido|no me sale|agobiado|caos|dif[i\u00ed]cil|estancado)/i.test(low)){
+      return {text:"Respira tranquilo, es completamente normal trabarse cuando est\u00e1s construyendo algo ambicioso. Vamos a simplificarlo al m\u00e1ximo: dime en una sola frase qu\u00e9 es lo que m\u00e1s te frena ahora mismo y lo desbloqueamos juntos paso a paso.",mode:"Human-Empathy"};
+    }
+    if(/(ve al grano|masticado|res[u\u00fa]melo|en pocas palabras|corto y claro)/i.test(low)&&lastBot&&lastBot.t){
+      const coreLine=String(lastBot.t).split("\n")[0].slice(0,180);
+      return {text:"Al grano: "+coreLine+"\n\n\u00bfPasamos directamente a ejecutarlo?",mode:"Human-Concise"};
+    }
+    if(/(qu[e\u00e9] har[i\u00ed]as t[u\u00fa]|qu[e\u00e9] opinas|qu[e\u00e9] eliges|cu[a\u00e1]l es mejor|tu consejo)/i.test(low)){
+      return {text:"Si yo estuviera en tu lugar, empezar\u00eda siempre por la versi\u00f3n m\u00e1s simple que funcione hoy mismo en real, antes de complicar la arquitectura. Cu\u00e9ntame las dos opciones que tienes sobre la mesa y te digo cu\u00e1l elegir\u00eda y por qu\u00e9.",mode:"Human-Opinion"};
+    }
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
