@@ -2,8 +2,9 @@
   if(window.__DP_SUPER_MESH_UNIFIED)return;window.__DP_SUPER_MESH_UNIFIED=true;
   const ENDPOINTS=["./brain.json","./timeless_invariant.json","./broker_contracts.json","./unified_mesh_status.json","./ui_evolution_manifest.json","./public_proofs_feed.json","./swarm_reactor_status.json"];
   window.__DP_LIVE_STATE=JSON.parse(localStorage.getItem("dp_super_mesh_cache")||"{}");
-  window.__AN01_NODE_DELTA={base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0};
-  window.__AN01_SESSION_CRYSTALS=0;
+  let __savedSnap={};try{__savedSnap=JSON.parse(localStorage.getItem("an01_telemetry_snapshot_v2")||"{}");}catch{}
+  window.__AN01_NODE_DELTA=Object.assign({base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0},__savedSnap.nodeDelta||{});
+  window.__AN01_SESSION_CRYSTALS=Number(__savedSnap.crystals||0);
   window.__AN01_LIVE_CRYSTALS_RING=[];
 
   let mainWorker=null;

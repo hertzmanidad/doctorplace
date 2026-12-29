@@ -241,8 +241,8 @@
 (function(){
   if(window.__AN01_V7_REALTIME_NODES)return;
   window.__AN01_V7_REALTIME_NODES=true;
-  window.__AN01_NODE_DELTA={base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0};
-  window.__AN01_SESSION_CRYSTALS=0;
+  window.__AN01_NODE_DELTA=window.__AN01_NODE_DELTA||{base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0};
+  window.__AN01_SESSION_CRYSTALS=window.__AN01_SESSION_CRYSTALS||0;
 
   // Hook sobre el Worker de cristales en vivo para sumar +1 AX por nodo y en Conciencia (3-6-9)
   const origWorker=window.Worker;
@@ -528,3 +528,13 @@
     });
   },250);
 })();
+
+window.addEventListener("beforeunload",()=>{
+  try{
+    localStorage.setItem("an01_telemetry_snapshot_v2",JSON.stringify({
+      crystals:window.__AN01_SESSION_CRYSTALS||0,
+      nodeDelta:window.__AN01_NODE_DELTA||{},
+      ts:Date.now()
+    }));
+  }catch{}
+});
