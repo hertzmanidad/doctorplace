@@ -3,8 +3,8 @@
   const hasGpu=("gpu" in navigator);
   const ram=Number(navigator.deviceMemory||4);
   const isPowerPc=(hasGpu&&ram>=8);
-  const tierModel=isPowerPc?"onnx-community/Qwen2.5-3B-Instruct":((hasGpu&&ram>=6)?"onnx-community/Qwen2.5-1.5B-Instruct":"HuggingFaceTB/SmolLM2-360M-Instruct");
-  const tierLabel=isPowerPc?"3B-WebGPU-Pro":((hasGpu&&ram>=6)?"1.5B-WebGPU":"360M-Edge");
+  const tierModel=isPowerPc?"HuggingFaceTB/SmolLM2-1.7B-Instruct":((hasGpu&&ram>=6)?"HuggingFaceTB/SmolLM2-1.7B-Instruct":"HuggingFaceTB/SmolLM2-360M-Instruct");
+  const tierLabel=isPowerPc?"1.7B-WebGPU-Pro":((hasGpu&&ram>=6)?"1.7B-WebGPU":"360M-Edge");
   const STATE={ready:false,loading:false,progress:0,modelId:tierModel,tier:tierLabel,error:""};
   let pipe=null;
 
