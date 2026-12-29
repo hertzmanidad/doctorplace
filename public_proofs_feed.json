@@ -1,7 +1,7 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T10:30:15.461025+00:00",
+  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
   "cryptographic_state": {
     "merkle_root_sha256": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
     "pure_axioms": 580,
