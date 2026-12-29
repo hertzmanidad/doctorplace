@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T08:44:02.730841+00:00",
+  "updated_utc": "2026-12-29T09:35:14.365493+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
-    "pure_axioms": 573,
+    "merkle_root_sha256": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
+    "pure_axioms": 577,
     "purity": "100.0%",
-    "synapses": 20187,
-    "combinatorial_states_128d": 11032548352,
+    "synapses": 20397,
+    "combinatorial_states_128d": 11282743808,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -46,7 +46,7 @@
       {
         "node": "corazon",
         "hz": 639,
-        "count": 126,
+        "count": 130,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/6_corazon.json"
       },
       {
@@ -82,20 +82,70 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "glb_4e12bb71ee75",
+      "id": "glb_b11cd21b6c30",
       "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured).",
+      "theorem": "Pulso Planetario [AR · 1940]: الطائرات الألمانية تقصف لندن بالقنابل الحارقة وقد أدى ذلك إلى اشتعال النيران في أنحاء المدينة ومبنى البرلمان، كما أدى إلى مصرع ما يقارب 3600 مدني بريطاني وذلك بفترة الحرب العالمية الثانية.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "leaf_sha256": "12f54e9dceeabe0d79ed4ced0b34e6f0844d5d8f33465723670b4c2c5756617f",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557"
+          "hash": "12f54e9dceeabe0d79ed4ced0b34e6f0844d5d8f33465723670b4c2c5756617f"
         },
         {
           "position": "right",
-          "hash": "f66759b6984820a2ef73525ee6ea953d722bdf1dc62c9931680c37a9414b6d5e"
+          "hash": "27a8cf20522c9e27d22d8d727641be13708689604afc67f1238d3dd1f6fcb84e"
+        },
+        {
+          "position": "right",
+          "hash": "36207a401f2002953acaf32edc25ade20a0b594108ffa8b2a96444779adca6c9"
+        },
+        {
+          "position": "right",
+          "hash": "2df6f6bb9068d8115dd0fbfd623cdad19f83c59a618d63969cc8d74740cc9ae8"
+        },
+        {
+          "position": "right",
+          "hash": "ae2066c46a4d808bea8317a504105c1e314942c256fb4a0e457b59f7f21b1a63"
+        },
+        {
+          "position": "right",
+          "hash": "ca3a7668b9fde7ecfd88c03c1da75746cda9cedaed9fb8dd730588f633208706"
+        },
+        {
+          "position": "left",
+          "hash": "139873056035400ffe8fd6d509245f1c0fe2ad626882afc2c907c4a69932581b"
+        },
+        {
+          "position": "right",
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
+        },
+        {
+          "position": "right",
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "glb_38b77fa23bde",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1947]: منظمة الإرجون اليهودية تنفذ مذبحة في باب العمود في القدس وتقتل وتجرح 41 فلسطينيًا.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "95501c492d0ae86548b767ff5a0f591c9d8791a4ea7a36fcaf36a0dbdef1c6e3",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "950d6b0077e5283302d26eb6bf5a77905d5d62fc522b8d0d637c6c9b27ed6d3c"
+        },
+        {
+          "position": "left",
+          "hash": "5031253195f15a652bfd0d7318e1277819589d486fb906e8cb374d7c45b463a2"
         },
         {
           "position": "left",
@@ -115,15 +165,165 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "glb_58bdd12d0177",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1975]: صدور قانون بريطاني يضع حدًا للتمييز بين الجنسين في الأجور، ونص القانون على حق المرأة بالحصول على أجر مساو لأجر الرجل، كما يمنحها حقوقًا متساوية في العمل والمجتمع، وأصبح التمييز بين الجنسين من قبل أصحاب العمل أمرًا غير قانوني ويعاق",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "950d6b0077e5283302d26eb6bf5a77905d5d62fc522b8d0d637c6c9b27ed6d3c",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "95501c492d0ae86548b767ff5a0f591c9d8791a4ea7a36fcaf36a0dbdef1c6e3"
+        },
+        {
+          "position": "left",
+          "hash": "5031253195f15a652bfd0d7318e1277819589d486fb906e8cb374d7c45b463a2"
+        },
+        {
+          "position": "left",
+          "hash": "0beef037433270363bc36e54611e6a6a867b21c79081b25626048ce4605482f5"
+        },
+        {
+          "position": "left",
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
+        },
+        {
+          "position": "right",
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
+        },
+        {
+          "position": "right",
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "glb_bc5586167e80",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1998]: قادة الخمير الحمر في كمبوديا يقدمون اعتذارهم عن المجازر التي ارتكبوها بحق المدنيين إبان فترة السبعينيات والتي نتج عنها حوالي مليون ونصف المليون قتيل.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "9b84eda78e52e34b58155bbde1fd3e752efc44f2f590a4d72b15451ad1b5c683",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557"
+        },
+        {
+          "position": "right",
+          "hash": "ba7e1b81034aeb1858412a0df5227b5a481060b7061be96ce8081537339115df"
+        },
+        {
+          "position": "left",
+          "hash": "0beef037433270363bc36e54611e6a6a867b21c79081b25626048ce4605482f5"
+        },
+        {
+          "position": "left",
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
+        },
+        {
+          "position": "right",
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
+        },
+        {
+          "position": "right",
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "glb_4e12bb71ee75",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured).",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "9b84eda78e52e34b58155bbde1fd3e752efc44f2f590a4d72b15451ad1b5c683"
+        },
+        {
+          "position": "right",
+          "hash": "ba7e1b81034aeb1858412a0df5227b5a481060b7061be96ce8081537339115df"
+        },
+        {
+          "position": "left",
+          "hash": "0beef037433270363bc36e54611e6a6a867b21c79081b25626048ce4605482f5"
+        },
+        {
+          "position": "left",
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
+        },
+        {
+          "position": "right",
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
+        },
+        {
+          "position": "right",
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -137,7 +337,7 @@
       "theorem": "Pulso Planetario [EN · 1959]: American physicist Richard Feynman gave a speech entitled \"There's Plenty of Room at the Bottom\" at Caltech, anticipating the field of nanotechnology.",
       "sat_status": "SAT_100",
       "leaf_sha256": "324e265f70c7ce0cf340af9dd34f96eacc4642d614ff0c89c104ffacd7e4966e",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "left",
@@ -149,7 +349,7 @@
         },
         {
           "position": "right",
-          "hash": "a54972395ca997a5cd25072aed86b2972cd846961f89b3ce4b46e2c387da6f47"
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
@@ -165,15 +365,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -187,7 +387,7 @@
       "theorem": "Pulso Planetario [EN · 1975]: Planted by unknown perpetrators, a bomb exploded (aftermath pictured) at LaGuardia Airport in New York City, killing 11 people and seriously injuring 74 others.",
       "sat_status": "SAT_100",
       "leaf_sha256": "bed73a88dc78d40e39b12451279d89edb9c695976da8be475c0db2a3e1e10090",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "right",
@@ -199,7 +399,7 @@
         },
         {
           "position": "right",
-          "hash": "a54972395ca997a5cd25072aed86b2972cd846961f89b3ce4b46e2c387da6f47"
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
@@ -215,15 +415,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -237,7 +437,7 @@
       "theorem": "Pulso Planetario [EN · 2024]: Jeju Air Flight 2216 crashed at Muan International Airport while attempting to perform a belly-landing after losing engine thrust to a flock of Baikal teal.",
       "sat_status": "SAT_100",
       "leaf_sha256": "10cafd3dca762d4417a70b9e04633839d14806f133ffdc7b1313a4c07bb7b38a",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "left",
@@ -249,7 +449,7 @@
         },
         {
           "position": "right",
-          "hash": "a54972395ca997a5cd25072aed86b2972cd846961f89b3ce4b46e2c387da6f47"
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
@@ -265,15 +465,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -287,7 +487,7 @@
       "theorem": "Pulso Planetario [FR · 1890]: l'armée américaine tue entre 150 et 300 Amérindiens miniconjous et hunkpapas lors du massacre de Wounded Knee.",
       "sat_status": "SAT_100",
       "leaf_sha256": "2b62b61b6ba7c0755b3841e15af6d463338ad2f4f43aeb6b556e97f529082c3f",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "right",
@@ -299,7 +499,7 @@
         },
         {
           "position": "right",
-          "hash": "a54972395ca997a5cd25072aed86b2972cd846961f89b3ce4b46e2c387da6f47"
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
@@ -315,15 +515,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -337,7 +537,7 @@
       "theorem": "Pulso Planetario [FR · 1911]: pendant la révolution chinoise, la Mongolie devient indépendante et forme le khaganat de Mongolie du Bogdo.",
       "sat_status": "SAT_100",
       "leaf_sha256": "bedfcf8740aaafbbb5fef440869418559b35d725aacbe977ad371222d05dc778",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "left",
@@ -353,7 +553,7 @@
         },
         {
           "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
         },
         {
           "position": "left",
@@ -365,15 +565,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -387,7 +587,7 @@
       "theorem": "Pulso Planetario [FR · 1962]: les casques bleus se déploient dans Elisabethville, capitale de l'État du Katanga sécessionniste au cours de la crise congolaise.",
       "sat_status": "SAT_100",
       "leaf_sha256": "1dab334856f06bbf6aa51d8000dac6393709547d01bbe42c5f2393dd0561be03",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "right",
@@ -403,7 +603,7 @@
         },
         {
           "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
         },
         {
           "position": "left",
@@ -415,15 +615,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -437,7 +637,7 @@
       "theorem": "Pulso Planetario [FR · 1993]: les États-Unis et la Russie signent l'accord de désarmement nucléaire Start II.",
       "sat_status": "SAT_100",
       "leaf_sha256": "97943ed7bdefebf38b3ee9eb3f611a888be9773e8e0d98f4e4e41560b4fd2b22",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "left",
@@ -453,7 +653,7 @@
         },
         {
           "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
         },
         {
           "position": "left",
@@ -465,15 +665,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -487,7 +687,7 @@
       "theorem": "[Adam Smith · Riqueza de las Naciones] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
       "sat_status": "SAT_100",
       "leaf_sha256": "2b0e2cdd8a78a29d2c251860d156d11df10cf1d4c69657e4eaefe24ff5b04e88",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "right",
@@ -503,7 +703,7 @@
         },
         {
           "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
         },
         {
           "position": "left",
@@ -515,15 +715,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -537,7 +737,7 @@
       "theorem": "[Adam Smith · Riqueza de las Naciones] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
       "sat_status": "SAT_100",
       "leaf_sha256": "3c068649a6e03d0701b3384ca190f70dd52ac4889874dcfe21146696334f0f9d",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "left",
@@ -553,7 +753,7 @@
         },
         {
           "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
         },
         {
           "position": "left",
@@ -565,15 +765,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",
@@ -587,7 +787,7 @@
       "theorem": "[Adam Smith · Riqueza de las Naciones] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4fa1b5daa8285805f28802c9367274ee04ebdfbf11974f830557509608109a93",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+      "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
       "merkle_proof": [
         {
           "position": "right",
@@ -603,7 +803,7 @@
         },
         {
           "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
         },
         {
           "position": "left",
@@ -615,215 +815,15 @@
         },
         {
           "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
+          "hash": "bbe8a54df1c417920644f518e985efccd48ffd753fffc0bbf25f91b437f85896"
         },
         {
           "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
+          "hash": "e55c93e4878d6a3da52f9eadc032a9cf6638a7449d6e6fff481a45a6b1302707"
         },
         {
           "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_F06B56374ABC",
-      "node": "plexo",
-      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "686610a83e48ea83ba29792d7db63a6ab480b7cec333ff802a78391233fdfa7e",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "63285b03fe3a6ba1b96fe84585f1445ac7481d65e0c7a4e503eca4e2f6b57319"
-        },
-        {
-          "position": "right",
-          "hash": "d5b2217c1e4286605a61190973b7e14d399246ec4d4fab9dd766b6d0678f86c7"
-        },
-        {
-          "position": "right",
-          "hash": "1626e094fc604d48a97074689cce1f0d814eaba35f28a6449b99edeb83770244"
-        },
-        {
-          "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
-        },
-        {
-          "position": "left",
-          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
-        },
-        {
-          "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
-        },
-        {
-          "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_8E8AE11F2E20",
-      "node": "ajna",
-      "theorem": "[Euclides · Elementos] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "63285b03fe3a6ba1b96fe84585f1445ac7481d65e0c7a4e503eca4e2f6b57319",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "686610a83e48ea83ba29792d7db63a6ab480b7cec333ff802a78391233fdfa7e"
-        },
-        {
-          "position": "right",
-          "hash": "d5b2217c1e4286605a61190973b7e14d399246ec4d4fab9dd766b6d0678f86c7"
-        },
-        {
-          "position": "right",
-          "hash": "1626e094fc604d48a97074689cce1f0d814eaba35f28a6449b99edeb83770244"
-        },
-        {
-          "position": "right",
-          "hash": "79998f218089f79053f9fabbdd8805ffb2779d41d243d53df49060495c627498"
-        },
-        {
-          "position": "left",
-          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
-        },
-        {
-          "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
-        },
-        {
-          "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_F132E9551029",
-      "node": "ajna",
-      "theorem": "[Euclides · Elementos] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "6391232582ea2f91d9ddcf91076f72a1c1b92918f580305dd5e2431d1c0b1638",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "91bc743dfad83861c050d1691b943daf4ca109265350f03c067fd1e7188c9ba2"
-        },
-        {
-          "position": "left",
-          "hash": "e53e3a9db9c28ef343cbaef3acbfdc87122d59ffa54de61bae093b2f1d8f25c4"
-        },
-        {
-          "position": "left",
-          "hash": "5324b848520a2044f4ae8aeac26ca5fc160c82a3ea398da157dfb23309b81385"
-        },
-        {
-          "position": "left",
-          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
-        },
-        {
-          "position": "right",
-          "hash": "de297b127886b508e83b809a7a23cb1b819180d57dce39b6cb97967e7c5782ea"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
-        },
-        {
-          "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
-        },
-        {
-          "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "tr_0AA6FD6D1854",
-      "node": "ajna",
-      "theorem": "[Euclides · Elementos] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "91bc743dfad83861c050d1691b943daf4ca109265350f03c067fd1e7188c9ba2",
-      "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "6391232582ea2f91d9ddcf91076f72a1c1b92918f580305dd5e2431d1c0b1638"
-        },
-        {
-          "position": "left",
-          "hash": "e53e3a9db9c28ef343cbaef3acbfdc87122d59ffa54de61bae093b2f1d8f25c4"
-        },
-        {
-          "position": "left",
-          "hash": "5324b848520a2044f4ae8aeac26ca5fc160c82a3ea398da157dfb23309b81385"
-        },
-        {
-          "position": "left",
-          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
-        },
-        {
-          "position": "right",
-          "hash": "de297b127886b508e83b809a7a23cb1b819180d57dce39b6cb97967e7c5782ea"
-        },
-        {
-          "position": "left",
-          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
-        },
-        {
-          "position": "right",
-          "hash": "70e8d1d4b456e2ab162129072b3b3c48f1308af2cc5ac5fee7ef1ebf6226328f"
-        },
-        {
-          "position": "right",
-          "hash": "a996a5eb2a32de13f989ebfc8206d41996b9d3a0c24448cd3e69196f0a8e98d2"
-        },
-        {
-          "position": "right",
-          "hash": "eefe629a566012ece13c2d28ffa3619a95fb05073ef6a52ba5ac40980f89234a"
+          "hash": "303018dea89775b1afd1d994dc2aa93f09f9859ff53fc2c3c186bbe2bed7fc9b"
         },
         {
           "position": "left",

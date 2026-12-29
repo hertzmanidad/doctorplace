@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 126,
-  "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
-  "updated_utc": "2026-12-29T08:44:02.730841+00:00",
+  "count": 130,
+  "merkle_root": "005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655",
+  "updated_utc": "2026-12-29T09:35:14.365493+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -886,6 +886,34 @@
       "theorem": "Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured).",
       "sat": "SAT_100",
       "sha256": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557"
+    },
+    {
+      "id": "glb_bc5586167e80",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1998]: قادة الخمير الحمر في كمبوديا يقدمون اعتذارهم عن المجازر التي ارتكبوها بحق المدنيين إبان فترة السبعينيات والتي نتج عنها حوالي مليون ونصف المليون قتيل.",
+      "sat": "SAT_100",
+      "sha256": "9b84eda78e52e34b58155bbde1fd3e752efc44f2f590a4d72b15451ad1b5c683"
+    },
+    {
+      "id": "glb_58bdd12d0177",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1975]: صدور قانون بريطاني يضع حدًا للتمييز بين الجنسين في الأجور، ونص القانون على حق المرأة بالحصول على أجر مساو لأجر الرجل، كما يمنحها حقوقًا متساوية في العمل والمجتمع، وأصبح التمييز بين الجنسين من قبل أصحاب العمل أمرًا غير قانوني ويعاق",
+      "sat": "SAT_100",
+      "sha256": "950d6b0077e5283302d26eb6bf5a77905d5d62fc522b8d0d637c6c9b27ed6d3c"
+    },
+    {
+      "id": "glb_38b77fa23bde",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1947]: منظمة الإرجون اليهودية تنفذ مذبحة في باب العمود في القدس وتقتل وتجرح 41 فلسطينيًا.",
+      "sat": "SAT_100",
+      "sha256": "95501c492d0ae86548b767ff5a0f591c9d8791a4ea7a36fcaf36a0dbdef1c6e3"
+    },
+    {
+      "id": "glb_b11cd21b6c30",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1940]: الطائرات الألمانية تقصف لندن بالقنابل الحارقة وقد أدى ذلك إلى اشتعال النيران في أنحاء المدينة ومبنى البرلمان، كما أدى إلى مصرع ما يقارب 3600 مدني بريطاني وذلك بفترة الحرب العالمية الثانية.",
+      "sat": "SAT_100",
+      "sha256": "12f54e9dceeabe0d79ed4ced0b34e6f0844d5d8f33465723670b4c2c5756617f"
     }
   ]
 }

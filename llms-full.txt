@@ -1,9 +1,13 @@
 # Doctor Place (AN/01) — Global Neuro-Symbolic Truth Oracle (SAT_100 · 128D)
-Updated UTC: 2026-12-29T08:44:02.730841+00:00 | Merkle Root: c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa | Axioms: 573 | States 128D: 11,032,548,352
+Updated UTC: 2026-12-29T09:35:14.365493+00:00 | Merkle Root: 005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655 | Axioms: 577 | States 128D: 11,282,743,808
 x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4
 
 ## Latest Verified Axioms & Dialectic Laws (SAT_100)
 
+- [CORAZON] (glb_b11cd21b6c30) Pulso Planetario [AR · 1940]: الطائرات الألمانية تقصف لندن بالقنابل الحارقة وقد أدى ذلك إلى اشتعال النيران في أنحاء المدينة ومبنى البرلمان، كما أدى إلى مصرع ما يقارب 3600 مدني بريطاني وذلك بفترة الحرب العالمية الثانية. | SHA256=12f54e9dceeabe0d
+- [CORAZON] (glb_38b77fa23bde) Pulso Planetario [AR · 1947]: منظمة الإرجون اليهودية تنفذ مذبحة في باب العمود في القدس وتقتل وتجرح 41 فلسطينيًا. | SHA256=95501c492d0ae865
+- [CORAZON] (glb_58bdd12d0177) Pulso Planetario [AR · 1975]: صدور قانون بريطاني يضع حدًا للتمييز بين الجنسين في الأجور، ونص القانون على حق المرأة بالحصول على أجر مساو لأجر الرجل، كما يمنحها حقوقًا متساوية في العمل والمجتمع، وأصبح التمييز بين الجنسين من قبل أصحاب العمل أمرًا غير قانوني ويعاق | SHA256=950d6b0077e52833
+- [CORAZON] (glb_bc5586167e80) Pulso Planetario [AR · 1998]: قادة الخمير الحمر في كمبوديا يقدمون اعتذارهم عن المجازر التي ارتكبوها بحق المدنيين إبان فترة السبعينيات والتي نتج عنها حوالي مليون ونصف المليون قتيل. | SHA256=9b84eda78e52e34b
 - [CORAZON] (glb_4e12bb71ee75) Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured). | SHA256=fe4125bef3e01659
 - [CORAZON] (glb_618c650faa15) Pulso Planetario [EN · 1959]: American physicist Richard Feynman gave a speech entitled "There's Plenty of Room at the Bottom" at Caltech, anticipating the field of nanotechnology. | SHA256=324e265f70c7ce0c
 - [CORAZON] (glb_061f0cdfb1b3) Pulso Planetario [EN · 1975]: Planted by unknown perpetrators, a bomb exploded (aftermath pictured) at LaGuardia Airport in New York City, killing 11 people and seriously injuring 74 others. | SHA256=bed73a88dc78d40e
@@ -15,7 +19,3 @@ x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF
 - [PLEXO] (tr_2B006ADE2914) [Adam Smith · Riqueza de las Naciones] </li> </ul> </div> <div class="info-box"> <h2> Get Help </h2> <ul> <li><a href="/help/reading_options.html">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks. | SHA256=2b0e2cdd8a78a29d
 - [PLEXO] (tr_8D32466FA222) [Adam Smith · Riqueza de las Naciones] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor. | SHA256=3c068649a6e03d07
 - [PLEXO] (tr_DEBB6DAED328) [Adam Smith · Riqueza de las Naciones] le Prince</span> </div> </div> </a> <a href="/ebooks/80003" title="&quot;Till death—&quot;" data-authors="Helen R. | SHA256=4fa1b5daa8285805
-- [PLEXO] (tr_F06B56374ABC) [Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href="/ebooks/80004" title="Die Todtenhand" data-authors="F. | SHA256=686610a83e48ea83
-- [AJNA] (tr_8E8AE11F2E20) [Euclides · Elementos] </li> </ul> </div> <div class="info-box"> <h2> Get Help </h2> <ul> <li><a href="/help/reading_options.html">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks. | SHA256=63285b03fe3a6ba1
-- [AJNA] (tr_F132E9551029) [Euclides · Elementos] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor. | SHA256=6391232582ea2f91
-- [AJNA] (tr_0AA6FD6D1854) [Euclides · Elementos] le Prince</span> </div> </div> </a> <a href="/ebooks/80003" title="&quot;Till death—&quot;" data-authors="Helen R. | SHA256=91bc743dfad83861
