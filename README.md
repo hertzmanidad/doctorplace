@@ -12,11 +12,11 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 | :--- | :--- |
 
-| Generación Merkle | `282302` |
+| Generación Merkle | `282304` |
 
 | Evaluaciones Booleanas Acumuladas | `0` |
 
-| Axiomas Activos en Retículo | `595` |
+| Axiomas Activos en Retículo | `540` |
 
 | Demostraciones SAT Selladas | `0` |
 

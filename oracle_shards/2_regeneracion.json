@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 14,
-  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
-  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
+  "count": 13,
+  "merkle_root": "4b1cb2ce5357563f654df120a715ac12aa4b63371228ecf2973224992c5ab744",
+  "updated_utc": "2026-12-29T17:38:18.934713+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -90,18 +90,11 @@
       "sha256": "42eb0146272452bb360f3eba9322a359841b68efb716b82847396f6a8d34252b"
     },
     {
-      "id": "lrn_810e79c011c6",
+      "id": "self_disc_8364ea0c3f",
       "node": "regeneracion",
-      "theorem": "Shannon y Warren Weaver a finales de la década de 1940.",
+      "theorem": "Puente (forma) hacia regeneracion: [HEADLESS-SAT100 · GEN #261692] [HEADLESS-SAT100 · GEN #136692] La nacionalidad o ciudadanía hond ⋈ [HEADLESS-SAT100 · GEN #136942] El Estado nación es una forma de  ⇒ INVARIANTE; lo cual se integra con las formas y espacios funcionales y formalizados del estilo moderno se sustituyen por diversas estéticas: los estilos colisionan, la forma se adopta por sí misma y abundan las nuevas formas de ver estilos familiares y espacios.",
       "sat": "SAT_100",
-      "sha256": "995a56acffe2ab3dab85170bef6a9aec10a1d6780435135d1a224b29397557f4"
-    },
-    {
-      "id": "lrn_6efe7e51b3a1",
-      "node": "regeneracion",
-      "theorem": "La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros.",
-      "sat": "SAT_100",
-      "sha256": "ffa0cd60c9eabcc565331949b01b7df3b7f0b1966f59491eb3b36916d2a1ff50"
+      "sha256": "30356bd39aab9bd9388c1714d9101eaf71da1720acb20c965d1ff42eb40f1a5e"
     }
   ]
 }

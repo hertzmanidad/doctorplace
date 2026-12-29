@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 91,
-  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
-  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
+  "count": 100,
+  "merkle_root": "4b1cb2ce5357563f654df120a715ac12aa4b63371228ecf2973224992c5ab744",
+  "updated_utc": "2026-12-29T17:38:18.934713+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -641,6 +641,69 @@
       "theorem": "La teoría de categorías es un estudio matemático que trata de axiomatizar de forma abstracta diversas estructuras matemáticas como una sola, mediante el uso de objetos y morfismos.",
       "sat": "SAT_100",
       "sha256": "e8807cc282110e604b912bd2634801b2a1b4e7b8badf13327aa0f37c5017c6ce"
+    },
+    {
+      "id": "arx_bee52c1f0fb2",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Typed interpreters, proof length, and a metric on programs — In earlier work (arXiv:2508.02764), the distance between two programs computing the same partial recursive function was defined as the least $n$ such that the progr",
+      "sat": "SAT_100",
+      "sha256": "931439123dea98fc526201d0a4500124ccb1967be30b8c3a8b78e601e00ec347"
+    },
+    {
+      "id": "arx_c323eaf2d872",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Directing an AI Agent to Verify Deployed C: A Case Study on GNU Gzip in Isabelle/HOL — We report on a verification project in which an AI coding agent wrote all proofs, the formal specification and the theorem statements; the",
+      "sat": "SAT_100",
+      "sha256": "94f7b0b9447860360dcdcd4812e190ca59d193201713a7712d53fc7ed11fbe0c"
+    },
+    {
+      "id": "arx_6c5f107f257b",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: A crossing lemma with constant 2/27 — We prove that every graph with $n$ vertices and $e\\ge3n$ edges has crossing number at least $e(e-3n)(2e-3n)/(27n^2)$.",
+      "sat": "SAT_100",
+      "sha256": "137c0a42147cbbbf5063442195540bf4e0b7e63653c5350ca77f9b8678c86a17"
+    },
+    {
+      "id": "arx_3cfff384a762",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Probabilistic Resource Algebras — Probabilistic separation logics extend separation logics with a variety of reasoning mechanisms, including couplings, conditioning modalities, and credit-based reasoning about error bounds an",
+      "sat": "SAT_100",
+      "sha256": "f0cc399528337a874d92634b698503e51e438a85cf21f8050a6d26fe5d7b7eea"
+    },
+    {
+      "id": "arx_3884d5e1dd84",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Bigger Polygons, Better Holography: Qudit Error-Correcting Codes from Graph States — In the AdS/CFT correspondence, an operator at the centre of the bulk can be reconstructed from any connected region covering more than ha",
+      "sat": "SAT_100",
+      "sha256": "ead685e8a42120d2871fbd691123f908c7dc3509875817b99ac117a456899549"
+    },
+    {
+      "id": "arx_65dd9c5c1056",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Arbitrated quantum digital signature based on a secret sharing protocol — In this work we propose a new quantum digital signature protocol based on the quantum secret sharing protocol and Grover's search.",
+      "sat": "SAT_100",
+      "sha256": "4a0825862187a5479e1fa1150d69436d69cfb2da284f58da86053a16315bcfdb"
+    },
+    {
+      "id": "arx_dc773c2c00d8",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: A New Exactly Solvable Model of a Linear Harmonic Oscillator with Position-Dependent Mass and a Limiting Relation between Laguerre and Hermite Polynomials — We constructed a new exactly solvable model of the non-relativist",
+      "sat": "SAT_100",
+      "sha256": "04d4fbca707e5b6891b2342866d0fcad53048496ef2e0ade7dd15e18ab9217b9"
+    },
+    {
+      "id": "arx_c23d5cea2405",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu",
+      "sat": "SAT_100",
+      "sha256": "987812ccbf5cf18a67e2cf5158af624eaea9a15c0423d05de0c099d857c31a45"
+    },
+    {
+      "id": "lrn_ca17711a6d53",
+      "node": "corona",
+      "theorem": "La filosofía de la ciencia es la rama de la filosofía que investiga el conocimiento científico y la práctica científica, se ocupa de examinar y describir la estructura de la ciencia y de los métodos que siguen los científicos para trabajar en ella.",
+      "sat": "SAT_100",
+      "sha256": "55034a5f8fb5af6916d0435d7e1f9afdfbb95452b9d366f037747235e235ffc9"
     }
   ]
 }

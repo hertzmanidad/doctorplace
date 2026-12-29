@@ -1,9 +1,9 @@
 {
   "shard": "4_sacro",
   "harmonic_hz": 417,
-  "count": 33,
-  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
-  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
+  "count": 34,
+  "merkle_root": "4b1cb2ce5357563f654df120a715ac12aa4b63371228ecf2973224992c5ab744",
+  "updated_utc": "2026-12-29T17:38:18.934713+00:00",
   "axioms": [
     {
       "id": "1ba1a823aa152335",
@@ -235,6 +235,13 @@
       "theorem": "Síntesis dialéctica (sacro · φ=0.285): Sus indagaciones elementales se centran en la percepción extrasensorial, telepatía, precognición, clarividencia, psicoquinesis, psicometría, sincronicidad, etc; unificado estructuralmente con a magazine is a periodical publication, print or digital, produced on a regular schedule, that contains any of a variety of subject-oriented textual and visual content forms.",
       "sat": "SAT_100",
       "sha256": "3529164dc7b3181c3fae4c16a33fe32fdca1b5b6a531997de8bf515e78a34000"
+    },
+    {
+      "id": "lrn_5e80854a5d6a",
+      "node": "sacro",
+      "theorem": "En la teoría de la computación, la complejidad de Kolmogórov es el tamaño o cantidad de información del programa de computadora más corto que produce cierto resultado.",
+      "sat": "SAT_100",
+      "sha256": "7b72c41205506db902d933d407f2029f4f24192f6311ec24d62423616b507c55"
     }
   ]
 }

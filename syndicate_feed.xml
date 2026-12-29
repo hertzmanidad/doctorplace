@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 
 <feed xmlns="http://w3.org">
 
-  <title>Doctor Place (AN/01) · Verified SAT_100 Knowledge &amp; x402 Data Stream</title>
+  <title>Doctor Place (AN/01) · Verifiable Truth Oracle</title>
 
-  <link href="https://hertzmanidad.github.io/doctorplace//syndicate_feed.xml" rel="self"/>
+  <link href="https://hertzmanidad.github.io/doctorplace/syndicate_feed.xml" rel="self"/>
 
-  <link href="https://hertzmanidad.github.io/doctorplace//"/>
+  <link href="https://hertzmanidad.github.io/doctorplace/"/>
 
-  <link rel="hub" href="https://appspot.com"/>
+  <updated>2026-12-29T17:38:18.934713+00:00</updated>
 
   <updated>2026-12-29T17:00:51Z</updated>
 
@@ -30,3 +30,4 @@
 
 </feed>
 
+</feed>
