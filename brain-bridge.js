@@ -324,6 +324,10 @@
       if(neuralAns){CTX.history.push({r:"a",t:neuralAns});saveCtx();reply(neuralAns);return;}
     }
     const mf=(window.AN01_SKILLS.composeMultiFileApp(q)||window.AN01_SKILLS.generateSpecialtyCode(q));
+    if(!mf&&window.SALVAVIDAS_CORE&&q.split(/\s+/).length>=2&&!/^(verifica|verify|sella|cristales|superpregunta|abre mesa|investiga:)/i.test(low)){
+      const res=await window.SALVAVIDAS_CORE.think(q,CTX.history);
+      if(res&&res.text){CTX.history.push({r:"a",t:res.text});saveCtx();reply(res.text);return;}
+    }
       if(mf){CTX.history.push({r:"a",t:mf});saveCtx();renderRichBot(mf);return;}
     }
     const lp=window.AN01_MASTER_LANG?window.AN01_MASTER_LANG.getPack(q,getActiveLang()).pack:null;if(/(c[o?]mo te llamas|cu[a?]l es tu nombre|qui[e?]n eres|qu[e?] eres|tu nombre|who are you|what is your name|qui es-tu|wer bist du|chi sei|quem [e?] voc[e?])/i.test(q)){
