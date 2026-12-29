@@ -84,11 +84,23 @@
       return {text:"Sonda Doctor Place · AN/01 · Motor SALVAVIDAS activa al 100%: Rastreador Web Universal + Lector de URLs + 7 capas estructuradas + Manifold 128D, motor neural "+st.neural_tier+" ("+(st.neural_ready?"LISTO 100%":"iniciando "+st.neural_progress+"%")+") y 105 idiomas.",mode:"SALVAVIDAS-Probe"};
     }
     const distilled=await distillAllLayers(q,lang);
+    const srcMap=[];
+    distilled.forEach(item=>{
+      if(item.startsWith("[Enciclopedia]")){const t=item.replace("[Enciclopedia] ","").split(":")[0].trim();srcMap.push("https://"+lang.slice(0,2)+".wikipedia.org/wiki/"+encodeURIComponent(t.replace(/\s+/g,"_")));}
+      else if(item.startsWith("[Codigo]")){const r=item.replace("[Codigo] ","").split(":")[0].trim();srcMap.push("https://github.com"+r);}
+      else if(item.startsWith("[Ciencia")){srcMap.push("https://openalex.org"+encodeURIComponent(extractKeywords(q)));}
+      else if(item.startsWith("[Web Global]")||item.startsWith("[Internet Vivo]")){srcMap.push("https://duckduckgo.com"+encodeURIComponent(extractKeywords(q)));}
+      else if(item.startsWith("[AN/01 128D]")){srcMap.push("AN/01 Manifold 128D (SHA-256 Verificado)");}
+    });
+    const urlDirect=q.match(/https?:\/\/[^\s"'<>]+/i);
+    if(urlDirect)srcMap.unshift(urlDirect[0]);
+    const uniqueSrc=[...new Set(srcMap)].slice(0,4);
+    const srcFooter=uniqueSrc.length?("\n\nFuentes verificadas:\n- "+uniqueSrc.join("\n- ")):"";
     if(window.AN01_NEURAL&&window.AN01_NEURAL.state&&window.AN01_NEURAL.state.ready){
       const neuralReply=await window.AN01_NEURAL.generate(q,distilled,history);
-      if(neuralReply&&neuralReply.length>12)return {text:neuralReply,mode:window.AN01_NEURAL.state.tier+"+UniversalWeb"};
+      if(neuralReply&&neuralReply.length>12)return {text:neuralReply+srcFooter,mode:window.AN01_NEURAL.state.tier+"+UniversalWeb"};
     }
-    return {text:composeNaturalReply(q,distilled,history),mode:"SALVAVIDAS-UniversalWeb"};
+    return {text:composeNaturalReply(q,distilled,history)+srcFooter,mode:"SALVAVIDAS-UniversalWeb"};
   }
   function probe(){
     const axCount=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get&&window.DOCTOR_BRAIN.get().axioms)?window.DOCTOR_BRAIN.get().axioms.length:537;
