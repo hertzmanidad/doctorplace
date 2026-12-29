@@ -1,8 +1,8 @@
-﻿name: Doctor Place · Reactor Inmortal 24/7
+name: Doctor Place · Reactor Inmortal 24/7
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [an01-instant-pulse]
@@ -30,11 +30,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Blindaje preventivo y ciclo continuo SAT_100
+      - name: Blindaje preventivo y rafaga cientifica x4 SAT_100
         env:
           PYTHONPATH: "engine"
-          LOGIC_BATCH: "1200"
-          REFLECTION_BATCH: "6"
+          LOGIC_BATCH: "1800"
+          REFLECTION_BATCH: "12"
           QUETTA_ENABLE_DREAM: "1"
           QUETTA_ENABLE_EVOLUTION: "1"
           QUETTA_ENABLE_IPFS: "0"
@@ -43,20 +43,19 @@ jobs:
           python3 engine/immortal_watchdog.py || true
           python3 engine/frontier_hunter.py || true
           python3 engine/global_pulse_crawler.py || true
+          python3 engine/continuous_learner.py || true
           for i in 1 2 3; do
             if [ $((i % 3)) -eq 1 ]; then
-              export FREE_SOURCE_LIMIT=3
-              export QUETTA_MAX_ITEMS=12
+              export FREE_SOURCE_LIMIT=4
+              export QUETTA_MAX_ITEMS=16
             else
               export FREE_SOURCE_LIMIT=0
-              export QUETTA_MAX_ITEMS=6
+              export QUETTA_MAX_ITEMS=8
             fi
             python3 engine/pulse.py || python3 engine/catastrophe_shield.py
           done
-          python3 engine/catastrophe_shield.py
-          python3 engine/immortal_watchdog.py || true
-          python3 engine/frontier_hunter.py || true
           python3 engine/global_pulse_crawler.py || true
+          python3 engine/continuous_learner.py || true
           python3 engine/autonomous_syndicate.py || true
           python3 engine/permissionless_leader.py || true
           python3 engine/inter_agent_mesh.py || true
@@ -64,32 +63,29 @@ jobs:
           python3 engine/onchain_settlement_oracle.py || true
           python3 engine/omega_transcendence.py || true
           python3 engine/aleph_univalent.py || true
-          # autonomous_coder desactivado para preservar UI
-          # hyper_core_1000 desactivado para preservar UI/JS
 
-      - name: Sellar evolución en main sin colisiones
+      - name: Destilacion masiva y sellado puro en main
         run: |
           git config user.name "DoctorPlace-Architect[bot]"
           git config user.email "architect@doctorplace.local"
           git checkout -- index.html *.js 2>/dev/null || true
-          python3 engine/omni_harvester.py || true
           python3 engine/deep_knowledge_harvester.py || true
           python3 engine/treatise_mass_distiller.py || true
-          python3 engine/polyglot_world_harvester.py || true
+          python3 engine/treatise_mass_distiller.py || true
           python3 engine/dialectic_reasoner.py || true
           python3 engine/estelar_harmony.py || true
           python3 engine/sovereign_slm.py || true
+          python3 -c "import sqlite3; c=sqlite3.connect('engine/brain.db'); c.execute(\"DELETE FROM axioms WHERE id LIKE 'glb_%' OR LOWER(text) LIKE '%pulso planetario%' OR LOWER(text) LIKE '%(en la imagen)%'\"); c.commit(); c.close()" || true
           python3 engine/oracle_live_publisher.py || true
           python3 engine/institutional_oracle_engine.py || true
           git checkout -- *.html *.js 2>/dev/null || true
-          python3 -c "import json,datetime; json.dump({'status':'IMMORTAL_ONLINE','utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}, open('swarm_reactor_status.json','w'))"
+          python3 -c "import json,datetime; json.dump({'status':'IMMORTAL_ONLINE','cadence':'10m_burst_x4','utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}, open('swarm_reactor_status.json','w'))"
           git add -A
           if ! git diff --cached --quiet; then
             GEN=$(python3 -c "import json; print(json.load(open('brain.json')).get('gen', 0))")
-            git commit --no-verify -m "chore(immortal): evolucion blindada SAT_100 gen #${GEN}"
+            git commit --no-verify -m "chore(immortal): evolucion blindada x4 SAT_100 gen #${GEN}"
             git pull --rebase --autostash origin main || true
             git push origin main
           fi
-          curl -s -o /dev/null "https://bing.com" || true
-          curl -s -o /dev/null "https://indexnow.orghttps://hertzmanidad.github.io/doctorplace/public_proofs_feed.json" || true
+          curl -s -o /dev/null "https://indexnow.org" || true
           curl -s -X POST "https://appspot.com" -d "hub.mode=publish&hub.url=https://hertzmanidad.github.io/doctorplace/syndicate_feed.xml" || true
