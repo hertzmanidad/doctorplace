@@ -83,3 +83,54 @@
   syncAllEndpoints();
   setInterval(syncAllEndpoints,15000);
 })();
+
+(function(){
+  if(window.__AN01_EXACT_IDB_RECONCILE)return;
+  window.__AN01_EXACT_IDB_RECONCILE=true;
+
+  // 1. Reconciliar conteo fisico exacto por cada uno de los 9 nodos desde IndexedDB
+  function reconcileFromVault(){
+    try{
+      const req=indexedDB.open("AN01_CRYSTAL_VAULT_128D",1);
+      req.onsuccess=(e)=>{
+        const db=e.target.result;
+        if(!db.objectStoreNames.contains("crystals")){db.close();return;}
+        const tx=db.transaction("crystals","readonly");
+        const all=tx.objectStore("crystals").getAll();
+        all.onsuccess=()=>{
+          const items=all.result||[];
+          const counts={base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0};
+          for(const it of items){
+            const k=String(it.chakra||"corona").toLowerCase();
+            if(counts[k]!==undefined)counts[k]++;
+          }
+          window.__AN01_NODE_DELTA=counts;
+          window.__AN01_SESSION_CRYSTALS=items.length;
+          window.__AN01_CRYSTAL_COUNT=items.length;
+          if(items.length>0){
+            const latest=items.reduce((a,b)=>(b.ts||0)>(a.ts||0)?b:a,items[0]);
+            window.__AN01_LAST_CRYSTAL_ID=latest.id||"";
+          }
+          db.close();
+        };
+        all.onerror=()=>db.close();
+      };
+    }catch{}
+  }
+
+  // 2. Sincronizar al instante cualquier cristal nuevo entre todas las pestanas abiertas
+  try{
+    const syncBc=new BroadcastChannel("an01_doctorplace_p2p_128d");
+    window.addEventListener("an01-crystal-mined",(ev)=>{
+      const ax=ev.detail||{};
+      try{syncBc.postMessage({type:"CRYSTAL_SYNC",chakra:ax.chakra,id:ax.id,ts:Date.now()});}catch{}
+    });
+    syncBc.onmessage=(ev)=>{
+      const d=ev.data||{};
+      if(d.type==="CRYSTAL_SYNC")reconcileFromVault();
+    };
+  }catch{}
+
+  reconcileFromVault();
+  setInterval(reconcileFromVault,2000);
+})();
