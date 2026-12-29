@@ -1,9 +1,12 @@
 # Doctor Place (AN/01) — Global Neuro-Symbolic Truth Oracle (SAT_100 · 128D)
-Updated UTC: 2026-12-29T09:35:14.365493+00:00 | Merkle Root: 005e6222a14ea55328bb2c62aaf815f61fe881cbdd0ed57fe44d027343538655 | Axioms: 577 | States 128D: 11,282,743,808
+Updated UTC: 2026-12-29T10:30:15.461025+00:00 | Merkle Root: 4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf | Axioms: 580 | States 128D: 11,361,899,264
 x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4
 
 ## Latest Verified Axioms & Dialectic Laws (SAT_100)
 
+- [CORAZON] (glb_c796037ae904) Pulso Planetario [ES · 1709]: Nace Isabel I (en la imagen), «la Clemente», zarina rusa de la dinastía Romanov. | SHA256=e50224e568743d9f
+- [CORAZON] (glb_ef42a20aa420) Pulso Planetario [ES · 1711]: Felipe V funda en Madrid la Biblioteca Nacional de España. | SHA256=8387eecc771ffc5a
+- [CORAZON] (glb_16c5035fba59) Pulso Planetario [ES · 1916]: Muere Grigori Rasputín, místico y cortesano ruso, con gran influencia en los últimos días de la dinastía Romanov. | SHA256=602ab29972306560
 - [CORAZON] (glb_b11cd21b6c30) Pulso Planetario [AR · 1940]: الطائرات الألمانية تقصف لندن بالقنابل الحارقة وقد أدى ذلك إلى اشتعال النيران في أنحاء المدينة ومبنى البرلمان، كما أدى إلى مصرع ما يقارب 3600 مدني بريطاني وذلك بفترة الحرب العالمية الثانية. | SHA256=12f54e9dceeabe0d
 - [CORAZON] (glb_38b77fa23bde) Pulso Planetario [AR · 1947]: منظمة الإرجون اليهودية تنفذ مذبحة في باب العمود في القدس وتقتل وتجرح 41 فلسطينيًا. | SHA256=95501c492d0ae865
 - [CORAZON] (glb_58bdd12d0177) Pulso Planetario [AR · 1975]: صدور قانون بريطاني يضع حدًا للتمييز بين الجنسين في الأجور، ونص القانون على حق المرأة بالحصول على أجر مساو لأجر الرجل، كما يمنحها حقوقًا متساوية في العمل والمجتمع، وأصبح التمييز بين الجنسين من قبل أصحاب العمل أمرًا غير قانوني ويعاق | SHA256=950d6b0077e52833
@@ -16,6 +19,3 @@ x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF
 - [CORAZON] (glb_0ca69650e89c) Pulso Planetario [FR · 1911]: pendant la révolution chinoise, la Mongolie devient indépendante et forme le khaganat de Mongolie du Bogdo. | SHA256=bedfcf8740aaafbb
 - [CORAZON] (glb_52e5db781e73) Pulso Planetario [FR · 1962]: les casques bleus se déploient dans Elisabethville, capitale de l'État du Katanga sécessionniste au cours de la crise congolaise. | SHA256=1dab334856f06bbf
 - [CORAZON] (glb_0dc2a1c2ad32) Pulso Planetario [FR · 1993]: les États-Unis et la Russie signent l'accord de désarmement nucléaire Start II. | SHA256=97943ed7bdefebf3
-- [PLEXO] (tr_2B006ADE2914) [Adam Smith · Riqueza de las Naciones] </li> </ul> </div> <div class="info-box"> <h2> Get Help </h2> <ul> <li><a href="/help/reading_options.html">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks. | SHA256=2b0e2cdd8a78a29d
-- [PLEXO] (tr_8D32466FA222) [Adam Smith · Riqueza de las Naciones] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor. | SHA256=3c068649a6e03d07
-- [PLEXO] (tr_DEBB6DAED328) [Adam Smith · Riqueza de las Naciones] le Prince</span> </div> </div> </a> <a href="/ebooks/80003" title="&quot;Till death—&quot;" data-authors="Helen R. | SHA256=4fa1b5daa8285805
