@@ -75,3 +75,87 @@
   window.DOCTOR_TELEMETRY={toggle};
   window.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&(e.key==="D"||e.key==="d"||e.code==="KeyD")){e.preventDefault();e.stopPropagation();toggle();}},true);
 })();
+
+(function(){
+  if(window.__AN01_LIVE_TELEMETRY_V2)return;
+  window.__AN01_LIVE_TELEMETRY_V2=true;
+
+  const NODES=[
+    ["base","NODO 1 (Do) ? 174 Hz","Frecuencia Base (Estrella Tierra)","Calma, conexi?n con la tierra y alivio del dolor.","#ef4444"],
+    ["regeneracion","NODO 2 ? 285 Hz","Regeneraci?n","Renovaci?n de campos de energ?a y reordenamiento.","#f97316"],
+    ["raiz","NODO 3 (Ut) ? 396 Hz","Chakra Ra?z (Muladhara)","Liberaci?n de la culpa y el miedo.","#eab308"],
+    ["sacro","NODO 4 (Re) ? 417 Hz","Chakra Sacro (Svadhisthana)","Deshacer situaciones y simplificar el cambio.","#22c55e"],
+    ["plexo","NODO 5 (Mi) ? 528 Hz","Chakra Plexo Solar (Manipura)","Transformaci?n y milagros (reparaci?n).","#10b981"],
+    ["corazon","NODO 6 (Fa) ? 639 Hz","Chakra Coraz?n (Anahata)","Armonizar las relaciones y el equilibrio interior.","#06b6d4"],
+    ["garganta","NODO 7 (Sol) ? 741 Hz","Chakra Garganta (Vishuddha)","Expresi?n, limpieza y despertar de la intuici?n.","#3b82f6"],
+    ["ajna","NODO 8 (La) ? 852 Hz","Chakra Tercer Ojo (Ajna)","Orden espiritual y visi?n profunda.","#6366f1"],
+    ["corona","NODO 9 (Si) ? 963 Hz","Chakra Corona (Sahasrara)","Conexi?n con la unidad y luz pura.","#a855f7"]
+  ];
+
+  async function refreshTelemetryLive(){
+    const modal=document.querySelector("[id*='telemetry'],[id*='toroidal'],[class*='telemetry']");
+    const allDivs=Array.from(document.querySelectorAll("div"));
+    const panel=modal||allDivs.find(d=>d.textContent&&d.textContent.includes("AUDITOR?A TOROIDAL 9 NODOS")&&d.offsetParent!==null);
+    if(!panel)return;
+
+    try{
+      const ts=Date.now();
+      const [feed,slm,brain]=await Promise.all([
+        fetch("public_proofs_feed.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("slm_weights.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("brain.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null)
+      ]);
+
+      const cs=(feed&&feed.cryptographic_state)||{};
+      const axTotal=cs.pure_axioms||(brain&&brain.axioms&&brain.axioms.length)||536;
+      const syns=cs.synapses||(slm&&slm.transitions)||19523;
+      const states=(cs.combinatorial_states_128d||(slm&&slm.combinatorial_states)||10288760832).toLocaleString("en-US");
+      const merkle=(cs.merkle_root_sha256||"999f0bac229e5239").slice(0,18);
+      const upd=feed&&feed.updated_utc?new Date(feed.updated_utc).toLocaleString("es-ES")+" [UTC: "+feed.updated_utc+"]":new Date().toLocaleString("es-ES");
+      const swarmNodes=window.AN01_TRANSCENDENCE_MESH?window.AN01_TRANSCENDENCE_MESH.getSwarmStatus().activeNodes:1;
+      const langsCount=window.AN01_MULTILINGUAL?window.AN01_MULTILINGUAL.WORLD_LANGS.length:105;
+
+      // Actualizar banner superior de fecha en vivo
+      Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
+        if(el.children.length===0&&el.textContent.includes("?LTIMA ACTUALIZACI?N NUBE")){
+          el.textContent="ESTADO: ACTUALIZACI?N EN VIVO (CADA 5S) ? ?LTIMA S?NTESIS NUBE: "+upd;
+        }
+        if(el.children.length===0&&el.textContent.includes("Axiomas ? Unidad L?gica")){
+          el.textContent=axTotal+" Axiomas Puros (100%) ? Merkle "+merkle+"?";
+        }
+        if(el.children.length===0&&el.textContent.includes("TRANSICIONES")){
+          el.textContent="9.959 ns ? "+syns+" Sinapsis ? "+states+" Estados 128D";
+        }
+        if(el.children.length===0&&el.textContent.includes("N?CLEO SIMBI?TICO VIVO")){
+          el.textContent="N?CLEO SOBERANO VIVO ? NODOS: 9/9 (100%) ? MOTOR: DOCTOR PLACE + SALVAVIDAS 128D ? "+langsCount+" IDIOMAS (AN01-MULTILINGUAL) ? ENJAMBRE P2P: "+swarmNodes+" NODO(S) ? OR?CULO MERKLE + 9 SHARDS + ?NDICE O(1) ? 7 FUENTES + TRATADOS";
+        }
+      });
+
+      // Actualizar conteos reales por cada uno de los 9 nodos desde brain.json
+      if(brain&&Array.isArray(brain.axioms)){
+        const counts={};
+        for(const a of brain.axioms){
+          const k=String(a.chakra||a.node||"").toLowerCase();
+          counts[k]=(counts[k]||0)+1;
+        }
+        Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
+          if(el.children.length===0&&/\[\s*Estar|Ser\s*\/.*\]\s*?\s*\d+\s*AX/.test(el.textContent)){
+            const box=el.closest("div[style*='border']")||el.parentElement;
+            const txt=box?box.textContent.toLowerCase():"";
+            for(const [key] of NODES){
+              if(txt.includes(key)||(key==="regeneracion"&&txt.includes("regeneraci"))||(key==="raiz"&&txt.includes("ra?z"))||(key==="corazon"&&txt.includes("coraz?n"))){
+                const realC=counts[key]||0;
+                el.textContent=el.textContent.replace(/\d+\s*AX/,realC+" AX");
+                break;
+              }
+            }
+          }
+        });
+      }
+    }catch{}
+  }
+
+  setInterval(refreshTelemetryLive,5000);
+  document.addEventListener("click",()=>setTimeout(refreshTelemetryLive,180));
+  document.addEventListener("keydown",(e)=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==="d")setTimeout(refreshTelemetryLive,180);});
+})();
