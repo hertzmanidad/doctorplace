@@ -4,8 +4,17 @@
     const stop=new Set(["que","como","cual","quien","donde","cuando","porque","para","con","sin","por","los","las","una","unos","unas","del","al","esto","eso","aqui","ahi","dime","quiero","puedo","podemos","hacer","construir","sobre","entre","mas","pero","todo","nada","algo"]);
     return String(text||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>=3&&!stop.has(w)).slice(0,6).join(" ");
   }
-  async function fetchJson(u){try{const r=await fetch(u,{signal:AbortSignal.timeout(2500)});return r.ok?await r.json():null;}catch{return null;}}
-  async function fetchText(u){try{const r=await fetch(u,{signal:AbortSignal.timeout(2500)});return r.ok?await r.text():"";}catch{return "";}}
+  const CIRCUIT={};
+  function hostDown(u){try{const h=new URL(u).hostname;return (CIRCUIT[h]||0)>Date.now();}catch{return false;}}
+  function tripHost(u){try{const h=new URL(u).hostname;CIRCUIT[h]=Date.now()+300000;}catch{}}
+  async function fetchJson(u){
+    if(navigator.onLine===false||hostDown(u))return null;
+    try{const r=await fetch(u,{signal:AbortSignal.timeout(1800)});if(!r.ok){if(r.status>=429)tripHost(u);return null;}return await r.json();}catch{tripHost(u);return null;}
+  }
+  async function fetchText(u){
+    if(navigator.onLine===false||hostDown(u))return "";
+    try{const r=await fetch(u,{signal:AbortSignal.timeout(1800)});if(!r.ok){if(r.status>=429)tripHost(u);return "";}return await r.text();}catch{tripHost(u);return "";}
+  }
   async function harvestUniversalWeb(query,kw){
     const out=[];
     const urlMatch=String(query||"").match(/https?:\/\/[^\s"'<>]+/i);
