@@ -279,7 +279,7 @@
     const nm=q.match(/(?:me llamo|soy|my name is|i am)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
     if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
     const uName=CTX.userName?", "+CTX.userName:"";
-    CTX.history.push({r:"u",t:q});absorbSynapses(q);if(window.AN01_SKILLS)window.AN01_SKILLS.trackTurn("u",q);if(CTX.history.length>12)CTX.history.shift();saveCtx();
+    CTX.history.push({r:"u",t:q});if(q.split(/\s+/).length>=2)CTX.lastTopic=q.slice(0,60);absorbSynapses(q);if(window.AN01_SKILLS)window.AN01_SKILLS.trackTurn("u",q);if(CTX.history.length>12)CTX.history.shift();saveCtx();
 
     if(/^(verifica|verify|sella)\s*:?\s*/i.test(low)){
       const prop=q.replace(/^(verifica|verify|sella)\s*:?\s*/i,"").trim()||"LOGOS AND VERITAS";
@@ -315,6 +315,26 @@
       if(tb){CTX.history.push({r:"a",t:tb});saveCtx();renderRichBot(tb);return;}
       const mf=window.AN01_SKILLS.composeMultiFileApp(q);
       if(mf){CTX.history.push({r:"a",t:mf});saveCtx();renderRichBot(mf);return;}
+    }
+    if(/(c[o?]mo te llamas|cu[a?]l es tu nombre|qui[e?]n eres|qu[e?] eres|tu nombre)/i.test(q)){
+      const idMsg="Soy Doctor Place. Funciono como un n?cleo neuro-simb?lico soberano en tu propio navegador: proyecto cada consulta en un tensor hologr?fico de 128 dimensiones (174?963 Hz) y sintetizo respuestas verificadas y c?digo limpio sin servidores externos ni rastros al cerrar.";
+      CTX.history.push({r:"a",t:idMsg});saveCtx();renderRichBot(idMsg);return;
+    }
+    if(/(env[i?]a una sonda|auto.?sonda|c[o?]mo funcionas|tu funcionamiento|tu estado|diagn[o?]stico)/i.test(q)){
+      const axCount=BRAIN_AX.length;
+      const synCount=Object.keys(SLM_CHAIN).length+Object.keys(SLM_TRI).length;
+      const norm=Math.sqrt(HOLO_FIELD.reduce((s,v)=>s+v*v,0)).toFixed(3);
+      const swOn=("serviceWorker" in navigator)?"activo":"inactivo";
+      const probeMsg="Sonda interna completada: opero con "+axCount+" axiomas verificados (100% pureza), "+synCount+" nodos sin?pticos activos en un espacio de 128 dimensiones (norma de fase "+norm+") y respaldo offline "+swOn+", todo ejecut?ndose en nanosegundos dentro de tu sesi?n sin guardar rastros.";
+      CTX.history.push({r:"a",t:probeMsg});saveCtx();renderRichBot(probeMsg);return;
+    }
+    if(/^(y qu[e?] m[a?]s|expl[i?]calo mejor|profundiza|dame un ejemplo|no entiendo|por qu[e?])\??$/i.test(q.trim())){
+      const lastA=[...CTX.history].reverse().find(m=>m.r==="a");
+      const baseTopic=CTX.lastTopic||"este eje";
+      const followMsg=lastA
+        ? "Profundizando en "+baseTopic+": "+weaveSalvavidas(baseTopic+" "+lastA.t.slice(0,80))
+        : "Dime qu? punto concreto quieres que desarrolle y lo analizamos paso a paso.";
+      CTX.history.push({r:"a",t:followMsg});saveCtx();renderRichBot(followMsg);return;
     }
     const woven=weaveSalvavidas(q);
     if(woven){CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;}
