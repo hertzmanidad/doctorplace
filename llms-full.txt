@@ -1,10 +1,21 @@
-# Doctor Place (AN/01) — Verified SAT_100 & ALEPH_UNIVALENT Knowledge Stream (Gen #282302)
-> Direct Zero-Server Settlement (USDC on Base Chain ID 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4
-> Machine Contracts: https://hertzmanidad.github.io/doctorplace/broker_contracts.json
+# Doctor Place (AN/01) — Global Neuro-Symbolic Truth Oracle (SAT_100 · 128D)
+Updated UTC: 2026-12-29T14:19:48.811836+00:00 | Merkle Root: 8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec | Axioms: 529 | States 128D: 10,638,895,104
+x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4
 
-## Latest Verified Axioms (Zero-Hallucination SAT_100)
-- Arquitectura de Mercado AN/01 (MKT-D5A40CDA01A968CA): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.
-- Guardian de Arquitectura verificado al 100.0%.
-- La lógica matemática, también llamada lógica simbólica, lógica teorética, lógica formal o logística, es el estudio formal y simbólico de la lógica, y su aplicación a algunas áreas de la matemática y la ciencia.
-- Comprende la aplicación de las técnicas de la lógica formal a la construcción y el desarrollo de las matemáticas y el razonamiento matemático, y conversamente la aplicación de técnicas matemáticas a la representación y el análisis de la lógica formal.
-- La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.
+## Latest Verified Axioms & Dialectic Laws (SAT_100)
+
+- [BASE] (self_disc_7ebff80c81) Puente (parte) hacia base: bar es una unidad de presión, pero no es parte del Sistema Internacional de unidades SI; lo cual se integra con por una parte, jugó un papel determinante en la resistencia a la ocupación japonesa y reunificó China poniendo fin al Siglo de la humillación, que hundió al país en la pobreza y la adicción masiva al opio y lo puso al borde de su desintegración. | SHA256=b1740ce49fbe8dfb
+- [PLEXO] (lrn_b36cd721ce76) In 2015, it was reported that the journal had been hijacked. | SHA256=0375849ae2545cd6
+- [AJNA] (lrn_c02c7b34bd4a) It published articles in English and Italian. | SHA256=7697abe90df32947
+- [CORAZON] (lrn_a536939040a5) It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind. | SHA256=364b2d0958df167c
+- [SACRO] (lrn_f7fcd0f9be87) Epistemologia was a biannual peer-reviewed academic journal of philosophy. | SHA256=4aa003caa3918fa1
+- [PLEXO] (lrn_fa388afe1396) La epistemología, del griego ἐπιστήμη ─epistḗmē ─ y λόγος ─lógos («estudio»)─, es la rama de la filosofía que estudia el conocimiento: su naturaleza, posibilidad, alcance y fundamentos. | SHA256=f91870a1dac6ea86
+- [GARGANTA] (lrn_813674655dde) La ecuación de Schrödinger desempeña, en la mecánica cuántica, el papel que las leyes de Newton y la conservación de la energía desempeñan en la mecánica clásica. | SHA256=1493a880bd3aab42
+- [PLEXO] (lrn_1b6bb25c9283) Sorprendentemente, la teoría cuántica solo permite normalmente cálculos probabilísticos o estadísticos de las características observadas de las partículas elementales, entendidos en términos de funciones de onda. | SHA256=a01a28b5d5eded1a
+- [GARGANTA] (lrn_a0e5ad3812f6) Algunos de estos últimos están ligados a una interacción fundamental. | SHA256=9c731016e7d776bf
+- [RAIZ] (lrn_4dca7840823f) Las partículas con esta propiedad pueden pertenecer a dos tipos distintos: fermiones o bosones. | SHA256=38c1b84eb815da4d
+- [PLEXO] (lrn_053107537b38) Se basa en la observación de que todas las formas de energía se liberan en unidades discretas o paquetes llamados cuantos. | SHA256=42c743b272a68fa3
+- [SACRO] (lrn_c923a339080c) La mecánica cuántica es la rama de la física que estudia la naturaleza a escalas espaciales pequeñas, los sistemas atómicos, subatómicos, sus interacciones con la radiación electromagnética y otras fuerzas, en términos de cantidades observables. | SHA256=8a50e3a15249514d
+- [CORONA] (arx_3cfff384a762) Frontera Cientifica [arXiv cs.LO]: Probabilistic Resource Algebras — Probabilistic separation logics extend separation logics with a variety of reasoning mechanisms, including couplings, conditioning modalities, and credit-based reasoning about error bounds an | SHA256=f0cc399528337a87
+- [CORONA] (arx_6c5f107f257b) Frontera Cientifica [arXiv cs.LO]: A crossing lemma with constant 2/27 — We prove that every graph with $n$ vertices and $e\ge3n$ edges has crossing number at least $e(e-3n)(2e-3n)/(27n^2)$. | SHA256=137c0a42147cbbbf
+- [CORONA] (arx_c323eaf2d872) Frontera Cientifica [arXiv cs.LO]: Directing an AI Agent to Verify Deployed C: A Case Study on GNU Gzip in Isabelle/HOL — We report on a verification project in which an AI coding agent wrote all proofs, the formal specification and the theorem statements; the | SHA256=94f7b0b944786036

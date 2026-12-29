@@ -1,47 +1,47 @@
 {
   "protocol": "AN01-Seal-v1",
-  "gen": 282302,
+  "gen": 282304,
   "artifacts": {
     "README.md": {
-      "sha256": "57e252bbcaa277d707e68b9338e133f9a8c9643214f8627c18d178acaa80f8f0",
-      "bytes": 2110
+      "sha256": "dd52340c730e97fdf343f7577aa284eae41409547b21334a5859600d416296ce",
+      "bytes": 2024
     },
     "ARCHITECTURE.md": {
-      "sha256": "405fe322ca883d0bfb69ca11a159581af441fba1fb33d59cdcbb6622fa21f734",
-      "bytes": 173
+      "sha256": "83365c63d715c55a7afcca359dd0c1428554bf9d93279f648df3614f1b5e75b6",
+      "bytes": 170
     },
     "mcp_manifest.json": {
-      "sha256": "4b901759c708c0079f418acdab9c0bdb6f489023485243fd152a30536e881c8a",
-      "bytes": 1137
+      "sha256": "51d8b6921de90186c3f66184bf7bebe19bde0f73a6ac10fa5e3deb0f5c90a7e5",
+      "bytes": 1106
     },
     "llms.txt": {
-      "sha256": "5cac151160082e47b1914cb4eb8c303bd7824a9ff6b25560ac69bf63d3177e89",
-      "bytes": 195
+      "sha256": "7f91e3ce5e589e886c9075116303c5c3c3c959015522f6fd565cb2b04e42fa72",
+      "bytes": 190
     },
     "index.html": {
-      "sha256": "a3ebc4898db97995e905b88df21a7ef8c340a8530d9316978b1ddf13cbe3bf7b",
-      "bytes": 43759
+      "sha256": "68b223013074a3cec1649d097c7f0a1660d8fa3f7b6938aec84868002ff6b838",
+      "bytes": 42635
     },
     "safe_server.py": {
       "sha256": "b85183c26d881f0b2e95b360b471eebe23465c0cb01e8782f72e73332408801b",
       "bytes": 8911
     },
     "brain.json": {
-      "sha256": "b3d154f5e52e744cb26aaf4f7f3bf1a1e10f54b85e45984d15ff2e07b03b511f",
-      "bytes": 210706
+      "sha256": "56817e79253223a12709d165c76b470f621e70e5de10dd557b0a21a68e2bed81",
+      "bytes": 192922
     },
     "broker_contracts.json": {
-      "sha256": "16f84fb8d7674f8c9f27ef7e2fadcc5f68c2f3186bf1498e1cd263fea48b3a75",
-      "bytes": 3701
+      "sha256": "d8bef0a302cd46c223201e80b1900a556672359bbd51804575d12fed1322dd70",
+      "bytes": 3585
     },
     "treasury_ledger.json": {
-      "sha256": "f4218e947f206d35f97ab732dbd31f7b0211ef65cec7276d5eaa5294809c8778",
-      "bytes": 385
+      "sha256": "652682d604f3bbd7d5e217139b0fd55b555a7d36b4bbee5b2cf84723adaf727e",
+      "bytes": 374
     },
     "market_blueprints.json": {
-      "sha256": "ce43534d28fa53ed1d6050e86a87d01bb50251a9b0d20eea6342419979757ea8",
-      "bytes": 2348
+      "sha256": "59e289a563f65353c88d42a9df3b932cd510c1b3cce73e64413fd01f067d374e",
+      "bytes": 2294
     }
   },
-  "ts": 1798553399
+  "ts": 1798553985
 }

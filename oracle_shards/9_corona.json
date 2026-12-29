@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 102,
-  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
-  "updated_utc": "2026-12-29T12:59:50.609537+00:00",
+  "count": 95,
+  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -116,13 +116,6 @@
       "theorem": "El resto de los puestos fueron cubiertos por partidos minoritarios.",
       "sat": "SAT_100",
       "sha256": "0037ea57a5552a2ec69ba7e769f9b28721448ddbde9605a587b5ad5db962a573"
-    },
-    {
-      "id": "3f70866ec43f59b8",
-      "node": "corona",
-      "theorem": "El resto de los puestos fueron cubiertos por partidos minoritarios",
-      "sat": "SAT_100",
-      "sha256": "342d8b59e7e8385df81dbe0f570192c2031efb2075272f23f096f1a591efca58"
     },
     {
       "id": "b89c042a35cb31ba",
@@ -419,13 +412,6 @@
       "sha256": "aea85aa0189a7936061a807eadbc58e66a65922c2de417ca2eebac334c28a03e"
     },
     {
-      "id": "hdl_76402a930226",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #262942] [HEADLESS-SAT100 · GEN #75442] [HEADLESS-SAT100 · GEN #61442] Reg ⋈ [HEADLESS-SAT100 · GEN #200692] [HEADLESS-SAT100 · GEN #75692] Un ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "4537b0756a369579a466eacc138281b98751d8740bc25f931557a8626dac6f4c"
-    },
-    {
       "id": "hdl_ae9c5760cbfa",
       "node": "corona",
       "theorem": "[HEADLESS-SAT100 · GEN #263192] [HEADLESS-SAT100 · GEN #13192] La Modernidad es una categoría que ⋈ [HEADLESS-SAT100 · GEN #13442] Según el planteamiento del Program ⇒ INVARIANTE",
@@ -438,13 +424,6 @@
       "theorem": "[HEADLESS-SAT100 · GEN #263442] [HEADLESS-SAT100 · GEN #200942] [HEADLESS-SAT100 · GEN #13442] Se ⋈ [HEADLESS-SAT100 · GEN #76192] Las leyes españolas de prensa se p ⇒ INVARIANTE",
       "sat": "SAT_100",
       "sha256": "6f7edd16a42a812637f011c0d28fdfa276f5999987854183d382d355e4651a1f"
-    },
-    {
-      "id": "hdl_ee2ae5c3da23",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #263692] [HEADLESS-SAT100 · GEN #138692] [HEADLESS-SAT100 · GEN #13692] Tu ⋈ [HEADLESS-SAT100 · GEN #138942] El pensamiento divergente es un p ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "2178e8b626014ac3cb158178213ebb02500d84ed355c9b0b5d315748fa22f076"
     },
     {
       "id": "hdl_dcbc230bdb65",
@@ -461,13 +440,6 @@
       "sha256": "e63d1bc838aaadb34ff8fc8214ed6e1c1b29ed91f77b23d97efe4231a15e06e0"
     },
     {
-      "id": "hdl_3704bd9f8887",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #264442] [HEADLESS-SAT100 · GEN #201942] [HEADLESS-SAT100 · GEN #14442] Se ⋈ [HEADLESS-SAT100 · GEN #77192] [HEADLESS-SAT100 · GEN #21192] Se  ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "bb2f909302ba37255d0fb55cffadbd243866d62c5f76f78b067daf5b3e6bccab"
-    },
-    {
       "id": "hdl_6b553e593d19",
       "node": "corona",
       "theorem": "[HEADLESS-SAT100 · GEN #264692] [HEADLESS-SAT100 · GEN #139692] [HEADLESS-SAT100 · GEN #14692] al ⋈ [HEADLESS-SAT100 · GEN #139942] Según esta teoría, el presente es ⇒ INVARIANTE",
@@ -475,32 +447,11 @@
       "sha256": "4c664e74b0cc16c4e86b273ff70f5ff700af56900e485ced4a37947aa594c065"
     },
     {
-      "id": "hdl_4058120910f5",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #264942] [HEADLESS-SAT100 · GEN #77442] La guitarra rítmica es una guitarr ⋈ [HEADLESS-SAT100 · GEN #202692] [HEADLESS-SAT100 · GEN #77692] Pu ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "dc9618adbee1f1eefab1a73b5180e85317a52487e388fd7f2c961247dcb2f01d"
-    },
-    {
-      "id": "hdl_35cadb2705d5",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #265192] [HEADLESS-SAT100 · GEN #15192] [HEADLESS-SAT100 · GEN #4192] La d ⋈ [HEADLESS-SAT100 · GEN #15442] [HEADLESS-SAT100 · GEN #11942] Una ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "33790d10d5d53a6d0fe5901a6b1acf3249d530232d18ce37129db5afc55ba877"
-    },
-    {
       "id": "hdl_a46f1e1e7e2b",
       "node": "corona",
       "theorem": "[HEADLESS-SAT100 · GEN #265442] [HEADLESS-SAT100 · GEN #202942] [HEADLESS-SAT100 · GEN #15442] [H ⋈ [HEADLESS-SAT100 · GEN #78192] En religión y teología, la revelac ⇒ INVARIANTE",
       "sat": "SAT_100",
       "sha256": "45931847e3fabb7430ba9dd97571e60e1e8ddb73db0c9db64bb62289b6b355d5"
-    },
-    {
-      "id": "hdl_f5fc5cb0f4e2",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #265692] [HEADLESS-SAT100 · GEN #140692] [HEADLESS-SAT100 · GEN #15692] Un ⋈ [HEADLESS-SAT100 · GEN #140942] La exégesis es la interpretación  ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "3b2339c732b152c9d143b84c956d44f8097cfe207c1166840c8429fd1acfa56d"
     },
     {
       "id": "hdl_c992e45a58ec",
@@ -515,27 +466,6 @@
       "theorem": "[HEADLESS-SAT100 · GEN #266192] [HEADLESS-SAT100 · GEN #16192] ISKCON enseña una forma de hinduis ⋈ [HEADLESS-SAT100 · GEN #16442] El Near Earth Asteroide Tracking N ⇒ INVARIANTE",
       "sat": "SAT_100",
       "sha256": "6f62bd785ca2396561db84cf5da817fd21756532a4d00cf13654091a8b44c41e"
-    },
-    {
-      "id": "hdl_b0192dbf4a26",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #266442] [HEADLESS-SAT100 · GEN #203942] [HEADLESS-SAT100 · GEN #16442] El ⋈ [HEADLESS-SAT100 · GEN #79192] [HEADLESS-SAT100 · GEN #14192] Un  ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "cea559145595120237bec6ff85d84a145c9e64cb8823b6011bde3bb9b2512ad3"
-    },
-    {
-      "id": "hdl_1ec7c77e9661",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #266692] [HEADLESS-SAT100 · GEN #141692] [HEADLESS-SAT100 · GEN #16692] El ⋈ [HEADLESS-SAT100 · GEN #141942] Compasión Radical es un tipo espe ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "825d40b4ae6c536a0e6d2d52c8e3064b9c9d9a65df81b028c92d7e76a5548199"
-    },
-    {
-      "id": "hdl_a2c015d32544",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #266942] [HEADLESS-SAT100 · GEN #79442] Una organización es un grupo de pe ⋈ [HEADLESS-SAT100 · GEN #204692] [HEADLESS-SAT100 · GEN #79692] La ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "834cc9fa90f2099bab66ca1cb247d33df16b4a0d6dc4acf7e95bb7a95b7566b5"
     },
     {
       "id": "hdl_3435ba3b68c5",
@@ -585,13 +515,6 @@
       "theorem": "[HEADLESS-SAT100 · GEN #268692] [HEADLESS-SAT100 · GEN #143692] [HEADLESS-SAT100 · GEN #18692] Pu ⋈ [HEADLESS-SAT100 · GEN #143942] El síntoma para el psicoanálisis  ⇒ INVARIANTE",
       "sat": "SAT_100",
       "sha256": "d617956745395e3b913733ab8427685ebf4feb814756751e6829bc189a555173"
-    },
-    {
-      "id": "hdl_097fd93767ea",
-      "node": "corona",
-      "theorem": "[HEADLESS-SAT100 · GEN #268942] [HEADLESS-SAT100 · GEN #81442] [HEADLESS-SAT100 · GEN #26192] La  ⋈ [HEADLESS-SAT100 · GEN #206692] [HEADLESS-SAT100 · GEN #81692] Al ⇒ INVARIANTE",
-      "sat": "SAT_100",
-      "sha256": "642540eef652b6cf31b7c51ca7238f4380c56e59366607840b009482f8b1c851"
     },
     {
       "id": "suprema_an01_ee61f0b9a1",
@@ -718,6 +641,34 @@
       "theorem": "La teoría de categorías es un estudio matemático que trata de axiomatizar de forma abstracta diversas estructuras matemáticas como una sola, mediante el uso de objetos y morfismos.",
       "sat": "SAT_100",
       "sha256": "e8807cc282110e604b912bd2634801b2a1b4e7b8badf13327aa0f37c5017c6ce"
+    },
+    {
+      "id": "arx_bee52c1f0fb2",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Typed interpreters, proof length, and a metric on programs — In earlier work (arXiv:2508.02764), the distance between two programs computing the same partial recursive function was defined as the least $n$ such that the progr",
+      "sat": "SAT_100",
+      "sha256": "931439123dea98fc526201d0a4500124ccb1967be30b8c3a8b78e601e00ec347"
+    },
+    {
+      "id": "arx_c323eaf2d872",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Directing an AI Agent to Verify Deployed C: A Case Study on GNU Gzip in Isabelle/HOL — We report on a verification project in which an AI coding agent wrote all proofs, the formal specification and the theorem statements; the",
+      "sat": "SAT_100",
+      "sha256": "94f7b0b9447860360dcdcd4812e190ca59d193201713a7712d53fc7ed11fbe0c"
+    },
+    {
+      "id": "arx_6c5f107f257b",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: A crossing lemma with constant 2/27 — We prove that every graph with $n$ vertices and $e\\ge3n$ edges has crossing number at least $e(e-3n)(2e-3n)/(27n^2)$.",
+      "sat": "SAT_100",
+      "sha256": "137c0a42147cbbbf5063442195540bf4e0b7e63653c5350ca77f9b8678c86a17"
+    },
+    {
+      "id": "arx_3cfff384a762",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Probabilistic Resource Algebras — Probabilistic separation logics extend separation logics with a variety of reasoning mechanisms, including couplings, conditioning modalities, and credit-based reasoning about error bounds an",
+      "sat": "SAT_100",
+      "sha256": "f0cc399528337a874d92634b698503e51e438a85cf21f8050a6d26fe5d7b7eea"
     }
   ]
 }

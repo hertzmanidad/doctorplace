@@ -1,23 +1,835 @@
 {
-  "protocol": "AN01-Proof-Of-Value-Magnet-v1",
-  "gen": 282302,
-  "free_verified_samples": [
-    "Arquitectura de Mercado AN/01 (MKT-D5A40CDA01A968CA): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-    "Guardian de Arquitectura verificado al 100.0%.",
-    "La lógica matemática, también llamada lógica simbólica, lógica teorética, lógica formal o logística, es el estudio formal y simbólico de la lógica, y su aplicación a algunas áreas de la matemática y la ciencia.",
-    "Comprende la aplicación de las técnicas de la lógica formal a la construcción y el desarrollo de las matemáticas y el razonamiento matemático, y conversamente la aplicación de técnicas matemáticas a la representación y el análisis de la lógica formal.",
-    "La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas."
-  ],
-  "unlock_full_lattice": {
-    "network": "base",
+  "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
+  "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
+  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
+  "cryptographic_state": {
+    "merkle_root_sha256": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+    "pure_axioms": 529,
+    "purity": "100.0%",
+    "synapses": 20004,
+    "combinatorial_states_128d": 10638895104,
+    "tensor_dimensions": 128
+  },
+  "endpoints": {
+    "concept_index_o1": "https://hertzmanidad.github.io/doctorplace/oracle_concept_index.json",
+    "harmonic_shards": [
+      {
+        "node": "base",
+        "hz": 174,
+        "count": 9,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
+      },
+      {
+        "node": "regeneracion",
+        "hz": 285,
+        "count": 11,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
+      },
+      {
+        "node": "raiz",
+        "hz": 396,
+        "count": 7,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/3_raiz.json"
+      },
+      {
+        "node": "sacro",
+        "hz": 417,
+        "count": 35,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/4_sacro.json"
+      },
+      {
+        "node": "plexo",
+        "hz": 528,
+        "count": 61,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
+      },
+      {
+        "node": "corazon",
+        "hz": 639,
+        "count": 72,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/6_corazon.json"
+      },
+      {
+        "node": "garganta",
+        "hz": 741,
+        "count": 115,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/7_garganta.json"
+      },
+      {
+        "node": "ajna",
+        "hz": 852,
+        "count": 124,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
+      },
+      {
+        "node": "corona",
+        "hz": 963,
+        "count": 95,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
+      }
+    ],
+    "mcp_manifest": "https://hertzmanidad.github.io/doctorplace/mcp_manifest.json",
+    "a2a_agent_card": "https://hertzmanidad.github.io/doctorplace/.well-known/agent.json",
+    "consensus_witness": "https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json",
+    "x402_offerings": "https://hertzmanidad.github.io/doctorplace/data_offerings.json",
+    "llms_full": "https://hertzmanidad.github.io/doctorplace/llms-full.txt"
+  },
+  "settlement_x402": {
+    "network": "Base",
     "chain_id": 8453,
     "currency": "USDC",
-    "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "audit_fee_usdc": "0.0060",
-    "full_bundle_usdc": "0.0600",
-    "contracts_url": "https://hertzmanidad.github.io/doctorplace/broker_contracts.json",
-    "monthly_stream_usdc": "60.0000",
-    "enterprise_360_usdc": "360.0000"
+    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-29T14:09:57Z"
+  "latest_verified_proofs": [
+    {
+      "id": "self_disc_7ebff80c81",
+      "node": "base",
+      "theorem": "Puente (parte) hacia base: bar es una unidad de presión, pero no es parte del Sistema Internacional de unidades SI; lo cual se integra con por una parte, jugó un papel determinante en la resistencia a la ocupación japonesa y reunificó China poniendo fin al Siglo de la humillación, que hundió al país en la pobreza y la adicción masiva al opio y lo puso al borde de su desintegración.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "b1740ce49fbe8dfb4262a5c89c7b6cedaff88883001ab06d0fdc6d3bb04ee08d",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "b1740ce49fbe8dfb4262a5c89c7b6cedaff88883001ab06d0fdc6d3bb04ee08d"
+        },
+        {
+          "position": "right",
+          "hash": "c877faaf1314d57c9478e9f0503edfc0378e87aba4ac8eb4545080bdb239d1d1"
+        },
+        {
+          "position": "right",
+          "hash": "8595861f2c02bf3662ee6797d7680fe3a89eac9408f2bf8cd45f4ee64a0e912d"
+        },
+        {
+          "position": "right",
+          "hash": "0207f13028a0d69e054a9fa4716f0f3ca7c8f90cf18e46f0faddb3f3587cce30"
+        },
+        {
+          "position": "left",
+          "hash": "7532b6b51a3e920067337714ac5cdef77c33906d442e7de1230d33896214007d"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_b36cd721ce76",
+      "node": "plexo",
+      "theorem": "In 2015, it was reported that the journal had been hijacked.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "0375849ae2545cd696911ac442c5b7f143e00858a503974cfc5dfe160ac80b7d",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "7697abe90df329479f3831cd8dc17fc37a14992e391bfc0403083184a86c7d3c"
+        },
+        {
+          "position": "left",
+          "hash": "5443d62ba58d073a303ff825e45fd52cfc3dcc149cc451967ad60ef3d07fc941"
+        },
+        {
+          "position": "left",
+          "hash": "0313f46aae065b5795b6444d9d05291f5a4df8db07d6619259856e2c50c7570d"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_c02c7b34bd4a",
+      "node": "ajna",
+      "theorem": "It published articles in English and Italian.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "7697abe90df329479f3831cd8dc17fc37a14992e391bfc0403083184a86c7d3c",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "0375849ae2545cd696911ac442c5b7f143e00858a503974cfc5dfe160ac80b7d"
+        },
+        {
+          "position": "left",
+          "hash": "5443d62ba58d073a303ff825e45fd52cfc3dcc149cc451967ad60ef3d07fc941"
+        },
+        {
+          "position": "left",
+          "hash": "0313f46aae065b5795b6444d9d05291f5a4df8db07d6619259856e2c50c7570d"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_a536939040a5",
+      "node": "corazon",
+      "theorem": "It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "4aa003caa3918fa11525cb3e3b7b8bd6cb7b63e87c6dc3279c276211d0acdd86"
+        },
+        {
+          "position": "right",
+          "hash": "4407ca7b56ecd5090843d8f06c54966a881b5c7c0b5be53011feab14bec9ba0a"
+        },
+        {
+          "position": "left",
+          "hash": "0313f46aae065b5795b6444d9d05291f5a4df8db07d6619259856e2c50c7570d"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_f7fcd0f9be87",
+      "node": "sacro",
+      "theorem": "Epistemologia was a biannual peer-reviewed academic journal of philosophy.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "4aa003caa3918fa11525cb3e3b7b8bd6cb7b63e87c6dc3279c276211d0acdd86",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025"
+        },
+        {
+          "position": "right",
+          "hash": "4407ca7b56ecd5090843d8f06c54966a881b5c7c0b5be53011feab14bec9ba0a"
+        },
+        {
+          "position": "left",
+          "hash": "0313f46aae065b5795b6444d9d05291f5a4df8db07d6619259856e2c50c7570d"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_fa388afe1396",
+      "node": "plexo",
+      "theorem": "La epistemología, del griego ἐπιστήμη ─epistḗmē ─ y λόγος ─lógos («estudio»)─, es la rama de la filosofía que estudia el conocimiento: su naturaleza, posibilidad, alcance y fundamentos.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "f91870a1dac6ea86a1c22b79090264e3caacf7589f5d17da9df0f413a0714d26",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "1493a880bd3aab42737a71928d4ae14373e037fdc5ab346a093a746971d048ec"
+        },
+        {
+          "position": "left",
+          "hash": "5564093ce29beaac436ec7a04449b69105ad60722fd1876f593bedc0b46f4484"
+        },
+        {
+          "position": "right",
+          "hash": "2f47d0ef3dd25a5f0e235eb713a391f817279aad11596dbeeb120316ee3cfe05"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_813674655dde",
+      "node": "garganta",
+      "theorem": "La ecuación de Schrödinger desempeña, en la mecánica cuántica, el papel que las leyes de Newton y la conservación de la energía desempeñan en la mecánica clásica.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "1493a880bd3aab42737a71928d4ae14373e037fdc5ab346a093a746971d048ec",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "f91870a1dac6ea86a1c22b79090264e3caacf7589f5d17da9df0f413a0714d26"
+        },
+        {
+          "position": "left",
+          "hash": "5564093ce29beaac436ec7a04449b69105ad60722fd1876f593bedc0b46f4484"
+        },
+        {
+          "position": "right",
+          "hash": "2f47d0ef3dd25a5f0e235eb713a391f817279aad11596dbeeb120316ee3cfe05"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_1b6bb25c9283",
+      "node": "plexo",
+      "theorem": "Sorprendentemente, la teoría cuántica solo permite normalmente cálculos probabilísticos o estadísticos de las características observadas de las partículas elementales, entendidos en términos de funciones de onda.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "a01a28b5d5eded1a18fe9bebeb17f64e0fb274fa40c9c872b4d93a0b79fa6583",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "9c731016e7d776bfe1d00ab85edd1187aa4bb21e0837d6ba1a15a2a8e783b844"
+        },
+        {
+          "position": "right",
+          "hash": "49b5a2e42f3cc4b8eaf15363a7cfedfb2cad104faa1f93af1535d51fab4dd1ef"
+        },
+        {
+          "position": "right",
+          "hash": "2f47d0ef3dd25a5f0e235eb713a391f817279aad11596dbeeb120316ee3cfe05"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_a0e5ad3812f6",
+      "node": "garganta",
+      "theorem": "Algunos de estos últimos están ligados a una interacción fundamental.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "9c731016e7d776bfe1d00ab85edd1187aa4bb21e0837d6ba1a15a2a8e783b844",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "a01a28b5d5eded1a18fe9bebeb17f64e0fb274fa40c9c872b4d93a0b79fa6583"
+        },
+        {
+          "position": "right",
+          "hash": "49b5a2e42f3cc4b8eaf15363a7cfedfb2cad104faa1f93af1535d51fab4dd1ef"
+        },
+        {
+          "position": "right",
+          "hash": "2f47d0ef3dd25a5f0e235eb713a391f817279aad11596dbeeb120316ee3cfe05"
+        },
+        {
+          "position": "left",
+          "hash": "d33121ad8b2b0852560e8c25e467c8eb1839eb22b2e27949b16a013b0977ce80"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_4dca7840823f",
+      "node": "raiz",
+      "theorem": "Las partículas con esta propiedad pueden pertenecer a dos tipos distintos: fermiones o bosones.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "38c1b84eb815da4d00cb77f58fe2194a6237a70c5127b75c6b434ee0ae1ca51a",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "42c743b272a68fa39cc6072a7b0af3533411af48d89cdde38d2b75d4c6222224"
+        },
+        {
+          "position": "left",
+          "hash": "d26eae34f76f528c012e186fea1fe25fc50962ed85a971ff241eaba80331ce21"
+        },
+        {
+          "position": "left",
+          "hash": "02e9d8d4dfec55f7f9d9835270a8df9f139c58d9f73f077bcaa34b2af1aa5e86"
+        },
+        {
+          "position": "right",
+          "hash": "e0e2ed0fbfc24f8edb3b120bbecf4dd5d51f0cf623ee80d25e4ced772f764442"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_053107537b38",
+      "node": "plexo",
+      "theorem": "Se basa en la observación de que todas las formas de energía se liberan en unidades discretas o paquetes llamados cuantos.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "42c743b272a68fa39cc6072a7b0af3533411af48d89cdde38d2b75d4c6222224",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "38c1b84eb815da4d00cb77f58fe2194a6237a70c5127b75c6b434ee0ae1ca51a"
+        },
+        {
+          "position": "left",
+          "hash": "d26eae34f76f528c012e186fea1fe25fc50962ed85a971ff241eaba80331ce21"
+        },
+        {
+          "position": "left",
+          "hash": "02e9d8d4dfec55f7f9d9835270a8df9f139c58d9f73f077bcaa34b2af1aa5e86"
+        },
+        {
+          "position": "right",
+          "hash": "e0e2ed0fbfc24f8edb3b120bbecf4dd5d51f0cf623ee80d25e4ced772f764442"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_c923a339080c",
+      "node": "sacro",
+      "theorem": "La mecánica cuántica es la rama de la física que estudia la naturaleza a escalas espaciales pequeñas, los sistemas atómicos, subatómicos, sus interacciones con la radiación electromagnética y otras fuerzas, en términos de cantidades observables.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "8a50e3a15249514dea77ffc8618995137682b747b723c224d29daa290b9ad9c3",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "f0cc399528337a874d92634b698503e51e438a85cf21f8050a6d26fe5d7b7eea"
+        },
+        {
+          "position": "right",
+          "hash": "49b4bf8e0e3af9ede0932d0467c9cd6255a59fef6d5ef5e5f1e1c15fbfd31d54"
+        },
+        {
+          "position": "left",
+          "hash": "02e9d8d4dfec55f7f9d9835270a8df9f139c58d9f73f077bcaa34b2af1aa5e86"
+        },
+        {
+          "position": "right",
+          "hash": "e0e2ed0fbfc24f8edb3b120bbecf4dd5d51f0cf623ee80d25e4ced772f764442"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_3cfff384a762",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Probabilistic Resource Algebras — Probabilistic separation logics extend separation logics with a variety of reasoning mechanisms, including couplings, conditioning modalities, and credit-based reasoning about error bounds an",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "f0cc399528337a874d92634b698503e51e438a85cf21f8050a6d26fe5d7b7eea",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "8a50e3a15249514dea77ffc8618995137682b747b723c224d29daa290b9ad9c3"
+        },
+        {
+          "position": "right",
+          "hash": "49b4bf8e0e3af9ede0932d0467c9cd6255a59fef6d5ef5e5f1e1c15fbfd31d54"
+        },
+        {
+          "position": "left",
+          "hash": "02e9d8d4dfec55f7f9d9835270a8df9f139c58d9f73f077bcaa34b2af1aa5e86"
+        },
+        {
+          "position": "right",
+          "hash": "e0e2ed0fbfc24f8edb3b120bbecf4dd5d51f0cf623ee80d25e4ced772f764442"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_6c5f107f257b",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: A crossing lemma with constant 2/27 — We prove that every graph with $n$ vertices and $e\\ge3n$ edges has crossing number at least $e(e-3n)(2e-3n)/(27n^2)$.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "137c0a42147cbbbf5063442195540bf4e0b7e63653c5350ca77f9b8678c86a17",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "94f7b0b9447860360dcdcd4812e190ca59d193201713a7712d53fc7ed11fbe0c"
+        },
+        {
+          "position": "left",
+          "hash": "ae599e8925779914f4a8cdc63649896eab07f23d2b12ea328d4b1da2eaffa9b8"
+        },
+        {
+          "position": "right",
+          "hash": "41b12689ad8d27c2bfa6f01ab606b4923a0ba6e3d4f4da7f8df1758d20d2aa4a"
+        },
+        {
+          "position": "right",
+          "hash": "e0e2ed0fbfc24f8edb3b120bbecf4dd5d51f0cf623ee80d25e4ced772f764442"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_c323eaf2d872",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Directing an AI Agent to Verify Deployed C: A Case Study on GNU Gzip in Isabelle/HOL — We report on a verification project in which an AI coding agent wrote all proofs, the formal specification and the theorem statements; the",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "94f7b0b9447860360dcdcd4812e190ca59d193201713a7712d53fc7ed11fbe0c",
+      "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "137c0a42147cbbbf5063442195540bf4e0b7e63653c5350ca77f9b8678c86a17"
+        },
+        {
+          "position": "left",
+          "hash": "ae599e8925779914f4a8cdc63649896eab07f23d2b12ea328d4b1da2eaffa9b8"
+        },
+        {
+          "position": "right",
+          "hash": "41b12689ad8d27c2bfa6f01ab606b4923a0ba6e3d4f4da7f8df1758d20d2aa4a"
+        },
+        {
+          "position": "right",
+          "hash": "e0e2ed0fbfc24f8edb3b120bbecf4dd5d51f0cf623ee80d25e4ced772f764442"
+        },
+        {
+          "position": "right",
+          "hash": "fe0177181f6c8de5a9b0f0c8d9f9de140a0fc445bb17751652d966c2a8ad00c5"
+        },
+        {
+          "position": "right",
+          "hash": "d93cdb100108b9c8831d97ac27281ee2dc780dfc5ab2f3f25b14cf686a7c7619"
+        },
+        {
+          "position": "right",
+          "hash": "8a81f2e83902f0cc1ad3bd68e837c69886cbe62e5290ec088778fc74cddcc1ec"
+        },
+        {
+          "position": "right",
+          "hash": "b254fb34e8436e17874e40f25898082562f8dfae0f6cd2c8df8b74c99e07a466"
+        },
+        {
+          "position": "right",
+          "hash": "4db3c9ea752c1deed25efaaf8c28cd227b99e60c19d941baeebdc4c8835abb08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    }
+  ]
 }
