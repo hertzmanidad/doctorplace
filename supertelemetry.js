@@ -459,3 +459,72 @@
   setInterval(computeLiveSha,5000);
   setInterval(applyCleanLayout,250);
 })();
+
+(function(){
+  if(window.__AN01_V10_TOTAL_PRECISION)return;
+  window.__AN01_V10_TOTAL_PRECISION=true;
+
+  // Cargar memoria persistente inmediatamente antes de cualquier renderizado
+  let snap={};
+  try{snap=JSON.parse(localStorage.getItem("an01_telemetry_snapshot_v2")||"{}");}catch{}
+  window.__AN01_SESSION_CRYSTALS=Number(snap.crystals||0);
+  window.__AN01_NODE_DELTA=Object.assign({base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0},snap.nodeDelta||{});
+  const baseOracleCounts={};
+
+  setInterval(()=>{
+    try{
+      localStorage.setItem("an01_telemetry_snapshot_v2",JSON.stringify({
+        crystals:window.__AN01_SESSION_CRYSTALS||0,
+        nodeDelta:window.__AN01_NODE_DELTA||{},
+        ts:Date.now()
+      }));
+    }catch{}
+  },800);
+
+  setInterval(()=>{
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(!panel||panel.style.display==="none")return;
+
+    // A. Forzar ancho 100% y centrado simetrico en el bloque superior (Canvas + 3 Triadas + Orbita)
+    const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
+    if(mat&&mat.parentElement&&mat.parentElement.parentElement){
+      const grid=mat.parentElement.parentElement;
+      if(grid.parentElement){
+        grid.parentElement.style.width="100%";
+        grid.parentElement.style.maxWidth="100%";
+        grid.parentElement.style.display="flex";
+        grid.parentElement.style.flexDirection="column";
+        grid.parentElement.style.alignItems="center";
+      }
+      grid.style.cssText="display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin:8px 0 !important;";
+      Array.from(grid.children).forEach((card,idx)=>{
+        card.style.cssText+=";box-sizing:border-box !important;width:100% !important;min-width:0 !important;text-align:center !important;display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;";
+        if(idx===3)card.style.gridColumn="1 / -1";
+      });
+    }
+
+    // B. Mostrar el total unificado de AX por nodo (ej. 68 AX en lugar de 66+2 AX) conservando memoria tras Alt+Shift+R
+    const mapKeys=[
+      ["base","frecuencia base"],["regeneracion","regeneraci"],["raiz","chakra ra"],
+      ["sacro","chakra sacro"],["plexo","plexo solar"],["corazon","coraz"],
+      ["garganta","garganta"],["ajna","tercer ojo"],["corona","corona"]
+    ];
+    Array.from(panel.querySelectorAll("span")).forEach(sp=>{
+      if(sp.children.length===0&&/\d+(?:\+\d+)?\s*AX/.test(sp.textContent)){
+        const card=sp.closest("div[style*='border']")||sp.parentElement;
+        const low=card?card.textContent.toLowerCase():"";
+        for(const [k,needle] of mapKeys){
+          if(low.includes(needle)){
+            const m=sp.textContent.match(/^(\[[^\]]+\]\s*\u00b7\s*)(\d+)/);
+            if(m){
+              if(!baseOracleCounts[k])baseOracleCounts[k]=Number(m[2]);
+              const totalAx=baseOracleCounts[k]+(window.__AN01_NODE_DELTA[k]||0);
+              sp.textContent=m[1]+totalAx+" AX";
+            }
+            break;
+          }
+        }
+      }
+    });
+  },250);
+})();
