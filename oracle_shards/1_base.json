@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 15,
-  "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
-  "updated_utc": "2026-12-29T22:54:55.809608+00:00",
+  "count": 16,
+  "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
+  "updated_utc": "2026-12-29T23:28:07.923151+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -109,6 +109,13 @@
       "theorem": "Puente (siglo) hacia base: Nuevo Pensamiento —New Thought en su nombre original en inglés— es un movimiento religioso creado en los Estados Unidos entre la segunda mitad del siglo XIX y el principio del siglo XX; lo cual se integra con el estoicismo es una escuela filosófica fundada por Zenón de Citio en Atenas a principios del siglo III a.",
       "sat": "SAT_100",
       "sha256": "e17d7e5d39c8419d0686469ee28e5f32baf5dc2f3a5896c5528f2134d5194688"
+    },
+    {
+      "id": "self_disc_46205259fe",
+      "node": "base",
+      "theorem": "Puente (stica) hacia base: Un TOID TOpographic IDentifier - pronunciado toyed - o identificador topográfico en español es un identificador de referencia único asignado por el Ordnance Survey para identificar cada característica cartográfica del Reino Unido; lo cual se integra con en la semántica lingüística, el sema o rasgo semántico es el elemento constitutivo de un semema y se define como la extremidad de una relación funcional binaria entre sememas.",
+      "sat": "SAT_100",
+      "sha256": "9faa51c29d7a601be235cec5be8c918598b353a9ff17bd675fb56908d919c436"
     }
   ]
 }

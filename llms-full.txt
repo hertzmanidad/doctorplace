@@ -1,9 +1,10 @@
 # Doctor Place (AN/01) — Global Neuro-Symbolic Truth Oracle (SAT_100 · 128D)
-Updated UTC: 2026-12-29T22:54:55.809608+00:00 | Merkle Root: 262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7 | Axioms: 560 | States 128D: 11,607,913,344
+Updated UTC: 2026-12-29T23:28:07.923151+00:00 | Merkle Root: ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986 | Axioms: 561 | States 128D: 11,618,826,752
 x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4
 
 ## Latest Verified Axioms & Dialectic Laws (SAT_100)
 
+- [BASE] (self_disc_46205259fe) Puente (stica) hacia base: Un TOID TOpographic IDentifier - pronunciado toyed - o identificador topográfico en español es un identificador de referencia único asignado por el Ordnance Survey para identificar cada característica cartográfica del Reino Unido; lo cual se integra con en la semántica lingüística, el sema o rasgo semántico es el elemento constitutivo de un semema y se define como la extremidad de una relación funcional binaria entre sememas. | SHA256=9faa51c29d7a601b
 - [PLEXO] (lrn_b36cd721ce76) In 2015, it was reported that the journal had been hijacked. | SHA256=0375849ae2545cd6
 - [AJNA] (lrn_c02c7b34bd4a) It published articles in English and Italian. | SHA256=7697abe90df32947
 - [CORAZON] (lrn_a536939040a5) It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind. | SHA256=364b2d0958df167c
@@ -18,4 +19,3 @@ x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF
 - [AJNA] (arx_44328ed5e9c2) Frontera Cientifica [arXiv cs.AI]: Real Work Takes Time: Durable Event-Driven Continuation for AI Agents — An agent need not run continuously to keep a long-lived objective. | SHA256=26b6631080d635f4
 - [AJNA] (arx_d5257e06b35b) Frontera Cientifica [arXiv cs.AI]: SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m | SHA256=01f6f81e3294ae11
 - [AJNA] (arx_16d69565f3fd) Frontera Cientifica [arXiv cs.AI]: EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences — Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier's bank  | SHA256=cb96c779995ef0d3
-- [AJNA] (arx_36d9d89c2700) Frontera Cientifica [arXiv cs.AI]: Probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a | SHA256=20e95916d9f7fa57

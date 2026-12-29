@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T22:54:55.809608+00:00",
+  "updated_utc": "2026-12-29T23:28:07.923151+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
-    "pure_axioms": 560,
+    "merkle_root_sha256": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
+    "pure_axioms": 561,
     "purity": "100.0%",
-    "synapses": 20958,
-    "combinatorial_states_128d": 11607913344,
+    "synapses": 20971,
+    "combinatorial_states_128d": 11618826752,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,7 +16,7 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 15,
+        "count": 16,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
@@ -82,12 +82,62 @@
   },
   "latest_verified_proofs": [
     {
+      "id": "self_disc_46205259fe",
+      "node": "base",
+      "theorem": "Puente (stica) hacia base: Un TOID TOpographic IDentifier - pronunciado toyed - o identificador topográfico en español es un identificador de referencia único asignado por el Ordnance Survey para identificar cada característica cartográfica del Reino Unido; lo cual se integra con en la semántica lingüística, el sema o rasgo semántico es el elemento constitutivo de un semema y se define como la extremidad de una relación funcional binaria entre sememas.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "9faa51c29d7a601be235cec5be8c918598b353a9ff17bd675fb56908d919c436",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "9faa51c29d7a601be235cec5be8c918598b353a9ff17bd675fb56908d919c436"
+        },
+        {
+          "position": "right",
+          "hash": "dd5b8098e625b87b443b090b4a9b258b2c6c82256311b45bcd925f1ec82090af"
+        },
+        {
+          "position": "right",
+          "hash": "290dce0e32c493c9344ffe3abdbaefb9c843c205546d71deb780f942fbe92d9e"
+        },
+        {
+          "position": "right",
+          "hash": "92756a5fb41f3b6c5f0d92d7a89ca0aea1cffc2cb6b9555ba400806f7ea56a9a"
+        },
+        {
+          "position": "left",
+          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+        },
+        {
+          "position": "left",
+          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
+        },
+        {
+          "position": "right",
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
+        },
+        {
+          "position": "right",
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
+        },
+        {
+          "position": "right",
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
       "id": "lrn_b36cd721ce76",
       "node": "plexo",
       "theorem": "In 2015, it was reported that the journal had been hijacked.",
       "sat_status": "SAT_100",
       "leaf_sha256": "0375849ae2545cd696911ac442c5b7f143e00858a503974cfc5dfe160ac80b7d",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "left",
@@ -107,7 +157,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -115,15 +165,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -137,7 +187,7 @@
       "theorem": "It published articles in English and Italian.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7697abe90df329479f3831cd8dc17fc37a14992e391bfc0403083184a86c7d3c",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "right",
@@ -157,7 +207,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -165,15 +215,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -187,7 +237,7 @@
       "theorem": "It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind.",
       "sat_status": "SAT_100",
       "leaf_sha256": "364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "left",
@@ -207,7 +257,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -215,15 +265,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -237,7 +287,7 @@
       "theorem": "Epistemologia was a biannual peer-reviewed academic journal of philosophy.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4aa003caa3918fa11525cb3e3b7b8bd6cb7b63e87c6dc3279c276211d0acdd86",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "right",
@@ -257,7 +307,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -265,15 +315,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -287,7 +337,7 @@
       "theorem": "La epistemología, del griego ἐπιστήμη ─epistḗmē ─ y λόγος ─lógos («estudio»)─, es la rama de la filosofía que estudia el conocimiento: su naturaleza, posibilidad, alcance y fundamentos.",
       "sat_status": "SAT_100",
       "leaf_sha256": "f91870a1dac6ea86a1c22b79090264e3caacf7589f5d17da9df0f413a0714d26",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "left",
@@ -307,7 +357,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -315,15 +365,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -337,7 +387,7 @@
       "theorem": "Puente (otras) hacia raiz: Los flysch son facies rocosas de origen sedimentario compuestas por alternancia rítmica de capas de rocas duras cohesivas calizas, pizarras o areniscas intercaladas con otras más blandas friables margas o lutitas; lo cual se integra con el pacifismo es el conjunto de doctrinas encaminadas a mantener la paz entre las naciones.​ Se opone a la guerra y a otras formas de violencia a través de un movimiento político, religioso, o como una ideología específica.",
       "sat_status": "SAT_100",
       "leaf_sha256": "1e5ea6eb8b54af0bb62c3af7e7ce6e38f154d63dc214f823cc2bb7d453ce4226",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "right",
@@ -357,7 +407,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -365,15 +415,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -387,7 +437,7 @@
       "theorem": "Una interpretación de un lenguaje formal es básicamente una asignación de significados a sus símbolos, y de condiciones de verdad a sus fórmulas bien formadas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4e7323a7b5169e7d363c2e851116fc36e6d9f3c0dc22a34797a8a3f87d92a2b5",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "left",
@@ -407,7 +457,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -415,15 +465,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -437,7 +487,7 @@
       "theorem": "Los lenguajes formales pueden definirse sin necesidad de dar ningún significado a sus expresiones.",
       "sat_status": "SAT_100",
       "leaf_sha256": "f245a405a6d4e2dacf9bf65650e3e3b2255b336b18c590579eaad9c0138bfa34",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "right",
@@ -457,7 +507,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -465,15 +515,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -487,7 +537,7 @@
       "theorem": "La semántica formal es el estudio de las interpretaciones de los lenguajes formales.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a2992584d13249642b68d7aa027b694bfae09228d0a2118b9a4902f41a794c10",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "left",
@@ -507,7 +557,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -515,15 +565,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -537,7 +587,7 @@
       "theorem": "Partiendo de un estado inicial y una entrada determinada, la aplicación de los pasos sucesivos de un algoritmo conduce a un estado final que proporciona una solución al problema planteado.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4de8875f770d60e8a0906a536e3de5541b68600503c0437b585a451934a2d726",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "right",
@@ -557,7 +607,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -565,15 +615,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -587,7 +637,7 @@
       "theorem": "Puente (siglo) hacia base: Nuevo Pensamiento —New Thought en su nombre original en inglés— es un movimiento religioso creado en los Estados Unidos entre la segunda mitad del siglo XIX y el principio del siglo XX; lo cual se integra con el estoicismo es una escuela filosófica fundada por Zenón de Citio en Atenas a principios del siglo III a.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e17d7e5d39c8419d0686469ee28e5f32baf5dc2f3a5896c5528f2134d5194688",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "left",
@@ -607,7 +657,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -615,15 +665,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -637,7 +687,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Real Work Takes Time: Durable Event-Driven Continuation for AI Agents — An agent need not run continuously to keep a long-lived objective.",
       "sat_status": "SAT_100",
       "leaf_sha256": "26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "right",
@@ -657,7 +707,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -665,15 +715,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -687,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m",
       "sat_status": "SAT_100",
       "leaf_sha256": "01f6f81e3294ae113da4fdaf1449812987ec0e05c37337d0fb85101ea44517a3",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "left",
@@ -707,7 +757,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -715,15 +765,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
@@ -737,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences — Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier's bank ",
       "sat_status": "SAT_100",
       "leaf_sha256": "cb96c779995ef0d35265ac0fa720217937eef2f1bffbdde54684032c00f13105",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+      "merkle_root": "ce65499d2fb489ac078eaf0df02dfa844c5af8c26b349ce9e44888e747d7d986",
       "merkle_proof": [
         {
           "position": "right",
@@ -757,7 +807,7 @@
         },
         {
           "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
+          "hash": "260653584fddbb7325736c22a62dff22da6f2eebdd3522c2f2bcc2baa8fe5fc3"
         },
         {
           "position": "left",
@@ -765,65 +815,15 @@
         },
         {
           "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
+          "hash": "3e56aa3c999d85bb18b1f2810b370ccf456a9b55d8626972ec17b50288b7eaf8"
         },
         {
           "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
+          "hash": "d830954aac342a22028a4cb01fa9fa612d8fb32cc5159b2a0f10b01929121936"
         },
         {
           "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_36d9d89c2700",
-      "node": "ajna",
-      "theorem": "Frontera Cientifica [arXiv cs.AI]: Probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "20e95916d9f7fa57d6a3f71a125b742d00459a8910d7b15eb7c8a5956599efd3",
-      "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "7956df489f6ed933d924fa2d22c161c1848c488bbef98fba3283e08db1dd65a9"
-        },
-        {
-          "position": "right",
-          "hash": "5c942bcafa9754abb0f9f410a53798cc2d6765cbe99dd15af9c0717748f13c7f"
-        },
-        {
-          "position": "right",
-          "hash": "95672a8aaf96234b652359498302845a6a1e22dda93d28cc5d4375a3d2ebc5a4"
-        },
-        {
-          "position": "right",
-          "hash": "1ce9af27066f38264b0b3de55b928f70ee0c72b35f0b5a9a64f663f16c06626d"
-        },
-        {
-          "position": "right",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9e75c5fc5a05ca73894c26d9f870569ae59f0e0827b99c2fdc9c229e491b60c2"
-        },
-        {
-          "position": "right",
-          "hash": "9a8067c2461fc91d03d2769b8bece4f4250a56a5b22edb571ea19ffe2a1c5110"
-        },
-        {
-          "position": "right",
-          "hash": "d179583282f5508cf7e82097bfc60cca267cb2bac77fe06fe9379c59b92d2d64"
+          "hash": "0006a9f91c3dad975c2c8f2d0298b57c2172639994e35f4c0eb6be2d9550a37a"
         },
         {
           "position": "left",
