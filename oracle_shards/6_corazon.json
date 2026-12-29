@@ -2,8 +2,8 @@
   "shard": "6_corazon",
   "harmonic_hz": 639,
   "count": 71,
-  "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
-  "updated_utc": "2026-12-29T20:15:17.929047+00:00",
+  "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
+  "updated_utc": "2026-12-29T21:00:09.504931+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",

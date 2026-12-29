@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T20:15:17.929047+00:00",
+  "updated_utc": "2026-12-29T21:00:09.504931+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
-    "pure_axioms": 545,
+    "merkle_root_sha256": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
+    "pure_axioms": 550,
     "purity": "100.0%",
-    "synapses": 20462,
-    "combinatorial_states_128d": 11058267904,
+    "synapses": 20683,
+    "combinatorial_states_128d": 11312077824,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,7 +16,7 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 14,
+        "count": 15,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
@@ -58,7 +58,7 @@
       {
         "node": "ajna",
         "hz": 852,
-        "count": 125,
+        "count": 129,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
       },
       {
@@ -82,32 +82,32 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_e56c1c113d",
-      "node": "raiz",
-      "theorem": "Puente (tiempo) hacia raiz: Con el tiempo, se desarrolló una variedad de formas diferentes de Estados, empleando una variedad de justificaciones para su existencia como el derecho divino, la teoría del contrato social, etc; lo cual se integra con al mismo tiempo, trata de mostrar una nueva forma de ver las matemáticas sin incluir las nociones de elementos, pertenencia, entre otras.",
+      "id": "self_disc_03f5daa4c8",
+      "node": "base",
+      "theorem": "Puente (siglo) hacia base: Nuevo Pensamiento —New Thought en su nombre original en inglés— es un movimiento religioso creado en los Estados Unidos entre la segunda mitad del siglo XIX y el principio del siglo XX; lo cual se integra con el estoicismo es una escuela filosófica fundada por Zenón de Citio en Atenas a principios del siglo III a.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "7956df489f6ed933d924fa2d22c161c1848c488bbef98fba3283e08db1dd65a9",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "leaf_sha256": "e17d7e5d39c8419d0686469ee28e5f32baf5dc2f3a5896c5528f2134d5194688",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
-          "position": "right",
-          "hash": "7956df489f6ed933d924fa2d22c161c1848c488bbef98fba3283e08db1dd65a9"
+          "position": "left",
+          "hash": "26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e"
         },
         {
           "position": "right",
-          "hash": "ad06a13042da7e5437699144c2a0472496c311aeaaec49cafea907936653a863"
+          "hash": "53e5579d69b1ad0563081a58069cbe91f898aebefedd8c8be24b620b2ddb6d8b"
+        },
+        {
+          "position": "left",
+          "hash": "e7a33a301f376ae4af3a12a16fbbdf1447f671823831e13e8831bf7d2edadae3"
         },
         {
           "position": "right",
-          "hash": "6ffe8c58c3261368b191b582c84bddcdad36890070f6d4413a8889682d4ca116"
+          "hash": "4a3573cc8612eec82fc542a2141e03289bdd8b6cf9c32314b0e975609c16bfd1"
         },
         {
           "position": "right",
-          "hash": "be20c6ed48559d62abc1945720ec0e4fce4c7d6053b08191bebeede424f9e0e9"
-        },
-        {
-          "position": "right",
-          "hash": "3f9dcd494e14feac38d2442d1589965d62bffda94d16aa3fc53495300488db15"
+          "hash": "58b10de4ec0caef44766ec830545b7f51ee14ff6f63bec28c92a13599d1c240d"
         },
         {
           "position": "left",
@@ -115,15 +115,265 @@
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_44328ed5e9c2",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Real Work Takes Time: Durable Event-Driven Continuation for AI Agents — An agent need not run continuously to keep a long-lived objective.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "e17d7e5d39c8419d0686469ee28e5f32baf5dc2f3a5896c5528f2134d5194688"
+        },
+        {
+          "position": "right",
+          "hash": "53e5579d69b1ad0563081a58069cbe91f898aebefedd8c8be24b620b2ddb6d8b"
+        },
+        {
+          "position": "left",
+          "hash": "e7a33a301f376ae4af3a12a16fbbdf1447f671823831e13e8831bf7d2edadae3"
+        },
+        {
+          "position": "right",
+          "hash": "4a3573cc8612eec82fc542a2141e03289bdd8b6cf9c32314b0e975609c16bfd1"
+        },
+        {
+          "position": "right",
+          "hash": "58b10de4ec0caef44766ec830545b7f51ee14ff6f63bec28c92a13599d1c240d"
+        },
+        {
+          "position": "left",
+          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
+        },
+        {
+          "position": "right",
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
+        },
+        {
+          "position": "right",
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
+        },
+        {
+          "position": "right",
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_d5257e06b35b",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "01f6f81e3294ae113da4fdaf1449812987ec0e05c37337d0fb85101ea44517a3",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "cb96c779995ef0d35265ac0fa720217937eef2f1bffbdde54684032c00f13105"
+        },
+        {
+          "position": "left",
+          "hash": "26846e05225a59691352ce10609dd067d9d6a5fe8a9c341cacd137f2bb4b1e34"
+        },
+        {
+          "position": "right",
+          "hash": "ce55018bf191b859aafdec22d61eb1ca21b2a7f6dbf890c080a6ba7c95048cb6"
+        },
+        {
+          "position": "right",
+          "hash": "4a3573cc8612eec82fc542a2141e03289bdd8b6cf9c32314b0e975609c16bfd1"
+        },
+        {
+          "position": "right",
+          "hash": "58b10de4ec0caef44766ec830545b7f51ee14ff6f63bec28c92a13599d1c240d"
+        },
+        {
+          "position": "left",
+          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
+        },
+        {
+          "position": "right",
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
+        },
+        {
+          "position": "right",
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
+        },
+        {
+          "position": "right",
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_16d69565f3fd",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences — Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier's bank ",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "cb96c779995ef0d35265ac0fa720217937eef2f1bffbdde54684032c00f13105",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "01f6f81e3294ae113da4fdaf1449812987ec0e05c37337d0fb85101ea44517a3"
+        },
+        {
+          "position": "left",
+          "hash": "26846e05225a59691352ce10609dd067d9d6a5fe8a9c341cacd137f2bb4b1e34"
+        },
+        {
+          "position": "right",
+          "hash": "ce55018bf191b859aafdec22d61eb1ca21b2a7f6dbf890c080a6ba7c95048cb6"
+        },
+        {
+          "position": "right",
+          "hash": "4a3573cc8612eec82fc542a2141e03289bdd8b6cf9c32314b0e975609c16bfd1"
+        },
+        {
+          "position": "right",
+          "hash": "58b10de4ec0caef44766ec830545b7f51ee14ff6f63bec28c92a13599d1c240d"
+        },
+        {
+          "position": "left",
+          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
+        },
+        {
+          "position": "right",
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
+        },
+        {
+          "position": "right",
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
+        },
+        {
+          "position": "right",
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_36d9d89c2700",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "20e95916d9f7fa57d6a3f71a125b742d00459a8910d7b15eb7c8a5956599efd3",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "7956df489f6ed933d924fa2d22c161c1848c488bbef98fba3283e08db1dd65a9"
+        },
+        {
+          "position": "right",
+          "hash": "5c942bcafa9754abb0f9f410a53798cc2d6765cbe99dd15af9c0717748f13c7f"
+        },
+        {
+          "position": "right",
+          "hash": "ce55018bf191b859aafdec22d61eb1ca21b2a7f6dbf890c080a6ba7c95048cb6"
+        },
+        {
+          "position": "right",
+          "hash": "4a3573cc8612eec82fc542a2141e03289bdd8b6cf9c32314b0e975609c16bfd1"
+        },
+        {
+          "position": "right",
+          "hash": "58b10de4ec0caef44766ec830545b7f51ee14ff6f63bec28c92a13599d1c240d"
+        },
+        {
+          "position": "left",
+          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
+        },
+        {
+          "position": "right",
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
+        },
+        {
+          "position": "right",
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
+        },
+        {
+          "position": "right",
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_e56c1c113d",
+      "node": "raiz",
+      "theorem": "Puente (tiempo) hacia raiz: Con el tiempo, se desarrolló una variedad de formas diferentes de Estados, empleando una variedad de justificaciones para su existencia como el derecho divino, la teoría del contrato social, etc; lo cual se integra con al mismo tiempo, trata de mostrar una nueva forma de ver las matemáticas sin incluir las nociones de elementos, pertenencia, entre otras.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "7956df489f6ed933d924fa2d22c161c1848c488bbef98fba3283e08db1dd65a9",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "20e95916d9f7fa57d6a3f71a125b742d00459a8910d7b15eb7c8a5956599efd3"
+        },
+        {
+          "position": "right",
+          "hash": "5c942bcafa9754abb0f9f410a53798cc2d6765cbe99dd15af9c0717748f13c7f"
+        },
+        {
+          "position": "right",
+          "hash": "ce55018bf191b859aafdec22d61eb1ca21b2a7f6dbf890c080a6ba7c95048cb6"
+        },
+        {
+          "position": "right",
+          "hash": "4a3573cc8612eec82fc542a2141e03289bdd8b6cf9c32314b0e975609c16bfd1"
+        },
+        {
+          "position": "right",
+          "hash": "58b10de4ec0caef44766ec830545b7f51ee14ff6f63bec28c92a13599d1c240d"
+        },
+        {
+          "position": "left",
+          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
+        },
+        {
+          "position": "right",
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
+        },
+        {
+          "position": "right",
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
+        },
+        {
+          "position": "right",
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -137,7 +387,7 @@
       "theorem": "La complejidad de Kolmogórov también se denomina complejidad descriptiva o complejidad de Kolmogoróv-Chaitin, complejidad estocástica, o entropía algorítmica.",
       "sat_status": "SAT_100",
       "leaf_sha256": "28e7adfb14c2497becf233155b4fcafcf495b3498377ebc329ca30f594107522",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "left",
@@ -161,19 +411,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -187,7 +437,7 @@
       "theorem": "En la teoría de la computación, la complejidad de Kolmogórov es el tamaño o cantidad de información del programa de computadora más corto que produce cierto resultado.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7b72c41205506db902d933d407f2029f4f24192f6311ec24d62423616b507c55",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "right",
@@ -211,19 +461,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -237,7 +487,7 @@
       "theorem": "Puente (puede) hacia base: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con una cámara de red, también llamada cámara IP, puede describirse como una cámara y un ordenador combinados para formar una única unidad.",
       "sat_status": "SAT_100",
       "leaf_sha256": "eda1b47c499f8f9f97641d451247b0c43d3518676359270feca5b896ea91fe22",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "left",
@@ -261,19 +511,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -287,7 +537,7 @@
       "theorem": "La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros.",
       "sat_status": "SAT_100",
       "leaf_sha256": "ffa0cd60c9eabcc565331949b01b7df3b7f0b1966f59491eb3b36916d2a1ff50",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "right",
@@ -311,19 +561,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -337,7 +587,7 @@
       "theorem": "Shannon y Warren Weaver a finales de la década de 1940.",
       "sat_status": "SAT_100",
       "leaf_sha256": "995a56acffe2ab3dab85170bef6a9aec10a1d6780435135d1a224b29397557f4",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "left",
@@ -361,19 +611,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -387,7 +637,7 @@
       "theorem": "La teoría de la información, también conocida como teoría matemática de la comunicación o teoría matemática de la información, es una propuesta teórica presentada por Claude E.",
       "sat_status": "SAT_100",
       "leaf_sha256": "9c3d77d7f799b0113ea1b69951d67c9dd4a6f90fc9345d2ce13c061f73318610",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "right",
@@ -411,19 +661,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -437,7 +687,7 @@
       "theorem": "Se trata de una disciplina que reflexiona sobre los fundamentos, métodos, límites y alcances de la ciencia; podría decirse que busca responder a la pregunta cómo se hace la ciencia.",
       "sat_status": "SAT_100",
       "leaf_sha256": "af82f923ba30e47cfdf0908defac468e5678a239ec9f00eb702a7d307bebc8f8",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "left",
@@ -461,19 +711,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -487,7 +737,7 @@
       "theorem": "La filosofía de la ciencia es la rama de la filosofía que investiga el conocimiento científico y la práctica científica, se ocupa de examinar y describir la estructura de la ciencia y de los métodos que siguen los científicos para trabajar en ella.",
       "sat_status": "SAT_100",
       "leaf_sha256": "55034a5f8fb5af6916d0435d7e1f9afdfbb95452b9d366f037747235e235ffc9",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "right",
@@ -511,19 +761,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
@@ -537,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu",
       "sat_status": "SAT_100",
       "leaf_sha256": "987812ccbf5cf18a67e2cf5158af624eaea9a15c0423d05de0c099d857c31a45",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+      "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
       "merkle_proof": [
         {
           "position": "left",
@@ -561,269 +811,19 @@
         },
         {
           "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
+          "hash": "3ae09078066e77debd5533578b4b39a7d94b5d92d2e52fef0171252a4cdf6894"
         },
         {
           "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
+          "hash": "790409aaeccc5a488d5e2528c8c89c5acab8d6f88f758930a686e310f15c3ace"
         },
         {
           "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
+          "hash": "f97a61773c21a6d5b291b7db99aeb2d1f2483ac02901be6c7f7f6bf8b3951730"
         },
         {
           "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_dc773c2c00d8",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv quant-ph]: A New Exactly Solvable Model of a Linear Harmonic Oscillator with Position-Dependent Mass and a Limiting Relation between Laguerre and Hermite Polynomials — We constructed a new exactly solvable model of the non-relativist",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "04d4fbca707e5b6891b2342866d0fcad53048496ef2e0ade7dd15e18ab9217b9",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "987812ccbf5cf18a67e2cf5158af624eaea9a15c0423d05de0c099d857c31a45"
-        },
-        {
-          "position": "left",
-          "hash": "89035afa70ec6c82475dbd9e2210ac5e3158835944aaa30274cde45d5c9c32d8"
-        },
-        {
-          "position": "left",
-          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
-        },
-        {
-          "position": "right",
-          "hash": "537cb1b088f36c4fe6bfcdd354a52f31454f53f075564abfde134c71abb756bd"
-        },
-        {
-          "position": "left",
-          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
-        },
-        {
-          "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
-        },
-        {
-          "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
-        },
-        {
-          "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
-        },
-        {
-          "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_65dd9c5c1056",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv quant-ph]: Arbitrated quantum digital signature based on a secret sharing protocol — In this work we propose a new quantum digital signature protocol based on the quantum secret sharing protocol and Grover's search.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "4a0825862187a5479e1fa1150d69436d69cfb2da284f58da86053a16315bcfdb",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "ead685e8a42120d2871fbd691123f908c7dc3509875817b99ac117a456899549"
-        },
-        {
-          "position": "right",
-          "hash": "5d51038a279fe2b42d1e43af250779bb60a55426654327fa33ecb2d92b896940"
-        },
-        {
-          "position": "left",
-          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
-        },
-        {
-          "position": "right",
-          "hash": "537cb1b088f36c4fe6bfcdd354a52f31454f53f075564abfde134c71abb756bd"
-        },
-        {
-          "position": "left",
-          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
-        },
-        {
-          "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
-        },
-        {
-          "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
-        },
-        {
-          "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
-        },
-        {
-          "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_3884d5e1dd84",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv quant-ph]: Bigger Polygons, Better Holography: Qudit Error-Correcting Codes from Graph States — In the AdS/CFT correspondence, an operator at the centre of the bulk can be reconstructed from any connected region covering more than ha",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "ead685e8a42120d2871fbd691123f908c7dc3509875817b99ac117a456899549",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "4a0825862187a5479e1fa1150d69436d69cfb2da284f58da86053a16315bcfdb"
-        },
-        {
-          "position": "right",
-          "hash": "5d51038a279fe2b42d1e43af250779bb60a55426654327fa33ecb2d92b896940"
-        },
-        {
-          "position": "left",
-          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
-        },
-        {
-          "position": "right",
-          "hash": "537cb1b088f36c4fe6bfcdd354a52f31454f53f075564abfde134c71abb756bd"
-        },
-        {
-          "position": "left",
-          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
-        },
-        {
-          "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
-        },
-        {
-          "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
-        },
-        {
-          "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
-        },
-        {
-          "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_01c5cdaad7",
-      "node": "regeneracion",
-      "theorem": "Puente (forma) hacia regeneracion: Del latín eurythmia.​ La euritmia es el arte o la cualidad de moverse de forma armoniosa y con belleza; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "e7e86f7f20a1b1f0392ad5e8c91e1eb207889f457cc12b371ff21f34b24441d3",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "7cba5c442e5a8b1261e41a8db8dc45ebda9f0b295c5aef3333ae5fa7bf8fc6d6"
-        },
-        {
-          "position": "left",
-          "hash": "39244830c20f83b6e7cbbb88751a44f9ba1757c759e71c59f8665c44bf7b7793"
-        },
-        {
-          "position": "right",
-          "hash": "88f62b7529fe71fd9af3d4508e67e5f83f54bff3dd7e0b19bebdd639cf220161"
-        },
-        {
-          "position": "right",
-          "hash": "537cb1b088f36c4fe6bfcdd354a52f31454f53f075564abfde134c71abb756bd"
-        },
-        {
-          "position": "left",
-          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
-        },
-        {
-          "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
-        },
-        {
-          "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
-        },
-        {
-          "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
-        },
-        {
-          "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "lrn_b920b41d1e20",
-      "node": "ajna",
-      "theorem": "Estas técnicas se utilizan tanto en el arte como en la ciencia y en la tecnología.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "7cba5c442e5a8b1261e41a8db8dc45ebda9f0b295c5aef3333ae5fa7bf8fc6d6",
-      "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "e7e86f7f20a1b1f0392ad5e8c91e1eb207889f457cc12b371ff21f34b24441d3"
-        },
-        {
-          "position": "left",
-          "hash": "39244830c20f83b6e7cbbb88751a44f9ba1757c759e71c59f8665c44bf7b7793"
-        },
-        {
-          "position": "right",
-          "hash": "88f62b7529fe71fd9af3d4508e67e5f83f54bff3dd7e0b19bebdd639cf220161"
-        },
-        {
-          "position": "right",
-          "hash": "537cb1b088f36c4fe6bfcdd354a52f31454f53f075564abfde134c71abb756bd"
-        },
-        {
-          "position": "left",
-          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
-        },
-        {
-          "position": "right",
-          "hash": "cc8017175c6969d4b03a4836009fdd73234910b9f7e0294ec0a4a6cc18389d6a"
-        },
-        {
-          "position": "right",
-          "hash": "016076b109e784b5e01104f6835ed54b648d92d1b8bea8f67979533bba6704ce"
-        },
-        {
-          "position": "right",
-          "hash": "cebd40f697ba7434950b23d4342ff977c7493cb6b0b7b46e8a21651db8eb4918"
-        },
-        {
-          "position": "right",
-          "hash": "647d58aca90568220987ce069a38d4a0719b9dabafa0d4c521ed1032c584d7f3"
+          "hash": "f9e1b8e456f70d8d55f379369c6971b4773f1af65e2e3350f00bd1110dc2fd9a"
         },
         {
           "position": "left",
