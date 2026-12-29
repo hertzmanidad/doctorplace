@@ -81,4 +81,49 @@
     voice_hz:STATE.voiceHz,
     voice_active:STATE.voiceActive
   })};
+
+  // 3. Sensor de Dinamica de Teclado (0 registro de teclas, solo intervalos temporales en RAM)
+  const KBD={downAt:{},dwells:[],flights:[],corrections:0,totalKeys:0,lastKeyUp:0,flow:"armonico"};
+  window.addEventListener("keydown",(e)=>{
+    if(e.repeat)return;
+    const now=performance.now();
+    KBD.downAt[e.code]=now;
+    KBD.totalKeys++;
+    if(e.key==="Backspace"||e.key==="Delete")KBD.corrections++;
+    if(KBD.lastKeyUp>0){
+      const fl=now-KBD.lastKeyUp;
+      if(fl>20&&fl<2500){KBD.flights.push(fl);if(KBD.flights.length>24)KBD.flights.shift();}
+    }
+  },{passive:true});
+
+  window.addEventListener("keyup",(e)=>{
+    const now=performance.now();
+    KBD.lastKeyUp=now;
+    const t0=KBD.downAt[e.code];
+    if(t0){
+      const dw=now-t0;delete KBD.downAt[e.code];
+      if(dw>10&&dw<1200){KBD.dwells.push(dw);if(KBD.dwells.length>24)KBD.dwells.shift();}
+    }
+    if(KBD.flights.length>=4){
+      const avgFl=KBD.flights.reduce((a,b)=>a+b,0)/KBD.flights.length;
+      const avgDw=KBD.dwells.length?(KBD.dwells.reduce((a,b)=>a+b,0)/KBD.dwells.length):85;
+      const corrRatio=KBD.totalKeys>5?(KBD.corrections/KBD.totalKeys):0;
+      STATE.cadenceBpm=Math.min(180,Math.max(45,Math.round(12000/Math.max(60,avgFl))));
+      STATE.pressure=Number(Math.min(1,Math.max(0.1,avgDw/180)).toFixed(2));
+      if(corrRatio>0.22){KBD.flow="reflexivo_duda";STATE.activeNode=SOLFEGGIO[2];}
+      else if(avgFl<145){KBD.flow="rapido_urgente";STATE.activeNode=SOLFEGGIO[6];}
+      else if(avgFl>380){KBD.flow="pausado_profundo";STATE.activeNode=SOLFEGGIO[7];}
+      else{KBD.flow="armonico";STATE.activeNode=SOLFEGGIO[5];}
+    }
+  },{passive:true});
+
+  window.AN01_SOMATIC.getReading=()=>({
+    node:STATE.activeNode.name,
+    hz:STATE.activeNode.hz,
+    pressure:STATE.pressure,
+    cadence_bpm:STATE.cadenceBpm,
+    flow:KBD.flow,
+    voice_hz:STATE.voiceHz,
+    voice_active:STATE.voiceActive
+  });
 })();

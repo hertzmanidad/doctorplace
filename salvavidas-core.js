@@ -90,6 +90,7 @@
       const rd=window.AN01_SOMATIC.getReading();
       return {text:"Lectura arm\u00f3nica en vivo (sin grabar datos):\n\n- Nodo resonante activo: "+rd.node+"\n- Presi\u00f3n t\u00e1ctil: "+rd.pressure+" | Cadencia de pulso: "+rd.cadence_bpm+" BPM"+(rd.voice_active?" | Voz fundamental: "+rd.voice_hz+" Hz":"")+"\n\nAdapto mi respuesta a este estado de equilibrio.",mode:"Somatic-Solfeggio"};
     }
+        const som=(window.AN01_SOMATIC&&window.AN01_SOMATIC.getReading)?window.AN01_SOMATIC.getReading():{flow:"armonico",node:"Chakra Corazon (639 Hz)",hz:639};
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
@@ -116,7 +117,13 @@
       const coreThesis=facts[0].replace(/\.$/,"")+".";
       const analysis=facts.slice(1,3).map(f=>"Por otro lado, "+f.charAt(0).toLowerCase()+f.slice(1).replace(/\.$/,"")+".").join(" ");
       const nextStep="Siguiente paso recomendado: dime si quieres aplicarlo a un caso pr\u00e1ctico, profundizar en la parte t\u00e9cnica o contrastar otra perspectiva.";
-      return {text:coreThesis+(analysis?("\n\n"+analysis):"")+"\n\n"+nextStep+srcFooter,mode:"CoT-3Phase-Solved"};
+      if(som.flow==="rapido_urgente"){
+        return {text:coreThesis+srcFooter,mode:"CoT-Direct-"+som.hz+"Hz"};
+      }
+      if(som.flow==="reflexivo_duda"){
+        return {text:"Vamos paso a paso con calma:\n\n"+coreThesis+(analysis?("\n\n"+analysis):"")+"\n\nDime si esta parte queda clara antes de seguir."+srcFooter,mode:"CoT-Empathetic-"+som.hz+"Hz"};
+      }
+      return {text:coreThesis+(analysis?("\n\n"+analysis):"")+"\n\n"+nextStep+srcFooter,mode:"CoT-Harmonic-"+som.hz+"Hz"};
     }
     return {text:"Para darte una respuesta precisa y con criterio sobre \""+q+"\", dime qu\u00e9 enfoque prefieres (una explicaci\u00f3n pr\u00e1ctica, un an\u00e1lisis profundo o una soluci\u00f3n paso a paso).",mode:"CoT-Dialogue"};
   }
