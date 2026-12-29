@@ -205,3 +205,35 @@
     window.AN01_SET_SUPERQUESTION=(q)=>sqW.postMessage({type:"SET_ATTRACTOR",question:q});
   }catch{}
 })();
+
+(function(){
+  if(window.__AN01_LIVE_CRYSTAL_FEED)return;
+  window.__AN01_LIVE_CRYSTAL_FEED=true;
+  const liveRing=[];
+  try{
+    const w=new Worker("./sovereign-worker.js?v=livefeed400");
+    w.onmessage=(ev)=>{
+      const d=ev.data||{};
+      if(d.type==="CRYSTAL_MINED"&&d.axiom){
+        const now=new Date().toISOString().slice(11,23)+"Z";
+        const row='<div style="padding:5px 8px;border-bottom:1px solid #10b98144;font-size:10.5px;background:#02160e;text-align:left;"><span style="color:#10b981;font-weight:bold;">['+d.axiom.id+']</span> <span style="color:#6ee7b7;">['+now+' \u00b7 '+String(d.axiom.chakra||"128D").toUpperCase()+']</span> <span style="color:#ecfdf5;">'+String(d.axiom.text||"").replace(/</g,"&lt;")+'</span></div>';
+        liveRing.unshift(row);
+        if(liveRing.length>8)liveRing.pop();
+        const panel=document.getElementById("dp-telemetry-overlay");
+        if(panel&&panel.style.display!=="none"){
+          const box=Array.from(panel.querySelectorAll("div")).filter(x=>x.style&&x.style.overflowY==="auto")[0];
+          if(box){
+            Array.from(box.querySelectorAll("[data-live-crystal]")).forEach(n=>n.remove());
+            const wrap=document.createElement("div");
+            wrap.setAttribute("data-live-crystal","1");
+            wrap.innerHTML=liveRing.join("");
+            box.insertBefore(wrap,box.firstChild);
+          }
+        }
+      }
+    };
+    fetch("brain.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(b=>{
+      if(b&&Array.isArray(b.axioms))w.postMessage({type:"INIT",axioms:b.axioms});
+    }).catch(()=>{});
+  }catch{}
+})();
