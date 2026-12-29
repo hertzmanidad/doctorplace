@@ -111,20 +111,29 @@
         search.onclick=(e)=>e.stopPropagation();
         search.oninput=()=>{
           const q=search.value.toLowerCase().trim();
-          Array.from(m.querySelectorAll("button[data-lang]")).forEach(b=>{
+          Array.from(m.querySelectorAll("button,div[data-lang]")).filter(x=>x.tagName!=="INPUT").forEach(b=>{
             b.style.display=(!q||b.textContent.toLowerCase().includes(q)||b.dataset.lang.includes(q))?"block":"none";
           });
         };
         m.prepend(search);
 
-        const existing=new Set(Array.from(m.querySelectorAll("[data-lang]")).map(el=>el.dataset.lang));
+        const existing=new Set();
+        Array.from(m.querySelectorAll("button,div,a,li")).forEach(el=>{
+          const dl=(el.dataset&&el.dataset.lang)||"";
+          if(dl)existing.add(dl.toLowerCase());
+          const mt=el.textContent.trim().match(/^([A-Z]{2,3})\s*[?\-]/);
+          if(mt)existing.add(mt[1].toLowerCase());
+        });
+        m.style.scrollbarWidth="thin";
+        m.style.scrollbarColor="#1e293b #020617";
         for(const [code,label] of WORLD_LANGS){
           if(existing.has(code))continue;
+          existing.add(code);
           const btn=document.createElement("button");
           btn.type="button";
           btn.dataset.lang=code;
-          btn.textContent=label+" ("+code.toUpperCase()+")";
-          btn.style.cssText="display:block;width:100%;text-align:left;background:transparent;color:#e0f2fe;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:7px 12px;font-size:12px;cursor:pointer;";
+          btn.textContent=code.toUpperCase()+" ? "+label;
+          btn.style.cssText="display:block;width:100%;text-align:left;background:transparent;color:#7dd3fc;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:8px 12px;font-size:12px;cursor:pointer;";
           btn.onclick=()=>{setWorldLanguage(code);m.style.display="none";};
           m.appendChild(btn);
         }
