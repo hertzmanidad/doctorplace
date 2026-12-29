@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 2,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 5,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -18,6 +18,27 @@
       "theorem": "Puente (filosof) hacia regeneracion: La filosofía occidental engloba el pensamiento y la obra de la filosofía del mundo occidental; lo cual se integra con en filosofía, el devenir es la posibilidad de cambio en una cosa que tiene que ser, que existe.",
       "sat": "SAT_100",
       "sha256": "0c369594d122aacbfe836546f60f622e88acd210d707d9f7c67ab5154e227ae0"
+    },
+    {
+      "id": "self_disc_afd5b24458",
+      "node": "regeneracion",
+      "theorem": "Puente (propia) hacia regeneracion: Es parte de la idea de que todos del grupo están de acuerdo, por voluntad propia, con el contrato social, en virtud de lo cual admiten la existencia de una autoridad, de unas normas morales y de unas leyes a las que se someten; lo cual se integra con localidad es una división territorial o administrativa genérica para cualquier núcleo de población, con identidad propia.",
+      "sat": "SAT_100",
+      "sha256": "f6f38bd6d23ea949796377256acc1d51ba4c6d6f23f9c6c285db4f1897b891be"
+    },
+    {
+      "id": "self_disc_87b63feff1",
+      "node": "regeneracion",
+      "theorem": "Puente (voluntad) hacia regeneracion: Es parte de la idea de que todos del grupo están de acuerdo, por voluntad propia, con el contrato social, en virtud de lo cual admiten la existencia de una autoridad, de unas normas morales y de unas leyes a las que se someten; lo cual se integra con voluntarismo es un término que describe las doctrinas filosóficas que sitúan la voluntad como la primera de las potencias espirituales del hombre frente a la razón.",
+      "sat": "SAT_100",
+      "sha256": "a2f10aa72f6956e2ed903784c6dba679157bcc30e532abd1f92d13ffd8503841"
+    },
+    {
+      "id": "self_disc_1acf8f8523",
+      "node": "regeneracion",
+      "theorem": "Puente (caracter) hacia regeneracion: La hidrocefalia término que deriva de las palabras griegas «hidro» que significa agua y «céfalo» que significa cabeza es un trastorno cuya principal característica es la acumulación excesiva de líquido cerebroespinal, antes cefalorraquídeo, dentro del cráneo; lo cual se integra con el síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto.",
+      "sat": "SAT_100",
+      "sha256": "1e9285d74ec365034fd68d48172ece1954798429dab65033adcf4469d04b49b7"
     }
   ]
 }

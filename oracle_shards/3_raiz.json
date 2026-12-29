@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 2,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 5,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -18,6 +18,27 @@
       "theorem": "Ley de Supervivencia AN/01: todo fallo binario, sintáctico o de cuota se neutraliza mediante restauración determinista hacia el último invariante SAT_100.",
       "sat": "SAT_100",
       "sha256": "497c9556935909c91bd33a50082243ebb5c333e454387fc724b1b73918ac8565"
+    },
+    {
+      "id": "self_disc_e3267165fd",
+      "node": "raiz",
+      "theorem": "Puente (propia) hacia raiz: Es parte de la idea de que todos del grupo están de acuerdo, por voluntad propia, con el contrato social, en virtud de lo cual admiten la existencia de una autoridad, de unas normas morales y de unas leyes a las que se someten; lo cual se integra con localidad es una división territorial o administrativa genérica para cualquier núcleo de población, con identidad propia.",
+      "sat": "SAT_100",
+      "sha256": "4efa251a56a49acac27ed4b7525ba2683c2422181d29b0e95b1a4d771fa08d37"
+    },
+    {
+      "id": "lrn_a4db33001ad2",
+      "node": "raiz",
+      "theorem": "La lógica matemática, también llamada lógica simbólica, lógica teorética, lógica formal o logística, es el estudio formal y simbólico de la lógica, y su aplicación a algunas áreas de la matemática y la ciencia.",
+      "sat": "SAT_100",
+      "sha256": "b31b3b9eb118d8d18e1bb9b6fe80112191e0e75f1a534953b764d0dd9a10a614"
+    },
+    {
+      "id": "lrn_eaaee6d667cc",
+      "node": "raiz",
+      "theorem": "Comprende la aplicación de las técnicas de la lógica formal a la construcción y el desarrollo de las matemáticas y el razonamiento matemático, y conversamente la aplicación de técnicas matemáticas a la representación y el análisis de la lógica formal.",
+      "sat": "SAT_100",
+      "sha256": "18948496577485053b0690ac47e6df18c11e7f02c92c50ab47b12a8eec614416"
     }
   ]
 }

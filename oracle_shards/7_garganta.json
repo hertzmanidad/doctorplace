@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 109,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 113,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -767,6 +767,34 @@
       "theorem": "Presencia Activa Verificada 𒀭 AN/01 (360°) (Gen #269021): emisión simultánea en estratos clásicos, semánticos y agénticos.",
       "sat": "SAT_100",
       "sha256": "be13493115810c28034493c8454864177606d5b86da5f75e234fa4bef9666685"
+    },
+    {
+      "id": "arx_0ccee9532d37",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Lattice-Theoretic Bonds: Functional Normalization and Image Factorization — We construct the category of lattice-theoretic formal contexts with bonds as morphisms and give an explicit image factorization for every bond.",
+      "sat": "SAT_100",
+      "sha256": "800d6ab2e0f33a3a1fec5d4d2dc046bac6d87ca26d4da8527fac0b6b70f3f452"
+    },
+    {
+      "id": "arx_b787b1ddd739",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Low-Rank Geometric Criteria for the Six Operations in Motivic Homotopy Theory — We give a rank-two presentation $\\mathscr{R}_2$ of non-$\\mathbb{A}^1$-invariant motivic homotopy theory with Nisnevich descent by reducing elem",
+      "sat": "SAT_100",
+      "sha256": "c2be1174c4fbc4d529c81064347ba2a59872a2a8882234200e384f48c63eabf1"
+    },
+    {
+      "id": "arx_c5e61be6d87b",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Prisms, logarithmic prisms, and $Λ$-prisms in stable $\\infty$-categories — We develop a theory of prisms, logarithmic prisms, and $Λ$-prisms in a presentably symmetric monoidal stable $\\infty$-category $\\mathcal{C}$.",
+      "sat": "SAT_100",
+      "sha256": "7cbd7b1730915f37c99bf71aecd29a8024eb680480f06c2277da5e5a5877bb4e"
+    },
+    {
+      "id": "arx_2614c3eb59d1",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: A Unified Formula for Gaussian and Regge Curvature in Cohesive $\\infty$-Toposes — The Gaussian curvature form on Riemannian surfaces and the integrated Regge curvature on piecewise-flat surfaces arise from a common categori",
+      "sat": "SAT_100",
+      "sha256": "3e9c4d337b727ced98aeb81892ded85e254515c6ba3571f9e0ab33a70e15c8f2"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 3,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 6,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "1e5bd00c312315c4",
@@ -25,6 +25,27 @@
       "theorem": "Síntesis dialéctica (base · φ=0.491): El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras; unificado estructuralmente con una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución.",
       "sat": "SAT_100",
       "sha256": "ae752a95146d6a80b42bffda43e82a229fbc0ebb02b02e565018174935559a42"
+    },
+    {
+      "id": "self_disc_f8d5b866f7",
+      "node": "base",
+      "theorem": "Puente (propia) hacia base: Es parte de la idea de que todos del grupo están de acuerdo, por voluntad propia, con el contrato social, en virtud de lo cual admiten la existencia de una autoridad, de unas normas morales y de unas leyes a las que se someten; lo cual se integra con localidad es una división territorial o administrativa genérica para cualquier núcleo de población, con identidad propia.",
+      "sat": "SAT_100",
+      "sha256": "79e72c5767bca30cea55e7bf47e493eac91c7cf0f676ff589855a50b74dcd101"
+    },
+    {
+      "id": "self_disc_2065e9b84e",
+      "node": "base",
+      "theorem": "Puente (caracter) hacia base: La hidrocefalia término que deriva de las palabras griegas «hidro» que significa agua y «céfalo» que significa cabeza es un trastorno cuya principal característica es la acumulación excesiva de líquido cerebroespinal, antes cefalorraquídeo, dentro del cráneo; lo cual se integra con el síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto.",
+      "sat": "SAT_100",
+      "sha256": "c18d545525467e2de0cd4ab8e773ab184a16aebb1f9f2e5ca10741624e3dcd71"
+    },
+    {
+      "id": "self_disc_0ae57b835a",
+      "node": "base",
+      "theorem": "Puente (elementos) hacia base: [Euclides · Elementos] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
+      "sat": "SAT_100",
+      "sha256": "ff66d0f8ad39c35b4eef5dd9bfd101fbbc11ac24cf2283ed5f150178da5011a2"
     }
   ]
 }

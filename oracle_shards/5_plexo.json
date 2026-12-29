@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 73,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 76,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -515,6 +515,27 @@
       "theorem": "[Adam Smith · Riqueza de las Naciones] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
       "sat": "SAT_100",
       "sha256": "2b0e2cdd8a78a29d2c251860d156d11df10cf1d4c69657e4eaefe24ff5b04e88"
+    },
+    {
+      "id": "mkt_e18be5d1949f",
+      "node": "plexo",
+      "theorem": "Arquitectura de Mercado AN/01 (MKT-D5A40CDA01A968CA): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
+      "sat": "SAT_100",
+      "sha256": "fee9a0f3f495e4675f956a8a917bf3b25f1f08d36d34530f2a4e647beea11161"
+    },
+    {
+      "id": "lrn_4ef5d48fc4b5",
+      "node": "plexo",
+      "theorem": "La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.",
+      "sat": "SAT_100",
+      "sha256": "1f1ebb6c8bfea80089987f6f700d09e48c39e7c986f1c9c01dadbab65ada0264"
+    },
+    {
+      "id": "mkt_66749f214b7d",
+      "node": "plexo",
+      "theorem": "Arquitectura de Mercado AN/01 (MKT-33057118F1D47391): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
+      "sat": "SAT_100",
+      "sha256": "eb461789e0e15baefb66b76387cea8a39dc3a78d2b3ef31c6c97f37177fb0249"
     }
   ]
 }
