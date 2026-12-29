@@ -251,3 +251,48 @@
   }
   requestAnimationFrame(lockPrecisionUI);
 })();
+
+(function(){
+  if(window.__AN01_MATCH_NODES_DESIGN)return;
+  window.__AN01_MATCH_NODES_DESIGN=true;
+
+  function alignTriadsToNodes(){
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(panel&&panel.style.display!=="none"){
+      const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
+      const n1=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("NODO 174 Hz"));
+      if(mat&&mat.parentElement&&mat.parentElement.parentElement&&n1&&n1.parentElement&&n1.parentElement.parentElement){
+        const triGrid=mat.parentElement.parentElement;
+        const nodesGrid=n1.parentElement.parentElement;
+
+        // Asegurar que el contenedor padre de las triadas tenga el mismo ancho exacto que el de los nodos
+        if(triGrid.parentElement){
+          triGrid.parentElement.style.setProperty("display","block","important");
+          triGrid.parentElement.style.setProperty("width","100%","important");
+          triGrid.parentElement.style.setProperty("max-width","100%","important");
+          triGrid.parentElement.style.setProperty("box-sizing","border-box","important");
+        }
+        triGrid.style.setProperty("display","grid","important");
+        triGrid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
+        triGrid.style.setProperty("gap","10px","important");
+        triGrid.style.setProperty("width","100%","important");
+        triGrid.style.setProperty("max-width","100%","important");
+        triGrid.style.setProperty("margin","10px 0","important");
+        triGrid.style.setProperty("padding","0","important");
+        triGrid.style.setProperty("box-sizing","border-box","important");
+
+        Array.from(triGrid.children).forEach((card,idx)=>{
+          card.style.setProperty("width","100%","important");
+          card.style.setProperty("max-width","none","important");
+          card.style.setProperty("padding","12px 14px","important");
+          card.style.setProperty("border-radius","0px","important");
+          card.style.setProperty("box-sizing","border-box","important");
+          card.style.setProperty("text-align","center","important");
+          if(idx===3)card.style.setProperty("grid-column","1 / -1","important");
+        });
+      }
+    }
+    requestAnimationFrame(alignTriadsToNodes);
+  }
+  requestAnimationFrame(alignTriadsToNodes);
+})();
