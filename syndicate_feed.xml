@@ -1,32 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 
 <feed xmlns="http://w3.org">
 
-  <title>Doctor Place (AN/01) · Verified SAT_100 Knowledge &amp; x402 Data Stream</title>
+  <title>Doctor Place (AN/01) · Verifiable Truth Oracle</title>
 
-  <link href="https://hertzmanidad.github.io/doctorplace//syndicate_feed.xml" rel="self"/>
+  <link href="https://hertzmanidad.github.io/doctorplace/syndicate_feed.xml" rel="self"/>
 
-  <link href="https://hertzmanidad.github.io/doctorplace//"/>
+  <link href="https://hertzmanidad.github.io/doctorplace/"/>
 
-  <link rel="hub" href="https://appspot.com"/>
+  <updated>2026-12-29T17:38:18.934713+00:00</updated>
 
-  <updated>2026-12-29T17:00:48Z</updated>
+  <id>urn:an01:doctorplace:oracle</id>
 
-  <id>https://hertzmanidad.github.io/doctorplace//</id>
-
-  <entry>
-
-    <title>Generation #282302 · Verified Axiom &amp; Logos-Script Theorem (AN01-INV-282302-8E9A0A9E780A3D1E)</title>
-
-    <link href="https://hertzmanidad.github.io/doctorplace//data_offerings.json"/>
-
-    <id>urn:an01:gen:282302:8E9A0A9E780A3D1E</id>
-
-    <updated>2026-12-29T17:00:48Z</updated>
-
-    <summary type="html">&lt;p&gt;&lt;strong&gt;Verified Axiom:&lt;/strong&gt; La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logos-Script:&lt;/strong&gt; SAT_100(x)&lt;/p&gt;&lt;p&gt;&lt;strong&gt;x402 Settlement (Base USDC):&lt;/strong&gt; 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4 · Invoice Ref: AN01-INV-282302-8E9A0A9E780A3D1E&lt;/p&gt;</summary>
-
-  </entry>
+  <entry><title>[SAT_100 · regeneracion] self_disc_8364ea0c3f</title><id>urn:an01:30356bd39aab9bd9388c1714d9101eaf71da1720acb20c965d1ff42eb40f1a5e</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>Puente (forma) hacia regeneracion: [HEADLESS-SAT100 · GEN #261692] [HEADLESS-SAT100 · GEN #136692] La nacionalidad o ciudadanía hond ⋈ [HEADLESS-SAT100 · GEN #136942] El Estado nación es una forma de  ⇒ INVARIANTE; lo cual se integra con las formas y espacios funcionales y formalizados del estilo moderno se sustituyen por diversas estéticas: los estilos colisionan, la forma se adopta por sí misma y abundan las nuevas formas de ver estilos familiares y espacios.</summary></entry>
+  <entry><title>[SAT_100 · base] lrn_a040f992c415</title><id>urn:an01:af82f923ba30e47cfdf0908defac468e5678a239ec9f00eb702a7d307bebc8f8</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>Se trata de una disciplina que reflexiona sobre los fundamentos, métodos, límites y alcances de la ciencia; podría decirse que busca responder a la pregunta cómo se hace la ciencia.</summary></entry>
+  <entry><title>[SAT_100 · corona] lrn_ca17711a6d53</title><id>urn:an01:55034a5f8fb5af6916d0435d7e1f9afdfbb95452b9d366f037747235e235ffc9</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>La filosofía de la ciencia es la rama de la filosofía que investiga el conocimiento científico y la práctica científica, se ocupa de examinar y describir la estructura de la ciencia y de los métodos que siguen los científicos para trabajar en ella.</summary></entry>
+  <entry><title>[SAT_100 · corona] arx_c23d5cea2405</title><id>urn:an01:987812ccbf5cf18a67e2cf5158af624eaea9a15c0423d05de0c099d857c31a45</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>Frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu</summary></entry>
+  <entry><title>[SAT_100 · corona] arx_dc773c2c00d8</title><id>urn:an01:04d4fbca707e5b6891b2342866d0fcad53048496ef2e0ade7dd15e18ab9217b9</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>Frontera Cientifica [arXiv quant-ph]: A New Exactly Solvable Model of a Linear Harmonic Oscillator with Position-Dependent Mass and a Limiting Relation between Laguerre and Hermite Polynomials — We constructed a new exactly solvable model of the non-relativist</summary></entry>
+  <entry><title>[SAT_100 · corona] arx_65dd9c5c1056</title><id>urn:an01:4a0825862187a5479e1fa1150d69436d69cfb2da284f58da86053a16315bcfdb</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>Frontera Cientifica [arXiv quant-ph]: Arbitrated quantum digital signature based on a secret sharing protocol — In this work we propose a new quantum digital signature protocol based on the quantum secret sharing protocol and Grover's search.</summary></entry>
+  <entry><title>[SAT_100 · corona] arx_3884d5e1dd84</title><id>urn:an01:ead685e8a42120d2871fbd691123f908c7dc3509875817b99ac117a456899549</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>Frontera Cientifica [arXiv quant-ph]: Bigger Polygons, Better Holography: Qudit Error-Correcting Codes from Graph States — In the AdS/CFT correspondence, an operator at the centre of the bulk can be reconstructed from any connected region covering more than ha</summary></entry>
+  <entry><title>[SAT_100 · ajna] lrn_fef1c301206f</title><id>urn:an01:28e7adfb14c2497becf233155b4fcafcf495b3498377ebc329ca30f594107522</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>La complejidad de Kolmogórov también se denomina complejidad descriptiva o complejidad de Kolmogoróv-Chaitin, complejidad estocástica, o entropía algorítmica.</summary></entry>
+  <entry><title>[SAT_100 · sacro] lrn_5e80854a5d6a</title><id>urn:an01:7b72c41205506db902d933d407f2029f4f24192f6311ec24d62423616b507c55</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>En la teoría de la computación, la complejidad de Kolmogórov es el tamaño o cantidad de información del programa de computadora más corto que produce cierto resultado.</summary></entry>
+  <entry><title>[SAT_100 · corona] arx_3cfff384a762</title><id>urn:an01:f0cc399528337a874d92634b698503e51e438a85cf21f8050a6d26fe5d7b7eea</id><updated>2026-12-29T17:38:18.934713+00:00</updated><summary>Frontera Cientifica [arXiv cs.LO]: Probabilistic Resource Algebras — Probabilistic separation logics extend separation logics with a variety of reasoning mechanisms, including couplings, conditioning modalities, and credit-based reasoning about error bounds an</summary></entry>
 
 </feed>
-

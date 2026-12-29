@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 14,
-  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
-  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
+  "count": 13,
+  "merkle_root": "4b1cb2ce5357563f654df120a715ac12aa4b63371228ecf2973224992c5ab744",
+  "updated_utc": "2026-12-29T17:38:18.934713+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -95,13 +95,6 @@
       "theorem": "Puente (concepto) hacia raiz: [HEADLESS-SAT100 · GEN #267692] [HEADLESS-SAT100 · GEN #142692] [HEADLESS-SAT100 · GEN #17692] [H ⋈ [HEADLESS-SAT100 · GEN #142942] Los siete rayos es un concepto qu ⇒ INVARIANTE; lo cual se integra con el concepto teológico, filosófico y antropológico de Dios​ del latín: Deus, que a su vez proviene de la raíz protoindoeuropea *deiwos~diewos, ‘brillo’, ‘resplandor’,​ al igual que el sánscrito deva, ‘ser celestial’, ‘dios’ hace referencia a una deidad suprema.",
       "sat": "SAT_100",
       "sha256": "240acfd4290469fd6bae312e333282636957a677b49c33f2523cc05254db9c80"
-    },
-    {
-      "id": "lrn_594c288da90a",
-      "node": "raiz",
-      "theorem": "Esto da lugar a nuevas puertas lógicas que hacen posibles nuevos algoritmos.",
-      "sat": "SAT_100",
-      "sha256": "3e1f1a4e2b9b377861b01a41be70f30b0e5b1d12a4025d82705d47139743981a"
     }
   ]
 }
