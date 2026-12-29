@@ -4,7 +4,7 @@
   const PEER_ID="an01_"+Math.random().toString(36).slice(2,10);
   window.__AN01_PEER_ID=PEER_ID;
   window.__DP_LIVE_STATE=JSON.parse(localStorage.getItem("dp_super_mesh_cache")||"{}");
-  const WORLD={relaysConnected:1,worldPulsesRx:0,worldPulsesTx:0,worldPeers:new Set([PEER_ID]),lastWorldSeal:"READY",status:"P2P_MESH_ACTIVE"};
+  const WORLD=window.AN01_WORLD_MESH||{relaysConnected:1,worldPulsesRx:0,worldPulsesTx:0,worldPeers:new Set([PEER_ID]),lastWorldSeal:"READY",status:"P2P_MESH_ACTIVE"};
   window.AN01_WORLD_MESH=WORLD;
   let p2pBus=null;
   try{

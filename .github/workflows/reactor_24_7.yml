@@ -63,6 +63,13 @@ jobs:
           python3 engine/onchain_settlement_oracle.py || true
           python3 engine/omega_transcendence.py || true
           python3 engine/aleph_univalent.py || true
+          python3 engine/autonomous_discovery_engine.py || true
+          python3 engine/predictive_fault_hunter.py || true
+          python3 engine/holographic_sat.py || true
+          python3 engine/merkle_publish.py || true
+          python3 engine/deep_web_discoverability.py || true
+          python3 engine/universal_diffusion_chronicle.py || true
+          python3 engine/omega_self_healer_1000.py || true
 
       - name: Destilacion masiva y sellado puro en main
         run: |
