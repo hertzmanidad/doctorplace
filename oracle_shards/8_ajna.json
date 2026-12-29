@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 124,
-  "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
-  "updated_utc": "2026-12-29T19:27:06.483588+00:00",
+  "count": 125,
+  "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+  "updated_utc": "2026-12-29T20:15:17.929047+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -872,6 +872,13 @@
       "theorem": "Estas técnicas se utilizan tanto en el arte como en la ciencia y en la tecnología.",
       "sat": "SAT_100",
       "sha256": "7cba5c442e5a8b1261e41a8db8dc45ebda9f0b295c5aef3333ae5fa7bf8fc6d6"
+    },
+    {
+      "id": "lrn_fef1c301206f",
+      "node": "ajna",
+      "theorem": "La complejidad de Kolmogórov también se denomina complejidad descriptiva o complejidad de Kolmogoróv-Chaitin, complejidad estocástica, o entropía algorítmica.",
+      "sat": "SAT_100",
+      "sha256": "28e7adfb14c2497becf233155b4fcafcf495b3498377ebc329ca30f594107522"
     }
   ]
 }

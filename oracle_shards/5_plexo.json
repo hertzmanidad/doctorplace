@@ -2,8 +2,8 @@
   "shard": "5_plexo",
   "harmonic_hz": 528,
   "count": 61,
-  "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
-  "updated_utc": "2026-12-29T19:27:06.483588+00:00",
+  "merkle_root": "28f7281e3693381bb45ed47eaddad0d17cbd6948629a60ba9d882da93919272b",
+  "updated_utc": "2026-12-29T20:15:17.929047+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
