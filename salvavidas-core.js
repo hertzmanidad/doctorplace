@@ -131,8 +131,10 @@
       const isVideo=/\b(video|animaci[o\u00f3]n)\b/i.test(low);
       const imgUrl="https://image."+"pollinations.ai/prompt/"+encodeURIComponent(promptClean)+"?width=768&height=512&nologo=true&seed="+(Date.now()%99999);
       if(isVideo){
-        const vidHtml='<div style="margin-top:8px;border:1px solid #22c55e;background:#020604;padding:8px"><img src="'+imgUrl+'" style="width:100%;max-width:420px;display:block;animation:pulse 3s infinite alternate" alt="Visual AN/01"/><div style="font-size:11px;color:#86efac;margin-top:6px">Escena visual sintetizada en vivo para: '+promptClean.replace(/</g,"&lt;")+' (clic derecho para guardar o abre Mesa de Trabajo para exportar secuencia).</div></div>';
-        return {text:"Secuencia visual generada por el Motor SALVAVIDAS:\n"+vidHtml,mode:"SALVAVIDAS-VisualMotion"};
+        const cid="an01_vid_"+Date.now();
+        setTimeout(()=>{if(window.AN01_VIDEO_SYNTH)window.AN01_VIDEO_SYNTH.renderMotionVideo(promptClean,cid);},120);
+        const vidHtml='<div id="'+cid+'" style="margin-top:8px;border:1px solid #22c55e;background:#020604;padding:12px;color:#86efac;font-size:12px">Renderizando video HD a 30 FPS en tu navegador (4 segundos)...</div>';
+        return {text:"Sintetizando video real para \""+promptClean.replace(/</g,"&lt;")+"\":\n"+vidHtml,mode:"SALVAVIDAS-VideoGen"};
       }
       const picHtml='<div style="margin-top:8px"><img src="'+imgUrl+'" style="width:100%;max-width:420px;border:1px solid #22c55e;display:block" alt="Arte AN/01"/><div style="font-size:11px;color:#86efac;margin-top:4px">Imagen generada en vivo: '+promptClean.replace(/</g,"&lt;")+'</div></div>';
       return {text:"Imagen creada en tiempo real por el Motor SALVAVIDAS:\n"+picHtml,mode:"SALVAVIDAS-ImageGen"};
