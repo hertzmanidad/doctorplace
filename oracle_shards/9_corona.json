@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 95,
-  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
-  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
+  "count": 92,
+  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -643,32 +643,11 @@
       "sha256": "e8807cc282110e604b912bd2634801b2a1b4e7b8badf13327aa0f37c5017c6ce"
     },
     {
-      "id": "arx_bee52c1f0fb2",
+      "id": "lrn_07fe06646b21",
       "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv cs.LO]: Typed interpreters, proof length, and a metric on programs — In earlier work (arXiv:2508.02764), the distance between two programs computing the same partial recursive function was defined as the least $n$ such that the progr",
+      "theorem": "Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.",
       "sat": "SAT_100",
-      "sha256": "931439123dea98fc526201d0a4500124ccb1967be30b8c3a8b78e601e00ec347"
-    },
-    {
-      "id": "arx_c323eaf2d872",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv cs.LO]: Directing an AI Agent to Verify Deployed C: A Case Study on GNU Gzip in Isabelle/HOL — We report on a verification project in which an AI coding agent wrote all proofs, the formal specification and the theorem statements; the",
-      "sat": "SAT_100",
-      "sha256": "94f7b0b9447860360dcdcd4812e190ca59d193201713a7712d53fc7ed11fbe0c"
-    },
-    {
-      "id": "arx_6c5f107f257b",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv cs.LO]: A crossing lemma with constant 2/27 — We prove that every graph with $n$ vertices and $e\\ge3n$ edges has crossing number at least $e(e-3n)(2e-3n)/(27n^2)$.",
-      "sat": "SAT_100",
-      "sha256": "137c0a42147cbbbf5063442195540bf4e0b7e63653c5350ca77f9b8678c86a17"
-    },
-    {
-      "id": "arx_3cfff384a762",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv cs.LO]: Probabilistic Resource Algebras — Probabilistic separation logics extend separation logics with a variety of reasoning mechanisms, including couplings, conditioning modalities, and credit-based reasoning about error bounds an",
-      "sat": "SAT_100",
-      "sha256": "f0cc399528337a874d92634b698503e51e438a85cf21f8050a6d26fe5d7b7eea"
+      "sha256": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad"
     }
   ]
 }

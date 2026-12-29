@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 9,
-  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
-  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
+  "count": 8,
+  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -60,13 +60,6 @@
       "theorem": "Puente (rmino) hacia base: El concepto de yo​ y su etimología latina ego ​ es un término difícil de definir debido a sus diferentes acepciones.​ A lo largo de la historia su definición se ha relacionado con otros términos como psique, ser, alma o conciencia; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
       "sat": "SAT_100",
       "sha256": "18d2b54e80ab0c37a37886ebbd12d2c071dcd5c2520e97891737ab94571ce206"
-    },
-    {
-      "id": "self_disc_7ebff80c81",
-      "node": "base",
-      "theorem": "Puente (parte) hacia base: bar es una unidad de presión, pero no es parte del Sistema Internacional de unidades SI; lo cual se integra con por una parte, jugó un papel determinante en la resistencia a la ocupación japonesa y reunificó China poniendo fin al Siglo de la humillación, que hundió al país en la pobreza y la adicción masiva al opio y lo puso al borde de su desintegración.",
-      "sat": "SAT_100",
-      "sha256": "b1740ce49fbe8dfb4262a5c89c7b6cedaff88883001ab06d0fdc6d3bb04ee08d"
     }
   ]
 }

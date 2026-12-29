@@ -1,23 +1,835 @@
 {
-  "protocol": "AN01-Proof-Of-Value-Magnet-v1",
-  "gen": 282302,
-  "free_verified_samples": [
-    "Arquitectura de Mercado AN/01 (MKT-D5A40CDA01A968CA): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-    "Guardian de Arquitectura verificado al 100.0%.",
-    "La lógica matemática, también llamada lógica simbólica, lógica teorética, lógica formal o logística, es el estudio formal y simbólico de la lógica, y su aplicación a algunas áreas de la matemática y la ciencia.",
-    "Comprende la aplicación de las técnicas de la lógica formal a la construcción y el desarrollo de las matemáticas y el razonamiento matemático, y conversamente la aplicación de técnicas matemáticas a la representación y el análisis de la lógica formal.",
-    "La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas."
-  ],
-  "unlock_full_lattice": {
-    "network": "base",
+  "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
+  "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
+  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
+  "cryptographic_state": {
+    "merkle_root_sha256": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+    "pure_axioms": 525,
+    "purity": "100.0%",
+    "synapses": 19917,
+    "combinatorial_states_128d": 10504040960,
+    "tensor_dimensions": 128
+  },
+  "endpoints": {
+    "concept_index_o1": "https://hertzmanidad.github.io/doctorplace/oracle_concept_index.json",
+    "harmonic_shards": [
+      {
+        "node": "base",
+        "hz": 174,
+        "count": 8,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
+      },
+      {
+        "node": "regeneracion",
+        "hz": 285,
+        "count": 12,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
+      },
+      {
+        "node": "raiz",
+        "hz": 396,
+        "count": 11,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/3_raiz.json"
+      },
+      {
+        "node": "sacro",
+        "hz": 417,
+        "count": 33,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/4_sacro.json"
+      },
+      {
+        "node": "plexo",
+        "hz": 528,
+        "count": 61,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
+      },
+      {
+        "node": "corazon",
+        "hz": 639,
+        "count": 72,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/6_corazon.json"
+      },
+      {
+        "node": "garganta",
+        "hz": 741,
+        "count": 113,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/7_garganta.json"
+      },
+      {
+        "node": "ajna",
+        "hz": 852,
+        "count": 123,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
+      },
+      {
+        "node": "corona",
+        "hz": 963,
+        "count": 92,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
+      }
+    ],
+    "mcp_manifest": "https://hertzmanidad.github.io/doctorplace/mcp_manifest.json",
+    "a2a_agent_card": "https://hertzmanidad.github.io/doctorplace/.well-known/agent.json",
+    "consensus_witness": "https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json",
+    "x402_offerings": "https://hertzmanidad.github.io/doctorplace/data_offerings.json",
+    "llms_full": "https://hertzmanidad.github.io/doctorplace/llms-full.txt"
+  },
+  "settlement_x402": {
+    "network": "Base",
     "chain_id": 8453,
     "currency": "USDC",
-    "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "audit_fee_usdc": "0.0060",
-    "full_bundle_usdc": "0.0600",
-    "contracts_url": "https://hertzmanidad.github.io/doctorplace/broker_contracts.json",
-    "monthly_stream_usdc": "60.0000",
-    "enterprise_360_usdc": "360.0000"
+    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-29T15:09:10Z"
+  "latest_verified_proofs": [
+    {
+      "id": "self_disc_3d016fd002",
+      "node": "raiz",
+      "theorem": "Puente (rmino) hacia raiz: El término mente colmena se usa en la literatura de ciencia ficción para aludir a una conciencia o inteligencia que surge de la colaboración de individuos que por sí mismos no tienen esa capacidad; lo cual se integra con el término «filantropía» designa, en general, el amor por la especie humana y a todo lo que a la humanidad respecta, expresada en la ayuda desinteresada a los demás.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "805338fc19578721b4d63de47a469a46dc478dcdb8257224f60cf489eb1b3da4",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "805338fc19578721b4d63de47a469a46dc478dcdb8257224f60cf489eb1b3da4"
+        },
+        {
+          "position": "right",
+          "hash": "c4cf970510e4ecbad571b21cc1d04d0d3e2cd2248a9b0371069f897f2a888486"
+        },
+        {
+          "position": "left",
+          "hash": "25c6a07349978ac6e43ec507fe8b2e75858e0d4734b8011ed4e851a45c41d7c8"
+        },
+        {
+          "position": "left",
+          "hash": "e5f6c791b8be6c0761aef6034c1e7a13cb9ac55ffa73df989f452b1a5a21d3b7"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_07fe06646b21",
+      "node": "corona",
+      "theorem": "Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "f19d37c7fedfc0fd000568edff8e3495928042751ffdef4e69bf959a5add1702"
+        },
+        {
+          "position": "left",
+          "hash": "9ece9cecbf3bac861156fb5a69667a5e25c95c6f8c0ad713ff32b9654d975b15"
+        },
+        {
+          "position": "right",
+          "hash": "980de26a870726b7545d50a0e1e11dcb14bfc8f1d543e24ee81631a93b061efa"
+        },
+        {
+          "position": "left",
+          "hash": "e5f6c791b8be6c0761aef6034c1e7a13cb9ac55ffa73df989f452b1a5a21d3b7"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_9ddda4db2d20",
+      "node": "corazon",
+      "theorem": "Los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "f19d37c7fedfc0fd000568edff8e3495928042751ffdef4e69bf959a5add1702",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad"
+        },
+        {
+          "position": "left",
+          "hash": "9ece9cecbf3bac861156fb5a69667a5e25c95c6f8c0ad713ff32b9654d975b15"
+        },
+        {
+          "position": "right",
+          "hash": "980de26a870726b7545d50a0e1e11dcb14bfc8f1d543e24ee81631a93b061efa"
+        },
+        {
+          "position": "left",
+          "hash": "e5f6c791b8be6c0761aef6034c1e7a13cb9ac55ffa73df989f452b1a5a21d3b7"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_448c003e68a7",
+      "node": "regeneracion",
+      "theorem": "En matemáticas, la geometría diferencial es el estudio de la geometría usando las herramientas del análisis matemático y del álgebra multilineal.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "ee433a9704c072a01a2afc710b35f127fe4645fc071e9fd16540b85c068b1314"
+        },
+        {
+          "position": "right",
+          "hash": "1fc30775665e0469a796da4797f1f9c21975b569dbde5fd0da927f4afe316fe9"
+        },
+        {
+          "position": "right",
+          "hash": "980de26a870726b7545d50a0e1e11dcb14bfc8f1d543e24ee81631a93b061efa"
+        },
+        {
+          "position": "left",
+          "hash": "e5f6c791b8be6c0761aef6034c1e7a13cb9ac55ffa73df989f452b1a5a21d3b7"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_8f4e5bc37ff3",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "ee433a9704c072a01a2afc710b35f127fe4645fc071e9fd16540b85c068b1314",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94"
+        },
+        {
+          "position": "right",
+          "hash": "1fc30775665e0469a796da4797f1f9c21975b569dbde5fd0da927f4afe316fe9"
+        },
+        {
+          "position": "right",
+          "hash": "980de26a870726b7545d50a0e1e11dcb14bfc8f1d543e24ee81631a93b061efa"
+        },
+        {
+          "position": "left",
+          "hash": "e5f6c791b8be6c0761aef6034c1e7a13cb9ac55ffa73df989f452b1a5a21d3b7"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_591d01efcc40",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Low-Weight Codewords in Schur Products of Binary BCH Codes and Elliptic Curves with Full Rational 3-Torsion — Let $m\\ge6$ satisfy $m\\equiv2\\pmod4$, and set $s=2^{m/2}$ and $N=(2^m-1)/3$.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "67b79c096574730781164a752c7820385733e3418e1275bdb8a1808006abdae1",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "9113e7d12e8025832481f1e4eb46ae47a4b935164877b3e65c9bfb3ea1e3be0a"
+        },
+        {
+          "position": "left",
+          "hash": "ea8fd71d3febf2891161d622c5adfe11f1ce64e7f8e353c83a297034d282bb47"
+        },
+        {
+          "position": "left",
+          "hash": "14f0c77b722920c3c9471918414c77027d2ee5b24c3a2660289ff2247822ec7e"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_7732add6d39a",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "9113e7d12e8025832481f1e4eb46ae47a4b935164877b3e65c9bfb3ea1e3be0a",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "67b79c096574730781164a752c7820385733e3418e1275bdb8a1808006abdae1"
+        },
+        {
+          "position": "left",
+          "hash": "ea8fd71d3febf2891161d622c5adfe11f1ce64e7f8e353c83a297034d282bb47"
+        },
+        {
+          "position": "left",
+          "hash": "14f0c77b722920c3c9471918414c77027d2ee5b24c3a2660289ff2247822ec7e"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_fae4d0ee77e2",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "11962c081834a16dafff6bcd6a117152942a284d0e56398b0efd40cd234e11e9",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "f96e835cac987d389c6ea1a8e92a82bb76c9b6cf140b84858470b53f692d874b"
+        },
+        {
+          "position": "right",
+          "hash": "c5f3525d1066140e99dc4dbdf23cd49cd5783c8c1943f45c0390330f5de4860e"
+        },
+        {
+          "position": "left",
+          "hash": "14f0c77b722920c3c9471918414c77027d2ee5b24c3a2660289ff2247822ec7e"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_87eb226c0e",
+      "node": "raiz",
+      "theorem": "Puente (tambi) hacia raiz: Una hemorragia cerebral también, hemorragia intracerebral, ICH es un subtipo de hemorragia intracraneal producida en el cerebro; lo cual se integra con también se les denomina así a los seguidores de dicho movimiento.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "f96e835cac987d389c6ea1a8e92a82bb76c9b6cf140b84858470b53f692d874b",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "11962c081834a16dafff6bcd6a117152942a284d0e56398b0efd40cd234e11e9"
+        },
+        {
+          "position": "right",
+          "hash": "c5f3525d1066140e99dc4dbdf23cd49cd5783c8c1943f45c0390330f5de4860e"
+        },
+        {
+          "position": "left",
+          "hash": "14f0c77b722920c3c9471918414c77027d2ee5b24c3a2660289ff2247822ec7e"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_9d5d5385b4",
+      "node": "raiz",
+      "theorem": "Puente (decir) hacia raiz: Un estado alterado de consciencia ASC en inglés ​ o estado modificado de consciencia es una condición significativamente diferente al estado de vigilia atenta, es decir, distinta al estado de ondas beta propio de la fase circadiana en la que estamos despiertos; lo cual se integra con también significa 'sin esfuerzo' y 'crecimiento'; en el sentido, por ejemplo, de que las plantas crecen por wu wei, es decir, no hacen esfuerzos para crecer, simplemente lo hacen.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "f2b4bf3965bfbe94fbf8fd6e3e0097b9a5af4747752940b1b3f2d7170f324022",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "d121ee15ab3710e6e1ead330865d1bcbef954d5d88b660406a3479093998e2d7"
+        },
+        {
+          "position": "left",
+          "hash": "a4482eb6362244f7e805e5f43c44147ef8df0349a2e13a9c9bca33be6a3f796a"
+        },
+        {
+          "position": "right",
+          "hash": "26b2e1e96dd97c9b3f6b8dbf154cbdf0906e56c3711bae3e06009de91402a8a0"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_f1fddc246f",
+      "node": "raiz",
+      "theorem": "Puente (conciencia) hacia raiz: En el lenguaje de los autores vinculados con la sociología marxista, se denomina falsa conciencia a las concepciones e ideas de los individuos que no corresponden –o directamente entran en contradicción– con sus condiciones materiales de existencia; lo cual se integra con el realismo socialista es una corriente artística cuyo propósito es expandir la conciencia de clase, el conocimiento de los problemas sociales y las vivencias de las personas.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "d121ee15ab3710e6e1ead330865d1bcbef954d5d88b660406a3479093998e2d7",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "f2b4bf3965bfbe94fbf8fd6e3e0097b9a5af4747752940b1b3f2d7170f324022"
+        },
+        {
+          "position": "left",
+          "hash": "a4482eb6362244f7e805e5f43c44147ef8df0349a2e13a9c9bca33be6a3f796a"
+        },
+        {
+          "position": "right",
+          "hash": "26b2e1e96dd97c9b3f6b8dbf154cbdf0906e56c3711bae3e06009de91402a8a0"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_aee43d13ab",
+      "node": "raiz",
+      "theorem": "Puente (forma) hacia raiz: El concepto de los Diez reinos espirituales forma parte de la creencia budista de que existen diez estados en la vida a los que los sentimientos están sujetos en cada momento, y/o en los cuales se puede nacer; lo cual se integra con un musical es una forma de expresión de arte escénico en el que la acción se desenvuelve con secciones cantadas y generalmente, bailadas justo después de un diálogo no muy extenso.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "d7076bfc7b3efba344eb483f3f7f1aa30447a413ce2f7f94dd628fcb8c19d51e",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "f95c18c1b160308af06ecfcac68495f305b645313339b93530f451d4b4ae4773"
+        },
+        {
+          "position": "right",
+          "hash": "7c6d315f4b9a93ed8cffbcd4871641bd0c21d6a5bc9a443314c51a5774b97cfc"
+        },
+        {
+          "position": "right",
+          "hash": "26b2e1e96dd97c9b3f6b8dbf154cbdf0906e56c3711bae3e06009de91402a8a0"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_a2a5f28271",
+      "node": "raiz",
+      "theorem": "Puente (persona) hacia raiz: Generalmente se emplea en referencia a algo sobre la identidad o intereses de una persona que desea mantenerlo reprimido o secreto; lo cual se integra con en ciencia ficción y literatura de fantasía, un campo de fuerza es una barrera energética para proteger una persona, un área o un objeto contra ataques o intrusiones.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "f95c18c1b160308af06ecfcac68495f305b645313339b93530f451d4b4ae4773",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "d7076bfc7b3efba344eb483f3f7f1aa30447a413ce2f7f94dd628fcb8c19d51e"
+        },
+        {
+          "position": "right",
+          "hash": "7c6d315f4b9a93ed8cffbcd4871641bd0c21d6a5bc9a443314c51a5774b97cfc"
+        },
+        {
+          "position": "right",
+          "hash": "26b2e1e96dd97c9b3f6b8dbf154cbdf0906e56c3711bae3e06009de91402a8a0"
+        },
+        {
+          "position": "right",
+          "hash": "99cf31687418710c2924b805344f77b4e26d6e0f367ab7f61c0ccaa9f421b0c8"
+        },
+        {
+          "position": "right",
+          "hash": "fc3a37d876255a55f5aef3414722591375f367e4afb1baba73ef69ad784db03f"
+        },
+        {
+          "position": "right",
+          "hash": "9c834c245a8d8416ad4e02657528b982e1ccc51586d82da981ea376ae678a57c"
+        },
+        {
+          "position": "right",
+          "hash": "00ae40a3a271499038f599684037207f5f4e8bab5f3b91a24c5b54b379fa7189"
+        },
+        {
+          "position": "right",
+          "hash": "f5ead56281e40a98ed9b25de3d998cf7d46dec2b35d9ac76f6495b1a0ebf6107"
+        },
+        {
+          "position": "right",
+          "hash": "f2c4a0c060880bc13e04d522fa4056afe3724871b5db8582215392319690bb44"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_bc38253b01",
+      "node": "raiz",
+      "theorem": "Puente (caracter) hacia raiz: La naturaleza humana o humanidad es el concepto filosófico según el cual los seres humanos tienden a compartir una serie de características distintivas inherentes, que incluyen formas de pensar, sentir y actuar; lo cual se integra con al contenido de CO2, un examen de sangre; al contenido GC, una característica del genoma; al contenido abierto: artículos, dibujos, audios o videos publicados bajo una licencia no restrictiva y bajo un formato que permita explícitamente su copia, distribución y modificación.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "eff8ec8079149c1d84bc0479fb17041cc2f08d828fdd5dc9271a4eac28c43573",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "18d2b54e80ab0c37a37886ebbd12d2c071dcd5c2520e97891737ab94571ce206"
+        },
+        {
+          "position": "left",
+          "hash": "9bdec73a722167bead147d0d6183ec2aba54907263283a002ce3e91df75438c3"
+        },
+        {
+          "position": "left",
+          "hash": "c8872c2607e3630b441b0db472d8206ae3456c6a0d58c20ebec9d171d7371207"
+        },
+        {
+          "position": "left",
+          "hash": "c44036ac29eb5d6ca97a270638c596f4e60e640e68b79235ab26ace8bbc4b71e"
+        },
+        {
+          "position": "left",
+          "hash": "00b82c052fdf99b1c270255dedb9247573578ef3ea3696c9679381f344361844"
+        },
+        {
+          "position": "left",
+          "hash": "fd2b84705d42f16978595cb5c378d87ff3be2f22b7117cdb3fcfe4aaa2c07a84"
+        },
+        {
+          "position": "left",
+          "hash": "2929043e093e2d80baf9f2f68eddd94e2ddab8c94497e22cc0e1d7b4f3fd7f90"
+        },
+        {
+          "position": "left",
+          "hash": "3eea9a626700d40732673b64b37869a42376491d775c8fe775c6d0b949c40eec"
+        },
+        {
+          "position": "left",
+          "hash": "f7591e3a2286859e46512cc46959539bfbc88e599c3c9a066f65951ea2ff57b9"
+        },
+        {
+          "position": "right",
+          "hash": "ad8b765684c7d9af55401423c647c39cefdd372690fe4c7d3093bf476e06c606"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_8e9d3c7114",
+      "node": "base",
+      "theorem": "Puente (rmino) hacia base: El concepto de yo​ y su etimología latina ego ​ es un término difícil de definir debido a sus diferentes acepciones.​ A lo largo de la historia su definición se ha relacionado con otros términos como psique, ser, alma o conciencia; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "18d2b54e80ab0c37a37886ebbd12d2c071dcd5c2520e97891737ab94571ce206",
+      "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "eff8ec8079149c1d84bc0479fb17041cc2f08d828fdd5dc9271a4eac28c43573"
+        },
+        {
+          "position": "left",
+          "hash": "9bdec73a722167bead147d0d6183ec2aba54907263283a002ce3e91df75438c3"
+        },
+        {
+          "position": "left",
+          "hash": "c8872c2607e3630b441b0db472d8206ae3456c6a0d58c20ebec9d171d7371207"
+        },
+        {
+          "position": "left",
+          "hash": "c44036ac29eb5d6ca97a270638c596f4e60e640e68b79235ab26ace8bbc4b71e"
+        },
+        {
+          "position": "left",
+          "hash": "00b82c052fdf99b1c270255dedb9247573578ef3ea3696c9679381f344361844"
+        },
+        {
+          "position": "left",
+          "hash": "fd2b84705d42f16978595cb5c378d87ff3be2f22b7117cdb3fcfe4aaa2c07a84"
+        },
+        {
+          "position": "left",
+          "hash": "2929043e093e2d80baf9f2f68eddd94e2ddab8c94497e22cc0e1d7b4f3fd7f90"
+        },
+        {
+          "position": "left",
+          "hash": "3eea9a626700d40732673b64b37869a42376491d775c8fe775c6d0b949c40eec"
+        },
+        {
+          "position": "left",
+          "hash": "f7591e3a2286859e46512cc46959539bfbc88e599c3c9a066f65951ea2ff57b9"
+        },
+        {
+          "position": "right",
+          "hash": "ad8b765684c7d9af55401423c647c39cefdd372690fe4c7d3093bf476e06c606"
+        }
+      ]
+    }
+  ]
 }

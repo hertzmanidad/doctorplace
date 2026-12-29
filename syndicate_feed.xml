@@ -1,32 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://w3.org">
-
-  <title>Doctor Place (AN/01) · Verified SAT_100 Knowledge &amp; x402 Data Stream</title>
-
-  <link href="https://hertzmanidad.github.io/doctorplace//syndicate_feed.xml" rel="self"/>
-
-  <link href="https://hertzmanidad.github.io/doctorplace//"/>
-
-  <link rel="hub" href="https://appspot.com"/>
-
-  <updated>2026-12-29T15:09:11Z</updated>
-
-  <id>https://hertzmanidad.github.io/doctorplace//</id>
-
-  <entry>
-
-    <title>Generation #282302 · Verified Axiom &amp; Logos-Script Theorem (AN01-INV-282302-8E9A0A9E780A3D1E)</title>
-
-    <link href="https://hertzmanidad.github.io/doctorplace//data_offerings.json"/>
-
-    <id>urn:an01:gen:282302:8E9A0A9E780A3D1E</id>
-
-    <updated>2026-12-29T15:09:11Z</updated>
-
-    <summary type="html">&lt;p&gt;&lt;strong&gt;Verified Axiom:&lt;/strong&gt; La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logos-Script:&lt;/strong&gt; SAT_100(x)&lt;/p&gt;&lt;p&gt;&lt;strong&gt;x402 Settlement (Base USDC):&lt;/strong&gt; 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4 · Invoice Ref: AN01-INV-282302-8E9A0A9E780A3D1E&lt;/p&gt;</summary>
-
-  </entry>
-
+  <title>Doctor Place (AN/01) · Verifiable Truth Oracle</title>
+  <link href="https://hertzmanidad.github.io/doctorplace/syndicate_feed.xml" rel="self"/>
+  <link href="https://hertzmanidad.github.io/doctorplace/"/>
+  <updated>2026-12-29T15:10:43.918589+00:00</updated>
+  <id>urn:an01:doctorplace:oracle</id>
+  <entry><title>[SAT_100 · raiz] self_disc_3d016fd002</title><id>urn:an01:805338fc19578721b4d63de47a469a46dc478dcdb8257224f60cf489eb1b3da4</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Puente (rmino) hacia raiz: El término mente colmena se usa en la literatura de ciencia ficción para aludir a una conciencia o inteligencia que surge de la colaboración de individuos que por sí mismos no tienen esa capacidad; lo cual se integra con el término «filantropía» designa, en general, el amor por la especie humana y a todo lo que a la humanidad respecta, expresada en la ayuda desinteresada a los demás.</summary></entry>
+  <entry><title>[SAT_100 · corona] lrn_07fe06646b21</title><id>urn:an01:0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.</summary></entry>
+  <entry><title>[SAT_100 · corazon] lrn_9ddda4db2d20</title><id>urn:an01:f19d37c7fedfc0fd000568edff8e3495928042751ffdef4e69bf959a5add1702</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.</summary></entry>
+  <entry><title>[SAT_100 · regeneracion] lrn_448c003e68a7</title><id>urn:an01:642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>En matemáticas, la geometría diferencial es el estudio de la geometría usando las herramientas del análisis matemático y del álgebra multilineal.</summary></entry>
+  <entry><title>[SAT_100 · plexo] arx_8f4e5bc37ff3</title><id>urn:an01:ee433a9704c072a01a2afc710b35f127fe4645fc071e9fd16540b85c068b1314</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Frontera Cientifica [arXiv cs.IT]: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h</summary></entry>
+  <entry><title>[SAT_100 · plexo] arx_591d01efcc40</title><id>urn:an01:67b79c096574730781164a752c7820385733e3418e1275bdb8a1808006abdae1</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Frontera Cientifica [arXiv cs.IT]: Low-Weight Codewords in Schur Products of Binary BCH Codes and Elliptic Curves with Full Rational 3-Torsion — Let $m\ge6$ satisfy $m\equiv2\pmod4$, and set $s=2^{m/2}$ and $N=(2^m-1)/3$.</summary></entry>
+  <entry><title>[SAT_100 · plexo] arx_7732add6d39a</title><id>urn:an01:9113e7d12e8025832481f1e4eb46ae47a4b935164877b3e65c9bfb3ea1e3be0a</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Frontera Cientifica [arXiv cs.IT]: Large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}</summary></entry>
+  <entry><title>[SAT_100 · plexo] arx_fae4d0ee77e2</title><id>urn:an01:11962c081834a16dafff6bcd6a117152942a284d0e56398b0efd40cd234e11e9</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Frontera Cientifica [arXiv cs.IT]: Constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.</summary></entry>
+  <entry><title>[SAT_100 · raiz] self_disc_87eb226c0e</title><id>urn:an01:f96e835cac987d389c6ea1a8e92a82bb76c9b6cf140b84858470b53f692d874b</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Puente (tambi) hacia raiz: Una hemorragia cerebral también, hemorragia intracerebral, ICH es un subtipo de hemorragia intracraneal producida en el cerebro; lo cual se integra con también se les denomina así a los seguidores de dicho movimiento.</summary></entry>
+  <entry><title>[SAT_100 · raiz] self_disc_9d5d5385b4</title><id>urn:an01:f2b4bf3965bfbe94fbf8fd6e3e0097b9a5af4747752940b1b3f2d7170f324022</id><updated>2026-12-29T15:10:43.918589+00:00</updated><summary>Puente (decir) hacia raiz: Un estado alterado de consciencia ASC en inglés ​ o estado modificado de consciencia es una condición significativamente diferente al estado de vigilia atenta, es decir, distinta al estado de ondas beta propio de la fase circadiana en la que estamos despiertos; lo cual se integra con también significa 'sin esfuerzo' y 'crecimiento'; en el sentido, por ejemplo, de que las plantas crecen por wu wei, es decir, no hacen esfuerzos para crecer, simplemente lo hacen.</summary></entry>
 </feed>
-
