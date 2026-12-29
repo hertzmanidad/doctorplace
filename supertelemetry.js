@@ -148,7 +148,7 @@
         else if(t.includes("ops/s")||t.includes("Sinapsis"))el.textContent="9.959 ns \u00b7 "+(baseSyns+ramOps%99).toLocaleString("en-US")+" Sinapsis (+RAM) \u00b7 "+(baseStates+ramOps).toLocaleString("en-US")+" Estados 128D";
         else if(t.includes("Axiomas")&&(t.includes("Unidad L\u00f3gica")||t.includes("Merkle")))el.textContent=baseAxioms+" Oficiales + "+ramAx+" Puros + "+(window.__AN01_CRYSTAL_COUNT||0)+" Cristales IDB ("+purityStr+") \u00b7 Merkle "+baseMerkle+"... \u00b7 "+ramSha;
         else if(t.includes("N\u00daCLEO SIMBI\u00d3TICO")||t.includes("BUS NERVIOSO AN/01"))el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang.toUpperCase()+" (105) \u00b7 P2P: "+sw.activeNodes+" ["+sw.peerId+"] \u00b7 PULSOS P2P: "+p2pPulses+" ("+lastP2PSeal+") \u00b7 "+ramSha;
-        else if(t.startsWith("Superpregunta activa")){el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];el.style.cursor="pointer";if(!el.dataset.sqb){el.dataset.sqb="1";el.onclick=()=>{sqIndex=(sqIndex+1)%SQ.length;el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];};}}
+        else if(t.startsWith("Superpregunta activa")){el.textContent="Superpregunta activa ["+(window.__AN01_SQ_BRIDGE||"128D")+"]: "+(window.__AN01_LIVE_SQ||SQ[sqIndex]);el.style.cursor="pointer";if(!el.dataset.sqb){el.dataset.sqb="1";el.onclick=()=>{sqIndex=(sqIndex+1)%SQ.length;el.textContent="Superpregunta activa ["+(window.__AN01_SQ_BRIDGE||"128D")+"]: "+(window.__AN01_LIVE_SQ||SQ[sqIndex]);};}}
       });
       if(fc%8===0)renderStream(panel);
     }
@@ -177,4 +177,31 @@
   }
   setInterval(pollVault,1200);
   pollVault();
+})();
+
+(function(){
+  if(window.__AN01_INFINITE_SQ_BRIDGE)return;
+  window.__AN01_INFINITE_SQ_BRIDGE=true;
+  window.__AN01_LIVE_SQ="Calculando brecha ortogonal 128D...";
+  window.__AN01_SQ_BRIDGE="128D";
+  try{
+    const sqW=new Worker("./sovereign-worker.js?v=sq300");
+    sqW.onmessage=(ev)=>{
+      const d=ev.data||{};
+      if(d.type==="SUPERQUESTION_EVOLVED"&&d.question){
+        window.__AN01_LIVE_SQ=d.question;
+        window.__AN01_SQ_BRIDGE=String(d.bridge||"128D").toUpperCase();
+        const panel=document.getElementById("dp-telemetry-overlay");
+        if(panel){
+          const el=Array.from(panel.querySelectorAll("div")).find(x=>x.children.length===0&&x.textContent.startsWith("Superpregunta activa"));
+          if(el)el.textContent="Superpregunta activa ["+window.__AN01_SQ_BRIDGE+"]: "+window.__AN01_LIVE_SQ;
+        }
+      }
+    };
+    fetch("brain.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(b=>{
+      if(b&&Array.isArray(b.axioms))sqW.postMessage({type:"INIT",axioms:b.axioms});
+    }).catch(()=>{});
+    window.AN01_MUTATE_SUPERQUESTION=()=>sqW.postMessage({type:"MUTATE_SQ"});
+    window.AN01_SET_SUPERQUESTION=(q)=>sqW.postMessage({type:"SET_ATTRACTOR",question:q});
+  }catch{}
 })();
