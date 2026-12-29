@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 92,
-  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
-  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
+  "count": 91,
+  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
+  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -641,13 +641,6 @@
       "theorem": "La teoría de categorías es un estudio matemático que trata de axiomatizar de forma abstracta diversas estructuras matemáticas como una sola, mediante el uso de objetos y morfismos.",
       "sat": "SAT_100",
       "sha256": "e8807cc282110e604b912bd2634801b2a1b4e7b8badf13327aa0f37c5017c6ce"
-    },
-    {
-      "id": "lrn_07fe06646b21",
-      "node": "corona",
-      "theorem": "Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.",
-      "sat": "SAT_100",
-      "sha256": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad"
     }
   ]
 }

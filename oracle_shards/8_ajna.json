@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 123,
-  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
-  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
+  "count": 128,
+  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
+  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -865,6 +865,41 @@
       "theorem": "Al mismo tiempo, trata de mostrar una nueva forma de ver las matemáticas sin incluir las nociones de elementos, pertenencia, entre otras.",
       "sat": "SAT_100",
       "sha256": "b820b871305bf1e59520ee3b042be497a3b454ddc7f36956ed89d8cd4be06b2c"
+    },
+    {
+      "id": "arx_36d9d89c2700",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a",
+      "sat": "SAT_100",
+      "sha256": "20e95916d9f7fa57d6a3f71a125b742d00459a8910d7b15eb7c8a5956599efd3"
+    },
+    {
+      "id": "arx_16d69565f3fd",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences — Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier's bank ",
+      "sat": "SAT_100",
+      "sha256": "cb96c779995ef0d35265ac0fa720217937eef2f1bffbdde54684032c00f13105"
+    },
+    {
+      "id": "arx_d5257e06b35b",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m",
+      "sat": "SAT_100",
+      "sha256": "01f6f81e3294ae113da4fdaf1449812987ec0e05c37337d0fb85101ea44517a3"
+    },
+    {
+      "id": "arx_44328ed5e9c2",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Real Work Takes Time: Durable Event-Driven Continuation for AI Agents — An agent need not run continuously to keep a long-lived objective.",
+      "sat": "SAT_100",
+      "sha256": "26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e"
+    },
+    {
+      "id": "lrn_c02c7b34bd4a",
+      "node": "ajna",
+      "theorem": "It published articles in English and Italian.",
+      "sat": "SAT_100",
+      "sha256": "7697abe90df329479f3831cd8dc17fc37a14992e391bfc0403083184a86c7d3c"
     }
   ]
 }

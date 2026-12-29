@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 8,
-  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
-  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
+  "count": 10,
+  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
+  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -60,6 +60,20 @@
       "theorem": "Puente (rmino) hacia base: El concepto de yo​ y su etimología latina ego ​ es un término difícil de definir debido a sus diferentes acepciones.​ A lo largo de la historia su definición se ha relacionado con otros términos como psique, ser, alma o conciencia; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
       "sat": "SAT_100",
       "sha256": "18d2b54e80ab0c37a37886ebbd12d2c071dcd5c2520e97891737ab94571ce206"
+    },
+    {
+      "id": "lrn_b196349667d4",
+      "node": "base",
+      "theorem": "Estas interacciones no solo generan comportamientos emergentes inesperados, sino que también producen información adicional derivada de la dinámica conjunta de sus componentes, imposible de inferir únicamente a partir de las propiedades individuales de cada elemento.",
+      "sat": "SAT_100",
+      "sha256": "f5e4f6196248f171d3950b2483dffc2db93a0a9a48651a0ecdd96bad795f4307"
+    },
+    {
+      "id": "self_disc_45b9b57b75",
+      "node": "base",
+      "theorem": "Puente (contenido) hacia base: al contenido de CO2, un examen de sangre; al contenido GC, una característica del genoma; al contenido abierto: artículos, dibujos, audios o videos publicados bajo una licencia no restrictiva y bajo un formato que permita explícitamente su copia, distribución y modificación; lo cual se integra con [HEADLESS-SAT100 · GEN #262442] [HEADLESS-SAT100 · GEN #199942] [HEADLESS-SAT100 · GEN #12442] La ⋈ [HEADLESS-SAT100 · GEN #75192] al contenido libre: cualquier obra ⇒ INVARIANTE.",
+      "sat": "SAT_100",
+      "sha256": "3c9685e8a0d2449a2d0ac0a6aa425d619e22553a2e3f7076874914ee8b8f1be5"
     }
   ]
 }

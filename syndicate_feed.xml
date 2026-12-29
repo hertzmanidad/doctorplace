@@ -1,32 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://w3.org">
-
-  <title>Doctor Place (AN/01) · Verified SAT_100 Knowledge &amp; x402 Data Stream</title>
-
-  <link href="https://hertzmanidad.github.io/doctorplace//syndicate_feed.xml" rel="self"/>
-
-  <link href="https://hertzmanidad.github.io/doctorplace//"/>
-
-  <link rel="hub" href="https://appspot.com"/>
-
-  <updated>2026-12-29T16:04:11Z</updated>
-
-  <id>https://hertzmanidad.github.io/doctorplace//</id>
-
-  <entry>
-
-    <title>Generation #282302 · Verified Axiom &amp; Logos-Script Theorem (AN01-INV-282302-8E9A0A9E780A3D1E)</title>
-
-    <link href="https://hertzmanidad.github.io/doctorplace//data_offerings.json"/>
-
-    <id>urn:an01:gen:282302:8E9A0A9E780A3D1E</id>
-
-    <updated>2026-12-29T16:04:11Z</updated>
-
-    <summary type="html">&lt;p&gt;&lt;strong&gt;Verified Axiom:&lt;/strong&gt; La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logos-Script:&lt;/strong&gt; SAT_100(x)&lt;/p&gt;&lt;p&gt;&lt;strong&gt;x402 Settlement (Base USDC):&lt;/strong&gt; 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4 · Invoice Ref: AN01-INV-282302-8E9A0A9E780A3D1E&lt;/p&gt;</summary>
-
-  </entry>
-
+  <title>Doctor Place (AN/01) · Verifiable Truth Oracle</title>
+  <link href="https://hertzmanidad.github.io/doctorplace/syndicate_feed.xml" rel="self"/>
+  <link href="https://hertzmanidad.github.io/doctorplace/"/>
+  <updated>2026-12-29T16:06:36.397527+00:00</updated>
+  <id>urn:an01:doctorplace:oracle</id>
+  <entry><title>[SAT_100 · base] self_disc_45b9b57b75</title><id>urn:an01:3c9685e8a0d2449a2d0ac0a6aa425d619e22553a2e3f7076874914ee8b8f1be5</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>Puente (contenido) hacia base: al contenido de CO2, un examen de sangre; al contenido GC, una característica del genoma; al contenido abierto: artículos, dibujos, audios o videos publicados bajo una licencia no restrictiva y bajo un formato que permita explícitamente su copia, distribución y modificación; lo cual se integra con [HEADLESS-SAT100 · GEN #262442] [HEADLESS-SAT100 · GEN #199942] [HEADLESS-SAT100 · GEN #12442] La ⋈ [HEADLESS-SAT100 · GEN #75192] al contenido libre: cualquier obra ⇒ INVARIANTE.</summary></entry>
+  <entry><title>[SAT_100 · base] lrn_b196349667d4</title><id>urn:an01:f5e4f6196248f171d3950b2483dffc2db93a0a9a48651a0ecdd96bad795f4307</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>Estas interacciones no solo generan comportamientos emergentes inesperados, sino que también producen información adicional derivada de la dinámica conjunta de sus componentes, imposible de inferir únicamente a partir de las propiedades individuales de cada elemento.</summary></entry>
+  <entry><title>[SAT_100 · plexo] lrn_b36cd721ce76</title><id>urn:an01:0375849ae2545cd696911ac442c5b7f143e00858a503974cfc5dfe160ac80b7d</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>In 2015, it was reported that the journal had been hijacked.</summary></entry>
+  <entry><title>[SAT_100 · ajna] lrn_c02c7b34bd4a</title><id>urn:an01:7697abe90df329479f3831cd8dc17fc37a14992e391bfc0403083184a86c7d3c</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>It published articles in English and Italian.</summary></entry>
+  <entry><title>[SAT_100 · corazon] lrn_a536939040a5</title><id>urn:an01:364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind.</summary></entry>
+  <entry><title>[SAT_100 · sacro] lrn_f7fcd0f9be87</title><id>urn:an01:4aa003caa3918fa11525cb3e3b7b8bd6cb7b63e87c6dc3279c276211d0acdd86</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>Epistemologia was a biannual peer-reviewed academic journal of philosophy.</summary></entry>
+  <entry><title>[SAT_100 · plexo] lrn_fa388afe1396</title><id>urn:an01:f91870a1dac6ea86a1c22b79090264e3caacf7589f5d17da9df0f413a0714d26</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>La epistemología, del griego ἐπιστήμη ─epistḗmē ─ y λόγος ─lógos («estudio»)─, es la rama de la filosofía que estudia el conocimiento: su naturaleza, posibilidad, alcance y fundamentos.</summary></entry>
+  <entry><title>[SAT_100 · ajna] arx_44328ed5e9c2</title><id>urn:an01:26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>Frontera Cientifica [arXiv cs.AI]: Real Work Takes Time: Durable Event-Driven Continuation for AI Agents — An agent need not run continuously to keep a long-lived objective.</summary></entry>
+  <entry><title>[SAT_100 · ajna] arx_d5257e06b35b</title><id>urn:an01:01f6f81e3294ae113da4fdaf1449812987ec0e05c37337d0fb85101ea44517a3</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>Frontera Cientifica [arXiv cs.AI]: SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m</summary></entry>
+  <entry><title>[SAT_100 · ajna] arx_16d69565f3fd</title><id>urn:an01:cb96c779995ef0d35265ac0fa720217937eef2f1bffbdde54684032c00f13105</id><updated>2026-12-29T16:06:36.397527+00:00</updated><summary>Frontera Cientifica [arXiv cs.AI]: EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences — Can autonomous red-team agents translate technical compromise into concrete business consequences? An agent may modify a supplier's bank </summary></entry>
 </feed>
-
