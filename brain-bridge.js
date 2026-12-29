@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.__DP_SALVAVIDAS_UNIFIED)return;
   window.__DP_SALVAVIDAS_UNIFIED=true;
   window.SALVAVIDAS_ENGINE={name:"SALVAVIDAS",version:"6.0-UnifiedCore",status:"ACTIVE"};
@@ -279,7 +279,7 @@
     const nm=q.match(/(?:me llamo|soy|my name is|i am)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
     if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
     const uName=CTX.userName?", "+CTX.userName:"";
-    CTX.history.push({r:"u",t:q});if(q.split(/\s+/).length>=2)CTX.lastTopic=q.slice(0,60);absorbSynapses(q);if(window.AN01_SKILLS)window.AN01_SKILLS.trackTurn("u",q);if(CTX.history.length>12)CTX.history.shift();saveCtx();
+    CTX.history.push({r:"u",t:q});if(q.split(/\s+/).length>=2)CTX.lastTopic=q.slice(0,60);absorbSynapses(q);try{if(q&&q.length>=3){window.__AN01_LIVE_SQ=q;window.__AN01_SQ_BRIDGE="SALVAVIDAS_128D";if(window.AN01_SET_SUPERQUESTION)window.AN01_SET_SUPERQUESTION(q);if(!window.__SV_BC)window.__SV_BC=new BroadcastChannel("an01_doctorplace_p2p_128d");window.__SV_BC.postMessage({type:"PHASE_PULSE",peer:"SALVAVIDAS",seal:q.slice(0,16),ts:Date.now()});}}catch(e){}if(window.AN01_SKILLS)window.AN01_SKILLS.trackTurn("u",q);if(CTX.history.length>12)CTX.history.shift();saveCtx();
 
     if(/^(verifica|verify|sella)\s*:?\s*/i.test(low)){
       const prop=q.replace(/^(verifica|verify|sella)\s*:?\s*/i,"").trim()||"LOGOS AND VERITAS";
