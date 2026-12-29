@@ -49,4 +49,32 @@
   }
 
   window.SALVAVIDAS_CORE={think,probe};
+
+  // Auto-sincronizacion con faro publico (si hay red) y auto-exportacion de capsula actualizada
+  async function syncBeacon(){
+    try{
+      const r=await fetch("https://github.io"+Date.now(),{cache:"no-store"});
+      if(r.ok){
+        const fresh=await r.json();
+        if(fresh&&Array.isArray(fresh.axioms)&&window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.set){
+          window.DOCTOR_BRAIN.set(fresh);
+          localStorage.setItem("an01_embedded_sync",JSON.stringify(fresh));
+        }
+      }
+    }catch{}
+  }
+  if(window.__AN01_EMBEDDED_BRAIN&&window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.set){
+    const cached=localStorage.getItem("an01_embedded_sync");
+    window.DOCTOR_BRAIN.set(cached?JSON.parse(cached):window.__AN01_EMBEDDED_BRAIN);
+  }
+  syncBeacon();setInterval(syncBeacon,60000);
+
+  window.SALVAVIDAS_CORE.exportSelf=function(){
+    const html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+    const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="salvavidas_capsule_gen_"+(window.AN01_SUPER_MESH?window.AN01_SUPER_MESH.getGen():"live")+".html";
+    a.click();
+  };
 })();
