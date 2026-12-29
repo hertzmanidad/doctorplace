@@ -112,10 +112,10 @@
     const si=document.querySelector("input[data-an01-search]");
     if(clean==="es"){
       if(ci)ci.placeholder="Solo tienes que Ser";
-      if(si)si.placeholder="Buscar idioma / Language...";
+      if(si)si.placeholder="Buscar";
     }else{
       if(ci)bridgeSemantics("Solo tienes que Ser",clean).then(t=>{if(t)ci.placeholder=t;});
-      if(si)bridgeSemantics("Buscar idioma",clean).then(t=>{if(t)si.placeholder=t+"...";});
+      if(si)bridgeSemantics("Buscar",clean).then(t=>{if(t)si.placeholder=t;});
     }
     window.dispatchEvent(new CustomEvent("an01:langchange",{detail:{lang:clean}}));
     return clean;
@@ -131,7 +131,7 @@
         const old=m.querySelector("input");if(old)old.remove();
         const s=document.createElement("input");
         s.type="text";s.setAttribute("data-an01-search","1");
-        s.placeholder="Buscar idioma / Language...";
+        s.placeholder="Buscar";
         s.style.cssText="width:100%;box-sizing:border-box;background:#020617;color:#e0f2fe;border:0;border-bottom:1px solid #38bdf8;padding:9px 12px;font-size:12px;outline:none;position:sticky;top:0;z-index:5;";
         ["click","mousedown","keydown","keyup","keypress"].forEach(ev=>s.addEventListener(ev,e=>e.stopPropagation()));
         const filt=()=>{
@@ -162,10 +162,10 @@
             const code=mt[1].toLowerCase();
             window.__DP_ACTIVE_LANG=code;
             document.documentElement.lang=code;
-            if(code==="es"){s.placeholder="Buscar idioma / Language...";}
-            else{bridgeSemantics("Buscar idioma",code).then(t=>{if(t)s.placeholder=t+"...";});}
+            if(code==="es"){s.placeholder="Buscar";}
+            else{bridgeSemantics("Buscar",code).then(t=>{if(t)s.placeholder=t;});}
           }
-        });
+        },true);
         m.prepend(s);
       }
     }
