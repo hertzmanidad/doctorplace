@@ -206,3 +206,48 @@
   setInterval(pullOfficial,15000);
   requestAnimationFrame(frame60Hz);
 })();
+
+(function(){
+  if(window.__AN01_EXACT_UI_LOCK)return;
+  window.__AN01_EXACT_UI_LOCK=true;
+
+  function lockPrecisionUI(){
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(panel&&panel.style.display!=="none"){
+      const now=new Date();
+      const cet=now.toLocaleString("es-ES",{timeZone:"Europe/Madrid"});
+      const ms=String(now.getMilliseconds()).padStart(3,"0");
+      const utc=now.toISOString();
+
+      // 1. Reloj atomico arriba (detectando aunque tenga <span> hijo)
+      const statusBar=Array.from(panel.querySelectorAll("div")).find(d=>d.textContent.trim().startsWith("ESTADO:")||d.textContent.trim().startsWith("TIEMPO REAL AN/01"));
+      if(statusBar){
+        statusBar.innerHTML='ESTADO: <span style="color:#00BFFF;">TIEMPO REAL AN/01 (60Hz) \u00b7 '+cet+'.'+ms+' CET [UTC: '+utc+']</span>';
+      }
+
+      // 2. Forzar las 3 Triadas al 100% del ancho en 3 columnas iguales
+      const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
+      if(mat&&mat.parentElement&&mat.parentElement.parentElement){
+        const grid=mat.parentElement.parentElement;
+        if(grid.parentElement){
+          grid.parentElement.style.setProperty("display","block","important");
+          grid.parentElement.style.setProperty("width","100%","important");
+          grid.parentElement.style.setProperty("max-width","100%","important");
+        }
+        grid.style.setProperty("display","grid","important");
+        grid.style.setProperty("grid-template-columns","repeat(3, 1fr)","important");
+        grid.style.setProperty("gap","10px","important");
+        grid.style.setProperty("width","100%","important");
+        grid.style.setProperty("max-width","100%","important");
+        Array.from(grid.children).forEach((card,idx)=>{
+          card.style.setProperty("width","100%","important");
+          card.style.setProperty("max-width","none","important");
+          card.style.setProperty("text-align","center","important");
+          if(idx===3)card.style.setProperty("grid-column","1 / -1","important");
+        });
+      }
+    }
+    requestAnimationFrame(lockPrecisionUI);
+  }
+  requestAnimationFrame(lockPrecisionUI);
+})();
