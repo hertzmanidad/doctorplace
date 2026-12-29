@@ -126,7 +126,7 @@
     for(const m of menus){
       if(m.tagName==="DIV"&&m.children.length>=8&&!m.dataset.an01V6){
         m.dataset.an01V6="1";
-        m.style.maxHeight="320px";m.style.overflowY="auto";m.style.minWidth="220px";m.style.zIndex="99999";m.style.position="fixed";const placeMenu=()=>{const btn=document.querySelector("[id*='lang'] button,[class*='lang'] button")||m.parentElement;if(btn&&m.style.display!=="none"){const r=btn.getBoundingClientRect();m.style.top=(r.bottom+6)+"px";m.style.right=Math.max(12,window.innerWidth-r.right)+"px";m.style.left="auto";}};placeMenu();window.addEventListener("resize",placeMenu);document.addEventListener("click",()=>setTimeout(placeMenu,20));
+        m.style.maxHeight="320px";m.style.overflowY="auto";m.style.minWidth="220px";m.style.zIndex="99999";let par=m.parentElement;for(let k=0;k<4&&par&&par!==document.body;k++){par.style.overflow="visible";par=par.parentElement;}
         m.style.scrollbarWidth="thin";m.style.scrollbarColor="#1e293b #020617";
         const old=m.querySelector("input");if(old)old.remove();
         const s=document.createElement("input");
