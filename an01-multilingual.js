@@ -1,6 +1,7 @@
 ﻿(function(){
   if(window.AN01_MULTILINGUAL&&window.AN01_MULTILINGUAL.colossal)return;
 
+  function normStr(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
   const ENGINE_NAME="AN01-Multilingual · Colossal 128D Latent Core";
   const WORLD_LANGS=[
     ["es","Español"],["en","English"],["ca","Català"],["fr","Français"],["de","Deutsch"],
