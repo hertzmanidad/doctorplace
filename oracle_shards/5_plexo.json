@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 65,
-  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "count": 73,
+  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
+  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -459,6 +459,62 @@
       "theorem": "Arquitectura de Mercado AN/01 (MKT-E9E3261ACB77131B): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
       "sat": "SAT_100",
       "sha256": "dba17e15f08ef054146e3368a4148ba2dabfe1bffaac096793c5e9a87f4c0f5d"
+    },
+    {
+      "id": "tr_6FBFE086D8C3",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
+      "sat": "SAT_100",
+      "sha256": "86532207ccef3fb5d741abc65d648ba4b26b39e25f298c5dd0ec2c16d334f984"
+    },
+    {
+      "id": "tr_17384D9A0231",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "69b5ec921ea1e5d677c439ce92c9de2902d5b3e0f1d4ae9b6ff1829bc7ff0544"
+    },
+    {
+      "id": "tr_E02EDDB5696E",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "d544343b9f0887c86345ef0e570a6287cccbc29696e2bed0a104165e08a7e6c4"
+    },
+    {
+      "id": "tr_711B73A62374",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee"
+    },
+    {
+      "id": "tr_F06B56374ABC",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F.",
+      "sat": "SAT_100",
+      "sha256": "686610a83e48ea83ba29792d7db63a6ab480b7cec333ff802a78391233fdfa7e"
+    },
+    {
+      "id": "tr_DEBB6DAED328",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
+      "sat": "SAT_100",
+      "sha256": "4fa1b5daa8285805f28802c9367274ee04ebdfbf11974f830557509608109a93"
+    },
+    {
+      "id": "tr_8D32466FA222",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
+      "sat": "SAT_100",
+      "sha256": "3c068649a6e03d0701b3384ca190f70dd52ac4889874dcfe21146696334f0f9d"
+    },
+    {
+      "id": "tr_2B006ADE2914",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
+      "sat": "SAT_100",
+      "sha256": "2b0e2cdd8a78a29d2c251860d156d11df10cf1d4c69657e4eaefe24ff5b04e88"
     }
   ]
 }

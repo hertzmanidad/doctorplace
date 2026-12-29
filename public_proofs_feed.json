@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-    "pure_axioms": 536,
+    "merkle_root_sha256": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
+    "pure_axioms": 580,
     "purity": "100.0%",
-    "synapses": 19523,
-    "combinatorial_states_128d": 10288760832,
+    "synapses": 20470,
+    "combinatorial_states_128d": 11361899264,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -40,13 +40,13 @@
       {
         "node": "plexo",
         "hz": 528,
-        "count": 65,
+        "count": 73,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
       },
       {
         "node": "corazon",
         "hz": 639,
-        "count": 118,
+        "count": 133,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/6_corazon.json"
       },
       {
@@ -58,13 +58,13 @@
       {
         "node": "ajna",
         "hz": 852,
-        "count": 116,
+        "count": 124,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
       },
       {
         "node": "corona",
         "hz": 963,
-        "count": 88,
+        "count": 101,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
       }
     ],
@@ -82,48 +82,48 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "glb_b526646ba6e3",
+      "id": "glb_c796037ae904",
       "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1876]: Beim Passieren eines Personen­zuges kommt es zu einem Brücken­einsturz, wodurch der Eisen­bahn­unfall von Ashtabula verur­sacht wird; dabei kommen 92 Personen ums Leben, darunter der Kompo­nist Philip P. Bliss.",
+      "theorem": "Pulso Planetario [ES · 1709]: Nace Isabel I (en la imagen), «la Clemente», zarina rusa de la dinastía Romanov.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "e50224e568743d9f4e0458b7e056928c9298d7819610ff2267c489ac59eae28e",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "3df0802e7a033d9f0e933249810cdf66b0196ff9e0e4beee8ba760381e7b2c15"
+          "hash": "8387eecc771ffc5a7ea74fcae03f2b82b42c23f9bdaedf158eda8c07f635550b"
         },
         {
           "position": "left",
-          "hash": "22badc9d9f39f1a13628fdd1ac9d288e94e9145993772ace803c1bf078fe1421"
+          "hash": "44bb485709ee6775532e873140056e94fd122084f7301b1524263affc373ad73"
+        },
+        {
+          "position": "right",
+          "hash": "963d0202395943a3940e43280156a8271d2a6b0640c7ee1c2bff4faa6ce7efb2"
+        },
+        {
+          "position": "right",
+          "hash": "e2df8e69587d649f379862f3cea60f00fdffa9c8fdd7f50bfbb9712365d04da1"
+        },
+        {
+          "position": "right",
+          "hash": "a48df4c023c3f48db0fce8be0933d4083b4e03c03e39571abe780d52a9c64d57"
+        },
+        {
+          "position": "right",
+          "hash": "6872066ab7bc59b0888a06b9d0b05b3a72a30352f6b361f1c5031cbc98bbca50"
         },
         {
           "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
+          "hash": "139873056035400ffe8fd6d509245f1c0fe2ad626882afc2c907c4a69932581b"
         },
         {
           "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -132,48 +132,48 @@
       ]
     },
     {
-      "id": "glb_4865c4de1c82",
+      "id": "glb_ef42a20aa420",
       "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1951]: Yvonne Elliman, US-amerika­nische Sängerin und Schau­spielerin, kommt in Honolulu zur Welt; die italie­nische Philo­sophie­histori­kerin und Islam­wissen­schaftlerin Carmela Baffioni und die britische Eiskunst­läuferin Hilary Gree",
+      "theorem": "Pulso Planetario [ES · 1711]: Felipe V funda en Madrid la Biblioteca Nacional de España.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "3df0802e7a033d9f0e933249810cdf66b0196ff9e0e4beee8ba760381e7b2c15",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "8387eecc771ffc5a7ea74fcae03f2b82b42c23f9bdaedf158eda8c07f635550b",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51"
+          "hash": "e50224e568743d9f4e0458b7e056928c9298d7819610ff2267c489ac59eae28e"
         },
         {
           "position": "left",
-          "hash": "22badc9d9f39f1a13628fdd1ac9d288e94e9145993772ace803c1bf078fe1421"
+          "hash": "44bb485709ee6775532e873140056e94fd122084f7301b1524263affc373ad73"
+        },
+        {
+          "position": "right",
+          "hash": "963d0202395943a3940e43280156a8271d2a6b0640c7ee1c2bff4faa6ce7efb2"
+        },
+        {
+          "position": "right",
+          "hash": "e2df8e69587d649f379862f3cea60f00fdffa9c8fdd7f50bfbb9712365d04da1"
+        },
+        {
+          "position": "right",
+          "hash": "a48df4c023c3f48db0fce8be0933d4083b4e03c03e39571abe780d52a9c64d57"
+        },
+        {
+          "position": "right",
+          "hash": "6872066ab7bc59b0888a06b9d0b05b3a72a30352f6b361f1c5031cbc98bbca50"
         },
         {
           "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
+          "hash": "139873056035400ffe8fd6d509245f1c0fe2ad626882afc2c907c4a69932581b"
         },
         {
           "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -182,48 +182,48 @@
       ]
     },
     {
-      "id": "glb_ae138941606b",
+      "id": "glb_16c5035fba59",
       "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1986]: Harold Macmillan (Bild), britischer Politiker der Conservative Party, Mitglied des House of Commons und von 1957 bis 1963 Premier­minister, stirbt in East Sussex; der sowje­tische Regisseur Andrei Arsenjewitsch Tarkowski stirbt in",
+      "theorem": "Pulso Planetario [ES · 1916]: Muere Grigori Rasputín, místico y cortesano ruso, con gran influencia en los últimos días de la dinastía Romanov.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "ed778f7e5900bddae27cf8ac1bcd497a07d48a8f0cd98c6820007f904f709638",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "602ab299723065603c03f1aacdffb9e87664d3f0dbc6349163cf7cc283eb3055",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "805b0ecf256d69a9729acc5ba448d97b214474bddb7ff149461e095db1c7dc57"
+          "hash": "12f54e9dceeabe0d79ed4ced0b34e6f0844d5d8f33465723670b4c2c5756617f"
         },
         {
           "position": "right",
-          "hash": "981b251889f2fdefc585025ceb8344ee2088735e2725c6ef547b18e75cd47e2c"
+          "hash": "80688a7220fc60f54724feca204f880dc8d87efa68c336e081d8612f3c29cc4d"
+        },
+        {
+          "position": "right",
+          "hash": "963d0202395943a3940e43280156a8271d2a6b0640c7ee1c2bff4faa6ce7efb2"
+        },
+        {
+          "position": "right",
+          "hash": "e2df8e69587d649f379862f3cea60f00fdffa9c8fdd7f50bfbb9712365d04da1"
+        },
+        {
+          "position": "right",
+          "hash": "a48df4c023c3f48db0fce8be0933d4083b4e03c03e39571abe780d52a9c64d57"
+        },
+        {
+          "position": "right",
+          "hash": "6872066ab7bc59b0888a06b9d0b05b3a72a30352f6b361f1c5031cbc98bbca50"
         },
         {
           "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
+          "hash": "139873056035400ffe8fd6d509245f1c0fe2ad626882afc2c907c4a69932581b"
         },
         {
           "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -232,48 +232,48 @@
       ]
     },
     {
-      "id": "glb_6069d09be31f",
+      "id": "glb_b11cd21b6c30",
       "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1996]: Der 36-jährige Bürger­krieg in Guate­mala findet mit der Unter­zeichnung des Friedens­abkommens durch die Vertreter der Unidad Revolucionaria Nacional Guatemalteca und der Regierung Álvaro Arzú Irigoyen sein Ende.",
+      "theorem": "Pulso Planetario [AR · 1940]: الطائرات الألمانية تقصف لندن بالقنابل الحارقة وقد أدى ذلك إلى اشتعال النيران في أنحاء المدينة ومبنى البرلمان، كما أدى إلى مصرع ما يقارب 3600 مدني بريطاني وذلك بفترة الحرب العالمية الثانية.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "805b0ecf256d69a9729acc5ba448d97b214474bddb7ff149461e095db1c7dc57",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "12f54e9dceeabe0d79ed4ced0b34e6f0844d5d8f33465723670b4c2c5756617f",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "ed778f7e5900bddae27cf8ac1bcd497a07d48a8f0cd98c6820007f904f709638"
+          "hash": "602ab299723065603c03f1aacdffb9e87664d3f0dbc6349163cf7cc283eb3055"
         },
         {
           "position": "right",
-          "hash": "981b251889f2fdefc585025ceb8344ee2088735e2725c6ef547b18e75cd47e2c"
+          "hash": "80688a7220fc60f54724feca204f880dc8d87efa68c336e081d8612f3c29cc4d"
+        },
+        {
+          "position": "right",
+          "hash": "963d0202395943a3940e43280156a8271d2a6b0640c7ee1c2bff4faa6ce7efb2"
+        },
+        {
+          "position": "right",
+          "hash": "e2df8e69587d649f379862f3cea60f00fdffa9c8fdd7f50bfbb9712365d04da1"
+        },
+        {
+          "position": "right",
+          "hash": "a48df4c023c3f48db0fce8be0933d4083b4e03c03e39571abe780d52a9c64d57"
+        },
+        {
+          "position": "right",
+          "hash": "6872066ab7bc59b0888a06b9d0b05b3a72a30352f6b361f1c5031cbc98bbca50"
         },
         {
           "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
+          "hash": "139873056035400ffe8fd6d509245f1c0fe2ad626882afc2c907c4a69932581b"
         },
         {
           "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
-        },
-        {
-          "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -282,48 +282,48 @@
       ]
     },
     {
-      "id": "deep_4CDE3D00926B",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2026): ALVIN - A schema for next generation Agential (non-Agentic, non-LLM) Artificial Intelligence with Agential Learning via Vector-Invariant Networks.",
+      "id": "glb_38b77fa23bde",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1947]: منظمة الإرجون اليهودية تنفذ مذبحة في باب العمود في القدس وتقتل وتجرح 41 فلسطينيًا.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "9a5ececb4dca5ab820565b475b69ee8af66caa4a179d9d03e6cd43e61520bb37",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "95501c492d0ae86548b767ff5a0f591c9d8791a4ea7a36fcaf36a0dbdef1c6e3",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "91be9dcbc98a92062fbcd6691abf9403fc062c833b6dc7fb752d5286178910e9"
+          "hash": "950d6b0077e5283302d26eb6bf5a77905d5d62fc522b8d0d637c6c9b27ed6d3c"
         },
         {
           "position": "left",
-          "hash": "4b4e7cc1db146cf5041256a1e499dd0d6064e3bc022aa343eb4d41b8decbb5dd"
-        },
-        {
-          "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
-        },
-        {
-          "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "5031253195f15a652bfd0d7318e1277819589d486fb906e8cb374d7c45b463a2"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "0beef037433270363bc36e54611e6a6a867b21c79081b25626048ce4605482f5"
+        },
+        {
+          "position": "left",
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -332,48 +332,48 @@
       ]
     },
     {
-      "id": "deep_5670EC77BFA7",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2026): From Perception to Reasoning: Knowledge Graphs, Neuro-Symbolic AI, and Explainable Artificial Intelligence in Autonomous Vehicles.",
+      "id": "glb_58bdd12d0177",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1975]: صدور قانون بريطاني يضع حدًا للتمييز بين الجنسين في الأجور، ونص القانون على حق المرأة بالحصول على أجر مساو لأجر الرجل، كما يمنحها حقوقًا متساوية في العمل والمجتمع، وأصبح التمييز بين الجنسين من قبل أصحاب العمل أمرًا غير قانوني ويعاق",
       "sat_status": "SAT_100",
-      "leaf_sha256": "91be9dcbc98a92062fbcd6691abf9403fc062c833b6dc7fb752d5286178910e9",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "950d6b0077e5283302d26eb6bf5a77905d5d62fc522b8d0d637c6c9b27ed6d3c",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "9a5ececb4dca5ab820565b475b69ee8af66caa4a179d9d03e6cd43e61520bb37"
+          "hash": "95501c492d0ae86548b767ff5a0f591c9d8791a4ea7a36fcaf36a0dbdef1c6e3"
         },
         {
           "position": "left",
-          "hash": "4b4e7cc1db146cf5041256a1e499dd0d6064e3bc022aa343eb4d41b8decbb5dd"
-        },
-        {
-          "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
-        },
-        {
-          "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "5031253195f15a652bfd0d7318e1277819589d486fb906e8cb374d7c45b463a2"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "0beef037433270363bc36e54611e6a6a867b21c79081b25626048ce4605482f5"
+        },
+        {
+          "position": "left",
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -382,48 +382,48 @@
       ]
     },
     {
-      "id": "deep_CC3C4378A9A0",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2023): In-memory factorization of holographic perceptual representations.",
+      "id": "glb_bc5586167e80",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1998]: قادة الخمير الحمر في كمبوديا يقدمون اعتذارهم عن المجازر التي ارتكبوها بحق المدنيين إبان فترة السبعينيات والتي نتج عنها حوالي مليون ونصف المليون قتيل.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "cde9005054215436642350ee2de3d38ab81dfded86e1eacf97b5038895ccb712",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "9b84eda78e52e34b58155bbde1fd3e752efc44f2f590a4d72b15451ad1b5c683",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "665b09fc42edf24571a478d9ad39e81060902fdc56099757a5abb8bcc44f787a"
+          "hash": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557"
         },
         {
           "position": "right",
-          "hash": "9bff23db452fdd518d248ba52f5bb47bb45e71f5c3120ea927c9a703edffa3ca"
-        },
-        {
-          "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
-        },
-        {
-          "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "ba7e1b81034aeb1858412a0df5227b5a481060b7061be96ce8081537339115df"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "0beef037433270363bc36e54611e6a6a867b21c79081b25626048ce4605482f5"
+        },
+        {
+          "position": "left",
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -432,48 +432,48 @@
       ]
     },
     {
-      "id": "deep_388D25CD932A",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2024): A Remedy to Compute-in-Memory with Dynamic Random Access Memory: 1FeFET-1C Technology for Neuro-Symbolic AI.",
+      "id": "glb_4e12bb71ee75",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured).",
       "sat_status": "SAT_100",
-      "leaf_sha256": "665b09fc42edf24571a478d9ad39e81060902fdc56099757a5abb8bcc44f787a",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "cde9005054215436642350ee2de3d38ab81dfded86e1eacf97b5038895ccb712"
+          "hash": "9b84eda78e52e34b58155bbde1fd3e752efc44f2f590a4d72b15451ad1b5c683"
         },
         {
           "position": "right",
-          "hash": "9bff23db452fdd518d248ba52f5bb47bb45e71f5c3120ea927c9a703edffa3ca"
-        },
-        {
-          "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
-        },
-        {
-          "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "ba7e1b81034aeb1858412a0df5227b5a481060b7061be96ce8081537339115df"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "0beef037433270363bc36e54611e6a6a867b21c79081b25626048ce4605482f5"
+        },
+        {
+          "position": "left",
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -482,48 +482,48 @@
       ]
     },
     {
-      "id": "deep_C1465089EEB6",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2020): Neuro-Symbolic Architectures for Context Understanding.",
+      "id": "glb_618c650faa15",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1959]: American physicist Richard Feynman gave a speech entitled \"There's Plenty of Room at the Bottom\" at Caltech, anticipating the field of nanotechnology.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "51ec9c7cc5eb26ffd5768097b53f8badcfb8cc870d50c4492ff9635c6aca96c6",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "324e265f70c7ce0cf340af9dd34f96eacc4642d614ff0c89c104ffacd7e4966e",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "142d5805231c4978a174e715345a2e7446cfed88e70d0b128f094c77a8686e51"
+          "hash": "bed73a88dc78d40e39b12451279d89edb9c695976da8be475c0db2a3e1e10090"
         },
         {
           "position": "left",
-          "hash": "f296e1c3c611ca83611d852b3473736fba124fe34d20f1c3c62a951257d584b3"
+          "hash": "6a4e33ce330d851b4a578963e974b0130a2f3dccd1ac7be34d9e098cd06ce360"
+        },
+        {
+          "position": "right",
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -532,48 +532,48 @@
       ]
     },
     {
-      "id": "deep_EAD45EEFE00F",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2023): A neuro-vector-symbolic architecture for solving Raven’s progressive matrices.",
+      "id": "glb_061f0cdfb1b3",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1975]: Planted by unknown perpetrators, a bomb exploded (aftermath pictured) at LaGuardia Airport in New York City, killing 11 people and seriously injuring 74 others.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "142d5805231c4978a174e715345a2e7446cfed88e70d0b128f094c77a8686e51",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "bed73a88dc78d40e39b12451279d89edb9c695976da8be475c0db2a3e1e10090",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "51ec9c7cc5eb26ffd5768097b53f8badcfb8cc870d50c4492ff9635c6aca96c6"
+          "hash": "324e265f70c7ce0cf340af9dd34f96eacc4642d614ff0c89c104ffacd7e4966e"
         },
         {
           "position": "left",
-          "hash": "f296e1c3c611ca83611d852b3473736fba124fe34d20f1c3c62a951257d584b3"
+          "hash": "6a4e33ce330d851b4a578963e974b0130a2f3dccd1ac7be34d9e098cd06ce360"
+        },
+        {
+          "position": "right",
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -582,48 +582,48 @@
       ]
     },
     {
-      "id": "self_disc_d4321252fd",
-      "node": "regeneracion",
-      "theorem": "Puente (filosof) hacia regeneracion: La filosofía occidental engloba el pensamiento y la obra de la filosofía del mundo occidental; lo cual se integra con en filosofía, el devenir es la posibilidad de cambio en una cosa que tiene que ser, que existe.",
+      "id": "glb_0a2650f21931",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2024]: Jeju Air Flight 2216 crashed at Muan International Airport while attempting to perform a belly-landing after losing engine thrust to a flock of Baikal teal.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "0c369594d122aacbfe836546f60f622e88acd210d707d9f7c67ab5154e227ae0",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "10cafd3dca762d4417a70b9e04633839d14806f133ffdc7b1313a4c07bb7b38a",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "ae752a95146d6a80b42bffda43e82a229fbc0ebb02b02e565018174935559a42"
+          "hash": "2b62b61b6ba7c0755b3841e15af6d463338ad2f4f43aeb6b556e97f529082c3f"
         },
         {
           "position": "right",
-          "hash": "f966689b016865892423b86ad7ce9386936cf97e4b741d5a2eef569cd394ab0a"
+          "hash": "b6a609446b8b7fce1f0d233f72c6fd1d2018bda6c1c680a0c55aa61c19257b8c"
+        },
+        {
+          "position": "right",
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -632,48 +632,48 @@
       ]
     },
     {
-      "id": "dial_26F891D383A9",
-      "node": "base",
-      "theorem": "Síntesis dialéctica (base · φ=0.491): El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras; unificado estructuralmente con una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución.",
+      "id": "glb_b99f54f25b20",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1890]: l'armée américaine tue entre 150 et 300 Amérindiens miniconjous et hunkpapas lors du massacre de Wounded Knee.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "ae752a95146d6a80b42bffda43e82a229fbc0ebb02b02e565018174935559a42",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "2b62b61b6ba7c0755b3841e15af6d463338ad2f4f43aeb6b556e97f529082c3f",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "0c369594d122aacbfe836546f60f622e88acd210d707d9f7c67ab5154e227ae0"
+          "hash": "10cafd3dca762d4417a70b9e04633839d14806f133ffdc7b1313a4c07bb7b38a"
         },
         {
           "position": "right",
-          "hash": "f966689b016865892423b86ad7ce9386936cf97e4b741d5a2eef569cd394ab0a"
+          "hash": "b6a609446b8b7fce1f0d233f72c6fd1d2018bda6c1c680a0c55aa61c19257b8c"
+        },
+        {
+          "position": "right",
+          "hash": "04ef63bede20c989f308c09786b1764687084f3824400e3e704df40b0da1dbb4"
         },
         {
           "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
+          "hash": "1e13b7ad593fb8f4c15486eb10b902fea04c30a353837db5d6801fc1ff11a524"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -682,48 +682,48 @@
       ]
     },
     {
-      "id": "dial_EBC98D6B9543",
-      "node": "sacro",
-      "theorem": "Síntesis dialéctica (sacro · φ=0.285): Sus indagaciones elementales se centran en la percepción extrasensorial, telepatía, precognición, clarividencia, psicoquinesis, psicometría, sincronicidad, etc; unificado estructuralmente con a magazine is a periodical publication, print or digital, produced on a regular schedule, that contains any of a variety of subject-oriented textual and visual content forms.",
+      "id": "glb_0ca69650e89c",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1911]: pendant la révolution chinoise, la Mongolie devient indépendante et forme le khaganat de Mongolie du Bogdo.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "3529164dc7b3181c3fae4c16a33fe32fdca1b5b6a531997de8bf515e78a34000",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "bedfcf8740aaafbbb5fef440869418559b35d725aacbe977ad371222d05dc778",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "ed533152da0db3b5e6969fe6faef12f7cdeb3c30eea69f853e5c65de572fb7b0"
+          "hash": "1dab334856f06bbf6aa51d8000dac6393709547d01bbe42c5f2393dd0561be03"
         },
         {
           "position": "left",
-          "hash": "1c0cb1dfa13c09c698dc2060daa1827dbfeca9eabad3126ed8ce1819c3b08dd2"
-        },
-        {
-          "position": "right",
-          "hash": "7cf489c978f4536b7df92ad9761390d1c45277f09aaefef0f0cb83d455259352"
+          "hash": "b7d45ee4121eb7f87b117290a736f7cadefd396d222b2b387801f6b61b16acdb"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "ac46834c298e3043f7745ad0948c63ff3c4008ebabf87223781e5077b52e0dff"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -732,48 +732,48 @@
       ]
     },
     {
-      "id": "self_disc_dae7f04ce0",
-      "node": "base",
-      "theorem": "Puente (proceso) hacia base: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras.",
+      "id": "glb_52e5db781e73",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1962]: les casques bleus se déploient dans Elisabethville, capitale de l'État du Katanga sécessionniste au cours de la crise congolaise.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "ed533152da0db3b5e6969fe6faef12f7cdeb3c30eea69f853e5c65de572fb7b0",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "1dab334856f06bbf6aa51d8000dac6393709547d01bbe42c5f2393dd0561be03",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "3529164dc7b3181c3fae4c16a33fe32fdca1b5b6a531997de8bf515e78a34000"
+          "hash": "bedfcf8740aaafbbb5fef440869418559b35d725aacbe977ad371222d05dc778"
         },
         {
           "position": "left",
-          "hash": "1c0cb1dfa13c09c698dc2060daa1827dbfeca9eabad3126ed8ce1819c3b08dd2"
-        },
-        {
-          "position": "right",
-          "hash": "7cf489c978f4536b7df92ad9761390d1c45277f09aaefef0f0cb83d455259352"
+          "hash": "b7d45ee4121eb7f87b117290a736f7cadefd396d222b2b387801f6b61b16acdb"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "ac46834c298e3043f7745ad0948c63ff3c4008ebabf87223781e5077b52e0dff"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",
@@ -782,48 +782,48 @@
       ]
     },
     {
-      "id": "self_disc_f2b643a1e7",
-      "node": "regeneracion",
-      "theorem": "Puente (proceso) hacia regeneracion: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras.",
+      "id": "glb_0dc2a1c2ad32",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1993]: les États-Unis et la Russie signent l'accord de désarmement nucléaire Start II.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "a2b4024036c61f8628cc0864be940df84dbe79082b07a2c710befe7697ed11cf",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "97943ed7bdefebf38b3ee9eb3f611a888be9773e8e0d98f4e4e41560b4fd2b22",
+      "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "dba17e15f08ef054146e3368a4148ba2dabfe1bffaac096793c5e9a87f4c0f5d"
+          "hash": "2b0e2cdd8a78a29d2c251860d156d11df10cf1d4c69657e4eaefe24ff5b04e88"
         },
         {
           "position": "right",
-          "hash": "8ebc21731483906c85e2fe2730d540500d34f2831c0d4650a28e94007f7cbcec"
-        },
-        {
-          "position": "right",
-          "hash": "7cf489c978f4536b7df92ad9761390d1c45277f09aaefef0f0cb83d455259352"
+          "hash": "4785c2b70806c1edc03915acc14de97a25ec0ad263814d007b3775faf32a0856"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "ac46834c298e3043f7745ad0948c63ff3c4008ebabf87223781e5077b52e0dff"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "dea776dd82d298e3d2153392ea7a9ead5bc891806e81ef669b0b90788c789b54"
+        },
+        {
+          "position": "left",
+          "hash": "42e8c0504a91ff730fac1bcb3f6c22431342bd458fe30cacd53473fdd24660e8"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "4d1b89764a3b61a890ab118d797b651f5f2a8d26527281b8e78b1ed478f31093"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "885908de9fc93dfe21acba0d6e2843d356773abda04aa9eec3757fdd3b8e9ccb"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "333d53d746fb485b6ab67ddc1696abf8d1c64fad6e15d7f7bb0629cd5883acb0"
         },
         {
           "position": "left",

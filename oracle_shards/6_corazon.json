@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 118,
-  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "count": 133,
+  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
+  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -830,6 +830,111 @@
       "theorem": "Pulso Planetario [DE · 1876]: Beim Passieren eines Personen­zuges kommt es zu einem Brücken­einsturz, wodurch der Eisen­bahn­unfall von Ashtabula verur­sacht wird; dabei kommen 92 Personen ums Leben, darunter der Kompo­nist Philip P. Bliss.",
       "sat": "SAT_100",
       "sha256": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51"
+    },
+    {
+      "id": "glb_0dc2a1c2ad32",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1993]: les États-Unis et la Russie signent l'accord de désarmement nucléaire Start II.",
+      "sat": "SAT_100",
+      "sha256": "97943ed7bdefebf38b3ee9eb3f611a888be9773e8e0d98f4e4e41560b4fd2b22"
+    },
+    {
+      "id": "glb_52e5db781e73",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1962]: les casques bleus se déploient dans Elisabethville, capitale de l'État du Katanga sécessionniste au cours de la crise congolaise.",
+      "sat": "SAT_100",
+      "sha256": "1dab334856f06bbf6aa51d8000dac6393709547d01bbe42c5f2393dd0561be03"
+    },
+    {
+      "id": "glb_0ca69650e89c",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1911]: pendant la révolution chinoise, la Mongolie devient indépendante et forme le khaganat de Mongolie du Bogdo.",
+      "sat": "SAT_100",
+      "sha256": "bedfcf8740aaafbbb5fef440869418559b35d725aacbe977ad371222d05dc778"
+    },
+    {
+      "id": "glb_b99f54f25b20",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1890]: l'armée américaine tue entre 150 et 300 Amérindiens miniconjous et hunkpapas lors du massacre de Wounded Knee.",
+      "sat": "SAT_100",
+      "sha256": "2b62b61b6ba7c0755b3841e15af6d463338ad2f4f43aeb6b556e97f529082c3f"
+    },
+    {
+      "id": "glb_0a2650f21931",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2024]: Jeju Air Flight 2216 crashed at Muan International Airport while attempting to perform a belly-landing after losing engine thrust to a flock of Baikal teal.",
+      "sat": "SAT_100",
+      "sha256": "10cafd3dca762d4417a70b9e04633839d14806f133ffdc7b1313a4c07bb7b38a"
+    },
+    {
+      "id": "glb_061f0cdfb1b3",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1975]: Planted by unknown perpetrators, a bomb exploded (aftermath pictured) at LaGuardia Airport in New York City, killing 11 people and seriously injuring 74 others.",
+      "sat": "SAT_100",
+      "sha256": "bed73a88dc78d40e39b12451279d89edb9c695976da8be475c0db2a3e1e10090"
+    },
+    {
+      "id": "glb_618c650faa15",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1959]: American physicist Richard Feynman gave a speech entitled \"There's Plenty of Room at the Bottom\" at Caltech, anticipating the field of nanotechnology.",
+      "sat": "SAT_100",
+      "sha256": "324e265f70c7ce0cf340af9dd34f96eacc4642d614ff0c89c104ffacd7e4966e"
+    },
+    {
+      "id": "glb_4e12bb71ee75",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured).",
+      "sat": "SAT_100",
+      "sha256": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557"
+    },
+    {
+      "id": "glb_bc5586167e80",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1998]: قادة الخمير الحمر في كمبوديا يقدمون اعتذارهم عن المجازر التي ارتكبوها بحق المدنيين إبان فترة السبعينيات والتي نتج عنها حوالي مليون ونصف المليون قتيل.",
+      "sat": "SAT_100",
+      "sha256": "9b84eda78e52e34b58155bbde1fd3e752efc44f2f590a4d72b15451ad1b5c683"
+    },
+    {
+      "id": "glb_58bdd12d0177",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1975]: صدور قانون بريطاني يضع حدًا للتمييز بين الجنسين في الأجور، ونص القانون على حق المرأة بالحصول على أجر مساو لأجر الرجل، كما يمنحها حقوقًا متساوية في العمل والمجتمع، وأصبح التمييز بين الجنسين من قبل أصحاب العمل أمرًا غير قانوني ويعاق",
+      "sat": "SAT_100",
+      "sha256": "950d6b0077e5283302d26eb6bf5a77905d5d62fc522b8d0d637c6c9b27ed6d3c"
+    },
+    {
+      "id": "glb_38b77fa23bde",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1947]: منظمة الإرجون اليهودية تنفذ مذبحة في باب العمود في القدس وتقتل وتجرح 41 فلسطينيًا.",
+      "sat": "SAT_100",
+      "sha256": "95501c492d0ae86548b767ff5a0f591c9d8791a4ea7a36fcaf36a0dbdef1c6e3"
+    },
+    {
+      "id": "glb_b11cd21b6c30",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1940]: الطائرات الألمانية تقصف لندن بالقنابل الحارقة وقد أدى ذلك إلى اشتعال النيران في أنحاء المدينة ومبنى البرلمان، كما أدى إلى مصرع ما يقارب 3600 مدني بريطاني وذلك بفترة الحرب العالمية الثانية.",
+      "sat": "SAT_100",
+      "sha256": "12f54e9dceeabe0d79ed4ced0b34e6f0844d5d8f33465723670b4c2c5756617f"
+    },
+    {
+      "id": "glb_16c5035fba59",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1916]: Muere Grigori Rasputín, místico y cortesano ruso, con gran influencia en los últimos días de la dinastía Romanov.",
+      "sat": "SAT_100",
+      "sha256": "602ab299723065603c03f1aacdffb9e87664d3f0dbc6349163cf7cc283eb3055"
+    },
+    {
+      "id": "glb_ef42a20aa420",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1711]: Felipe V funda en Madrid la Biblioteca Nacional de España.",
+      "sat": "SAT_100",
+      "sha256": "8387eecc771ffc5a7ea74fcae03f2b82b42c23f9bdaedf158eda8c07f635550b"
+    },
+    {
+      "id": "glb_c796037ae904",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1709]: Nace Isabel I (en la imagen), «la Clemente», zarina rusa de la dinastía Romanov.",
+      "sat": "SAT_100",
+      "sha256": "e50224e568743d9f4e0458b7e056928c9298d7819610ff2267c489ac59eae28e"
     }
   ]
 }
