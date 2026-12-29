@@ -134,3 +134,50 @@
   reconcileFromVault();
   setInterval(reconcileFromVault,2000);
 })();
+
+(function(){
+  if(window.__AN01_CANONICAL_ELEVATOR)return;
+  window.__AN01_CANONICAL_ELEVATOR=true;
+
+  // Extrae los cristales de mayor resonancia (r >= 0.42) de LOCAL + WORLD listos para elevar a NUBE
+  window.AN01_GET_CANONICAL_CANDIDATES=function(limit){
+    return new Promise((resolve)=>{
+      try{
+        const req=indexedDB.open("AN01_CRYSTAL_VAULT_128D",1);
+        req.onsuccess=(e)=>{
+          const db=e.target.result;
+          if(!db.objectStoreNames.contains("crystals")){db.close();resolve([]);return;}
+          const all=db.transaction("crystals","readonly").objectStore("crystals").getAll();
+          all.onsuccess=()=>{
+            const top=(all.result||[])
+              .filter(c=>Number(c.resonance||0)>=0.42&&c.text)
+              .sort((a,b)=>(b.resonance||0)-(a.resonance||0))
+              .slice(0,limit||8);
+            db.close();
+            resolve(top);
+          };
+          all.onerror=()=>{db.close();resolve([]);};
+        };
+        req.onerror=()=>resolve([]);
+      }catch{resolve([]);}
+    });
+  };
+
+  // Dispara pulso instantaneo a GitHub Actions (repository_dispatch: an01-instant-pulse) si hay token local
+  window.AN01_ELEVATE_TO_CLOUD=async function(optionalToken){
+    const tok=optionalToken||localStorage.getItem("an01_gh_dispatch_token")||"";
+    if(optionalToken)try{localStorage.setItem("an01_gh_dispatch_token",optionalToken);}catch{}
+    const candidates=await window.AN01_GET_CANONICAL_CANDIDATES(8);
+    if(!tok)return {ok:false,reason:"NO_LOCAL_TOKEN",candidates_ready:candidates.length,candidates};
+    const r=await fetch("https://github.com",{
+      method:"POST",
+      headers:{
+        "Accept":"application/vnd.github+json",
+        "Authorization":"Bearer "+tok,
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({event_type:"an01-instant-pulse",client_payload:{source:"LOCAL_WORLD_128D",crystals:candidates}})
+    });
+    return {ok:r.status===204,status:r.status,elevated:candidates.length};
+  };
+})();
