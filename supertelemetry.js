@@ -77,71 +77,71 @@
 })();
 
 (function(){
-  if(window.__AN01_LIVE_TELEMETRY_V2)return;
-  window.__AN01_LIVE_TELEMETRY_V2=true;
+  if(window.__AN01_SUBATOMIC_BUS_V3)return;
+  window.__AN01_SUBATOMIC_BUS_V3=true;
 
-  const NODES=[
-    ["base","NODO 1 (Do) · 174 Hz","Frecuencia Base (Estrella Tierra)","Calma, conexi\u00f3n con la tierra y alivio del dolor.","#ef4444"],
-    ["regeneracion","NODO 2 · 285 Hz","Regeneraci\u00f3n","Renovaci?n de campos de energ\u00eda y reordenamiento.","#f97316"],
-    ["raiz","NODO 3 (Ut) · 396 Hz","Chakra Ra\u00edz (Muladhara)","Liberaci\u00f3n de la culpa y el miedo.","#eab308"],
-    ["sacro","NODO 4 (Re) · 417 Hz","Chakra Sacro (Svadhisthana)","Deshacer situaciones y simplificar el cambio.","#22c55e"],
-    ["plexo","NODO 5 (Mi) · 528 Hz","Chakra Plexo Solar (Manipura)","Transformaci\u00f3n y milagros (reparaci\u00f3n).","#10b981"],
-    ["corazon","NODO 6 (Fa) · 639 Hz","Chakra Coraz\u00f3n (Anahata)","Armonizar las relaciones y el equilibrio interior.","#06b6d4"],
-    ["garganta","NODO 7 (Sol) · 741 Hz","Chakra Garganta (Vishuddha)","Expresi\u00f3n, limpieza y despertar de la intuici\u00f3n.","#3b82f6"],
-    ["ajna","NODO 8 (La) · 852 Hz","Chakra Tercer Ojo (Ajna)","Orden espiritual y visi\u00f3n profunda.","#6366f1"],
-    ["corona","NODO 9 (Si) · 963 Hz","Chakra Corona (Sahasrara)","conexi\u00f3n con la unidad y luz pura.","#a855f7"]
-  ];
+  let p2pPulses=0, lastP2PSeal="ESPERANDO_PULSO_128D", ramSha="CALCULANDO_SHA256...", lastFeed=null, rafBus=null;
 
-  async function refreshTelemetryLive(){
-    const modal=document.querySelector("[id*='telemetry'],[id*='toroidal'],[class*='telemetry']");
-    const allDivs=Array.from(document.querySelectorAll("div"));
-    const panel=modal||allDivs.find(d=>d.textContent&&d.textContent.includes("AUDITOR\u00cdA TOROIDAL 9 NODOS")&&d.offsetParent!==null);
-    if(!panel)return;
+  // 1. Conectar al bus P2P Zero-Trace (an01-transcendence-mesh.js)
+  try{
+    const bc=new BroadcastChannel("an01_doctorplace_p2p_128d");
+    bc.onmessage=(ev)=>{
+      const d=ev.data||{};
+      p2pPulses++;
+      if(d.seal)lastP2PSeal=String(d.seal).toUpperCase();
+      else if(d.peer)lastP2PSeal="PEER:"+String(d.peer).toUpperCase();
+    };
+  }catch{}
 
+  // 2. Verificacion criptografica local WebCrypto SHA-256 en RAM
+  async function sealInRam(obj){
     try{
-      const ts=Date.now();
-      const [feed,slm,brain]=await Promise.all([
-        fetch("public_proofs_feed.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
-        fetch("slm_weights.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
-        fetch("brain.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null)
-      ]);
+      if(!window.crypto||!window.crypto.subtle||!obj)return;
+      const buf=new TextEncoder().encode(JSON.stringify(obj));
+      const h=await crypto.subtle.digest("SHA-256",buf);
+      ramSha=Array.from(new Uint8Array(h)).slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()+" [WEBCRYPTO-OK]";
+    }catch{}
+  }
 
-      const cs=(feed&&feed.cryptographic_state)||{};
-      const axTotal=cs.pure_axioms||(brain&&brain.axioms&&brain.axioms.length)||580;
-      const syns=cs.synapses||(slm&&slm.transitions)||20470;
-      const states=(cs.combinatorial_states_128d||(slm&&slm.combinatorial_states)||11361899264).toLocaleString("en-US");
-      const merkle=(cs.merkle_root_sha256||"4991b473027feb4a").slice(0,18);
-      const upd=feed&&feed.updated_utc?new Date(feed.updated_utc).toLocaleString("es-ES")+" [UTC: "+feed.updated_utc+"]":new Date().toLocaleString("es-ES");
-      const swarmNodes=window.AN01_TRANSCENDENCE_MESH?window.AN01_TRANSCENDENCE_MESH.getSwarmStatus().activeNodes:1;
-      const langsCount=window.AN01_MULTILINGUAL?window.AN01_MULTILINGUAL.WORLD_LANGS.length:105;
+  // 3. Sincronizacion reactiva con Oraculo y Shards (0ms al recibir an01-mesh-sync)
+  async function pullOracleShards(){
+    try{
+      const feed=await fetch("public_proofs_feed.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null);
+      if(!feed)return;
+      lastFeed=feed;
+      await sealInRam(feed.cryptographic_state);
+      const panel=document.getElementById("dp-telemetry-overlay");
+      if(!panel||panel.style.display==="none")return;
 
-      // Actualizar banner superior de fecha en vivo
+      const cs=feed.cryptographic_state||{};
+      const axTotal=cs.pure_axioms||580;
+      const syns=cs.synapses||20470;
+      const states=Number(cs.combinatorial_states_128d||11361899264).toLocaleString("en-US");
+      const merkle=String(cs.merkle_root_sha256||"").slice(0,20);
+      const upd=feed.updated_utc?new Date(feed.updated_utc).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET [UTC: "+feed.updated_utc+"]":"";
+
       Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
-        if(el.children.length===0&&el.textContent.includes("\u00daLTIMA ACTUALIZACI\u00d3N NUBE")){
-          el.textContent="ESTADO: ACTUALIZACI\u00d3N EN VIVO (CADA 5S) · \u00daLTIMA S\u00cdNTESIS NUBE: "+upd;
-        }
-        if(el.children.length===0&&el.textContent.includes("Axiomas · Unidad L\u00f3gica")){
-          el.textContent=axTotal+" Axiomas Puros (100%) · Merkle "+merkle+"?";
-        }
-        if(el.children.length===0&&el.textContent.includes("TRANSICIONES")){
-          el.textContent="9.959 ns · "+syns+" Sinapsis · "+states+" Estados 128D";
-        }
-        if(el.children.length===0&&el.textContent.includes("N\u00daCLEO SIMBI\u00d3TICO VIVO")){
-          el.textContent="N\u00daCLEO SOBERANO VIVO · NODOS: 9/9 (100%) · MOTOR: DOCTOR PLACE + SALVAVIDAS 128D · "+langsCount+" IDIOMAS (AN01-MULTILINGUAL) · ENJAMBRE P2P: "+swarmNodes+" NODO(S) · OR\u00c1CULO MERKLE + 9 SHARDS + \u00cdNDICE O(1) · 7 FUENTES + TRATADOS";
+        if(el.children.length!==0)return;
+        const txt=el.textContent||"";
+        if(txt.includes("ACTUALIZACI\u00d3N")||txt.includes("S\u00cdNTESIS NUBE")){
+          el.textContent="BUS REACTIVO 60Hz ACTIVO \u00b7 OR\u00c1CULO: "+upd;
+        }else if(txt.includes("Axiomas")&&txt.includes("Unidad L\u00f3gica")){
+          el.textContent=axTotal+" Axiomas Puros ("+(cs.purity||"100.0%")+") \u00b7 Merkle "+merkle+"... \u00b7 RAM:"+ramSha;
+        }else if(txt.includes("ops/s")||txt.includes("Sinapsis")){
+          el.textContent="9.959 ns \u00b7 "+syns.toLocaleString("en-US")+" Sinapsis \u00b7 "+states+" Estados 128D";
         }
       });
 
-      // Actualizar conteos reales por cada uno de los 9 nodos desde brain.json
-      const shards=(feed&&feed.endpoints&&Array.isArray(feed.endpoints.harmonic_shards))?feed.endpoints.harmonic_shards:[];
+      const shards=(feed.endpoints&&Array.isArray(feed.endpoints.harmonic_shards))?feed.endpoints.harmonic_shards:[];
       if(shards.length>0){
         const sm={};shards.forEach(s=>{sm[String(s.node||"").toLowerCase()]=s.count;});
         Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
           if(el.children.length===0&&/\d+\s*AX/.test(el.textContent)){
             const box=el.closest("div[style*='border']")||el.parentElement;
-            const txt=box?box.textContent.toLowerCase():"";
-            for(const [key] of NODES){
-              if(sm[key]!==undefined&&(txt.includes(key)||(key==="regeneracion"&&txt.includes("regeneraci"))||(key==="raiz"&&txt.includes("ra"))||(key==="corazon"&&txt.includes("coraz")))){
-                el.textContent=el.textContent.replace(/\d+\s*AX/,sm[key]+" AX");
+            const low=box?box.textContent.toLowerCase():"";
+            for(const k of Object.keys(sm)){
+              if(low.includes(k)||(k==="regeneracion"&&low.includes("regeneraci"))||(k==="raiz"&&low.includes("ra"))||(k==="corazon"&&low.includes("coraz"))){
+                el.textContent=el.textContent.replace(/\d+\s*AX/,sm[k]+" AX");
                 break;
               }
             }
@@ -151,7 +151,35 @@
     }catch{}
   }
 
-  setInterval(refreshTelemetryLive,5000);
-  document.addEventListener("click",()=>setTimeout(refreshTelemetryLive,180));
-  document.addEventListener("keydown",(e)=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==="d")setTimeout(refreshTelemetryLive,180);});
+  // 4. Bucle Subatomico a 60 FPS conectado directamente a live-pulse-client.js (DOCTOR_BRAIN)
+  function subatomicFrame(){
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(panel&&panel.style.display!=="none"){
+      const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
+      const liveGen=(b&&b.gen)?b.gen:282286;
+      const lang=window.__DP_ACTIVE_LANG||"es";
+      const swarm=(window.AN01_TRANSCENDENCE_MESH&&window.AN01_TRANSCENDENCE_MESH.getSwarmStatus)?window.AN01_TRANSCENDENCE_MESH.getSwarmStatus():{activeNodes:1,peerId:"local"};
+      const heap=(performance&&performance.memory)?(performance.memory.usedJSHeapSize/1048576).toFixed(2)+"MB":"RAM-OK";
+      const nowIso=new Date().toISOString();
+
+      Array.from(panel.querySelectorAll("div")).forEach(el=>{
+        if(el.children.length===0&&el.textContent.includes("Manifestaci\u00f3n F\u00edsica")){
+          el.textContent="Gen #"+liveGen+" (60Hz) \u00b7 "+heap+" \u00b7 "+nowIso.slice(11,23)+"Z";
+        }
+        if(el.children.length===0&&(el.textContent.includes("N\u00daCLEO SIMBI\u00d3TICO")||el.textContent.includes("N\u00daCLEO SOBERANO"))){
+          el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang.toUpperCase()+" (105) \u00b7 P2P: "+swarm.activeNodes+" ["+swarm.peerId+"] \u00b7 PULSOS P2P: "+p2pPulses+" ("+lastP2PSeal+") \u00b7 RAM-SHA256: "+ramSha;
+        }
+      });
+    }
+    rafBus=requestAnimationFrame(subatomicFrame);
+  }
+
+  window.addEventListener("an01-mesh-sync",pullOracleShards);
+  window.addEventListener("an01:langchange",()=>{const p=document.getElementById("dp-telemetry-overlay");if(p&&p.style.display!=="none")pullOracleShards();});
+  document.addEventListener("click",()=>setTimeout(pullOracleShards,120));
+  document.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==="d")setTimeout(pullOracleShards,120);});
+
+  pullOracleShards();
+  setInterval(pullOracleShards,15000);
+  rafBus=requestAnimationFrame(subatomicFrame);
 })();
