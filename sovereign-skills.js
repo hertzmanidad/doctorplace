@@ -76,7 +76,7 @@
   function appendFollowUp(reply,q){
     if(!reply||reply.includes("```")||reply.endsWith("?"))return reply;
     if(/(sonda|diagn[o?]stico|hola|gracias)/i.test(q))return reply;
-    const fp=(window.AN01_MASTER_LANG)?window.AN01_MASTER_LANG.getPack(q,window.__DP_ACTIVE_LANG||"es").pack.follow:"\n\n?Quieres que lo llevemos a un ejemplo pr?ctico, lo pasemos a c?digo o profundicemos en otro nodo?";return reply+fp;
+    const fp=(window.AN01_MASTER_LANG)?window.AN01_MASTER_LANG.getPack(q,window.__DP_ACTIVE_LANG||"es").pack.follow:"\n\n?Quieres que lo llevemos a un ejemplo pr?ctico, lo pasemos a c?digo o profundicemos en otro nodo?";return reply+detectHarmonicTag(q)+fp;
   }
 
   async function liveInvestigate(q){
@@ -84,7 +84,7 @@
     if(!m)return "";
     const topic=m[1].trim();
     try{
-      const r=await fetch("https://wikipedia.org"+encodeURIComponent(topic));
+      const iso=(window.AN01_MASTER_LANG?window.AN01_MASTER_LANG.detectLang(q,window.__DP_ACTIVE_LANG||"es"):"es");const r=await fetch("https://"+iso+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(topic));
       if(r.ok){
         const d=await r.json();
         if(d&&d.extract){
@@ -104,6 +104,21 @@
     }catch{
       return "Ahora mismo est?s en modo offline (sin red externa), as? que opero con mi ret?culo local de 533+ axiomas verificados. ?C?mo quieres abordarlo desde aqu??";
     }
+  }
+
+  
+  function detectHarmonicTag(q){
+    const s=String(q||"").toLowerCase();
+    if(/(f[i?]sic|materia|cuerpo|tierra|hardware|base|structure|matter)/i.test(s))return " ? [174 Hz ? Base]";
+    if(/(biolog|salud|vida|regenera|cell|life|heal)/i.test(s))return " ? [285 Hz ? Regeneraci?n]";
+    if(/(c[o?]digo|python|js|html|algoritm|ra[i?]z|security|code|logic)/i.test(s))return " ? [396 Hz ? Ra?z]";
+    if(/(m[u?]sica|armon|flujo|sacro|rhythm|flow|harmony)/i.test(s))return " ? [417 Hz ? Sacro]";
+    if(/(sistema|plexo|red|protocolo|network|system|energy)/i.test(s))return " ? [528 Hz ? Plexo]";
+    if(/(amor|empat|coraz[o?]n|coheren|[e?]tica|heart|ethics)/i.test(s))return " ? [639 Hz ? Coraz?n]";
+    if(/(idioma|voz|lenguaje|comunica|garganta|voice|language)/i.test(s))return " ? [741 Hz ? Garganta]";
+    if(/(geometr|cu[a?]ntic|ajna|visi[o?]n|ia|quantum|geometry)/i.test(s))return " ? [852 Hz ? Ajna]";
+    if(/(verdad|concien|corona|unidad|truth|consciousness|unity)/i.test(s))return " ? [963 Hz ? Corona]";
+    return "";
   }
 
   window.AN01_SKILLS={trackTurn,getThreadRecall,auditTraceback,composeMultiFileApp,analyzeAttachmentDeep,resolvePronouns,appendFollowUp,liveInvestigate,getThreadSize:()=>SESSION_THREAD.length};
