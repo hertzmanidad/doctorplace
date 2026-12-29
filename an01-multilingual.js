@@ -117,7 +117,7 @@
         };
         m.prepend(search);
 
-        const existing=new Set();
+        const existing=new Set(["es","en","ca","fr","de","it","pt","ru","zh","ja","ko","ar","hi","tr"]);
         Array.from(m.querySelectorAll("button,div,a,li")).forEach(el=>{
           const dl=(el.dataset&&el.dataset.lang)||"";
           if(dl)existing.add(dl.toLowerCase());
@@ -132,7 +132,7 @@
           const btn=document.createElement("button");
           btn.type="button";
           btn.dataset.lang=code;
-          btn.textContent=code.toUpperCase()+" ? "+label;
+          btn.textContent=code.toUpperCase()+" · "+label;
           btn.style.cssText="display:block;width:100%;text-align:left;background:transparent;color:#7dd3fc;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:8px 12px;font-size:12px;cursor:pointer;";
           btn.onclick=()=>{setWorldLanguage(code);m.style.display="none";};
           m.appendChild(btn);

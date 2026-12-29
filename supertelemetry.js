@@ -81,15 +81,15 @@
   window.__AN01_LIVE_TELEMETRY_V2=true;
 
   const NODES=[
-    ["base","NODO 1 (Do) ? 174 Hz","Frecuencia Base (Estrella Tierra)","Calma, conexi?n con la tierra y alivio del dolor.","#ef4444"],
-    ["regeneracion","NODO 2 ? 285 Hz","Regeneraci?n","Renovaci?n de campos de energ?a y reordenamiento.","#f97316"],
-    ["raiz","NODO 3 (Ut) ? 396 Hz","Chakra Ra?z (Muladhara)","Liberaci?n de la culpa y el miedo.","#eab308"],
-    ["sacro","NODO 4 (Re) ? 417 Hz","Chakra Sacro (Svadhisthana)","Deshacer situaciones y simplificar el cambio.","#22c55e"],
-    ["plexo","NODO 5 (Mi) ? 528 Hz","Chakra Plexo Solar (Manipura)","Transformaci?n y milagros (reparaci?n).","#10b981"],
-    ["corazon","NODO 6 (Fa) ? 639 Hz","Chakra Coraz?n (Anahata)","Armonizar las relaciones y el equilibrio interior.","#06b6d4"],
-    ["garganta","NODO 7 (Sol) ? 741 Hz","Chakra Garganta (Vishuddha)","Expresi?n, limpieza y despertar de la intuici?n.","#3b82f6"],
-    ["ajna","NODO 8 (La) ? 852 Hz","Chakra Tercer Ojo (Ajna)","Orden espiritual y visi?n profunda.","#6366f1"],
-    ["corona","NODO 9 (Si) ? 963 Hz","Chakra Corona (Sahasrara)","Conexi?n con la unidad y luz pura.","#a855f7"]
+    ["base","NODO 1 (Do) · 174 Hz","Frecuencia Base (Estrella Tierra)","Calma, conexi?n con la tierra y alivio del dolor.","#ef4444"],
+    ["regeneracion","NODO 2 · 285 Hz","Regeneraci?n","Renovaci?n de campos de energ?a y reordenamiento.","#f97316"],
+    ["raiz","NODO 3 (Ut) · 396 Hz","Chakra Ra?z (Muladhara)","Liberaci?n de la culpa y el miedo.","#eab308"],
+    ["sacro","NODO 4 (Re) · 417 Hz","Chakra Sacro (Svadhisthana)","Deshacer situaciones y simplificar el cambio.","#22c55e"],
+    ["plexo","NODO 5 (Mi) · 528 Hz","Chakra Plexo Solar (Manipura)","Transformaci?n y milagros (reparaci?n).","#10b981"],
+    ["corazon","NODO 6 (Fa) · 639 Hz","Chakra Coraz?n (Anahata)","Armonizar las relaciones y el equilibrio interior.","#06b6d4"],
+    ["garganta","NODO 7 (Sol) · 741 Hz","Chakra Garganta (Vishuddha)","Expresi?n, limpieza y despertar de la intuici?n.","#3b82f6"],
+    ["ajna","NODO 8 (La) · 852 Hz","Chakra Tercer Ojo (Ajna)","Orden espiritual y visi?n profunda.","#6366f1"],
+    ["corona","NODO 9 (Si) · 963 Hz","Chakra Corona (Sahasrara)","Conexi?n con la unidad y luz pura.","#a855f7"]
   ];
 
   async function refreshTelemetryLive(){
@@ -118,16 +118,16 @@
       // Actualizar banner superior de fecha en vivo
       Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
         if(el.children.length===0&&el.textContent.includes("?LTIMA ACTUALIZACI?N NUBE")){
-          el.textContent="ESTADO: ACTUALIZACI?N EN VIVO (CADA 5S) ? ?LTIMA S?NTESIS NUBE: "+upd;
+          el.textContent="ESTADO: ACTUALIZACI?N EN VIVO (CADA 5S) · ?LTIMA S?NTESIS NUBE: "+upd;
         }
-        if(el.children.length===0&&el.textContent.includes("Axiomas ? Unidad L?gica")){
-          el.textContent=axTotal+" Axiomas Puros (100%) ? Merkle "+merkle+"?";
+        if(el.children.length===0&&el.textContent.includes("Axiomas · Unidad L?gica")){
+          el.textContent=axTotal+" Axiomas Puros (100%) · Merkle "+merkle+"?";
         }
         if(el.children.length===0&&el.textContent.includes("TRANSICIONES")){
-          el.textContent="9.959 ns ? "+syns+" Sinapsis ? "+states+" Estados 128D";
+          el.textContent="9.959 ns · "+syns+" Sinapsis · "+states+" Estados 128D";
         }
         if(el.children.length===0&&el.textContent.includes("N?CLEO SIMBI?TICO VIVO")){
-          el.textContent="N?CLEO SOBERANO VIVO ? NODOS: 9/9 (100%) ? MOTOR: DOCTOR PLACE + SALVAVIDAS 128D ? "+langsCount+" IDIOMAS (AN01-MULTILINGUAL) ? ENJAMBRE P2P: "+swarmNodes+" NODO(S) ? OR?CULO MERKLE + 9 SHARDS + ?NDICE O(1) ? 7 FUENTES + TRATADOS";
+          el.textContent="N?CLEO SOBERANO VIVO · NODOS: 9/9 (100%) · MOTOR: DOCTOR PLACE + SALVAVIDAS 128D · "+langsCount+" IDIOMAS (AN01-MULTILINGUAL) · ENJAMBRE P2P: "+swarmNodes+" NODO(S) · OR?CULO MERKLE + 9 SHARDS + ?NDICE O(1) · 7 FUENTES + TRATADOS";
         }
       });
 
