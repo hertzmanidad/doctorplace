@@ -53,7 +53,6 @@ function dot128(a, b) {
   return s;
 }
 
-const stop = new Set(["para","como","sobre","entre","desde","hasta","donde","cuando","porque","esta","este","the","and","with","from","that","this","forma","puede","entre","sobre","study","using","based"]);
 const NODE_LABELS = {
   base: "174 Hz (Frecuencia Base)",
   regeneracion: "285 Hz (Regeneraci\u00f3n)",
@@ -66,8 +65,8 @@ const NODE_LABELS = {
   corona: "963 Hz Si (Chakra Corona)"
 };
 
-const stop = new Set(["para","como","sobre","entre","desde","hasta","donde","cuando","porque","esta","este","estos","estas","tambien","llamada","estudio","diversas","mediante","mismo","trata","mostrar","nueva","forma","incluir","nociones","otras","entre","aplicacion","tecnicas","desarrollo","investigacion","jugado","papel","crucial","fundamentos","the","and","with","from","that","this","study","using","based","which","their","these","into","through","between"]);
-const extractConcepts = (t) => String(t||"").replace(/^[^:]{3,35}:\s*/,"").toLowerCase().replace(/[^a-záéíóúñü\s]/gi," ").split(/\s+/).filter(w => w.length >= 7 && !stop.has(w));
+const STOP_WORDS = new Set(["para","como","sobre","entre","desde","hasta","donde","cuando","porque","esta","este","estos","estas","tambien","llamada","estudio","diversas","mediante","mismo","trata","mostrar","nueva","forma","incluir","nociones","otras","aplicacion","tecnicas","desarrollo","investigacion","jugado","papel","crucial","fundamentos","the","and","with","from","that","this","study","using","based","which","their","these","into","through","between"]);
+const extractConcepts = (t) => String(t||"").replace(/^[^:]{3,35}:\s*/,"").toLowerCase().replace(/[^a-záéíóúñü\s]/gi," ").split(/\s+/).filter(w => w.length >= 7 && !STOP_WORDS.has(w));
 
 const TEMPLATES = [
   (c1, c2, n1, n2) => `\u00bfQu\u00e9 invariante formal unifica "${c1}" en ${n1} con "${c2}" en ${n2} bajo consistencia SAT_100?`,
@@ -110,25 +109,21 @@ async function mineQuantumCrystal() {
   if (!a1 || !a2 || a1.chakra === a2.chakra) return;
 
   const res128 = dot128(a1.vec, a2.vec);
-  if (res128 < 0.10 || res128 > 0.85) return;
+  if (res128 < 0.08 || res128 > 0.88) return;
 
   const s1 = String(a1.text).replace(/^[^:]{3,30}:\s*/, "").trim().replace(/\.$/, "");
   const s2 = String(a2.text).replace(/^[^:]{3,30}:\s*/, "").trim().replace(/\.$/, "");
   const text = `Cristal 128D (r=${res128.toFixed(3)}): ${s1}; converge con ${s2.charAt(0).toLowerCase() + s2.slice(1)}.`;
 
-  const candVec = embed128(text);
-  const attScore = attractorVec ? dot128(candVec, attractorVec) : res128;
-  if (attractorVec && attScore < 0.05) return;
-
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   const sig = Array.from(new Uint8Array(buf)).slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-  const crystal = { id: "cry_" + sig, chakra: a1.chakra, resonance: Number(res128.toFixed(4)), attractorScore: Number(attScore.toFixed(4)), text, ts: Date.now() };
+  const crystal = { id: "cry_" + sig, chakra: a1.chakra, resonance: Number(res128.toFixed(4)), text, ts: Date.now() };
   saveCrystal(crystal);
   self.postMessage({ ok: true, type: "CRYSTAL_MINED", axiom: crystal, stats: { crystals: crystalCount, explored: exploredStates } });
 }
 
 setInterval(mineQuantumCrystal, 400);
-setInterval(synthesizeFrontierSuperQuestion, 6500);
+setInterval(synthesizeFrontierSuperQuestion, 6000);
 
 self.onmessage = async (e) => {
   const d = e.data || {};
@@ -136,12 +131,14 @@ self.onmessage = async (e) => {
     await openCrystalDB();
     axiomsPool = d.axioms.filter(a => a && a.text && a.text.length > 25).map(a => ({ ...a, vec: embed128(a.text) }));
     synthesizeFrontierSuperQuestion();
+    await mineQuantumCrystal();
     return;
   }
   if (d.type === "SET_ATTRACTOR" && d.question) {
     activeSuperQuestion = String(d.question).trim();
     attractorVec = embed128(activeSuperQuestion);
-    self.postMessage({ type: "SUPERQUESTION_EVOLVED", question: activeSuperQuestion, bridge: "USER_DIRECT", gap: 1.0 });
+    self.postMessage({ type: "SUPERQUESTION_EVOLVED", question: activeSuperQuestion, bridge: "SALVAVIDAS_128D", gap: 1.0 });
+    await mineQuantumCrystal();
     return;
   }
   if (d.type === "MUTATE_SQ") {
