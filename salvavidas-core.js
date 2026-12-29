@@ -14,6 +14,16 @@
       return items.map(it=>it.title+": "+String(it.snippet||"").replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').trim());
     }catch{return [];}
   }
+    async function harvestWikidata(kw,lang){
+    if(!kw)return [];
+    try{
+      const l=(lang||"es").slice(0,2).toLowerCase();
+      const url="https://www."+"wikidata.org/w/api.php?action=wbsearchentities&search="+encodeURIComponent(kw)+"&language="+l+"&limit=2&format=json&origin=*";
+      const r=await fetch(url);if(!r.ok)return [];
+      const d=await r.json();
+      return ((d&&d.search)||[]).filter(e=>e.description).map(e=>e.label+": "+e.description);
+    }catch{return [];}
+  }
   async function harvestOpenAlex(kw){
     if(!kw)return [];
     try{
@@ -26,8 +36,8 @@
   async function distillAllLayers(query,lang){
     const kw=extractKeywords(query);
     const localHits=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.query)?(window.DOCTOR_BRAIN.query(query,4)||[]).map(h=>String(h.text||h).replace(/^[^:]{3,35}:\s*/,"").trim()):[];
-    const [wikiHits,sciHits]=await Promise.all([harvestWikiSearch(kw,lang),harvestOpenAlex(kw)]);
-    const merged=[...wikiHits,...sciHits,...localHits].filter(Boolean);
+    const [wikiHits,sciHits,wdHits]=await Promise.all([harvestWikiSearch(kw,lang),harvestOpenAlex(kw),harvestWikidata(kw,lang)]);
+    const merged=[...wdHits,...sciHits,...wikiHits,...localHits].filter(Boolean);
     const unique=[];
     merged.forEach(item=>{const low=item.toLowerCase().slice(0,60);if(!unique.some(u=>u.toLowerCase().slice(0,60)===low))unique.push(item);});
     return unique.slice(0,5);
