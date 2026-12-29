@@ -4,8 +4,8 @@
     const stop=new Set(["que","como","cual","quien","donde","cuando","porque","para","con","sin","por","los","las","una","unos","unas","del","al","esto","eso","aqui","ahi","dime","quiero","puedo","podemos","hacer","construir","sobre","entre","mas","pero","todo","nada","algo"]);
     return String(text||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>=3&&!stop.has(w)).slice(0,6).join(" ");
   }
-  async function fetchJson(u){try{const r=await fetch(u);return r.ok?await r.json():null;}catch{return null;}}
-  async function fetchText(u){try{const r=await fetch(u);return r.ok?await r.text():"";}catch{return "";}}
+  async function fetchJson(u){try{const r=await fetch(u,{signal:AbortSignal.timeout(2500)});return r.ok?await r.json():null;}catch{return null;}}
+  async function fetchText(u){try{const r=await fetch(u,{signal:AbortSignal.timeout(2500)});return r.ok?await r.text():"";}catch{return "";}}
   async function harvestUniversalWeb(query,kw){
     const out=[];
     const urlMatch=String(query||"").match(/https?:\/\/[^\s"'<>]+/i);
@@ -88,7 +88,7 @@
     distilled.forEach(item=>{
       if(item.startsWith("[Enciclopedia]")){const t=item.replace("[Enciclopedia] ","").split(":")[0].trim();srcMap.push("https://"+lang.slice(0,2)+".wikipedia.org/wiki/"+encodeURIComponent(t.replace(/\s+/g,"_")));}
       else if(item.startsWith("[Codigo]")){const r=item.replace("[Codigo] ","").split(":")[0].trim();srcMap.push("https://github.com"+r);}
-      else if(item.startsWith("[Ciencia")){srcMap.push("https://openalex.org"+encodeURIComponent(extractKeywords(q)));}
+      else if(item.startsWith("[Ciencia")){srcMap.push("https://openalex.org:"+encodeURIComponent(extractKeywords(q)));}
       else if(item.startsWith("[Web Global]")||item.startsWith("[Internet Vivo]")){srcMap.push("https://duckduckgo.com"+encodeURIComponent(extractKeywords(q)));}
       else if(item.startsWith("[AN/01 128D]")){srcMap.push("AN/01 Manifold 128D (SHA-256 Verificado)");}
     });
