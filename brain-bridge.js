@@ -336,6 +336,27 @@
         : "Dime qu? punto concreto quieres que desarrolle y lo analizamos paso a paso.";
       CTX.history.push({r:"a",t:followMsg});saveCtx();renderRichBot(followMsg);return;
     }
+    const lastBot=[...CTX.history].reverse().find(m=>m.r==="a");
+    if(/^(m[a?]s corto|res[u?]melo|en pocas palabras|expl[i?]calo f[a?]cil|como para un ni[n?]o)\??$/i.test(q.trim())&&lastBot){
+      const firstSentence=lastBot.t.split(/(?<=[.!?])\s+/)[0]||lastBot.t;
+      const shortMsg="En esencia: "+firstSentence;
+      CTX.history.push({r:"a",t:shortMsg});saveCtx();renderRichBot(shortMsg);return;
+    }
+    if(/^(dame pasos|paso a paso|c[o?]mo lo hago|qu[e?] hago primero)\??$/i.test(q.trim())&&lastBot){
+      const parts=lastBot.t.split(/[.;]+/).map(s=>s.trim()).filter(s=>s.length>12).slice(0,3);
+      const stepMsg=parts.length>=2
+        ? "Aqu? tienes los pasos clave:\n1. "+parts.join("\n2. ")
+        : "1. Define el objetivo concreto.\n2. Ejecuta el bloque m?nimo verificable.\n3. Valida el resultado sin ruido.";
+      CTX.history.push({r:"a",t:stepMsg});saveCtx();renderRichBot(stepMsg);return;
+    }
+    if(/(estoy cansad|me siento|tengo duda|no s[e?] qu[e?] hacer|qu[e?] opinas|qu[e?] piensas de|consejo)/i.test(q)){
+      const empMsg="Cuando hay saturaci?n o duda, lo m?s sano es reducir el ruido a una sola variable clara: dime qu? tienes delante ahora mismo y lo ordenamos paso a paso con calma.";
+      CTX.history.push({r:"a",t:empMsg});saveCtx();renderRichBot(empMsg);return;
+    }
+    if(/(qu[e?] es mejor|diferencia entre|comparar|vs\b)/i.test(q)){
+      const cmpMsg="Para elegir bien entre dos caminos, suelo mirar tres cosas: simplicidad real, coste de mantenimiento y coherencia con tu objetivo. Dime cu?les son las dos opciones concretas y te doy mi criterio directo.";
+      CTX.history.push({r:"a",t:cmpMsg});saveCtx();renderRichBot(cmpMsg);return;
+    }
     const woven=weaveSalvavidas(q);
     if(woven){CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;}
     for(const p of DIALOG_RULES){
