@@ -150,10 +150,22 @@
           const b=document.createElement("button");
           b.type="button";b.dataset.lang=code;
           b.textContent=code.toUpperCase()+" \u00b7 "+label;
-          b.style.cssText="display:block;width:100%;text-align:left;background:transparent;color:#7dd3fc;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:8px 12px;font-size:12px;cursor:pointer;";
+          b.style.cssText="display:block;width:100%;text-align:left;background:transparent;color:#7dd3fc;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:8px 12px;font-size:12px;font-family:inherit;cursor:pointer;transition:background .15s;";b.onmouseenter=()=>{b.style.background="rgba(14,116,144,0.28)";};b.onmouseleave=()=>{b.style.background="transparent";};
           b.onclick=(e)=>{e.stopPropagation();setWorldLanguage(code);s.value="";filt();m.style.display="none";};
           m.appendChild(b);
         }
+        m.addEventListener("click",(ev)=>{
+          const row=ev.target&&ev.target.closest("button,div");
+          if(!row||row===m||row===s||row.dataset.lang)return;
+          const mt=row.textContent.trim().match(/^([A-Z]{2,3})\s*\u00b7/);
+          if(mt){
+            const code=mt[1].toLowerCase();
+            window.__DP_ACTIVE_LANG=code;
+            document.documentElement.lang=code;
+            if(code==="es"){s.placeholder="Buscar idioma / Language...";}
+            else{bridgeSemantics("Buscar idioma",code).then(t=>{if(t)s.placeholder=t+"...";});}
+          }
+        });
         m.prepend(s);
       }
     }
