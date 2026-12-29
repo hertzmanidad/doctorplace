@@ -320,7 +320,7 @@
     }
     if(window.AN01_NEURAL&&window.AN01_NEURAL.state.ready&&q.split(/\s+/).length>=3&&!/^(verifica|verify|sella|cristales|superpregunta)/i.test(low)){
       const ragHits=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.query)?window.DOCTOR_BRAIN.query(q,3).map(x=>x.text):[];
-      const neuralAns=await window.AN01_NEURAL.generate(q,ragHits);
+      const neuralAns=await window.AN01_NEURAL.generate(q,ragHits,CTX.history);
       if(neuralAns){CTX.history.push({r:"a",t:neuralAns});saveCtx();reply(neuralAns);return;}
     }
     const mf=(window.AN01_SKILLS.composeMultiFileApp(q)||window.AN01_SKILLS.generateSpecialtyCode(q));

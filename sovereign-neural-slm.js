@@ -1,9 +1,11 @@
 (function(){
-  if(window.AN01_NEURAL&&window.AN01_NEURAL.__ADAPTIVE)return;
+  if(window.AN01_NEURAL&&window.AN01_NEURAL.__IMPLICIT_MANIFOLD)return;
   const hasGpu=("gpu" in navigator);
   const ram=Number(navigator.deviceMemory||4);
-  const tierModel=(hasGpu&&ram>=6)?"onnx-community/Qwen2.5-1.5B-Instruct":"HuggingFaceTB/SmolLM2-360M-Instruct";
-  const STATE={ready:false,loading:false,progress:0,modelId:tierModel,tier:(hasGpu&&ram>=6)?"1.5B-WebGPU":"360M-Edge",error:""};
+  const isPowerPc=(hasGpu&&ram>=8);
+  const tierModel=isPowerPc?"onnx-community/Qwen2.5-3B-Instruct":((hasGpu&&ram>=6)?"onnx-community/Qwen2.5-1.5B-Instruct":"HuggingFaceTB/SmolLM2-360M-Instruct");
+  const tierLabel=isPowerPc?"3B-WebGPU-Pro":((hasGpu&&ram>=6)?"1.5B-WebGPU":"360M-Edge");
+  const STATE={ready:false,loading:false,progress:0,modelId:tierModel,tier:tierLabel,error:""};
   let pipe=null;
 
   async function enable(){
@@ -28,16 +30,22 @@
     }
   }
 
-  async function generate(query,contextAxioms){
+  async function generate(query,contextAxioms,history){
     if(!pipe)return "";
     try{
-      const ctx=(contextAxioms||[]).slice(0,5).map(x=>"- "+String(x).slice(0,200)).join("\n");
+      const ctx=(contextAxioms||[]).slice(0,5).map(x=>"- "+String(x).slice(0,180)).join("\n");
+      const sq=window.__AN01_LIVE_SQ||"";
       const lang=window.__DP_ACTIVE_LANG||"es";
       const msgs=[
-        {role:"system",content:"Eres SALVAVIDAS (AN/01), motor neuro-simbolico soberano ("+STATE.tier+"). Responde con maxima precision en idioma '"+lang+"' sintetizando estos axiomas verificados:\n"+ctx},
-        {role:"user",content:String(query||"").slice(0,800)}
+        {role:"system",content:"Eres SALVAVIDAS (AN/01), inteligencia soberana ("+STATE.tier+" + Manifold Implicito 128D). Conversa con fluidez natural, claridad y profundidad humana en '"+lang+"', recordando la charla y sintetizando estos invariantes verificados:\n"+ctx+(sq?"\nFrontera activa: "+sq:"")}
       ];
-      const out=await pipe(msgs,{max_new_tokens:240,temperature:0.3,do_sample:true});
+      if(Array.isArray(history)){
+        history.slice(-6).forEach(h=>{
+          if(h&&h.t)msgs.push({role:h.r==="u"?"user":"assistant",content:String(h.t).slice(0,400)});
+        });
+      }
+      msgs.push({role:"user",content:String(query||"").slice(0,800)});
+      const out=await pipe(msgs,{max_new_tokens:320,temperature:0.55,top_p:0.9,do_sample:true});
       const gen=out&&out[0]&&out[0].generated_text;
       if(Array.isArray(gen)){
         const last=gen[gen.length-1];
@@ -47,7 +55,7 @@
     }catch{return "";}
   }
 
-  window.AN01_NEURAL={__ADAPTIVE:true,state:STATE,enable,generate};
-  if(document.readyState==="complete"){setTimeout(enable,1500);}
-  else{window.addEventListener("load",()=>setTimeout(enable,1500));}
+  window.AN01_NEURAL={__IMPLICIT_MANIFOLD:true,state:STATE,enable,generate};
+  if(document.readyState==="complete"){setTimeout(enable,1200);}
+  else{window.addEventListener("load",()=>setTimeout(enable,1200));}
 })();

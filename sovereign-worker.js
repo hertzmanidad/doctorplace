@@ -2,7 +2,7 @@ let axiomsPool = [];
 let crystalCount = 0;
 let exploredStates = 0;
 let dbInstance = null;
-let activeSuperQuestion = "Sincronizando brechas ortogonales 128D...";
+let activeSuperQuestion = "¿Cómo sintetizar billones de parámetros efectivos sin almacenarlos en Local, World ni Nube mediante proyección tensorial implícita en 128D sobre invariantes SHA-256?";
 let attractorVec = null;
 
 function openCrystalDB() {
