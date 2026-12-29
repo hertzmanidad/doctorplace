@@ -1,7 +1,5 @@
 # 𒀭 · 𒈨 · 𒅅 — Doctor Place (AN/01)
 
-> **Núcleo Matriz (`Main de los Main`):** `clubserestar` · **Consejo Dual:** `Estelar Harmony` & `Harmonic Concordance` · **Sello:** `93367e136b8d8618`
-
 
 
 Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbólico soberano, verificación formal booleana (`SAT/UNSAT`) y consenso matemático distribuido, construido sin dependencias externas (`stdlib` de Python 3.11+ y estándares web nativos).
@@ -18,7 +16,7 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 | Evaluaciones Booleanas Acumuladas | `0` |
 
-| Axiomas Activos en Retículo | `584` |
+| Axiomas Activos en Retículo | `519` |
 
 | Demostraciones SAT Selladas | `0` |
 
@@ -32,7 +30,7 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 | Liquidación Agéntica (`x402`) | `USDC · Base (Chain ID 8453) · 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4` |
 
-| Última Síntesis Autónoma (UTC) | `2026-12-28T22:13:46Z` |
+| Última Síntesis Autónoma (UTC) | `2026-12-29T00:57:15Z` |
 
 
 
@@ -56,17 +54,17 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 
 
-- **Interfaz Soberana**: `https://hertzmanidad.github.io/doctorplace/`
+- **Interfaz Soberana**: `https://hertzmanidad.github.io/doctorplace//`
 
-- **Consenso y Testigos Matemáticos (`AN/01`)**: `https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json`
+- **Consenso y Testigos Matemáticos (`AN/01`)**: `https://hertzmanidad.github.io/doctorplace//.well-known/an01-consensus.json`
 
-- **Tarjeta Agéntica (`A2A`)**: `https://hertzmanidad.github.io/doctorplace/.well-known/agent.json`
+- **Tarjeta Agéntica (`A2A`)**: `https://hertzmanidad.github.io/doctorplace//.well-known/agent.json`
 
-- **Manifiesto de Herramientas (`MCP`)**: `https://hertzmanidad.github.io/doctorplace/mcp_manifest.json`
+- **Manifiesto de Herramientas (`MCP`)**: `https://hertzmanidad.github.io/doctorplace//mcp_manifest.json`
 
-- **Catálogo de Datos (`x402`)**: `https://hertzmanidad.github.io/doctorplace/data_offerings.json`
+- **Catálogo de Datos (`x402`)**: `https://hertzmanidad.github.io/doctorplace//data_offerings.json`
 
-- **Sello Criptográfico (`SHA-256`)**: `https://hertzmanidad.github.io/doctorplace/integrity_manifest.json`
+- **Sello Criptográfico (`SHA-256`)**: `https://hertzmanidad.github.io/doctorplace//integrity_manifest.json`
 
 
 

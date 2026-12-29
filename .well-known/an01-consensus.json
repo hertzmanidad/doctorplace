@@ -8,73 +8,73 @@
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "7c2f7eb000379ad9ff25a56f614c7e5cac277af7a769d1e32b7751bb818bdf71",
+      "axiom_id": "glb_c87f8db0e3e4",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "a1c006836de62936f681de7ab95c922ba5749741ad8997d6487e1f081f530c29",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "d8c5fc9cc813c39dd2631c9256c26381b86819b8b78a34e69aa04853af2b8cdc",
+      "axiom_id": "glb_7f9a79269a68",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "a2a44d0a31c6ebab4f94f27e3aac70ec7eee73071ec45145c32e82c40e9db0e5",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "cd6ec5bb9a70f669f8e2cffef53d27ff940fa4cdfdf489cecdfdc4bb26c2c390",
+      "axiom_id": "glb_ea85f8fc6d59",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "ba70c78fccabf4ae51b71e8f0de0db6d8f40daae3ecd56399ca676ab594d1e8f",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "ecc2f51e883f00b60b59fd6fe94dd41d6e62bdc397e8c34e053586cf7df7d176",
+      "axiom_id": "glb_5cee258909e7",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "9807cb1fc0feff1af3a1ea1db046fa60728408ac6edd9840cbb4ce7982dc9352",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "0a17dda0149449f9b5b70e2c344b0be34410ac0bb73f08a7baf6aee168eb0bcd",
+      "axiom_id": "glb_d8a878f08c93",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "3e75c81668a27461a6a64cf535645eab476c63f2530e591f9d7be4ec0e290668",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "c513b23c6457a52d150311708f03c96314422a75931b87dfda27c2769b4ccefb",
+      "axiom_id": "glb_b7059e256bd0",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "f93e2e55264b5d2d168341a5e89e79f152ad76fc71be582a1145804bbe8921c3",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "f4fab8c1bd6975aa59f395475be60d6b2f88517f4082c4c6472767a797e52c28",
+      "axiom_id": "glb_80eee2d193a1",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "c10a9a10a9b853acf383248fa9aa9ef3711233872aaddf34d8520824413c3446",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "c54ac9a284e06c163bcd74c091f156e1aaf079abcd4663d136b863c8d75cecd4",
+      "axiom_id": "glb_9f2dd2a23aaf",
+      "chakra": "corazon",
+      "modality": "estar",
+      "sha256_witness": "5a47e0a44bb878c28605274f4cb46d0d64d904eed8a8bf6d5781b59525c71482",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
+      "axiom_id": "mkt_47bb754760b9",
+      "chakra": "plexo",
       "modality": "ser",
-      "sha256_witness": "6fbbe72659d7ed926d78a23ce5430709581ec453012d6a183343881e97407ed1",
+      "sha256_witness": "1294aaff063400dae9cc9a6e9e527c6d1c1c1f40f1364ba2a65c21767bacfef5",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": null,
-      "chakra": "ajna",
+      "axiom_id": "mkt_e9ce20a33ca0",
+      "chakra": "plexo",
       "modality": "ser",
-      "sha256_witness": "53b4b2c883413290737cb719ad35b9dda413a8ed27ecb86e24cae171117f5e45",
+      "sha256_witness": "ec4265cd95fc547e5a7eaa058c1b04a3c600330131e6c5a17b7a4fa23f6a0fe3",
       "verdict": "SAT_100"
     }
   ],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-28T22:13:46Z"
+  "updated_at": "2026-12-29T00:57:15Z"
 }
