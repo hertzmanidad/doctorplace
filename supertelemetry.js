@@ -111,6 +111,6 @@
     };
     requestAnimationFrame(tick);
   }
-  window.DOCTOR_TELEMETRY={__CLEAN_V1:true,open};
+  const toggle=()=>{const ov=document.getElementById('dp-telemetry-overlay');if(ov&&ov.style.display!=='none'){ov.style.display='none';}else{open();}};window.DOCTOR_TELEMETRY={__CLEAN_V1:true,open,toggle,show:open};window.openTelemetry=open;
   window.addEventListener("keydown",(e)=>{if(e.ctrlKey&&e.shiftKey&&(e.key==="D"||e.key==="d")){e.preventDefault();open();}});
 })();

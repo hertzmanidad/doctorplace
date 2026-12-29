@@ -1,4 +1,4 @@
-const CACHE_NAME = "an01-immortal-v3-full-19js";
+const CACHE_NAME = "an01-immortal-v4-resilient";
 const CORE_ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./brain.json", "./public_proofs_feed.json", "./timeless_invariant.json",
@@ -7,7 +7,7 @@ const CORE_ASSETS = [
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).catch(() => {}));
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => Promise.allSettled(CORE_ASSETS.map(u=>c.add(u)))).catch(() => {}));
 });
 
 self.addEventListener("activate", (e) => {
