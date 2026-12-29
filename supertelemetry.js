@@ -296,3 +296,32 @@
   }
   requestAnimationFrame(alignTriadsToNodes);
 })();
+
+(function(){
+  if(window.__AN01_REPARENT_TRIADS_100)return;
+  window.__AN01_REPARENT_TRIADS_100=true;
+
+  function placeTriadsFullWidth(){
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(!panel||panel.style.display==="none")return;
+    const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
+    const orb=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("\u00d3RBITA"));
+    if(mat&&orb){
+      const triGrid=mat.parentElement.parentElement;
+      const orbCard=orb.parentElement;
+      if(triGrid&&orbCard&&orbCard.parentElement&&triGrid.parentElement!==orbCard.parentElement){
+        orbCard.parentElement.insertBefore(triGrid,orbCard);
+      }
+      if(triGrid){
+        triGrid.style.setProperty("display","grid","important");
+        triGrid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
+        triGrid.style.setProperty("gap","10px","important");
+        triGrid.style.setProperty("width","100%","important");
+        triGrid.style.setProperty("max-width","100%","important");
+        triGrid.style.setProperty("margin","10px 0","important");
+        triGrid.style.setProperty("box-sizing","border-box","important");
+      }
+    }
+  }
+  setInterval(placeTriadsFullWidth,200);
+})();
