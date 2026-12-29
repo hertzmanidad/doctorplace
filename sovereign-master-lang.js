@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.AN01_MASTER_LANG)return;
   const PACKS={
     es:{id:"Soy Doctor Place. Opero como un núcleo neuro-simbólico soberano en tu navegador: proyecto cada consulta en 128 dimensiones (174–963 Hz) para darte respuestas verificadas y código limpio sin rastros al cerrar.",probe:(a,s,n,w)=>`Sonda interna lista: ${a} axiomas verificados (100% pureza), ${s} sinapsis activas en 128D (norma ${n}) y modo offline ${w}, operando en nanosegundos sin dejar rastros.`,follow:"\n\n¿Lo llevamos a un ejemplo práctico, lo pasamos a código o exploramos otro nodo armónico?"},

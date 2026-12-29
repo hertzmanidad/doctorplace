@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.__DP_UX_PRO_V220)return;window.__DP_UX_PRO_V220=true;
   function exportChat(){
     const msgs=Array.from(document.querySelectorAll(".dp-user-msg,.dp-open-msg"));

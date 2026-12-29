@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.__DP_VOICE_WAVE_FINAL)return;
   window.__DP_VOICE_WAVE_FINAL=true;
 

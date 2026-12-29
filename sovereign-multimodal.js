@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.__DP_STAGED_V3)return;
   window.__DP_STAGED_V3=true;
   const MAX_MB=25,MAX_BYTES=MAX_MB*1024*1024;

@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.AN01_OMNI)return;
   const FREQS=[174,285,396,417,528,639,741,852,963];
   function renderDiagram(title){

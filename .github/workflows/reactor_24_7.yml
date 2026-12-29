@@ -83,6 +83,7 @@ jobs:
           python3 engine/estelar_harmony.py || true
           python3 engine/sovereign_slm.py || true
           python3 -c "import sqlite3; c=sqlite3.connect('engine/brain.db'); c.execute(\"DELETE FROM axioms WHERE id LIKE 'glb_%' OR LOWER(text) LIKE '%pulso planetario%' OR LOWER(text) LIKE '%(en la imagen)%'\"); c.commit(); c.close()" || true
+          python3 engine/self_code_distiller.py || true
           python3 engine/oracle_live_publisher.py || true
           python3 engine/institutional_oracle_engine.py || true
           git checkout -- *.html *.js 2>/dev/null || true

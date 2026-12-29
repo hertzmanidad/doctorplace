@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.__DP_I18N_V20)return;window.__DP_I18N_V20=true;
   const D={
     es:{b:"es-ES",n:"Espa\u00f1ol",p:"Solo tienes que Ser"},
