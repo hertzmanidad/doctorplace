@@ -316,16 +316,16 @@
       const mf=window.AN01_SKILLS.composeMultiFileApp(q);
       if(mf){CTX.history.push({r:"a",t:mf});saveCtx();renderRichBot(mf);return;}
     }
-    if(/(c[o?]mo te llamas|cu[a?]l es tu nombre|qui[e?]n eres|qu[e?] eres|tu nombre)/i.test(q)){
-      const idMsg="Soy Doctor Place. Funciono como un n?cleo neuro-simb?lico soberano en tu propio navegador: proyecto cada consulta en un tensor hologr?fico de 128 dimensiones (174?963 Hz) y sintetizo respuestas verificadas y c?digo limpio sin servidores externos ni rastros al cerrar.";
+    const lp=window.AN01_MASTER_LANG?window.AN01_MASTER_LANG.getPack(q,getActiveLang()).pack:null;if(/(c[o?]mo te llamas|cu[a?]l es tu nombre|qui[e?]n eres|qu[e?] eres|tu nombre|who are you|what is your name|qui es-tu|wer bist du|chi sei|quem [e?] voc[e?])/i.test(q)){
+      const idMsg=lp?lp.id:"Soy Doctor Place.";
       CTX.history.push({r:"a",t:idMsg});saveCtx();renderRichBot(idMsg);return;
     }
-    if(/(env[i?]a una sonda|auto.?sonda|c[o?]mo funcionas|tu funcionamiento|tu estado|diagn[o?]stico)/i.test(q)){
+    if(/(env[i?]a una sonda|auto.?sonda|c[o?]mo funcionas|tu funcionamiento|tu estado|diagn[o?]stico|probe|status|how do you work|sonde|wie funktionierst|come funzioni|como funciona)/i.test(q)){
       const axCount=BRAIN_AX.length;
       const synCount=Object.keys(SLM_CHAIN).length+Object.keys(SLM_TRI).length;
       const norm=Math.sqrt(HOLO_FIELD.reduce((s,v)=>s+v*v,0)).toFixed(3);
       const swOn=("serviceWorker" in navigator)?"activo":"inactivo";
-      const probeMsg="Sonda interna completada: opero con "+axCount+" axiomas verificados (100% pureza), "+synCount+" nodos sin?pticos activos en un espacio de 128 dimensiones (norma de fase "+norm+") y respaldo offline "+swOn+", todo ejecut?ndose en nanosegundos dentro de tu sesi?n sin guardar rastros.";
+      const probeMsg=lp?lp.probe(axCount,synCount,norm,swOn):("Sonda: "+axCount+" axiomas, "+synCount+" sinapsis");
       CTX.history.push({r:"a",t:probeMsg});saveCtx();renderRichBot(probeMsg);return;
     }
     if(/^(y qu[e?] m[a?]s|expl[i?]calo mejor|profundiza|dame un ejemplo|no entiendo|por qu[e?])\??$/i.test(q.trim())){

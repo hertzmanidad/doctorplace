@@ -76,11 +76,11 @@
   function appendFollowUp(reply,q){
     if(!reply||reply.includes("```")||reply.endsWith("?"))return reply;
     if(/(sonda|diagn[o?]stico|hola|gracias)/i.test(q))return reply;
-    return reply+"\n\n?Quieres que lo llevemos a un ejemplo pr?ctico, lo pasemos a c?digo o profundicemos en otro nodo?";
+    const fp=(window.AN01_MASTER_LANG)?window.AN01_MASTER_LANG.getPack(q,window.__DP_ACTIVE_LANG||"es").pack.follow:"\n\n?Quieres que lo llevemos a un ejemplo pr?ctico, lo pasemos a c?digo o profundicemos en otro nodo?";return reply+fp;
   }
 
   async function liveInvestigate(q){
-    const m=q.match(/^(?:investiga|busca|consulta)\s*:\s*(.+)$/i);
+    const m=q.match(/^(?:investiga|busca|consulta|research|search|recherche|suche|ricerca|pesquisa)\s*:\s*(.+)$/i);
     if(!m)return "";
     const topic=m[1].trim();
     try{
