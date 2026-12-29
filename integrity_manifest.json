@@ -1,22 +1,22 @@
 {
   "protocol": "AN01-Seal-v1",
-  "gen": 282304,
+  "gen": 282302,
   "artifacts": {
     "README.md": {
-      "sha256": "81b9859f70c5a3b0be1c9932932a0438bcc782f87cad33ee17305f116e740b95",
+      "sha256": "0dc87482086dcaa59e967b0604db55632e3a54212e5e4872c8dad15b86793ddf",
       "bytes": 2110
     },
     "ARCHITECTURE.md": {
-      "sha256": "83365c63d715c55a7afcca359dd0c1428554bf9d93279f648df3614f1b5e75b6",
-      "bytes": 170
+      "sha256": "405fe322ca883d0bfb69ca11a159581af441fba1fb33d59cdcbb6622fa21f734",
+      "bytes": 173
     },
     "mcp_manifest.json": {
-      "sha256": "51d8b6921de90186c3f66184bf7bebe19bde0f73a6ac10fa5e3deb0f5c90a7e5",
-      "bytes": 1106
+      "sha256": "4b901759c708c0079f418acdab9c0bdb6f489023485243fd152a30536e881c8a",
+      "bytes": 1137
     },
     "llms.txt": {
-      "sha256": "7f91e3ce5e589e886c9075116303c5c3c3c959015522f6fd565cb2b04e42fa72",
-      "bytes": 190
+      "sha256": "5cac151160082e47b1914cb4eb8c303bd7824a9ff6b25560ac69bf63d3177e89",
+      "bytes": 195
     },
     "index.html": {
       "sha256": "946e3ab50a074f4b971c725b9fcce39b7cc543478f4d8c7a612c9f32e8e76f28",
@@ -27,21 +27,21 @@
       "bytes": 8911
     },
     "brain.json": {
-      "sha256": "267250bcc14cd94825429c25a401439fa68d548e313a8dc5343a4e61d90c98d1",
+      "sha256": "434a8ebd9043d9c7cae069c839c4492491857c7f88150ccdb406270312caaf14",
       "bytes": 210706
     },
     "broker_contracts.json": {
-      "sha256": "2f0ab202ca3183f30ea328dd598ea43b8f65998b1f40ae5ab1be07faf57eff15",
+      "sha256": "2958dc1a977054f2996eaec2413a86706081fb97eef4fad47c632af7a6ca36fc",
       "bytes": 3701
     },
     "treasury_ledger.json": {
-      "sha256": "db991db9935177c6845291c811cf3db8a615ff984ba312eea23d7240dbee70ee",
+      "sha256": "ac60c50e9f8293c1e01f4eab07fe79c24e0cded9d4882b6962a7a281bd15b1aa",
       "bytes": 385
     },
     "market_blueprints.json": {
-      "sha256": "7242533e4b176c2bfe87966a228797f4db9567dc084aaf871ed06af9bcb71bc7",
+      "sha256": "c0fe18c1c7533e44aadb63c9a4508553e8f940afa88960c338de554e87c8a65f",
       "bytes": 2348
     }
   },
-  "ts": 1798556345
+  "ts": 1798556368
 }
