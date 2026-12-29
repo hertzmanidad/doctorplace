@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 114,
-  "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-  "updated_utc": "2026-12-29T18:22:46.536724+00:00",
+  "count": 115,
+  "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+  "updated_utc": "2026-12-29T19:27:06.483588+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -802,6 +802,13 @@
       "theorem": "La criptografía se ha definido, tradicionalmente, como el ámbito de la criptología que se ocupa de las técnicas de cifrado o codificado destinadas a alterar las representaciones lingüísticas de ciertos mensajes con el fin de hacerlos incomprensibles a receptores no autorizados.",
       "sat": "SAT_100",
       "sha256": "7890671cecc6ec8867b3a2ffbbcda8be4e8b5a3dcbc8598e27578749f20a12c3"
+    },
+    {
+      "id": "lrn_319c70988b94",
+      "node": "garganta",
+      "theorem": "La teoría de la información, también conocida como teoría matemática de la comunicación o teoría matemática de la información, es una propuesta teórica presentada por Claude E.",
+      "sat": "SAT_100",
+      "sha256": "9c3d77d7f799b0113ea1b69951d67c9dd4a6f90fc9345d2ce13c061f73318610"
     }
   ]
 }

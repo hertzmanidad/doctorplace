@@ -2,79 +2,79 @@
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
   "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
   "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
-  "gen": 282303,
+  "gen": 282305,
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
     {
-      "axiom_id": "self_disc_c808320f62",
-      "chakra": "base",
-      "modality": "estar",
-      "sha256_witness": "210a840c83ea5b2831d85def6bd7f31026289938fea624522886b69943424542",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "self_disc_5faf8ffb80",
-      "chakra": "base",
-      "modality": "estar",
-      "sha256_witness": "b2c7ac47d9724d6baa578c4c0ee5a3cac7cdd4ce2a1df26aecff42b8396b6cf8",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "self_disc_add7fe671c",
+      "axiom_id": "self_disc_01c5cdaad7",
       "chakra": "regeneracion",
       "modality": "estar",
-      "sha256_witness": "00fb3e53afb1d3a0b9e732b962f43d056856ba5a6a5ff22239ffd67fcb8bb928",
+      "sha256_witness": "afbfc23e509afee99a8448b0c4a63c2c691693878675945beba9cf3d4a4e8916",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": "self_disc_92e3032011",
+      "axiom_id": "arx_3884d5e1dd84",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "7b50223bbdbb8d1960af42635aa129b40f9f9f43ae49be231f0a2c68601e43f8",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_65dd9c5c1056",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "ccf6e746d4f81b055e9d2ba824b6688ee021e4999c6da12d01ceab7337f8be21",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_dc773c2c00d8",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "ccc4a0393285d6af9fe225b0ae9ff7ab9405c7f46b3bfb3bac55dfa50851c6f9",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_c23d5cea2405",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "3096286962f086127b70c60fdab7ea61390e815369332a9fd7bb38113144ab83",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_ca17711a6d53",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "3f39a17a4e92a6df8585dac9b977b8f9b899e14d29395901c54fe33a42b8338e",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_a040f992c415",
       "chakra": "base",
-      "modality": "estar",
-      "sha256_witness": "f62cae5975ca33f45a34ba3d53effbbad1b1acc448ed4ab28d56a7009cc02754",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_fae4d0ee77e2",
-      "chakra": "plexo",
       "modality": "ser",
-      "sha256_witness": "c416ba0b7e1d5624eade4b08dcb13fb41b0888d8f7b263b04b7c9906be39615e",
+      "sha256_witness": "86e4d7c45e9357128db613313e1e99dc5d9963ae5ff6bb790415e58db5e1a907",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": "arx_7732add6d39a",
-      "chakra": "plexo",
-      "modality": "ser",
-      "sha256_witness": "0c564e1729d0fb09ed8b6c259b43239dfa063678902e862cdd73cd5eba2f4721",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_591d01efcc40",
-      "chakra": "plexo",
-      "modality": "ser",
-      "sha256_witness": "4f480a9b8a392d4f8413f86cf7fcfb404074dda6aaca93e39a6b5db40b577a98",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_8f4e5bc37ff3",
-      "chakra": "plexo",
-      "modality": "ser",
-      "sha256_witness": "b9c4da2ce56f75ae7d13a6c60bfa8b24a24d9e82f733e84998eca98f3df3836c",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "lrn_9c2d02e07647",
+      "axiom_id": "lrn_319c70988b94",
       "chakra": "garganta",
       "modality": "ser",
-      "sha256_witness": "ecb6252babc64d1cb50db430480c681466c8d6bd4f56b8ba590774c59e506ccf",
+      "sha256_witness": "42fc25f43bbda6491bda71c5f693e84d8d854130c30e966993e215c88f1101c6",
       "verdict": "SAT_100"
     },
     {
-      "axiom_id": "lrn_b920b41d1e20",
-      "chakra": "ajna",
+      "axiom_id": "lrn_810e79c011c6",
+      "chakra": "regeneracion",
       "modality": "ser",
-      "sha256_witness": "9e4002eb20f975179e754247cb1eb255480212eb9a19706a3e2f9ff1c35ea68e",
+      "sha256_witness": "c5f65e0ecb1764c7cc9b9eff51a532a82307d3ed19e89bba485f3e1392fd7ab0",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_6efe7e51b3a1",
+      "chakra": "regeneracion",
+      "modality": "ser",
+      "sha256_witness": "b4e56211b437b69cac1dea9d80c91ca9373a7e05dcd2cd028e9f03a16fa240aa",
       "verdict": "SAT_100"
     }
   ],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-29T18:22:41Z"
+  "updated_at": "2026-12-29T19:26:50Z"
 }

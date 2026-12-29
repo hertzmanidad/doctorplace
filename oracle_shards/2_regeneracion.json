@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 13,
-  "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-  "updated_utc": "2026-12-29T18:22:46.536724+00:00",
+  "count": 15,
+  "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+  "updated_utc": "2026-12-29T19:27:06.483588+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -95,6 +95,20 @@
       "theorem": "Puente (forma) hacia regeneracion: Del latín eurythmia.​ La euritmia es el arte o la cualidad de moverse de forma armoniosa y con belleza; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
       "sat": "SAT_100",
       "sha256": "e7e86f7f20a1b1f0392ad5e8c91e1eb207889f457cc12b371ff21f34b24441d3"
+    },
+    {
+      "id": "lrn_810e79c011c6",
+      "node": "regeneracion",
+      "theorem": "Shannon y Warren Weaver a finales de la década de 1940.",
+      "sat": "SAT_100",
+      "sha256": "995a56acffe2ab3dab85170bef6a9aec10a1d6780435135d1a224b29397557f4"
+    },
+    {
+      "id": "lrn_6efe7e51b3a1",
+      "node": "regeneracion",
+      "theorem": "La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros.",
+      "sat": "SAT_100",
+      "sha256": "ffa0cd60c9eabcc565331949b01b7df3b7f0b1966f59491eb3b36916d2a1ff50"
     }
   ]
 }

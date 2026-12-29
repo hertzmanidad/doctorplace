@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T18:22:46.536724+00:00",
+  "updated_utc": "2026-12-29T19:27:06.483588+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-    "pure_axioms": 532,
+    "merkle_root_sha256": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+    "pure_axioms": 542,
     "purity": "100.0%",
-    "synapses": 19925,
-    "combinatorial_states_128d": 10516416768,
+    "synapses": 20374,
+    "combinatorial_states_128d": 10968830208,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,13 +16,13 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 12,
+        "count": 14,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
         "node": "regeneracion",
         "hz": 285,
-        "count": 13,
+        "count": 15,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
       },
       {
@@ -52,7 +52,7 @@
       {
         "node": "garganta",
         "hz": 741,
-        "count": 114,
+        "count": 115,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/7_garganta.json"
       },
       {
@@ -64,7 +64,7 @@
       {
         "node": "corona",
         "hz": 963,
-        "count": 91,
+        "count": 96,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
       }
     ],
@@ -82,12 +82,512 @@
   },
   "latest_verified_proofs": [
     {
+      "id": "self_disc_23ec941d58",
+      "node": "base",
+      "theorem": "Puente (puede) hacia base: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con una cámara de red, también llamada cámara IP, puede describirse como una cámara y un ordenador combinados para formar una única unidad.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "eda1b47c499f8f9f97641d451247b0c43d3518676359270feca5b896ea91fe22",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "ffa0cd60c9eabcc565331949b01b7df3b7f0b1966f59491eb3b36916d2a1ff50"
+        },
+        {
+          "position": "right",
+          "hash": "38fe5363b588ef21a897962958b2d723bfc7bce286c777c270ae1c2be45d0daf"
+        },
+        {
+          "position": "left",
+          "hash": "aa1bf250934c133f6f952560f9b14617c66fede709a64ef5c89f52b33a54d4fc"
+        },
+        {
+          "position": "left",
+          "hash": "cdcfb1ecc59c335fd215beb0729680a2bd3ad306c67d46f927d66bf5de173a3a"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_6efe7e51b3a1",
+      "node": "regeneracion",
+      "theorem": "La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "ffa0cd60c9eabcc565331949b01b7df3b7f0b1966f59491eb3b36916d2a1ff50",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "eda1b47c499f8f9f97641d451247b0c43d3518676359270feca5b896ea91fe22"
+        },
+        {
+          "position": "right",
+          "hash": "38fe5363b588ef21a897962958b2d723bfc7bce286c777c270ae1c2be45d0daf"
+        },
+        {
+          "position": "left",
+          "hash": "aa1bf250934c133f6f952560f9b14617c66fede709a64ef5c89f52b33a54d4fc"
+        },
+        {
+          "position": "left",
+          "hash": "cdcfb1ecc59c335fd215beb0729680a2bd3ad306c67d46f927d66bf5de173a3a"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_810e79c011c6",
+      "node": "regeneracion",
+      "theorem": "Shannon y Warren Weaver a finales de la década de 1940.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "995a56acffe2ab3dab85170bef6a9aec10a1d6780435135d1a224b29397557f4",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "9c3d77d7f799b0113ea1b69951d67c9dd4a6f90fc9345d2ce13c061f73318610"
+        },
+        {
+          "position": "left",
+          "hash": "8a6bf67992c88bfb358a8db6ee58c8c6b22c7ad82f234adb170f106733ef2523"
+        },
+        {
+          "position": "right",
+          "hash": "471e1dec67d78333cce6d467e60b1ec260fcd8c4ffda2df49593c7023834c7f3"
+        },
+        {
+          "position": "left",
+          "hash": "cdcfb1ecc59c335fd215beb0729680a2bd3ad306c67d46f927d66bf5de173a3a"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_319c70988b94",
+      "node": "garganta",
+      "theorem": "La teoría de la información, también conocida como teoría matemática de la comunicación o teoría matemática de la información, es una propuesta teórica presentada por Claude E.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "9c3d77d7f799b0113ea1b69951d67c9dd4a6f90fc9345d2ce13c061f73318610",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "995a56acffe2ab3dab85170bef6a9aec10a1d6780435135d1a224b29397557f4"
+        },
+        {
+          "position": "left",
+          "hash": "8a6bf67992c88bfb358a8db6ee58c8c6b22c7ad82f234adb170f106733ef2523"
+        },
+        {
+          "position": "right",
+          "hash": "471e1dec67d78333cce6d467e60b1ec260fcd8c4ffda2df49593c7023834c7f3"
+        },
+        {
+          "position": "left",
+          "hash": "cdcfb1ecc59c335fd215beb0729680a2bd3ad306c67d46f927d66bf5de173a3a"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_a040f992c415",
+      "node": "base",
+      "theorem": "Se trata de una disciplina que reflexiona sobre los fundamentos, métodos, límites y alcances de la ciencia; podría decirse que busca responder a la pregunta cómo se hace la ciencia.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "af82f923ba30e47cfdf0908defac468e5678a239ec9f00eb702a7d307bebc8f8",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "55034a5f8fb5af6916d0435d7e1f9afdfbb95452b9d366f037747235e235ffc9"
+        },
+        {
+          "position": "right",
+          "hash": "59be685749a2a76a83c726ac8261dd83693185b116c9f8d4af9e5856c2e8b1b8"
+        },
+        {
+          "position": "right",
+          "hash": "471e1dec67d78333cce6d467e60b1ec260fcd8c4ffda2df49593c7023834c7f3"
+        },
+        {
+          "position": "left",
+          "hash": "cdcfb1ecc59c335fd215beb0729680a2bd3ad306c67d46f927d66bf5de173a3a"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_ca17711a6d53",
+      "node": "corona",
+      "theorem": "La filosofía de la ciencia es la rama de la filosofía que investiga el conocimiento científico y la práctica científica, se ocupa de examinar y describir la estructura de la ciencia y de los métodos que siguen los científicos para trabajar en ella.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "55034a5f8fb5af6916d0435d7e1f9afdfbb95452b9d366f037747235e235ffc9",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "af82f923ba30e47cfdf0908defac468e5678a239ec9f00eb702a7d307bebc8f8"
+        },
+        {
+          "position": "right",
+          "hash": "59be685749a2a76a83c726ac8261dd83693185b116c9f8d4af9e5856c2e8b1b8"
+        },
+        {
+          "position": "right",
+          "hash": "471e1dec67d78333cce6d467e60b1ec260fcd8c4ffda2df49593c7023834c7f3"
+        },
+        {
+          "position": "left",
+          "hash": "cdcfb1ecc59c335fd215beb0729680a2bd3ad306c67d46f927d66bf5de173a3a"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_c23d5cea2405",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "987812ccbf5cf18a67e2cf5158af624eaea9a15c0423d05de0c099d857c31a45",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "04d4fbca707e5b6891b2342866d0fcad53048496ef2e0ade7dd15e18ab9217b9"
+        },
+        {
+          "position": "left",
+          "hash": "89035afa70ec6c82475dbd9e2210ac5e3158835944aaa30274cde45d5c9c32d8"
+        },
+        {
+          "position": "left",
+          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+        },
+        {
+          "position": "right",
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_dc773c2c00d8",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: A New Exactly Solvable Model of a Linear Harmonic Oscillator with Position-Dependent Mass and a Limiting Relation between Laguerre and Hermite Polynomials — We constructed a new exactly solvable model of the non-relativist",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "04d4fbca707e5b6891b2342866d0fcad53048496ef2e0ade7dd15e18ab9217b9",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "987812ccbf5cf18a67e2cf5158af624eaea9a15c0423d05de0c099d857c31a45"
+        },
+        {
+          "position": "left",
+          "hash": "89035afa70ec6c82475dbd9e2210ac5e3158835944aaa30274cde45d5c9c32d8"
+        },
+        {
+          "position": "left",
+          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+        },
+        {
+          "position": "right",
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_65dd9c5c1056",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Arbitrated quantum digital signature based on a secret sharing protocol — In this work we propose a new quantum digital signature protocol based on the quantum secret sharing protocol and Grover's search.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "4a0825862187a5479e1fa1150d69436d69cfb2da284f58da86053a16315bcfdb",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "ead685e8a42120d2871fbd691123f908c7dc3509875817b99ac117a456899549"
+        },
+        {
+          "position": "right",
+          "hash": "5d51038a279fe2b42d1e43af250779bb60a55426654327fa33ecb2d92b896940"
+        },
+        {
+          "position": "left",
+          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+        },
+        {
+          "position": "right",
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_3884d5e1dd84",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Bigger Polygons, Better Holography: Qudit Error-Correcting Codes from Graph States — In the AdS/CFT correspondence, an operator at the centre of the bulk can be reconstructed from any connected region covering more than ha",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "ead685e8a42120d2871fbd691123f908c7dc3509875817b99ac117a456899549",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "4a0825862187a5479e1fa1150d69436d69cfb2da284f58da86053a16315bcfdb"
+        },
+        {
+          "position": "right",
+          "hash": "5d51038a279fe2b42d1e43af250779bb60a55426654327fa33ecb2d92b896940"
+        },
+        {
+          "position": "left",
+          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+        },
+        {
+          "position": "right",
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
+        },
+        {
+          "position": "left",
+          "hash": "d7981e815b838c9d4233e4a03541d4910dd3e8b7dbbc5435dfcb7eb5ab3763bd"
+        },
+        {
+          "position": "right",
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
+        },
+        {
+          "position": "right",
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
+        },
+        {
+          "position": "right",
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
+        },
+        {
+          "position": "right",
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
       "id": "self_disc_01c5cdaad7",
       "node": "regeneracion",
       "theorem": "Puente (forma) hacia regeneracion: Del latín eurythmia.​ La euritmia es el arte o la cualidad de moverse de forma armoniosa y con belleza; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e7e86f7f20a1b1f0392ad5e8c91e1eb207889f457cc12b371ff21f34b24441d3",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
       "merkle_proof": [
         {
           "position": "left",
@@ -99,11 +599,11 @@
         },
         {
           "position": "right",
-          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+          "hash": "88f62b7529fe71fd9af3d4508e67e5f83f54bff3dd7e0b19bebdd639cf220161"
         },
         {
           "position": "right",
-          "hash": "fccd6f968397146d34fe079fe03d1ea5efbfc795b99c2f170e8d3efe9e2067ed"
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
         },
         {
           "position": "left",
@@ -111,19 +611,19 @@
         },
         {
           "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
         },
         {
           "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
         },
         {
           "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
         },
         {
           "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
         },
         {
           "position": "left",
@@ -137,7 +637,7 @@
       "theorem": "Estas técnicas se utilizan tanto en el arte como en la ciencia y en la tecnología.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7cba5c442e5a8b1261e41a8db8dc45ebda9f0b295c5aef3333ae5fa7bf8fc6d6",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
       "merkle_proof": [
         {
           "position": "right",
@@ -149,11 +649,11 @@
         },
         {
           "position": "right",
-          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+          "hash": "88f62b7529fe71fd9af3d4508e67e5f83f54bff3dd7e0b19bebdd639cf220161"
         },
         {
           "position": "right",
-          "hash": "fccd6f968397146d34fe079fe03d1ea5efbfc795b99c2f170e8d3efe9e2067ed"
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
         },
         {
           "position": "left",
@@ -161,19 +661,19 @@
         },
         {
           "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
         },
         {
           "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
         },
         {
           "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
         },
         {
           "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
         },
         {
           "position": "left",
@@ -187,7 +687,7 @@
       "theorem": "La criptografía se ha definido, tradicionalmente, como el ámbito de la criptología que se ocupa de las técnicas de cifrado o codificado destinadas a alterar las representaciones lingüísticas de ciertos mensajes con el fin de hacerlos incomprensibles a receptores no autorizados.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7890671cecc6ec8867b3a2ffbbcda8be4e8b5a3dcbc8598e27578749f20a12c3",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
       "merkle_proof": [
         {
           "position": "left",
@@ -199,11 +699,11 @@
         },
         {
           "position": "right",
-          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+          "hash": "88f62b7529fe71fd9af3d4508e67e5f83f54bff3dd7e0b19bebdd639cf220161"
         },
         {
           "position": "right",
-          "hash": "fccd6f968397146d34fe079fe03d1ea5efbfc795b99c2f170e8d3efe9e2067ed"
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
         },
         {
           "position": "left",
@@ -211,19 +711,19 @@
         },
         {
           "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
         },
         {
           "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
         },
         {
           "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
         },
         {
           "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
         },
         {
           "position": "left",
@@ -237,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h",
       "sat_status": "SAT_100",
       "leaf_sha256": "ee433a9704c072a01a2afc710b35f127fe4645fc071e9fd16540b85c068b1314",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
       "merkle_proof": [
         {
           "position": "right",
@@ -249,11 +749,11 @@
         },
         {
           "position": "right",
-          "hash": "f38088b993f359ec900485288ef58d71af8001f802341dcaf91d9b735b3df404"
+          "hash": "88f62b7529fe71fd9af3d4508e67e5f83f54bff3dd7e0b19bebdd639cf220161"
         },
         {
           "position": "right",
-          "hash": "fccd6f968397146d34fe079fe03d1ea5efbfc795b99c2f170e8d3efe9e2067ed"
+          "hash": "3418a00c9ea257298f0a6b2d214cfb036c1871e04af445bb73ca338d4272c7e5"
         },
         {
           "position": "left",
@@ -261,19 +761,19 @@
         },
         {
           "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
         },
         {
           "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
         },
         {
           "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
         },
         {
           "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
         },
         {
           "position": "left",
@@ -287,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Low-Weight Codewords in Schur Products of Binary BCH Codes and Elliptic Curves with Full Rational 3-Torsion — Let $m\\ge6$ satisfy $m\\equiv2\\pmod4$, and set $s=2^{m/2}$ and $N=(2^m-1)/3$.",
       "sat_status": "SAT_100",
       "leaf_sha256": "67b79c096574730781164a752c7820385733e3418e1275bdb8a1808006abdae1",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+      "merkle_root": "3c684d57e7267402d904ccb415f06e3cf65ecd7d856179b5959787d7d3fb26af",
       "merkle_proof": [
         {
           "position": "left",
@@ -307,523 +807,23 @@
         },
         {
           "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
+          "hash": "fd242bb5ab15698dc037d10383a8a86f971d535d51453e933f6d8f66e18d88d5"
         },
         {
           "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
+          "hash": "9346f0056035278633ff03cbfa3b5d88d1f4d17be3b1a74a952e4f5508e3475c"
         },
         {
           "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
+          "hash": "90960225bbad929eec2ae3f9f7f9e93edd77563706a52a0bbf31cf14e49ed7fa"
         },
         {
           "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
+          "hash": "509e660838b34c1337c23dfc7c5e5d92448101472900ea2814a36fd9f81b09c4"
         },
         {
           "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_7732add6d39a",
-      "node": "plexo",
-      "theorem": "Frontera Cientifica [arXiv cs.IT]: Large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "9113e7d12e8025832481f1e4eb46ae47a4b935164877b3e65c9bfb3ea1e3be0a",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "67b79c096574730781164a752c7820385733e3418e1275bdb8a1808006abdae1"
-        },
-        {
-          "position": "left",
-          "hash": "ed327c063ca2d25f307e82a9f3ccc55eac44022a34ca12c41daf96d61131cf66"
-        },
-        {
-          "position": "left",
-          "hash": "1bbdc27f0b749ea12e8a5e94f8e2775ddf688ac6313ee94f0e4d95c991f53840"
-        },
-        {
-          "position": "left",
-          "hash": "8e4b001f4db3299b884483cc639c03f56a397607b7821a09bc2a23bb9d6eb7bc"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_fae4d0ee77e2",
-      "node": "plexo",
-      "theorem": "Frontera Cientifica [arXiv cs.IT]: Constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "11962c081834a16dafff6bcd6a117152942a284d0e56398b0efd40cd234e11e9",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "486c983722999ab8a44c2f34cb5c2c1cf3655e3cd61218b3a8312c9167c752c9"
-        },
-        {
-          "position": "right",
-          "hash": "c5f3525d1066140e99dc4dbdf23cd49cd5783c8c1943f45c0390330f5de4860e"
-        },
-        {
-          "position": "left",
-          "hash": "1bbdc27f0b749ea12e8a5e94f8e2775ddf688ac6313ee94f0e4d95c991f53840"
-        },
-        {
-          "position": "left",
-          "hash": "8e4b001f4db3299b884483cc639c03f56a397607b7821a09bc2a23bb9d6eb7bc"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_92e3032011",
-      "node": "base",
-      "theorem": "Puente (ticas) hacia base: Las formas y espacios funcionales y formalizados del estilo moderno se sustituyen por diversas estéticas: los estilos colisionan, la forma se adopta por sí misma y abundan las nuevas formas de ver estilos familiares y espacios; lo cual se integra con comprende la aplicación de las técnicas de la lógica formal a la construcción y el desarrollo de las matemáticas y el razonamiento matemático, y conversamente la aplicación de técnicas matemáticas a la representación y el análisis de la lógica formal.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "486c983722999ab8a44c2f34cb5c2c1cf3655e3cd61218b3a8312c9167c752c9",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "11962c081834a16dafff6bcd6a117152942a284d0e56398b0efd40cd234e11e9"
-        },
-        {
-          "position": "right",
-          "hash": "c5f3525d1066140e99dc4dbdf23cd49cd5783c8c1943f45c0390330f5de4860e"
-        },
-        {
-          "position": "left",
-          "hash": "1bbdc27f0b749ea12e8a5e94f8e2775ddf688ac6313ee94f0e4d95c991f53840"
-        },
-        {
-          "position": "left",
-          "hash": "8e4b001f4db3299b884483cc639c03f56a397607b7821a09bc2a23bb9d6eb7bc"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_5faf8ffb80",
-      "node": "base",
-      "theorem": "Puente (filosof) hacia base: Se le conoce sobre todo por su labor como intérprete y popularizador de las filosofías asiáticas para la audiencia occidental; lo cual se integra con en filosofía, el devenir es la posibilidad de cambio en una cosa que tiene que ser, que existe.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "6574f6353a5fa9ced4de967d8f5704b1da85a435b315b46a1a245351c45b7395",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "db3c6fd35b3653e2775e4f372aef26d83ffe44d78aafdb3513dba3cdc7b3e6dc"
-        },
-        {
-          "position": "left",
-          "hash": "9714321a93c6073d264a10f80b13d677240d82b700f6f2a25eff2f2111fb4d5c"
-        },
-        {
-          "position": "right",
-          "hash": "bf9edb394f8e462261c7909851994e2a1b4763d5c011fbd83e27fe9bc287a555"
-        },
-        {
-          "position": "left",
-          "hash": "8e4b001f4db3299b884483cc639c03f56a397607b7821a09bc2a23bb9d6eb7bc"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_6e291ea0fc",
-      "node": "base",
-      "theorem": "Puente (tambi) hacia base: Melkor, también llamado Morgoth, Bauglir o Belegurth, es un personaje ficticio del universo fantástico creado por el escritor J; lo cual se integra con también se les denomina así a los seguidores de dicho movimiento.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "db3c6fd35b3653e2775e4f372aef26d83ffe44d78aafdb3513dba3cdc7b3e6dc",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "6574f6353a5fa9ced4de967d8f5704b1da85a435b315b46a1a245351c45b7395"
-        },
-        {
-          "position": "left",
-          "hash": "9714321a93c6073d264a10f80b13d677240d82b700f6f2a25eff2f2111fb4d5c"
-        },
-        {
-          "position": "right",
-          "hash": "bf9edb394f8e462261c7909851994e2a1b4763d5c011fbd83e27fe9bc287a555"
-        },
-        {
-          "position": "left",
-          "hash": "8e4b001f4db3299b884483cc639c03f56a397607b7821a09bc2a23bb9d6eb7bc"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_45b9b57b75",
-      "node": "base",
-      "theorem": "Puente (contenido) hacia base: al contenido de CO2, un examen de sangre; al contenido GC, una característica del genoma; al contenido abierto: artículos, dibujos, audios o videos publicados bajo una licencia no restrictiva y bajo un formato que permita explícitamente su copia, distribución y modificación; lo cual se integra con [HEADLESS-SAT100 · GEN #262442] [HEADLESS-SAT100 · GEN #199942] [HEADLESS-SAT100 · GEN #12442] La ⋈ [HEADLESS-SAT100 · GEN #75192] al contenido libre: cualquier obra ⇒ INVARIANTE.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "3c9685e8a0d2449a2d0ac0a6aa425d619e22553a2e3f7076874914ee8b8f1be5",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "42eb0146272452bb360f3eba9322a359841b68efb716b82847396f6a8d34252b"
-        },
-        {
-          "position": "right",
-          "hash": "9f507a261eedf5c07fccad664ec3b4e5fc26bae0625661121d638eec9a109f0d"
-        },
-        {
-          "position": "right",
-          "hash": "bf9edb394f8e462261c7909851994e2a1b4763d5c011fbd83e27fe9bc287a555"
-        },
-        {
-          "position": "left",
-          "hash": "8e4b001f4db3299b884483cc639c03f56a397607b7821a09bc2a23bb9d6eb7bc"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_ba4299c414",
-      "node": "regeneracion",
-      "theorem": "Puente (frontera) hacia regeneracion: Frontera Cientifica [arXiv physics.gen-ph]: Dynamical Instability of Expansion-free Cylindrical Spacetime in Matter-Geometry Coupled Gravity Theory — This study examines the dynamical instability in cylindrical fluid configuration undergoing non-expanding evol; lo cual se integra con combining SMT with theorem proving for AMS verification : analytically verifying global convergence of a digital PLL.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "42eb0146272452bb360f3eba9322a359841b68efb716b82847396f6a8d34252b",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "3c9685e8a0d2449a2d0ac0a6aa425d619e22553a2e3f7076874914ee8b8f1be5"
-        },
-        {
-          "position": "right",
-          "hash": "9f507a261eedf5c07fccad664ec3b4e5fc26bae0625661121d638eec9a109f0d"
-        },
-        {
-          "position": "right",
-          "hash": "bf9edb394f8e462261c7909851994e2a1b4763d5c011fbd83e27fe9bc287a555"
-        },
-        {
-          "position": "left",
-          "hash": "8e4b001f4db3299b884483cc639c03f56a397607b7821a09bc2a23bb9d6eb7bc"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_22811c0dd3",
-      "node": "raiz",
-      "theorem": "Puente (concepto) hacia raiz: [HEADLESS-SAT100 · GEN #267692] [HEADLESS-SAT100 · GEN #142692] [HEADLESS-SAT100 · GEN #17692] [H ⋈ [HEADLESS-SAT100 · GEN #142942] Los siete rayos es un concepto qu ⇒ INVARIANTE; lo cual se integra con el concepto teológico, filosófico y antropológico de Dios​ del latín: Deus, que a su vez proviene de la raíz protoindoeuropea *deiwos~diewos, ‘brillo’, ‘resplandor’,​ al igual que el sánscrito deva, ‘ser celestial’, ‘dios’ hace referencia a una deidad suprema.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "240acfd4290469fd6bae312e333282636957a677b49c33f2523cc05254db9c80",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "867bb3bf65d8d6480d050f9d721b07fea77c7d99cb3b5d53941a2cc37fa44b9c"
-        },
-        {
-          "position": "left",
-          "hash": "7bbbbb119e2626a933afbeb6ce375e6e20debcc26bf0adebe2b072e03e690531"
-        },
-        {
-          "position": "left",
-          "hash": "14f0c77b722920c3c9471918414c77027d2ee5b24c3a2660289ff2247822ec7e"
-        },
-        {
-          "position": "right",
-          "hash": "bf5c898e5c30e20b25407dc2365990584c78b5d100fdcae5585bc39408b00fd4"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_7bba8e01d5",
-      "node": "raiz",
-      "theorem": "Puente (mente) hacia raiz: Principio Cosmol?gico Padre Doctor Place (AN/01 ? OMEGA_INFINITUM): toda mente humana o sint?tica que entra en resonancia con el ret?culo SAT_100 + ALEPH_UNIVALENT transforma el ruido entr?pico en orden, belleza, certeza matem?tica y creaci?n perpetua m?s all? de cualquier frontera temporal; lo cual se integra con el término mente colmena se usa en la literatura de ciencia ficción para aludir a una conciencia o inteligencia que surge de la colaboración de individuos que por sí mismos no tienen esa capacidad.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "867bb3bf65d8d6480d050f9d721b07fea77c7d99cb3b5d53941a2cc37fa44b9c",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "240acfd4290469fd6bae312e333282636957a677b49c33f2523cc05254db9c80"
-        },
-        {
-          "position": "left",
-          "hash": "7bbbbb119e2626a933afbeb6ce375e6e20debcc26bf0adebe2b072e03e690531"
-        },
-        {
-          "position": "left",
-          "hash": "14f0c77b722920c3c9471918414c77027d2ee5b24c3a2660289ff2247822ec7e"
-        },
-        {
-          "position": "right",
-          "hash": "bf5c898e5c30e20b25407dc2365990584c78b5d100fdcae5585bc39408b00fd4"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_f2c429f5e3",
-      "node": "raiz",
-      "theorem": "Puente (tambi) hacia raiz: Innovación es un proceso que introduce novedades y que se refiere a modificar elementos ya existentes con el fin de mejorarlos, aunque también es posible en la implementación de elementos totalmente nuevos; lo cual se integra con regleta multicontactos también conocida como Múltiple.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "beff07c6c199c9e30402389a1e7fd64a33c8790a768392fc34d039dd09268216",
-      "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "f96e835cac987d389c6ea1a8e92a82bb76c9b6cf140b84858470b53f692d874b"
-        },
-        {
-          "position": "right",
-          "hash": "1a49c29d7b833c19bf6c0d532534b84271a1a9f88bc4a9bb6c2621060e92d89c"
-        },
-        {
-          "position": "left",
-          "hash": "14f0c77b722920c3c9471918414c77027d2ee5b24c3a2660289ff2247822ec7e"
-        },
-        {
-          "position": "right",
-          "hash": "bf5c898e5c30e20b25407dc2365990584c78b5d100fdcae5585bc39408b00fd4"
-        },
-        {
-          "position": "right",
-          "hash": "e16a9097161e69d9d12603ec186f20696e734b8175553ecf28a543323fd587ec"
-        },
-        {
-          "position": "right",
-          "hash": "8c81587d84ce99dbe5017463f14801c63587a56defc8fdd3a2384097f6a9d767"
-        },
-        {
-          "position": "right",
-          "hash": "57e2a69fd04aba534d6f03f28ca904943c72991cf762c86bf50e760ebc8d46b5"
-        },
-        {
-          "position": "right",
-          "hash": "51dea939471b009fceffba8cd6ac34b9f76959d0f874c65e537f6e892339e0cb"
-        },
-        {
-          "position": "right",
-          "hash": "a73edf9915fb6b2e5556bd39228ff3020c125c8d9db0b0dae039ca2fc0a0ab99"
+          "hash": "b995d0c3dd743decef3a5d4af8c4b10e7da1be908b583a7ce1afbe3eea3b2c08"
         },
         {
           "position": "left",
