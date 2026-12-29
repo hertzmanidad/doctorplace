@@ -313,7 +313,7 @@
     if(window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback(q);
       if(tb){CTX.history.push({r:"a",t:tb});saveCtx();renderRichBot(tb);return;}
-      const mf=window.AN01_SKILLS.(composeMultiFileApp(q)||generateSpecialtyCode(q));
+      const mf=(window.AN01_SKILLS.composeMultiFileApp(q)||window.AN01_SKILLS.generateSpecialtyCode(q));
       if(mf){CTX.history.push({r:"a",t:mf});saveCtx();renderRichBot(mf);return;}
     }
     const lp=window.AN01_MASTER_LANG?window.AN01_MASTER_LANG.getPack(q,getActiveLang()).pack:null;if(/(c[o?]mo te llamas|cu[a?]l es tu nombre|qui[e?]n eres|qu[e?] eres|tu nombre|who are you|what is your name|qui es-tu|wer bist du|chi sei|quem [e?] voc[e?])/i.test(q)){
