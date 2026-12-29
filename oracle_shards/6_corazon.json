@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 74,
-  "merkle_root": "f140899fc9d605628e4b422b6b9f59d214b610a2b59bb17498d36ec9fc1c6cd3",
-  "updated_utc": "2026-12-29T22:16:48.417399+00:00",
+  "count": 75,
+  "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+  "updated_utc": "2026-12-29T22:54:55.809608+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -522,6 +522,13 @@
       "theorem": "Una interpretación de un lenguaje formal es básicamente una asignación de significados a sus símbolos, y de condiciones de verdad a sus fórmulas bien formadas.",
       "sat": "SAT_100",
       "sha256": "4e7323a7b5169e7d363c2e851116fc36e6d9f3c0dc22a34797a8a3f87d92a2b5"
+    },
+    {
+      "id": "lrn_a536939040a5",
+      "node": "corazon",
+      "theorem": "It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind.",
+      "sat": "SAT_100",
+      "sha256": "364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 61,
-  "merkle_root": "f140899fc9d605628e4b422b6b9f59d214b610a2b59bb17498d36ec9fc1c6cd3",
-  "updated_utc": "2026-12-29T22:16:48.417399+00:00",
+  "count": 63,
+  "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+  "updated_utc": "2026-12-29T22:54:55.809608+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -431,6 +431,20 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h",
       "sat": "SAT_100",
       "sha256": "ee433a9704c072a01a2afc710b35f127fe4645fc071e9fd16540b85c068b1314"
+    },
+    {
+      "id": "lrn_fa388afe1396",
+      "node": "plexo",
+      "theorem": "La epistemología, del griego ἐπιστήμη ─epistḗmē ─ y λόγος ─lógos («estudio»)─, es la rama de la filosofía que estudia el conocimiento: su naturaleza, posibilidad, alcance y fundamentos.",
+      "sat": "SAT_100",
+      "sha256": "f91870a1dac6ea86a1c22b79090264e3caacf7589f5d17da9df0f413a0714d26"
+    },
+    {
+      "id": "lrn_b36cd721ce76",
+      "node": "plexo",
+      "theorem": "In 2015, it was reported that the journal had been hijacked.",
+      "sat": "SAT_100",
+      "sha256": "0375849ae2545cd696911ac442c5b7f143e00858a503974cfc5dfe160ac80b7d"
     }
   ]
 }

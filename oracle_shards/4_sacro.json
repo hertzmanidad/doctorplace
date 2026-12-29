@@ -1,9 +1,9 @@
 {
   "shard": "4_sacro",
   "harmonic_hz": 417,
-  "count": 34,
-  "merkle_root": "f140899fc9d605628e4b422b6b9f59d214b610a2b59bb17498d36ec9fc1c6cd3",
-  "updated_utc": "2026-12-29T22:16:48.417399+00:00",
+  "count": 35,
+  "merkle_root": "262a355bfb24bb5f3cc2de789044b36e3fa7be4dc60d2ed6a4c8232c1234cef7",
+  "updated_utc": "2026-12-29T22:54:55.809608+00:00",
   "axioms": [
     {
       "id": "1ba1a823aa152335",
@@ -242,6 +242,13 @@
       "theorem": "En la teoría de la computación, la complejidad de Kolmogórov es el tamaño o cantidad de información del programa de computadora más corto que produce cierto resultado.",
       "sat": "SAT_100",
       "sha256": "7b72c41205506db902d933d407f2029f4f24192f6311ec24d62423616b507c55"
+    },
+    {
+      "id": "lrn_f7fcd0f9be87",
+      "node": "sacro",
+      "theorem": "Epistemologia was a biannual peer-reviewed academic journal of philosophy.",
+      "sat": "SAT_100",
+      "sha256": "4aa003caa3918fa11525cb3e3b7b8bd6cb7b63e87c6dc3279c276211d0acdd86"
     }
   ]
 }
