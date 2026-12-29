@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 129,
-  "merkle_root": "18038243d128f015f28b1dfdaaa0d0b664bd9c2822809a5bf6a4ad7d5021533c",
-  "updated_utc": "2026-12-29T21:00:09.504931+00:00",
+  "count": 130,
+  "merkle_root": "732d80f42452711a48aaa51174ea2a68c0054cce9b1eea3cd7093f7af3119309",
+  "updated_utc": "2026-12-29T21:40:10.995163+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -907,6 +907,13 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Real Work Takes Time: Durable Event-Driven Continuation for AI Agents — An agent need not run continuously to keep a long-lived objective.",
       "sat": "SAT_100",
       "sha256": "26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e"
+    },
+    {
+      "id": "lrn_0a9df7fa2533",
+      "node": "ajna",
+      "theorem": "Partiendo de un estado inicial y una entrada determinada, la aplicación de los pasos sucesivos de un algoritmo conduce a un estado final que proporciona una solución al problema planteado.",
+      "sat": "SAT_100",
+      "sha256": "4de8875f770d60e8a0906a536e3de5541b68600503c0437b585a451934a2d726"
     }
   ]
 }
