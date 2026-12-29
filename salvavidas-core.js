@@ -100,14 +100,15 @@
       return {text:"Sonda Doctor Place · AN/01 · Motor SALVAVIDAS al 100%: "+st.pillars+" pilares convergidos, integridad "+arch.integrity+", "+st.axioms+" axiomas en 128D, malla global P2P "+st.world_peers+" nodos y "+st.languages+" idiomas sincronizados.",mode:"CoT-Probe"};
     }
 
-        // Motor de Razonamiento Creativo Masivo (Bisociacion Ortogonal 128D: Domina A x Dominio B)
-    if(/(creativo|creatividad|innova|disruptiv|original|fuera de la caja|imagina|inventa|revolucion|vision|estrategia creativa)/i.test(low)){
+        // Motor de Razonamiento Creativo Masivo 3X (Divergencia 3 Vias + Auto-Critica + Evidencia Viva)
+    if(/(creativo|creatividad|innova|disruptiv|original|fuera de la caja|imagina|inventa|revolucion|visi[o\u00f3]n|estrategia|dise\u00f1a|prop[o\u00f3]n|escribe un|redacta)/i.test(low)){
+      const ev=await crossVerifyEvidence(q,lang);
       const allAx=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get&&window.DOCTOR_BRAIN.get().axioms)?window.DOCTOR_BRAIN.get().axioms:[];
-      const near=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.query)?window.DOCTOR_BRAIN.query(q,2):[];
-      const lateral=allAx.length>10?allAx[(q.length*37+Date.now())%allAx.length]:null;
-      const pA=near[0]?String(near[0].text||near[0]).replace(/^[^:]{3,35}:\s*/,"").trim():"la estructura central de tu problema";
-      const pB=lateral?String(lateral.text||lateral).replace(/^[^:]{3,35}:\s*/,"").trim():"la resonancia armonica entre sistemas abiertos";
-      return {text:"S\u00edntesis Creativa por Bisociaci\u00f3n Ortogonal (128D):\n\n1. Base Real (Dominio A): "+pA.slice(0,180)+".\n2. Salto Lateral In\u00e9dito (Dominio B): Si cruzamos esto con el principio de que "+pB.charAt(0).toLowerCase()+pB.slice(1,180)+", aparece una v\u00eda completamente nueva.\n3. Aplicaci\u00f3n Disruptiva: En lugar de resolver \""+q+"\" de forma lineal, dise\u00f1a un sistema auto-evolutivo donde cada interacci\u00f3n retroalimente la siguiente sin fricci\u00f3n.\n\n\u00bfQuieres que bajemos esta idea a un plan concreto o a c\u00f3digo real?",mode:"SALVAVIDAS-Creative128D"};
+      const lateral=allAx.length>10?allAx[(q.length*41+Date.now())%allAx.length]:null;
+      const pA=ev.facts[0]?ev.facts[0].replace(/\.$/,""):"partir de una arquitectura ligera y verificable sin intermediarios";
+      const pB=lateral?String(lateral.text||lateral).replace(/^[^:]{3,35}:\s*/,"").trim():"la auto-organizacion resonante entre nodos independientes";
+      const srcF=ev.srcs.length?("\n\nFuentes verificadas:\n- "+ev.srcs.join("\n- ")):"";
+      return {text:"Propuesta Creativa en 3 V\u00edas Divergentes (SALVAVIDAS 128D):\n\n1. V\u00eda Pragm\u00e1tica (Aplicable hoy): "+pA+". Empieza por un prototipo m\u00ednimo funcional que resuelva el cuello de botella principal sin costes fijos.\n2. V\u00eda Sist\u00e9mica (Cambio de reglas): Cruza tu reto con el principio de que "+pB.charAt(0).toLowerCase()+pB.slice(1,170)+", convirtiendo a cada usuario en un nodo activo del sistema.\n3. V\u00eda Visionaria (Salto 10x): Automatiza el ciclo completo para que el propio sistema aprenda, se purifique y evolucione solo tras cada uso.\n\nAuto-cr\u00edtica clave: El mayor riesgo de una idea ambiciosa es la complejidad inicial; valida primero la V\u00eda 1 en 24 horas antes de escalar a la 3.\n\nDime cu\u00e1l de las 3 v\u00edas quieres que desarrolle o materialice en c\u00f3digo/plan ahora mismo."+srcF,mode:"SALVAVIDAS-Creative3X"};
     }
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
