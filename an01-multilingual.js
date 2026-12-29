@@ -86,11 +86,25 @@
     return vec;
   }
 
-  function setWorldLanguage(iso){
-    const clean=String(iso||"es").toLowerCase().replace(/[^a-z-]/g,"")||"es";
+  async function setWorldLanguage(iso){
+    const clean=String(iso||"es").toLowerCase().split("-")[0].replace(/[^a-z]/g,"")||"es";
     window.__DP_ACTIVE_LANG=clean;
     document.documentElement.lang=clean;
-    if(typeof window.__DP_SET_LANG==="function"){try{window.__DP_SET_LANG(clean);}catch{}}
+    const baseItem=Array.from(document.querySelectorAll("[id*='lang'] button,[class*='lang'] button,[id*='lang'] div,[class*='lang'] div"))
+      .find(el=>!el.dataset.lang&&el.textContent.trim().toLowerCase().startsWith(clean+" "));
+    if(baseItem){baseItem.click();}
+    const chatInput=document.querySelector("textarea,input[placeholder*='Ser'],input[placeholder*='Be'],input[placeholder*='??'],#user-input");
+    const searchInput=document.querySelector("input[data-an01-search]");
+    if(clean==="es"){
+      if(chatInput)chatInput.placeholder="Solo tienes que Ser";
+      if(searchInput)searchInput.placeholder="Buscar idioma / Language...";
+    }else{
+      if(chatInput){bridgeSemantics("Solo tienes que Ser",clean).then(t=>{if(t)chatInput.placeholder=t;});}
+      if(searchInput){bridgeSemantics("Buscar idioma",clean).then(t=>{if(t)searchInput.placeholder=t+"...";});}
+    }
+    window.dispatchEvent(new CustomEvent("an01:langchange",{detail:{lang:clean}}));
+    return clean;
+  }catch{}}
     return clean;
   }
 
@@ -106,7 +120,7 @@
 
         const search=document.createElement("input");
         search.type="text";
-        search.placeholder="Buscar idioma / Language...";
+        search.dataset.an01Search="1";search.placeholder="Buscar idioma / Language...";
         search.style.cssText="width:100%;box-sizing:border-box;background:#020617;color:#e0f2fe;border:0;border-bottom:1px solid #38bdf8;padding:8px 10px;font-size:12px;outline:none;position:sticky;top:0;z-index:2;";
         search.onclick=(e)=>e.stopPropagation();
         search.oninput=()=>{
