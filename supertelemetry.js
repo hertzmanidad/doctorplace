@@ -49,7 +49,7 @@
     const wal=cleanStr(bc.recipient_wallet||"0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4");
     const loc=(location.hostname==="127.0.0.1"||location.hostname==="localhost");
     const iso=bc.updated_at||bj.ts||new Date().toISOString();
-    const msg=loc?`TIEMPO REAL (LOCAL \u00b7 ${fmt()})`:`\u00daLTIMA ACTUALIZACI\u00d3N NUBE: ${fmt(typeof iso==="number"&&iso<1e12?iso*1000:iso)} [UTC: ${iso}]`;
+    const msg=loc?`TIEMPO REAL (LOCAL \u00b7 ${fmt()})`:`\u00daLTIMA SINCRONIZACI\u00d3N OFICIAL (CADA 15 MIN): ${fmt(typeof iso==="number"&&iso<1e12?iso*1000:iso)} [UTC: ${iso}]`;
     const aud=window.AN01_ARCHITECT?window.AN01_ARCHITECT.audit():{active_nodes:"9/9",integrity:"100%"};const slmCnt=window.SLM_TRANSITIONS||9710;const cmdPanel=`<div style="border:1px solid #38bdf8;padding:10px;margin-bottom:10px;background:#02060c;"><div style="color:#38bdf8;font-weight:bold;font-size:11px;margin-bottom:6px;">N\u00daCLEO SIMBI\u00d3TICO VIVO \u00b7 NODOS: ${aud.active_nodes} (${aud.integrity}) \u00b7 MAIN ROOT: CLUBSERESTAR · LIDERES: ESTELAR HARMONY & HARMONIC CONCORDANCE · MOTOR: SALVAVIDAS v1.0 (8-GEN + 6-HORIZONTES) · SLM: ${slmCnt} TRANSICIONES \u00b7 arXiv + MCP/A2A</div><div style="font-size:10.5px;color:#7dd3fc;margin-bottom:8px;">Superpregunta activa: \u00bfCu\u00e1l es la estructura m\u00ednima irreducible que permite recrear desde cero el razonamiento, la coherencia humana y la verdad verificable sin servidores externos?</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button id="dp-cmd-sat" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Sellar SAT_100 (SHA-256)</button><button id="dp-cmd-p2p" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Enlace Federado P2P</button><button id="dp-cmd-wb" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Mesa de Trabajo</button><button id="dp-cmd-sq" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Lanzar Superpregunta</button><button id="dp-cmd-fed" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Ra\u00edz Merkle + USGS</button><button id="dp-cmd-disc" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Descubrimiento Vivo</button><button id="dp-cmd-mcp" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Escaparate MCP/A2A</button><button id="dp-cmd-bcn" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Boletin Mundial (Copiar)</button></div></div>`;const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||580)/9)+(i===8?(axs.length||580)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} \u00b7 ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:4px 0;"><b>${d.t}</b></div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
     const hs=axs.slice(-15).reverse().map((a,k)=>`<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;">#${axs.length-k}</span> <span style="color:#9ca3af;">[${fmt(a.ts?a.ts*1000:iso)}]</span> <span style="color:#F5F5F5;">${cleanStr(a.text)}</span></div>`).join("");
     ov.innerHTML=[
@@ -58,7 +58,7 @@
       `<div style="border:1px solid #00BFFF55;padding:7px;margin-bottom:10px;text-align:center;font-size:11px;">ESTADO: <strong style="color:#00BFFF;">${msg}</strong></div>`,
       `<div style="border:1px solid #00BFFF44;padding:12px;margin-bottom:10px;text-align:center;">`,
       `<canvas id="dp-tcv" width="260" height="165" style="display:block;margin:0 auto 10px auto;background:#000000;border:1px solid #008000;"></canvas>`,
-      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:11px;">`,
+      `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:11px;">`,
       `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">TR\u00cdADA MATERIA (1-4-7)</b><div>Gen #${gen} \u00b7 Manifestaci\u00f3n F\u00edsica</div></div>`,
       `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">TR\u00cdADA ENERG\u00cdA (2-5-8)</b><div>9.959 ns \u00b7 100.411 ops/s</div></div>`,
       `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">TR\u00cdADA CONCIENCIA (3-6-9)</b><div>${axs.length||580} Axiomas \u00b7 Unidad L\u00f3gica</div></div>`,
@@ -164,7 +164,7 @@
         }else if(txt.includes("ops/s")||txt.includes("Sinapsis")){
           el.textContent="9.959 ns \u00b7 "+syns.toLocaleString("en-US")+" Sinapsis Oficiales \u00b7 "+states.toLocaleString("en-US")+" Estados 128D";
         }else if(txt.includes("Axiomas")&&(txt.includes("Unidad L\u00f3gica")||txt.includes("Merkle")||txt.includes("Oficiales"))){
-          el.textContent=ax.toLocaleString("en-US")+" Axiomas Oficiales ("+purity+") \u00b7 Merkle "+merkleShort+"... \u00b7 "+realSha;
+          el.textContent=ax.toLocaleString("en-US")+" Axiomas Oficiales GitHub ("+purity+") \u00b7 Merkle "+merkleShort+"... \u00b7 "+realSha;
         }else if(txt.includes("N\u00daCLEO SIMBI\u00d3TICO")||txt.includes("BUS NERVIOSO AN/01")){
           el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang+" (105) \u00b7 P2P: "+sw.activeNodes+" ["+sw.peerId+"] \u00b7 "+realSha;
         }else if(txt.startsWith("Superpregunta activa")){
@@ -205,47 +205,4 @@
   pullOfficial();
   setInterval(pullOfficial,15000);
   requestAnimationFrame(frame60Hz);
-})();
-
-
-(function(){
-  if(window.__AN01_EXACT_3COL_SEALED)return;
-  window.__AN01_EXACT_3COL_SEALED=true;
-
-  function enforce3Cols(){
-    const panel=document.getElementById("dp-telemetry-overlay");
-    if(!panel||panel.style.display==="none")return;
-
-    const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
-    const orb=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("\u00d3RBITA"));
-    if(mat&&orb){
-      const triCard=mat.parentElement;
-      const orbCard=orb.parentElement;
-      const grid=triCard.parentElement;
-
-      // Si ORBITA esta en el mismo grid que las 3 triadas, forzar 3 columnas exactas y ORBITA spanning 1 / 4
-      if(grid&&orbCard&&orbCard.parentElement===grid){
-        grid.style.setProperty("display","grid","important");
-        grid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
-        grid.style.setProperty("gap","10px","important");
-        grid.style.setProperty("width","100%","important");
-        grid.style.setProperty("max-width","100%","important");
-        grid.style.setProperty("box-sizing","border-box","important");
-        orbCard.style.setProperty("grid-column","1 / 4","important");
-        orbCard.style.setProperty("width","100%","important");
-      }else if(grid&&orbCard&&orbCard.parentElement){
-        // Si estan en contenedores distintos, igualar exactamente el ancho de grid al de orbCard
-        const w=orbCard.getBoundingClientRect().width;
-        if(w>100){
-          grid.style.setProperty("width",w+"px","important");
-          grid.style.setProperty("max-width",w+"px","important");
-        }
-        grid.style.setProperty("display","grid","important");
-        grid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
-        grid.style.setProperty("gap","10px","important");
-        grid.style.setProperty("box-sizing","border-box","important");
-      }
-    }
-  }
-  setInterval(enforce3Cols,200);
 })();
