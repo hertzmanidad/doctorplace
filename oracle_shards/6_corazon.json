@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 118,
-  "merkle_root": "3c8cec6a4c359dce90f24aa126a4cb46577e798b65f3eaa7e163097d0b4b0e82",
-  "updated_utc": "2026-12-29T05:03:51.482734+00:00",
+  "count": 122,
+  "merkle_root": "5515031291152f14903f05782ffd3c018943c52b6934f9f916c929d35d0e7550",
+  "updated_utc": "2026-12-29T06:32:27.431131+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -830,6 +830,34 @@
       "theorem": "Pulso Planetario [DE · 1876]: Beim Passieren eines Personen­zuges kommt es zu einem Brücken­einsturz, wodurch der Eisen­bahn­unfall von Ashtabula verur­sacht wird; dabei kommen 92 Personen ums Leben, darunter der Kompo­nist Philip P. Bliss.",
       "sat": "SAT_100",
       "sha256": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51"
+    },
+    {
+      "id": "glb_0dc2a1c2ad32",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1993]: les États-Unis et la Russie signent l'accord de désarmement nucléaire Start II.",
+      "sat": "SAT_100",
+      "sha256": "97943ed7bdefebf38b3ee9eb3f611a888be9773e8e0d98f4e4e41560b4fd2b22"
+    },
+    {
+      "id": "glb_52e5db781e73",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1962]: les casques bleus se déploient dans Elisabethville, capitale de l'État du Katanga sécessionniste au cours de la crise congolaise.",
+      "sat": "SAT_100",
+      "sha256": "1dab334856f06bbf6aa51d8000dac6393709547d01bbe42c5f2393dd0561be03"
+    },
+    {
+      "id": "glb_0ca69650e89c",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1911]: pendant la révolution chinoise, la Mongolie devient indépendante et forme le khaganat de Mongolie du Bogdo.",
+      "sat": "SAT_100",
+      "sha256": "bedfcf8740aaafbbb5fef440869418559b35d725aacbe977ad371222d05dc778"
+    },
+    {
+      "id": "glb_b99f54f25b20",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1890]: l'armée américaine tue entre 150 et 300 Amérindiens miniconjous et hunkpapas lors du massacre de Wounded Knee.",
+      "sat": "SAT_100",
+      "sha256": "2b62b61b6ba7c0755b3841e15af6d463338ad2f4f43aeb6b556e97f529082c3f"
     }
   ]
 }
