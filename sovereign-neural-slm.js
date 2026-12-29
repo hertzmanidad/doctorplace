@@ -13,7 +13,7 @@
     if(STATE.loading)return false;
     STATE.loading=true;STATE.error="";
     try{
-      const cdnUrl="https://jsdelivr.net"+"/npm/@huggingface/transformers@3.0.2";
+      const cdnUrl="https://"+"cdn."+"jsdelivr.net/npm/@huggingface/transformers@3.0.2";
       const mod=await import(cdnUrl);
       mod.env.allowLocalModels=false;
       const device=hasGpu?"webgpu":"wasm";

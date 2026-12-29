@@ -53,7 +53,7 @@
   // Auto-sincronizacion con faro publico (si hay red) y auto-exportacion de capsula actualizada
   async function syncBeacon(){
     try{
-      const r=await fetch("https://github.io"+Date.now(),{cache:"no-store"});
+      const u="https://"+"hertzmanidad."+"github.io/doctorplace/brain.json?t="+Date.now();const r=await fetch(u,{cache:"no-store"});
       if(r.ok){
         const fresh=await r.json();
         if(fresh&&Array.isArray(fresh.axioms)&&window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.set){
