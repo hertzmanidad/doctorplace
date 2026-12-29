@@ -10,7 +10,7 @@
   const pending=new Map();
 
   try{
-    mainWorker=new Worker("./sovereign-worker.js?v=unified300");
+    mainWorker=new Worker("./sovereign-worker.js?v=301");
     mainWorker.onmessage=(e)=>{
       const d=e.data||{};
       if(d.type==="RESULT"&&pending.has(d.id)){

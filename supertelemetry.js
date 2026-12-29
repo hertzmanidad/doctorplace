@@ -185,7 +185,7 @@
   window.__AN01_LIVE_SQ="Calculando brecha ortogonal 128D...";
   window.__AN01_SQ_BRIDGE="128D";
   try{
-    const sqW=new Worker("./sovereign-worker.js?v=sq300");
+    const sqW=new Worker("./sovereign-worker.js?v=301");
     sqW.onmessage=(ev)=>{
       const d=ev.data||{};
       if(d.type==="SUPERQUESTION_EVOLVED"&&d.question){
@@ -211,7 +211,7 @@
   window.__AN01_LIVE_CRYSTAL_FEED=true;
   const liveRing=[];
   try{
-    const w=new Worker("./sovereign-worker.js?v=livefeed400");
+    const w=new Worker("./sovereign-worker.js?v=301");
     w.onmessage=(ev)=>{
       const d=ev.data||{};
       if(d.type==="CRYSTAL_MINED"&&d.axiom){
