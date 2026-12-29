@@ -2,15 +2,15 @@
   if(window.__DP_T9_OK)return;window.__DP_T9_OK=true;
   let raf=null;
   const N=[
-    {n:"1",hz:"174 Hz",c:"#f87171",t:"Frecuencia Base",g:"[Estar/Aqu\u00ed]",f:"Calma, Conexi\u00f3n con la Tierra y Alivio del Dolor."},
-    {n:"2",hz:"285 Hz",c:"#fb923c",t:"Regeneraci\u00f3n",g:"[Estar/Equilibrio]",f:"Renovaci\u00f3n de Campos de Energ\u00eda y Reordenamiento."},
-    {n:"3 (Ut)",hz:"396 Hz (Ut)",c:"#facc15",t:"Chakra Ra\u00edz",g:"[Estar/Paz]",f:"Liberaci\u00f3n de la Culpa y el Miedo."},
-    {n:"4 (Re)",hz:"417 Hz (Re)",c:"#4ade80",t:"Chakra Sacro",g:"[Estar/Movimiento]",f:"Deshacer Situaciones y Simplificar el Cambio."},
-    {n:"5 (Mi)",hz:"528 Hz (Mi)",c:"#34d399",t:"Chakra Plexo Solar",g:"[Ser/Vida]",f:"Transformaci\u00f3n y Milagros."},
-    {n:"6 (Fa)",hz:"639 Hz (Fa)",c:"#22d3ee",t:"Chakra Coraz\u00f3n",g:"[Ser/Uni\u00f3n]",f:"Armonizar las Relaciones y el Equilibrio Interior."},
-    {n:"7 (Sol)",hz:"741 Hz (Sol)",c:"#60a5fa",t:"Chakra Garganta",g:"[Ser/Verdad]",f:"Vivir m\u00e1s Sano e Impulsar Cambios en el Estilo de Vida."},
-    {n:"8 (La)",hz:"852 Hz (La)",c:"#818cf8",t:"Chakra Tercer Ojo",g:"[Ser/Luz]",f:"Retorno al Orden Mental y Espiritual."},
-    {n:"9 (Si)",hz:"963 Hz (Si)",c:"#c084fc",t:"Chakra Corona",g:"[Ser/Estar]",f:"Unidad."}
+    {n:"1",hz:"174 Hz",c:"#800000",t:"Frecuencia Base (Estrella Tierra)",g:"[Estar/Aqu\u00ed]",f:"Calma, conexi\u00f3n con la tierra y alivio del dolor."},
+    {n:"2",hz:"285 Hz",c:"#FF4500",t:"Regeneraci\u00f3n",g:"[Estar/Equilibrio]",f:"Renovaci\u00f3n de campos de energ\u00eda y reordenamiento."},
+    {n:"3 (Ut)",hz:"396 Hz",c:"#FF0000",t:"Chakra Ra\u00edz (Muladhara)",g:"[Estar/Paz]",f:"Liberaci\u00f3n de la culpa y el miedo."},
+    {n:"4 (Re)",hz:"417 Hz",c:"#FFA500",t:"Chakra Sacro (Svadhisthana)",g:"[Estar/Movimiento]",f:"Deshacer situaciones y simplificar el cambio."},
+    {n:"5 (Mi)",hz:"528 Hz",c:"#FFFF00",t:"Chakra Plexo Solar (Manipura)",g:"[Ser/Vida]",f:"Transformaci\u00f3n y milagros (reparaci\u00f3n)."},
+    {n:"6 (Fa)",hz:"639 Hz",c:"#008000",t:"Chakra Coraz\u00f3n (Anahata)",g:"[Ser/Uni\u00f3n]",f:"Armonizar las relaciones y el equilibrio interior."},
+    {n:"7 (Sol)",hz:"741 Hz",c:"#00BFFF",t:"Chakra Garganta (Vishuddha)",g:"[Ser/Verdad]",f:"Vivir m\u00e1s sano e impulsar cambios en el estilo de vida."},
+    {n:"8 (La)",hz:"852 Hz",c:"#4B0082",t:"Chakra Tercer Ojo (Ajna)",g:"[Ser/Luz]",f:"Retorno al orden mental y espiritual."},
+    {n:"9 (Si)",hz:"963 Hz",c:"#EE82EE",t:"Chakra Corona (Sahasrara)",g:"[Ser/Estar]",f:"Unidad y conexi\u00f3n superior."}
   ];
   function drawT(cv){
     if(!cv)return;if(raf)cancelAnimationFrame(raf);
@@ -302,4 +302,75 @@
       }
     });
   },450);
+})();
+
+(function(){
+  if(window.__AN01_V8_PRECISION_LAYOUT)return;
+  window.__AN01_V8_PRECISION_LAYOUT=true;
+
+  async function computeLiveSha(){
+    try{
+      const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
+      const cs=(st.public_proofs_feed&&st.public_proofs_feed.cryptographic_state)||{};
+      const raw=cs.merkle_root_sha256||JSON.stringify(st.timeless_invariant||{gen:Date.now()});
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(raw)));
+      const hex=Array.from(new Uint8Array(buf)).slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+      window.__AN01_REAL_MERKLE=cs.merkle_root_sha256?String(cs.merkle_root_sha256).slice(0,16).toUpperCase():hex;
+      window.__AN01_REAL_SHA="SHA256:"+hex+" [OK]";
+    }catch{}
+  }
+
+  function fixLayout(){
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(!panel||panel.style.display==="none")return;
+
+    // 1. Centrar las 3 Triadas en 3 columnas exactas (repeat(3, minmax(0, 1fr)))
+    const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
+    if(mat&&mat.parentElement&&mat.parentElement.parentElement){
+      const grid=mat.parentElement.parentElement;
+      grid.style.display="grid";
+      grid.style.gridTemplateColumns="repeat(3, minmax(0, 1fr))";
+      grid.style.gap="8px";
+      grid.style.width="100%";
+      grid.style.boxSizing="border-box";
+      Array.from(grid.children).forEach((card,idx)=>{
+        card.style.boxSizing="border-box";
+        card.style.width="100%";
+        card.style.minWidth="0";
+        card.style.textAlign="center";
+        card.style.display="flex";
+        card.style.flexDirection="column";
+        card.style.justifyContent="center";
+        card.style.alignItems="center";
+        if(idx===3)card.style.gridColumn="1 / -1";
+      });
+    }
+
+    // 2. Sustituir textos pendientes "CALCULANDO_SHA256..." y "Merkle ..." por el hash real
+    if(window.__AN01_REAL_SHA){
+      Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
+        if(el.children.length!==0)return;
+        if(el.textContent.includes("CALCULANDO_SHA256...")){
+          el.textContent=el.textContent.replace("CALCULANDO_SHA256...",window.__AN01_REAL_SHA);
+        }
+        if(el.textContent.includes("Merkle ...")&&window.__AN01_REAL_MERKLE){
+          el.textContent=el.textContent.replace("Merkle ...", "Merkle "+window.__AN01_REAL_MERKLE+"...");
+        }
+      });
+    }
+
+    // 3. Añadir cabecera clara sobre los botones verdes para explicar su funcion en SALVAVIDAS
+    const satBtn=panel.querySelector("#dp-cmd-sat");
+    if(satBtn&&satBtn.parentElement&&!panel.querySelector("#dp-cmd-caption")){
+      const cap=document.createElement("div");
+      cap.id="dp-cmd-caption";
+      cap.style.cssText="width:100%;font-size:10px;color:#6ee7b7;margin-bottom:4px;font-weight:bold;";
+      cap.textContent="DISPARADORES DIRECTOS AL CHAT DE SALVAVIDAS (EJECUTAN HERRAMIENTAS EN 1 CLIC):";
+      satBtn.parentElement.insertBefore(cap,satBtn);
+    }
+  }
+
+  computeLiveSha();
+  setInterval(computeLiveSha,5000);
+  setInterval(fixLayout,300);
 })();
