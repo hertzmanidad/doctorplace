@@ -100,6 +100,15 @@
       return {text:"Sonda Doctor Place · AN/01 · Motor SALVAVIDAS al 100%: "+st.pillars+" pilares convergidos, integridad "+arch.integrity+", "+st.axioms+" axiomas en 128D, malla global P2P "+st.world_peers+" nodos y "+st.languages+" idiomas sincronizados.",mode:"CoT-Probe"};
     }
 
+        // Motor de Razonamiento Creativo Masivo (Bisociacion Ortogonal 128D: Domina A x Dominio B)
+    if(/(creativo|creatividad|innova|disruptiv|original|fuera de la caja|imagina|inventa|revolucion|vision|estrategia creativa)/i.test(low)){
+      const allAx=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get&&window.DOCTOR_BRAIN.get().axioms)?window.DOCTOR_BRAIN.get().axioms:[];
+      const near=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.query)?window.DOCTOR_BRAIN.query(q,2):[];
+      const lateral=allAx.length>10?allAx[(q.length*37+Date.now())%allAx.length]:null;
+      const pA=near[0]?String(near[0].text||near[0]).replace(/^[^:]{3,35}:\s*/,"").trim():"la estructura central de tu problema";
+      const pB=lateral?String(lateral.text||lateral).replace(/^[^:]{3,35}:\s*/,"").trim():"la resonancia armonica entre sistemas abiertos";
+      return {text:"S\u00edntesis Creativa por Bisociaci\u00f3n Ortogonal (128D):\n\n1. Base Real (Dominio A): "+pA.slice(0,180)+".\n2. Salto Lateral In\u00e9dito (Dominio B): Si cruzamos esto con el principio de que "+pB.charAt(0).toLowerCase()+pB.slice(1,180)+", aparece una v\u00eda completamente nueva.\n3. Aplicaci\u00f3n Disruptiva: En lugar de resolver \""+q+"\" de forma lineal, dise\u00f1a un sistema auto-evolutivo donde cada interacci\u00f3n retroalimente la siguiente sin fricci\u00f3n.\n\n\u00bfQuieres que bajemos esta idea a un plan concreto o a c\u00f3digo real?",mode:"SALVAVIDAS-Creative128D"};
+    }
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;

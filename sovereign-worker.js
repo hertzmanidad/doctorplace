@@ -2,7 +2,7 @@ let axiomsPool = [];
 let crystalCount = 0;
 let exploredStates = 0;
 let dbInstance = null;
-let activeSuperQuestion = "¿Cómo replicar el razonamiento en cadena y la fluidez humana de los grandes modelos sin centros de datos mediante descomposición agéntica en 3 fases y proyección 128D?";
+let activeSuperQuestion = "¿Cómo igualar el razonamiento creativo masivo sin servidores mediante bisociación ortogonal en 128D cruzando dominios distantes para generar síntesis inéditas?";
 let attractorVec = null;
 
 function openCrystalDB() {
