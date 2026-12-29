@@ -1,5 +1,5 @@
 (function(){
-  if(window.AN01_NEURAL)return;
+  if(window.AN01_NEURAL&&window.AN01_NEURAL.__AUTO)return;
   const STATE={ready:false,loading:false,progress:0,modelId:"HuggingFaceTB/SmolLM2-360M-Instruct",error:""};
   let pipe=null;
 
@@ -43,5 +43,8 @@
     }catch{return "";}
   }
 
-  window.AN01_NEURAL={state:STATE,enable,generate};
+  window.AN01_NEURAL={__AUTO:true,state:STATE,enable,generate};
+  // Arranque automatico silencioso en segundo plano para todo el mundo (sin bloquear el inicio)
+  if(document.readyState==="complete"){setTimeout(enable,1500);}
+  else{window.addEventListener("load",()=>setTimeout(enable,1500));}
 })();
