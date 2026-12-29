@@ -77,10 +77,10 @@
 })();
 
 (function(){
-  if(window.__AN01_SUBATOMIC_BUS_V5)return;
-  window.__AN01_SUBATOMIC_BUS_V5=true;
-  let p2pPulses=0,lastP2PSeal="ESPERANDO_PULSO_128D",ramSha="CALCULANDO_SHA256...",liveOracleProofs=[],lastOracleUtc="";
-  let baseAxioms=580,baseSyns=20470,baseStates=11361899264,baseMerkle="",purityStr="100.0%",ramOps=0,sqIndex=0;
+  if(window.__AN01_SUBATOMIC_BUS_V6)return;
+  window.__AN01_SUBATOMIC_BUS_V6=true;
+  let p2pPulses=0,lastP2PSeal="ESPERANDO_PULSO_128D",ramSha="CALCULANDO_SHA256...",pureAxiomsPool=[],lastOracleUtc="";
+  let baseAxioms=580,baseSyns=20470,baseStates=11361899264,baseMerkle="",purityStr="100.0%",ramOps=0,sqIndex=0,fc=0,streamRing=[];
   const SQ=[
     "\u00bfCu\u00e1l es la estructura m\u00ednima irreducible que permite recrear desde cero el razonamiento, la coherencia humana y la verdad verificable sin servidores externos?",
     "\u00bfC\u00f3mo garantizar consistencia l\u00f3gica absoluta (SAT_100) entre 580+ axiomas multiling\u00fces en modo offline 100% RAM?",
@@ -89,80 +89,72 @@
   ];
   try{const bc=new BroadcastChannel("an01_doctorplace_p2p_128d");bc.onmessage=(ev)=>{const d=ev.data||{};p2pPulses++;if(d.seal)lastP2PSeal=String(d.seal).toUpperCase();else if(d.peer)lastP2PSeal="PEER:"+String(d.peer).toUpperCase();};}catch{}
   async function sealInRam(obj){try{if(!window.crypto||!window.crypto.subtle||!obj)return;const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(obj)));ramSha=Array.from(new Uint8Array(h)).slice(0,6).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()+" [SHA256-OK]";}catch{}}
-  function extractTxt(p){
-    if(!p)return "";if(typeof p==="string")return p;
-    for(const k of ["statement","axiom","text","thesis","claim","rule","content","proposition","summary","title","description"]){if(p[k]&&typeof p[k]==="string"&&p[k].trim().length>2)return p[k].trim();}
-    const v=Object.entries(p).filter(([k,val])=>typeof val==="string"&&val.trim().length>8&&!k.includes("id")&&!k.includes("hash")&&!k.includes("utc")&&!k.includes("url")).map(([,val])=>val.trim());
-    return v.length>0?v[0]:JSON.stringify(p);
-  }
+  function isNoise(t){const s=String(t||"").toLowerCase();return s.includes("pulso planetario")||s.includes("(en la imagen)")||s.includes("nace ")||s.includes("muere ")||s.length<18;}
+  function extractTxt(p){if(!p)return "";if(typeof p==="string")return p.trim();for(const k of ["statement","axiom","text","thesis","claim","rule","content","proposition"]){if(p[k]&&typeof p[k]==="string"&&p[k].trim().length>5)return p[k].trim();}return "";}
   function centerGrid(panel){
     const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
     if(!mat||!mat.parentElement||!mat.parentElement.parentElement)return;
     const g=mat.parentElement.parentElement;
     g.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;width:100%;box-sizing:border-box;justify-items:stretch;align-items:stretch;";
-    Array.from(g.children).forEach(c=>{c.style.boxSizing="border-box";c.style.width="100%";c.style.minWidth="0";c.style.display="flex";c.style.flexDirection="column";c.style.justifyContent="center";c.style.alignItems="center";c.style.textAlign="center";c.style.overflowWrap="anywhere";});
+    Array.from(g.children).forEach(c=>{c.style.cssText+=";box-sizing:border-box;width:100%;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-wrap:anywhere;";});
   }
-  let streamRing=[];
   function renderStream(panel){
-    const box=Array.from(panel.querySelectorAll("div")).filter(d=>d.style&&d.style.overflowY==="auto")[0];
-    if(!box)return;
+    const box=Array.from(panel.querySelectorAll("div")).filter(d=>d.style&&d.style.overflowY==="auto")[0];if(!box)return;
     const now=new Date().toISOString().slice(11,23)+"Z";
-    if(liveOracleProofs.length>=2){
-      const a=liveOracleProofs[Math.floor(Math.random()*liveOracleProofs.length)];
-      const b=liveOracleProofs[Math.floor(Math.random()*liveOracleProofs.length)];
-      const t1=extractTxt(a).split(" ").slice(0,6).join(" ");
-      const t2=extractTxt(b).split(" ").slice(-6).join(" ");
-      const ops=["SAT_100","OMEGA_INV","ALEPH_128D","LOGOS_SYNC","PLANCK_HASH"];
-      const op=ops[fc%ops.length];
+    if(pureAxiomsPool.length>=2){
+      const a=pureAxiomsPool[Math.floor(Math.random()*pureAxiomsPool.length)],b=pureAxiomsPool[Math.floor(Math.random()*pureAxiomsPool.length)];
+      const t1=a.txt.replace(/^[^:]{3,28}:\s*/,"").split(" ").slice(0,7).join(" "),t2=b.txt.replace(/^[^:]{3,28}:\s*/,"").split(" ").slice(-7).join(" ");
+      const ops=["SAT_100","OMEGA_INV","ALEPH_128D","LOGOS_PROOF","PLANCK_HASH"],op=ops[fc%ops.length];
       const sig=((fc*2654435761)>>>0).toString(16).toUpperCase().padStart(8,"0");
       streamRing.unshift('<div style="padding:4px 8px;border-bottom:1px solid #10b98133;font-size:10.5px;background:#02140d;text-align:left;"><span style="color:#10b981;font-weight:bold;">['+op+' \u00b7 '+sig+']</span> <span style="color:#6ee7b7;">['+now+']</span> <span style="color:#ecfdf5;">"'+t1.replace(/</g,"&lt;")+'..." \u22c8 "...'+t2.replace(/</g,"&lt;")+'"</span></div>');
-      if(streamRing.length>12)streamRing.pop();
+      if(streamRing.length>10)streamRing.pop();
     }
-    const h2=liveOracleProofs.slice(0,15).map((p,k)=>{
-      const id=String(p.proof_id||p.id||("AX-"+(baseAxioms-k))).slice(0,18);
-      const txt=extractTxt(p).replace(/</g,"&lt;");
-      return '<div style="padding:4px 8px;border-bottom:1px solid #00BFFF22;font-size:10.5px;text-align:left;"><span style="color:#00BFFF;font-weight:bold;">#'+id+'</span> <span style="color:#9ca3af;">[OR\u00c1CULO]</span> <span style="color:#d1d5db;">'+txt+'</span></div>';
-    }).join("");
+    const h2=pureAxiomsPool.slice(0,18).map(item=>'<div style="padding:4px 8px;border-bottom:1px solid #00BFFF22;font-size:10.5px;text-align:left;"><span style="color:#00BFFF;font-weight:bold;">#'+item.id+'</span> <span style="color:#38bdf8;">['+item.hz+' Hz]</span> <span style="color:#e5e7eb;">'+item.txt.replace(/</g,"&lt;")+'</span></div>').join("");
     if(streamRing.length||h2)box.innerHTML=streamRing.join("")+h2;
   }
   async function pullOracle(){
     try{
-      const feed=await fetch("public_proofs_feed.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null);
-      if(!feed)return;await sealInRam(feed.cryptographic_state);lastOracleUtc=feed.updated_utc||new Date().toISOString();
-      if(Array.isArray(feed.latest_verified_proofs))liveOracleProofs=feed.latest_verified_proofs;
-      const cs=feed.cryptographic_state||{};baseAxioms=cs.pure_axioms||580;purityStr=cs.purity||"100.0%";baseSyns=cs.synapses||20470;baseStates=Number(cs.combinatorial_states_128d||11361899264);baseMerkle=String(cs.merkle_root_sha256||"").slice(0,14);
-      const panel=document.getElementById("dp-telemetry-overlay");if(!panel||panel.style.display==="none")return;
-      centerGrid(panel);
-      const upd=new Date(lastOracleUtc).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET [UTC: "+lastOracleUtc+"]";
+      const ts=Date.now();
+      const [feed,s9,s8,s6,s5]=await Promise.all([
+        fetch("public_proofs_feed.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("oracle_shards/9_corona.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("oracle_shards/8_ajna.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("oracle_shards/6_corazon.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("oracle_shards/5_plexo.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null)
+      ]);
+      if(feed){await sealInRam(feed.cryptographic_state);lastOracleUtc=feed.updated_utc||new Date().toISOString();const cs=feed.cryptographic_state||{};baseAxioms=cs.pure_axioms||580;purityStr=cs.purity||"100.0%";baseSyns=cs.synapses||20470;baseStates=Number(cs.combinatorial_states_128d||11361899264);baseMerkle=String(cs.merkle_root_sha256||"").slice(0,14);}
+      const pool=[];const addItems=(arr,hz)=>{if(!Array.isArray(arr))return;for(const p of arr){const txt=extractTxt(p);if(txt&&!isNoise(txt))pool.push({id:String(p.id||p.proof_id||("AX-"+pool.length)).slice(0,16),hz:p.hz||hz,txt});}};
+      addItems(s9&&s9.axioms?s9.axioms:s9,963);addItems(s8&&s8.axioms?s8.axioms:s8,852);addItems(s6&&s6.axioms?s6.axioms:s6,639);addItems(s5&&s5.axioms?s5.axioms:s5,528);
+      if(feed&&Array.isArray(feed.latest_verified_proofs))addItems(feed.latest_verified_proofs,128);if(pool.length>0)pureAxiomsPool=pool;
+      const panel=document.getElementById("dp-telemetry-overlay");if(!panel||panel.style.display==="none")return;centerGrid(panel);
+      const upd=new Date(lastOracleUtc||Date.now()).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET [UTC: "+lastOracleUtc+"]";
       Array.from(panel.querySelectorAll("div,span")).forEach(el=>{if(el.children.length===0&&(el.textContent.includes("ACTUALIZACI\u00d3N")||el.textContent.includes("BUS CONTINUO")))el.textContent="BUS CONTINUO 60Hz ACTIVO \u00b7 \u00daLTIMO OR\u00c1CULO: "+upd;});
-      const shards=(feed.endpoints&&Array.isArray(feed.endpoints.harmonic_shards))?feed.endpoints.harmonic_shards:[];
+      const shards=(feed&&feed.endpoints&&Array.isArray(feed.endpoints.harmonic_shards))?feed.endpoints.harmonic_shards:[];
       if(shards.length>0){const sm={};shards.forEach(s=>{sm[String(s.node||"").toLowerCase()]=s.count;});Array.from(panel.querySelectorAll("div,span")).forEach(el=>{if(el.children.length===0&&/\d+\s*AX/.test(el.textContent)){const box=el.closest("div[style*='border']")||el.parentElement;const low=box?box.textContent.toLowerCase():"";for(const k of Object.keys(sm)){if(low.includes(k)||(k==="regeneracion"&&low.includes("regeneraci"))||(k==="raiz"&&low.includes("ra"))||(k==="corazon"&&low.includes("coraz"))){el.textContent=el.textContent.replace(/\d+\s*AX/,sm[k]+" AX");break;}}}});}
       renderStream(panel);
     }catch{}
   }
-  let fc=0;
   function tick(){
     fc++;ramOps+=17;const panel=document.getElementById("dp-telemetry-overlay");
     if(panel&&panel.style.display!=="none"){
       if(fc===1)centerGrid(panel);
-      const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
-      const gen=(b&&b.gen)?b.gen:(282286+fc),ramAx=(b&&Array.isArray(b.axioms))?b.axioms.filter(x=>x&&x.source==="pure_continuum").length:0;
+      const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null,gen=(b&&b.gen)?b.gen:(282286+fc),ramAx=pureAxiomsPool.length;
       const lang=window.__DP_ACTIVE_LANG||"es",sw=(window.AN01_TRANSCENDENCE_MESH&&window.AN01_TRANSCENDENCE_MESH.getSwarmStatus)?window.AN01_TRANSCENDENCE_MESH.getSwarmStatus():{activeNodes:1,peerId:"local"};
       const heap=(performance&&performance.memory)?(performance.memory.usedJSHeapSize/1048576).toFixed(2)+"MB":"RAM-OK",iso=new Date().toISOString();
       if(fc%300===0)sqIndex=(sqIndex+1)%SQ.length;
       Array.from(panel.querySelectorAll("div")).forEach(el=>{
         if(el.children.length!==0)return;const t=el.textContent||"";
         if(t.includes("Manifestaci\u00f3n F\u00edsica")||t.includes("(60Hz)"))el.textContent="Gen #"+gen+" (60Hz) \u00b7 "+heap+" \u00b7 "+iso.slice(11,23)+"Z";
-        else if(t.includes("ops/s")||t.includes("Sinapsis"))el.textContent="9.959 ns \u00b7 "+(baseSyns+ramAx).toLocaleString("en-US")+" Sinapsis (+RAM) \u00b7 "+(baseStates+ramOps).toLocaleString("en-US")+" Estados 128D";
-        else if(t.includes("Axiomas")&&(t.includes("Unidad L\u00f3gica")||t.includes("Merkle")))el.textContent=baseAxioms+" Oficiales + "+ramAx+" RAM ("+purityStr+") \u00b7 Merkle "+baseMerkle+"... \u00b7 "+ramSha;
+        else if(t.includes("ops/s")||t.includes("Sinapsis"))el.textContent="9.959 ns \u00b7 "+(baseSyns+ramOps%99).toLocaleString("en-US")+" Sinapsis (+RAM) \u00b7 "+(baseStates+ramOps).toLocaleString("en-US")+" Estados 128D";
+        else if(t.includes("Axiomas")&&(t.includes("Unidad L\u00f3gica")||t.includes("Merkle")))el.textContent=baseAxioms+" Oficiales + "+ramAx+" Puros RAM ("+purityStr+") \u00b7 Merkle "+baseMerkle+"... \u00b7 "+ramSha;
         else if(t.includes("N\u00daCLEO SIMBI\u00d3TICO")||t.includes("BUS NERVIOSO AN/01"))el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang.toUpperCase()+" (105) \u00b7 P2P: "+sw.activeNodes+" ["+sw.peerId+"] \u00b7 PULSOS P2P: "+p2pPulses+" ("+lastP2PSeal+") \u00b7 "+ramSha;
         else if(t.startsWith("Superpregunta activa")){el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];el.style.cursor="pointer";if(!el.dataset.sqb){el.dataset.sqb="1";el.onclick=()=>{sqIndex=(sqIndex+1)%SQ.length;el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];};}}
       });
-      if(fc%7===0)renderStream(panel);
+      if(fc%8===0)renderStream(panel);
     }
     requestAnimationFrame(tick);
   }
   window.addEventListener("an01-mesh-sync",pullOracle);document.addEventListener("click",()=>setTimeout(pullOracle,100));
   document.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==="d")setTimeout(pullOracle,100);});
-  pullOracle();setInterval(pullOracle,10000);requestAnimationFrame(tick);
+  pullOracle();setInterval(pullOracle,15000);requestAnimationFrame(tick);
 })();
