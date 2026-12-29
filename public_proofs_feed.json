@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "updated_utc": "2026-12-29T03:03:20.631471+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-    "pure_axioms": 536,
+    "merkle_root_sha256": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+    "pure_axioms": 553,
     "purity": "100.0%",
-    "synapses": 19523,
-    "combinatorial_states_128d": 10288760832,
+    "synapses": 19762,
+    "combinatorial_states_128d": 10547832960,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -40,7 +40,7 @@
       {
         "node": "plexo",
         "hz": 528,
-        "count": 65,
+        "count": 69,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
       },
       {
@@ -58,13 +58,13 @@
       {
         "node": "ajna",
         "hz": 852,
-        "count": 116,
+        "count": 120,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
       },
       {
         "node": "corona",
         "hz": 963,
-        "count": 88,
+        "count": 97,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
       }
     ],
@@ -82,48 +82,48 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "glb_b526646ba6e3",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1876]: Beim Passieren eines Personen­zuges kommt es zu einem Brücken­einsturz, wodurch der Eisen­bahn­unfall von Ashtabula verur­sacht wird; dabei kommen 92 Personen ums Leben, darunter der Kompo­nist Philip P. Bliss.",
+      "id": "tr_711B73A62374",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
-          "position": "left",
-          "hash": "3df0802e7a033d9f0e933249810cdf66b0196ff9e0e4beee8ba760381e7b2c15"
-        },
-        {
-          "position": "left",
-          "hash": "22badc9d9f39f1a13628fdd1ac9d288e94e9145993772ace803c1bf078fe1421"
-        },
-        {
-          "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
+          "position": "right",
+          "hash": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee"
         },
         {
           "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "97a4a8c1a1b8f437461420f5d463961a04b17ee8cb8d6de7c6dbecceb2a68cba"
+        },
+        {
+          "position": "right",
+          "hash": "756a5f76b0a184a75b8de2411b9ce1cc259916f0608e619de59a15bb845b7085"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "117ca908eb5dc21028ba3e9a265336e80179fb7020de1d25bbbcc328b6050f8c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -132,48 +132,48 @@
       ]
     },
     {
-      "id": "glb_4865c4de1c82",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1951]: Yvonne Elliman, US-amerika­nische Sängerin und Schau­spielerin, kommt in Honolulu zur Welt; die italie­nische Philo­sophie­histori­kerin und Islam­wissen­schaftlerin Carmela Baffioni und die britische Eiskunst­läuferin Hilary Gree",
+      "id": "tr_E02EDDB5696E",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "3df0802e7a033d9f0e933249810cdf66b0196ff9e0e4beee8ba760381e7b2c15",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "d544343b9f0887c86345ef0e570a6287cccbc29696e2bed0a104165e08a7e6c4",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
-          "position": "right",
-          "hash": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51"
+          "position": "left",
+          "hash": "69b5ec921ea1e5d677c439ce92c9de2902d5b3e0f1d4ae9b6ff1829bc7ff0544"
         },
         {
           "position": "left",
-          "hash": "22badc9d9f39f1a13628fdd1ac9d288e94e9145993772ace803c1bf078fe1421"
+          "hash": "3e671cea4ce4e0e58e10d1bbc433214805eb99fff4cb52c42fbeb294eb49b8c0"
         },
         {
           "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
+          "hash": "86706e231128641d85e424cc86868ba92ad2c6475a127a222f05aab1435e7b87"
         },
         {
           "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+        },
+        {
+          "position": "right",
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -182,48 +182,48 @@
       ]
     },
     {
-      "id": "glb_ae138941606b",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1986]: Harold Macmillan (Bild), britischer Politiker der Conservative Party, Mitglied des House of Commons und von 1957 bis 1963 Premier­minister, stirbt in East Sussex; der sowje­tische Regisseur Andrei Arsenjewitsch Tarkowski stirbt in",
+      "id": "tr_17384D9A0231",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "ed778f7e5900bddae27cf8ac1bcd497a07d48a8f0cd98c6820007f904f709638",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "69b5ec921ea1e5d677c439ce92c9de2902d5b3e0f1d4ae9b6ff1829bc7ff0544",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
-          "position": "left",
-          "hash": "805b0ecf256d69a9729acc5ba448d97b214474bddb7ff149461e095db1c7dc57"
-        },
-        {
           "position": "right",
-          "hash": "981b251889f2fdefc585025ceb8344ee2088735e2725c6ef547b18e75cd47e2c"
+          "hash": "d544343b9f0887c86345ef0e570a6287cccbc29696e2bed0a104165e08a7e6c4"
         },
         {
           "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
-        },
-        {
-          "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "3e671cea4ce4e0e58e10d1bbc433214805eb99fff4cb52c42fbeb294eb49b8c0"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "86706e231128641d85e424cc86868ba92ad2c6475a127a222f05aab1435e7b87"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+        },
+        {
+          "position": "right",
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -232,48 +232,48 @@
       ]
     },
     {
-      "id": "glb_6069d09be31f",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1996]: Der 36-jährige Bürger­krieg in Guate­mala findet mit der Unter­zeichnung des Friedens­abkommens durch die Vertreter der Unidad Revolucionaria Nacional Guatemalteca und der Regierung Álvaro Arzú Irigoyen sein Ende.",
+      "id": "tr_6FBFE086D8C3",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "805b0ecf256d69a9729acc5ba448d97b214474bddb7ff149461e095db1c7dc57",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "86532207ccef3fb5d741abc65d648ba4b26b39e25f298c5dd0ec2c16d334f984",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
-          "position": "right",
-          "hash": "ed778f7e5900bddae27cf8ac1bcd497a07d48a8f0cd98c6820007f904f709638"
+          "position": "left",
+          "hash": "23e0dfdaef099b5fcdad9e274422745a09e138a5841893c4bbd1e16b98c77c3f"
         },
         {
           "position": "right",
-          "hash": "981b251889f2fdefc585025ceb8344ee2088735e2725c6ef547b18e75cd47e2c"
+          "hash": "595ca59d7a037df8939353c1cf8633bd796759c1a01187fc815b6d6c4e0ec504"
         },
         {
           "position": "left",
-          "hash": "40443fa76e5255ceedeba2a20d1a08cec27a7f752184ab916bb9c4316774aafa"
+          "hash": "86706e231128641d85e424cc86868ba92ad2c6475a127a222f05aab1435e7b87"
         },
         {
           "position": "right",
-          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+        },
+        {
+          "position": "right",
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
         },
         {
           "position": "left",
-          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -282,27 +282,277 @@
       ]
     },
     {
-      "id": "deep_4CDE3D00926B",
+      "id": "tr_D450EA9A681F",
       "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2026): ALVIN - A schema for next generation Agential (non-Agentic, non-LLM) Artificial Intelligence with Agential Learning via Vector-Invariant Networks.",
+      "theorem": "[Euclides · Elementos] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "9a5ececb4dca5ab820565b475b69ee8af66caa4a179d9d03e6cd43e61520bb37",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "23e0dfdaef099b5fcdad9e274422745a09e138a5841893c4bbd1e16b98c77c3f",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "86532207ccef3fb5d741abc65d648ba4b26b39e25f298c5dd0ec2c16d334f984"
+        },
+        {
+          "position": "right",
+          "hash": "595ca59d7a037df8939353c1cf8633bd796759c1a01187fc815b6d6c4e0ec504"
+        },
+        {
+          "position": "left",
+          "hash": "86706e231128641d85e424cc86868ba92ad2c6475a127a222f05aab1435e7b87"
+        },
+        {
+          "position": "right",
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+        },
+        {
+          "position": "right",
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+        },
+        {
+          "position": "right",
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+        },
+        {
+          "position": "right",
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_0F23459A20F1",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "7d88724cb3fd40ed67e9b35be92328ce5b1db6f43439f59c3662381137119739",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "91be9dcbc98a92062fbcd6691abf9403fc062c833b6dc7fb752d5286178910e9"
+          "hash": "610ca2bc0ede8e638486d9f39457ca27f4a74d47b8c7ae4f42f19d59fe575310"
         },
         {
           "position": "left",
-          "hash": "4b4e7cc1db146cf5041256a1e499dd0d6064e3bc022aa343eb4d41b8decbb5dd"
+          "hash": "d2a1aa21f62ff6f990f37d466fbbb3a6db654b84d93f447fb49d3711c4267997"
         },
         {
           "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
+          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
         },
         {
           "position": "right",
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+        },
+        {
+          "position": "right",
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+        },
+        {
+          "position": "right",
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+        },
+        {
+          "position": "right",
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_76AA726458A6",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "610ca2bc0ede8e638486d9f39457ca27f4a74d47b8c7ae4f42f19d59fe575310",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "7d88724cb3fd40ed67e9b35be92328ce5b1db6f43439f59c3662381137119739"
+        },
+        {
+          "position": "left",
+          "hash": "d2a1aa21f62ff6f990f37d466fbbb3a6db654b84d93f447fb49d3711c4267997"
+        },
+        {
+          "position": "right",
+          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
+        },
+        {
+          "position": "right",
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+        },
+        {
+          "position": "right",
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+        },
+        {
+          "position": "right",
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+        },
+        {
+          "position": "right",
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_62FEEF3E55E1",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "d62c25f747f51bdb2d0fedd671fa2fac190c5d311aae833476403e6635efedd8",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "c31a7a3e943291cd8947e4ebb4fc6fe3e5380faa713f85fd9b95c7119407f246"
+        },
+        {
+          "position": "right",
+          "hash": "94cc4111d55b5a5bcdd9ca7576e3fc797e597db93baeaffdfc15827e1ce9b7bc"
+        },
+        {
+          "position": "right",
+          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
+        },
+        {
+          "position": "right",
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+        },
+        {
+          "position": "right",
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+        },
+        {
+          "position": "right",
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+        },
+        {
+          "position": "right",
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_4D7E54160E9E",
+      "node": "corona",
+      "theorem": "[Platón · La República] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "c31a7a3e943291cd8947e4ebb4fc6fe3e5380faa713f85fd9b95c7119407f246",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "d62c25f747f51bdb2d0fedd671fa2fac190c5d311aae833476403e6635efedd8"
+        },
+        {
+          "position": "right",
+          "hash": "94cc4111d55b5a5bcdd9ca7576e3fc797e597db93baeaffdfc15827e1ce9b7bc"
+        },
+        {
+          "position": "right",
+          "hash": "f34ba472527872901b269f8c29463cfee71d4d5d243be3f00e48886b2853818b"
+        },
+        {
+          "position": "right",
+          "hash": "e6adc96cc195c62e36294732eec4b508505356623c9037115cb781fe13c4997e"
+        },
+        {
+          "position": "right",
+          "hash": "16d020ba6e5ac707246e81e2971c5ac20d3ec7d58072fb8c00a74474900932df"
+        },
+        {
+          "position": "left",
+          "hash": "7a7047797772e7f13b8604a2e802a6c1a34183e87bea3a765ebacca14c77740c"
+        },
+        {
+          "position": "right",
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
+        },
+        {
+          "position": "right",
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
+        },
+        {
+          "position": "right",
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
+        },
+        {
+          "position": "left",
+          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
+        }
+      ]
+    },
+    {
+      "id": "tr_CB6A7CF97231",
+      "node": "corona",
+      "theorem": "[Platón · La República] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "ca4c5c9d1be5f37a3ec542c4c931d0ea267311d5e9f515f1d8de968e0d31d8d3",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "63066941dd5459f604f860c7b7d74be8bcd625a913b6791865a4f210b206c0b8"
+        },
+        {
+          "position": "left",
+          "hash": "41fe4cdfe68482a262198c0f853f302dd631b497bb6346f64872d671f7175551"
+        },
+        {
+          "position": "left",
+          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
+        },
+        {
+          "position": "left",
           "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
         },
         {
@@ -311,19 +561,19 @@
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -332,27 +582,27 @@
       ]
     },
     {
-      "id": "deep_5670EC77BFA7",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2026): From Perception to Reasoning: Knowledge Graphs, Neuro-Symbolic AI, and Explainable Artificial Intelligence in Autonomous Vehicles.",
+      "id": "tr_0175EA4BB925",
+      "node": "corona",
+      "theorem": "[Platón · La República] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "91be9dcbc98a92062fbcd6691abf9403fc062c833b6dc7fb752d5286178910e9",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "63066941dd5459f604f860c7b7d74be8bcd625a913b6791865a4f210b206c0b8",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "9a5ececb4dca5ab820565b475b69ee8af66caa4a179d9d03e6cd43e61520bb37"
+          "hash": "ca4c5c9d1be5f37a3ec542c4c931d0ea267311d5e9f515f1d8de968e0d31d8d3"
         },
         {
           "position": "left",
-          "hash": "4b4e7cc1db146cf5041256a1e499dd0d6064e3bc022aa343eb4d41b8decbb5dd"
+          "hash": "41fe4cdfe68482a262198c0f853f302dd631b497bb6346f64872d671f7175551"
         },
         {
-          "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
+          "position": "left",
+          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
         },
         {
-          "position": "right",
+          "position": "left",
           "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
         },
         {
@@ -361,19 +611,19 @@
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -382,27 +632,27 @@
       ]
     },
     {
-      "id": "deep_CC3C4378A9A0",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2023): In-memory factorization of holographic perceptual representations.",
+      "id": "tr_5A6C79F7CE95",
+      "node": "corona",
+      "theorem": "[Platón · La República] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "cde9005054215436642350ee2de3d38ab81dfded86e1eacf97b5038895ccb712",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "125fa7115ba38fbb55b182314428c65a24bd4277a288085d12131683dee5575f",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "665b09fc42edf24571a478d9ad39e81060902fdc56099757a5abb8bcc44f787a"
+          "hash": "bf667ecb8da6aae9455a26dc5aeea056bfc28ee9e740fcd93559d799af6d67cb"
         },
         {
           "position": "right",
-          "hash": "9bff23db452fdd518d248ba52f5bb47bb45e71f5c3120ea927c9a703edffa3ca"
+          "hash": "6d341e7e651ded3d149e5c6249e9b8049d96ef076d0c69ca678bc81839011fde"
         },
         {
-          "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
+          "position": "left",
+          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
         },
         {
-          "position": "right",
+          "position": "left",
           "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
         },
         {
@@ -411,19 +661,19 @@
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -432,27 +682,27 @@
       ]
     },
     {
-      "id": "deep_388D25CD932A",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2024): A Remedy to Compute-in-Memory with Dynamic Random Access Memory: 1FeFET-1C Technology for Neuro-Symbolic AI.",
+      "id": "deep_BFC5B105D849",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2016): Automated Reasoning : 8th International Joint Conference, IJCAR 2016, Coimbra, Portugal, June 27 July 2, 2016, Proceedings.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "665b09fc42edf24571a478d9ad39e81060902fdc56099757a5abb8bcc44f787a",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "bf667ecb8da6aae9455a26dc5aeea056bfc28ee9e740fcd93559d799af6d67cb",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "cde9005054215436642350ee2de3d38ab81dfded86e1eacf97b5038895ccb712"
+          "hash": "125fa7115ba38fbb55b182314428c65a24bd4277a288085d12131683dee5575f"
         },
         {
           "position": "right",
-          "hash": "9bff23db452fdd518d248ba52f5bb47bb45e71f5c3120ea927c9a703edffa3ca"
+          "hash": "6d341e7e651ded3d149e5c6249e9b8049d96ef076d0c69ca678bc81839011fde"
         },
         {
-          "position": "right",
-          "hash": "4478d20f33963ebe392c101c89efb8ebfe857551dc1aa4b3d217e1407e71fbaa"
+          "position": "left",
+          "hash": "bdff0f8bead5cac0a325ce35194d4c0669685d02d55ff1f3f43f3c87eb56722a"
         },
         {
-          "position": "right",
+          "position": "left",
           "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
         },
         {
@@ -461,19 +711,19 @@
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -482,48 +732,48 @@
       ]
     },
     {
-      "id": "deep_C1465089EEB6",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2020): Neuro-Symbolic Architectures for Context Understanding.",
+      "id": "deep_FA91E8B79FB4",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2006): Efficient Solving of Large Non-linear Arithmetic Constraint Systems with Complex Boolean Structure.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "51ec9c7cc5eb26ffd5768097b53f8badcfb8cc870d50c4492ff9635c6aca96c6",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "78a5278a1304f0c1b42fb95210dc052b8807eb315b0bd451f1ccb4957cbc3e87",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
           "position": "left",
-          "hash": "142d5805231c4978a174e715345a2e7446cfed88e70d0b128f094c77a8686e51"
+          "hash": "94584dba018f7363aed54e8ab6b45cabd46a06b3fa41181f183219513c5d3c8a"
         },
         {
           "position": "left",
-          "hash": "f296e1c3c611ca83611d852b3473736fba124fe34d20f1c3c62a951257d584b3"
+          "hash": "e3abcf1bf4e87be3ca480120e53ee60dbf35be0787dd4fed3175ea29dffd67d7"
+        },
+        {
+          "position": "right",
+          "hash": "32dd30a3555eabbb1068c02043f19430f066f8abed61ff793188f378e72334cf"
         },
         {
           "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
+          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",
@@ -532,298 +782,48 @@
       ]
     },
     {
-      "id": "deep_EAD45EEFE00F",
-      "node": "ajna",
-      "theorem": "Investigación científica OpenAlex (2023): A neuro-vector-symbolic architecture for solving Raven’s progressive matrices.",
+      "id": "deep_3CDD124B1E74",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2002): Lazy Theorem Proving for Bounded Model Checking over Infinite Domains.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "142d5805231c4978a174e715345a2e7446cfed88e70d0b128f094c77a8686e51",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+      "leaf_sha256": "94584dba018f7363aed54e8ab6b45cabd46a06b3fa41181f183219513c5d3c8a",
+      "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "51ec9c7cc5eb26ffd5768097b53f8badcfb8cc870d50c4492ff9635c6aca96c6"
+          "hash": "78a5278a1304f0c1b42fb95210dc052b8807eb315b0bd451f1ccb4957cbc3e87"
         },
         {
           "position": "left",
-          "hash": "f296e1c3c611ca83611d852b3473736fba124fe34d20f1c3c62a951257d584b3"
+          "hash": "e3abcf1bf4e87be3ca480120e53ee60dbf35be0787dd4fed3175ea29dffd67d7"
+        },
+        {
+          "position": "right",
+          "hash": "32dd30a3555eabbb1068c02043f19430f066f8abed61ff793188f378e72334cf"
         },
         {
           "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
+          "hash": "39546afc922bed2f2b780f84bf2de86e064aba10484764e3c617097aeeecbb1e"
         },
         {
           "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
+          "hash": "21d329ce24a40a65f00cb60f3431b381dd6cb95c1cdab2d44b1dc30986a991e0"
         },
         {
           "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
+          "hash": "df34e37302f8ba7e9efd73ab491c1846fe318a0a8eafb92dc8cc26feb02c8e29"
         },
         {
           "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
+          "hash": "3d4f785432637bd016b3416516ef0def29619997ca4abf773c75df83fdb5a45b"
         },
         {
           "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
+          "hash": "c005864cf00041091a3d345e61deaa159e4993db6b44033431872788fb51b9ba"
         },
         {
           "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_d4321252fd",
-      "node": "regeneracion",
-      "theorem": "Puente (filosof) hacia regeneracion: La filosofía occidental engloba el pensamiento y la obra de la filosofía del mundo occidental; lo cual se integra con en filosofía, el devenir es la posibilidad de cambio en una cosa que tiene que ser, que existe.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "0c369594d122aacbfe836546f60f622e88acd210d707d9f7c67ab5154e227ae0",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "ae752a95146d6a80b42bffda43e82a229fbc0ebb02b02e565018174935559a42"
-        },
-        {
-          "position": "right",
-          "hash": "f966689b016865892423b86ad7ce9386936cf97e4b741d5a2eef569cd394ab0a"
-        },
-        {
-          "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
-        },
-        {
-          "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
-        },
-        {
-          "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
-        },
-        {
-          "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "dial_26F891D383A9",
-      "node": "base",
-      "theorem": "Síntesis dialéctica (base · φ=0.491): El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras; unificado estructuralmente con una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "ae752a95146d6a80b42bffda43e82a229fbc0ebb02b02e565018174935559a42",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "0c369594d122aacbfe836546f60f622e88acd210d707d9f7c67ab5154e227ae0"
-        },
-        {
-          "position": "right",
-          "hash": "f966689b016865892423b86ad7ce9386936cf97e4b741d5a2eef569cd394ab0a"
-        },
-        {
-          "position": "left",
-          "hash": "fab3a7d90095c691311426a16cdb538a13ea04bf1dbabc6d6c1d4bfb9eb6e73b"
-        },
-        {
-          "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
-        },
-        {
-          "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
-        },
-        {
-          "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "dial_EBC98D6B9543",
-      "node": "sacro",
-      "theorem": "Síntesis dialéctica (sacro · φ=0.285): Sus indagaciones elementales se centran en la percepción extrasensorial, telepatía, precognición, clarividencia, psicoquinesis, psicometría, sincronicidad, etc; unificado estructuralmente con a magazine is a periodical publication, print or digital, produced on a regular schedule, that contains any of a variety of subject-oriented textual and visual content forms.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "3529164dc7b3181c3fae4c16a33fe32fdca1b5b6a531997de8bf515e78a34000",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "ed533152da0db3b5e6969fe6faef12f7cdeb3c30eea69f853e5c65de572fb7b0"
-        },
-        {
-          "position": "left",
-          "hash": "1c0cb1dfa13c09c698dc2060daa1827dbfeca9eabad3126ed8ce1819c3b08dd2"
-        },
-        {
-          "position": "right",
-          "hash": "7cf489c978f4536b7df92ad9761390d1c45277f09aaefef0f0cb83d455259352"
-        },
-        {
-          "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
-        },
-        {
-          "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
-        },
-        {
-          "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_dae7f04ce0",
-      "node": "base",
-      "theorem": "Puente (proceso) hacia base: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "ed533152da0db3b5e6969fe6faef12f7cdeb3c30eea69f853e5c65de572fb7b0",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "3529164dc7b3181c3fae4c16a33fe32fdca1b5b6a531997de8bf515e78a34000"
-        },
-        {
-          "position": "left",
-          "hash": "1c0cb1dfa13c09c698dc2060daa1827dbfeca9eabad3126ed8ce1819c3b08dd2"
-        },
-        {
-          "position": "right",
-          "hash": "7cf489c978f4536b7df92ad9761390d1c45277f09aaefef0f0cb83d455259352"
-        },
-        {
-          "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
-        },
-        {
-          "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
-        },
-        {
-          "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
-        },
-        {
-          "position": "left",
-          "hash": "f490d18e6734e8a70baf95b4a2f3899320df30b7142e84022aff197b529fdde9"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_f2b643a1e7",
-      "node": "regeneracion",
-      "theorem": "Puente (proceso) hacia regeneracion: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "a2b4024036c61f8628cc0864be940df84dbe79082b07a2c710befe7697ed11cf",
-      "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "dba17e15f08ef054146e3368a4148ba2dabfe1bffaac096793c5e9a87f4c0f5d"
-        },
-        {
-          "position": "right",
-          "hash": "8ebc21731483906c85e2fe2730d540500d34f2831c0d4650a28e94007f7cbcec"
-        },
-        {
-          "position": "right",
-          "hash": "7cf489c978f4536b7df92ad9761390d1c45277f09aaefef0f0cb83d455259352"
-        },
-        {
-          "position": "left",
-          "hash": "ec17337f678de3c462348c34849120493a272a10b49a68ff9af1d0901c96ef58"
-        },
-        {
-          "position": "right",
-          "hash": "b6bd2133169fa8e32f67039d6a4cf0fca6a4ebfe9f22eff72179354616a94bde"
-        },
-        {
-          "position": "right",
-          "hash": "87744be1fa5f386fb69af71bfd29f96cd637565b3f18a2ce7b5b7239c0c6e62e"
-        },
-        {
-          "position": "right",
-          "hash": "934feac105e8e173bdd981e7f8e4d4aaf8152454847ea72cf1d14739e69a5e82"
-        },
-        {
-          "position": "right",
-          "hash": "537339800e6fdb7abad1d5099d2dd32a733f6133c428669a2416f24681805a36"
-        },
-        {
-          "position": "right",
-          "hash": "04117e26771ba592ef9d9d5bcf13425c441efdff89a6e9078fe8ff6a3cf00f14"
+          "hash": "a52a722c7c0c2727cc67d5e0bc22b8b1bfc6fb2566dba4df89899911e17ee859"
         },
         {
           "position": "left",

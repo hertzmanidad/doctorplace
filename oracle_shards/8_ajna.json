@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 116,
-  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "count": 120,
+  "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+  "updated_utc": "2026-12-29T03:03:20.631471+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -816,6 +816,34 @@
       "theorem": "Investigación científica OpenAlex (2026): ALVIN - A schema for next generation Agential (non-Agentic, non-LLM) Artificial Intelligence with Agential Learning via Vector-Invariant Networks.",
       "sat": "SAT_100",
       "sha256": "9a5ececb4dca5ab820565b475b69ee8af66caa4a179d9d03e6cd43e61520bb37"
+    },
+    {
+      "id": "tr_62FEEF3E55E1",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
+      "sat": "SAT_100",
+      "sha256": "d62c25f747f51bdb2d0fedd671fa2fac190c5d311aae833476403e6635efedd8"
+    },
+    {
+      "id": "tr_76AA726458A6",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "610ca2bc0ede8e638486d9f39457ca27f4a74d47b8c7ae4f42f19d59fe575310"
+    },
+    {
+      "id": "tr_0F23459A20F1",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "7d88724cb3fd40ed67e9b35be92328ce5b1db6f43439f59c3662381137119739"
+    },
+    {
+      "id": "tr_D450EA9A681F",
+      "node": "ajna",
+      "theorem": "[Euclides · Elementos] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "23e0dfdaef099b5fcdad9e274422745a09e138a5841893c4bbd1e16b98c77c3f"
     }
   ]
 }

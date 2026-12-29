@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 65,
-  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "count": 69,
+  "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+  "updated_utc": "2026-12-29T03:03:20.631471+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -459,6 +459,34 @@
       "theorem": "Arquitectura de Mercado AN/01 (MKT-E9E3261ACB77131B): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
       "sat": "SAT_100",
       "sha256": "dba17e15f08ef054146e3368a4148ba2dabfe1bffaac096793c5e9a87f4c0f5d"
+    },
+    {
+      "id": "tr_6FBFE086D8C3",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
+      "sat": "SAT_100",
+      "sha256": "86532207ccef3fb5d741abc65d648ba4b26b39e25f298c5dd0ec2c16d334f984"
+    },
+    {
+      "id": "tr_17384D9A0231",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "69b5ec921ea1e5d677c439ce92c9de2902d5b3e0f1d4ae9b6ff1829bc7ff0544"
+    },
+    {
+      "id": "tr_E02EDDB5696E",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "d544343b9f0887c86345ef0e570a6287cccbc29696e2bed0a104165e08a7e6c4"
+    },
+    {
+      "id": "tr_711B73A62374",
+      "node": "plexo",
+      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "16f37b7e9acb08b25e4ce7c57d5a9e51c00ad94499f94bec95219997c95823ee"
     }
   ]
 }

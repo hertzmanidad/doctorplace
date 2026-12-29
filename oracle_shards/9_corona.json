@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 88,
-  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
-  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "count": 97,
+  "merkle_root": "8cd816e0d550561610296b95787b2672688a82fe151724b9fff6dfe2179380c8",
+  "updated_utc": "2026-12-29T03:03:20.631471+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -620,6 +620,69 @@
       "theorem": "Síntesis entre corona y ajna: Dios discute la piedad de Job con Satanás הַשָּׂטָן; lo cual se integra con wallpapers can come plain as \"lining paper\" to help cover uneven surfaces and minor wall defects, \"textured\", plain with a regular repeating pattern design, or with a single non-repeating large design carried over a set of sheets.",
       "sat": "SAT_100",
       "sha256": "82a00e2c4f24d99523221fadd6368e44461dd5224ccf9f70204048c3c90293ee"
+    },
+    {
+      "id": "deep_0CEA47444BF1",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2006): Satisfiability Solving for Program Verification : towards the Efficient Combination of Automated Theorem Provers and Satisfiability Modulo Theory Tools.",
+      "sat": "SAT_100",
+      "sha256": "a8b6aef4164ffb58cf670c20a32808d34f96762a809253555db0645c5e4b972f"
+    },
+    {
+      "id": "deep_9ED091B08EFD",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2015): Combining SMT with theorem proving for AMS verification : analytically verifying global convergence of a digital PLL.",
+      "sat": "SAT_100",
+      "sha256": "12cbf9dc9530d9c1532a834eacf1479490036ddc2bc0b8d8247814dbd48ab937"
+    },
+    {
+      "id": "deep_3CDD124B1E74",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2002): Lazy Theorem Proving for Bounded Model Checking over Infinite Domains.",
+      "sat": "SAT_100",
+      "sha256": "94584dba018f7363aed54e8ab6b45cabd46a06b3fa41181f183219513c5d3c8a"
+    },
+    {
+      "id": "deep_FA91E8B79FB4",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2006): Efficient Solving of Large Non-linear Arithmetic Constraint Systems with Complex Boolean Structure.",
+      "sat": "SAT_100",
+      "sha256": "78a5278a1304f0c1b42fb95210dc052b8807eb315b0bd451f1ccb4957cbc3e87"
+    },
+    {
+      "id": "deep_BFC5B105D849",
+      "node": "corona",
+      "theorem": "Frontera Semantic Scholar (2016): Automated Reasoning : 8th International Joint Conference, IJCAR 2016, Coimbra, Portugal, June 27 July 2, 2016, Proceedings.",
+      "sat": "SAT_100",
+      "sha256": "bf667ecb8da6aae9455a26dc5aeea056bfc28ee9e740fcd93559d799af6d67cb"
+    },
+    {
+      "id": "tr_5A6C79F7CE95",
+      "node": "corona",
+      "theorem": "[Platón · La República] A full report is in our December <a href=\"/newsletter/\">Newsletter</a>.",
+      "sat": "SAT_100",
+      "sha256": "125fa7115ba38fbb55b182314428c65a24bd4277a288085d12131683dee5575f"
+    },
+    {
+      "id": "tr_0175EA4BB925",
+      "node": "corona",
+      "theorem": "[Platón · La República] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "63066941dd5459f604f860c7b7d74be8bcd625a913b6791865a4f210b206c0b8"
+    },
+    {
+      "id": "tr_CB6A7CF97231",
+      "node": "corona",
+      "theorem": "[Platón · La República] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "ca4c5c9d1be5f37a3ec542c4c931d0ea267311d5e9f515f1d8de968e0d31d8d3"
+    },
+    {
+      "id": "tr_4D7E54160E9E",
+      "node": "corona",
+      "theorem": "[Platón · La República] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
+      "sat": "SAT_100",
+      "sha256": "c31a7a3e943291cd8947e4ebb4fc6fe3e5380faa713f85fd9b95c7119407f246"
     }
   ]
 }
