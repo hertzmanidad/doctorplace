@@ -4,8 +4,10 @@
   // Consulta rapida a Wikipedia en el idioma activo cuando se pregunta por un concepto real
   async function fetchConceptSummary(query,lang){
     try{
-      const clean=String(query||"").replace(/^(qu[e\u00e9] es|expl[i\u00ed]came|hablame de|what is|explain)\s+(el|la|los|las|un|una|the|a|an)?\s*/i,"").replace(/[?¿!¡.]/g,"").trim();
-      if(clean.length<3||clean.split(/\s+/).length>5)return "";
+      const m=String(query||"").match(/^(?:qu[e\u00e9] es|qu[e\u00e9] son|expl[i\u00ed]came|define|what is|explain)\s+(?:el|la|los|las|un|una|the|a|an)?\s*([^?¿!¡.]{3,45})/i);
+      if(!m)return "";
+      const clean=m[1].trim();
+      if(clean.split(/\s+/).length>4)return "";
       const l=(lang||"es").slice(0,2).toLowerCase();
       const api="https://"+l+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(clean.replace(/\s+/g,"_"));
       const r=await fetch(api,{cache:"force-cache"});
@@ -41,7 +43,10 @@
     }
 
     // 3. Respuesta conversacional directa si es una charla abierta
-    return "Te escucho. Cu\u00e9ntame un poco m\u00e1s sobre \""+q+"\" (qu\u00e9 objetivo buscas o qu\u00e9 parte te interesa resolver) para darte una respuesta directa y \u00fatil.";
+    if(/(construir|crear|hacer|dise\u00f1ar|proyecto|idea|empezamos|build|create)/i.test(low)){
+      return "Podemos construir varias cosas concretas ahora mismo sin depender de servidores:\n\n1. Una aplicaci\u00f3n web completa (HTML + CSS + JS) lista para descargar y ejecutar.\n2. Un motor de c\u00e1lculo o simulaci\u00f3n matem\u00e1tica en Python, Rust o JavaScript.\n3. Un contrato inteligente en Solidity o una arquitectura P2P local.\n4. Explorar y cruzar teoremas cient\u00edficos en el espacio 128D.\n\nDime cu\u00e1l te atrae m\u00e1s o qu\u00e9 tienes en mente y lo armamos juntos.";
+    }
+    return "Analizando tu mensaje desde Doctor Place (AN/01): "+q+". Dime si quieres que lo abordemos desde un enfoque pr\u00e1ctico (c\u00f3digo o herramienta), conceptual o cient\u00edfico.";
   }
 
   async function think(query,history){
