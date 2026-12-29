@@ -118,7 +118,7 @@ async function mineQuantumCrystal() {
   self.postMessage({ ok: true, type: "CRYSTAL_MINED", axiom: crystal, stats: { crystals: crystalCount, explored: exploredStates } });
 }
 
-setInterval(mineQuantumCrystal, 400);
+setInterval(mineQuantumCrystal, 180);
 setInterval(synthesizeFrontierSuperQuestion, 6000);
 
 self.onmessage = async (e) => {

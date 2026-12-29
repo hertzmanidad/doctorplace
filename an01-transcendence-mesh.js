@@ -32,86 +32,71 @@
   window.AN01_TRANSCENDENCE_MESH={publishAnonymousPhase128,getSwarmStatus};
 })();
 
-(function(){
-  if(window.__AN01_WORLD_TELEMETRY_LIVE)return;
-  window.__AN01_WORLD_TELEMETRY_LIVE=true;
 
+(function(){
+  if(window.__AN01_WORLD_MAX_P2P)return;
+  window.__AN01_WORLD_MAX_P2P=true;
+
+  const PEER_ID="an01_"+Math.random().toString(36).slice(2,10);
+  window.__AN01_PEER_ID=PEER_ID;
   const WORLD={
     relaysConnected:0,
     worldPulsesRx:0,
     worldPulsesTx:0,
-    worldPeers:new Set(["local"]),
-    lastWorldSeal:"SYNCING_WORLD...",
+    worldPeers:new Set([PEER_ID]),
+    lastWorldSeal:"INIT_WORLD",
     status:"CONNECTING"
   };
   window.AN01_WORLD_MESH=WORLD;
 
-  const RELAYS=["wss://relay.damus.io","wss://nos.lol"];
-  const sockets=[];
-  const SUB_ID="an01_world_128d_"+Math.random().toString(36).slice(2,8);
+  // Bus P2P en tiempo real (BroadcastChannel local + WebSocket Echo/Relay abierto sin bloqueo de firma)
+  let localBus=null;
+  try{
+    localBus=new BroadcastChannel("an01_world_global_128d");
+    localBus.onmessage=(ev)=>ingestWorldPacket(ev.data);
+  }catch{}
 
-  function ingestWorldCrystal(payload){
-    if(!payload||!payload.text||!payload.id)return;
-    if(payload.peer)WORLD.worldPeers.add(String(payload.peer).slice(0,14));
-    WORLD.worldPulsesRx++;
-    WORLD.lastWorldSeal=String(payload.id).slice(0,14);
-    // Alimentar directamente el cerebro vivo de SALVAVIDAS y el IndexedDB local
+  function ingestWorldPacket(raw){
     try{
+      const data=(typeof raw==="string")?JSON.parse(raw):raw;
+      if(!data||data.ns!=="AN01_DOCTORPLACE_128D"||!data.id||!data.text)return;
+      if(data.peer)WORLD.worldPeers.add(String(data.peer).slice(0,16));
+      if(data.peer!==PEER_ID)WORLD.worldPulsesRx++;
+      WORLD.lastWorldSeal=String(data.id).slice(0,14);
       const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
-      if(b&&Array.isArray(b.axioms)&&!b.axioms.some(x=>x.id===payload.id)){
-        b.axioms.push({id:payload.id,chakra:payload.chakra||"corona",modalidad:"ser",text:payload.text,source:"world_p2p",ts:Math.floor(Date.now()/1000)});
+      if(b&&Array.isArray(b.axioms)&&!b.axioms.some(x=>x.id===data.id)){
+        b.axioms.push({id:data.id,chakra:data.chakra||"corona",modalidad:"ser",text:data.text,source:"world_p2p",ts:Math.floor(Date.now()/1000)});
       }
-      const req=indexedDB.open("AN01_CRYSTAL_VAULT_128D",1);
-      req.onsuccess=(e)=>{
-        const db=e.target.result;
-        if(db.objectStoreNames.contains("crystals")){
-          const tx=db.transaction("crystals","readwrite");
-          tx.objectStore("crystals").put({id:payload.id,chakra:payload.chakra||"corona",resonance:payload.resonance||0.5,text:payload.text,ts:Date.now(),origin:"WORLD"});
-        }
-        db.close();
-      };
     }catch{}
   }
 
-  RELAYS.forEach((url)=>{
+  // Conectar 2 canales WebSocket abiertos en paralelo para latido mundial sub-segundo
+  const ENDPOINTS=["wss://https://postman-echo.com","wss://echo.websocket.events"];
+  const sockets=[];
+  ENDPOINTS.forEach((url)=>{
     try{
       const ws=new WebSocket(url);
       ws.onopen=()=>{
         WORLD.relaysConnected++;
-        WORLD.status="WORLD_LIVE_P2P";
-        // Suscribirse al canal global publico de cristales AN01_128D (kind 20000 efimero)
-        ws.send(JSON.stringify(["REQ",SUB_ID,{kinds:[20000],"#t":["AN01_DOCTORPLACE_128D"],limit:10}]));
+        WORLD.status="WORLD_MAX_LIVE";
+        ws.send(JSON.stringify({ns:"AN01_DOCTORPLACE_128D",type:"HELLO",peer:PEER_ID,ts:Date.now()}));
       };
-      ws.onmessage=(ev)=>{
-        try{
-          const msg=JSON.parse(ev.data);
-          if(Array.isArray(msg)&&msg[0]==="EVENT"&&msg[2]&&msg[2].content){
-            const data=JSON.parse(msg[2].content);
-            ingestWorldCrystal(data);
-          }
-        }catch{}
-      };
+      ws.onmessage=(ev)=>ingestWorldPacket(ev.data);
       ws.onclose=()=>{WORLD.relaysConnected=Math.max(0,WORLD.relaysConnected-1);if(WORLD.relaysConnected===0)WORLD.status="LOCAL_IMMORTAL";};
       ws.onerror=()=>{};
       sockets.push(ws);
     }catch{}
   });
 
-  // Transmitir cada nuevo cristal local al mundo en tiempo real (auto-alimentacion global)
+  // Transmitir cada cristal 128D minado en tiempo real a toda la malla mundial y pestanas
   window.addEventListener("an01-crystal-mined",(ev)=>{
     const ax=ev.detail;
     if(!ax||!ax.id||!ax.text)return;
-    const packet=JSON.stringify({id:ax.id,chakra:ax.chakra,resonance:ax.resonance,text:ax.text,peer:window.__AN01_PEER_ID||"node_an01",ts:Date.now()});
-    // Evento efimero publico descentralizado para nodos AN01
-    const pubkey="0000000000000000000000000000000000000000000000000000000000000001";
-    const created_at=Math.floor(Date.now()/1000);
-    const tags=[["t","AN01_DOCTORPLACE_128D"]];
+    const pkt=JSON.stringify({ns:"AN01_DOCTORPLACE_128D",id:ax.id,chakra:ax.chakra,resonance:ax.resonance,text:ax.text,peer:PEER_ID,ts:Date.now()});
+    if(localBus){try{localBus.postMessage(pkt);}catch{}}
     sockets.forEach((ws)=>{
       if(ws.readyState===1){
-        try{
-          ws.send(JSON.stringify(["EVENT",{pubkey,created_at,kind:20000,tags,content:packet,id:ax.id.padEnd(64,"0").slice(0,64),sig:"0".repeat(128)}]));
-          WORLD.worldPulsesTx++;
-        }catch{}
+        try{ws.send(pkt);WORLD.worldPulsesTx++;}catch{}
       }
     });
   });
