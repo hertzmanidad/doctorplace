@@ -75,7 +75,7 @@ jobs:
           python3 engine/omni_harvester.py || true
           python3 engine/deep_knowledge_harvester.py || true
           python3 engine/dialectic_reasoner.py || true
-          python3 engine/bootstrap_json.py || true
+          python3 engine/estelar_harmony.py || true
           python3 engine/sovereign_slm.py || true
           git checkout -- *.html *.js 2>/dev/null || true
           git add -A

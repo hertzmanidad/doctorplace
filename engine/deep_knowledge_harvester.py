@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def fetch_json(url: str, timeout: int = 12) -> dict:
     req = urllib.request.Request(url, headers={
-        "User-Agent": "DoctorPlace-AN01-DeepHarvester/1.0 (https://github.io)"
+        "User-Agent": "DoctorPlace-AN01-DeepHarvester/1.0 (mailto:architect@doctorplace.local)"
     })
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -14,7 +14,7 @@ def fetch_json(url: str, timeout: int = 12) -> dict:
         return {}
 
 def harvest_openalex() -> list:
-    q = urllib.parse.quote("neuro-symbolic artificial intelligence holographic memory formal verification")
+    q = urllib.parse.quote("neuro-symbolic artificial intelligence holographic memory")
     data = fetch_json(f"https://openalex.org{q}&per-page=6&select=title,publication_year")
     items = []
     for w in data.get("results", []):
@@ -25,7 +25,7 @@ def harvest_openalex() -> list:
     return items
 
 def harvest_semantic_scholar() -> list:
-    q = urllib.parse.quote("automated theorem proving boolean satisfiability distributed consensus")
+    q = urllib.parse.quote("automated theorem proving boolean satisfiability")
     data = fetch_json(f"https://semanticscholar.org{q}&limit=5&fields=title,year")
     items = []
     for p in data.get("data", []):
@@ -36,7 +36,7 @@ def harvest_semantic_scholar() -> list:
     return items
 
 def harvest_github_architectures() -> list:
-    q = urllib.parse.quote("zero-dependency python neuro-symbolic OR distributed-consensus")
+    q = urllib.parse.quote("zero-dependency python neuro-symbolic")
     data = fetch_json(f"https://github.com{q}&sort=stars&per_page=5")
     items = []
     for repo in data.get("items", []):
@@ -58,7 +58,7 @@ def harvest_conceptnet() -> list:
     return items
 
 def harvest_hackernews_frontier() -> list:
-    q = urllib.parse.quote("formal verification OR local LLM OR zero-knowledge")
+    q = urllib.parse.quote("formal verification OR zero-knowledge")
     data = fetch_json(f"https://algolia.com{q}&tags=story&hitsPerPage=4")
     items = []
     for hit in data.get("hits", []):
@@ -104,9 +104,6 @@ def run_deep_harvest():
     conn.commit()
     total = conn.execute("SELECT COUNT(*) FROM axioms").fetchone()[0]
     conn.close()
-    g_py = ROOT / "engine" / ".golden_code" / "deep_knowledge_harvester.py"
-    if g_py.parent.exists():
-        g_py.write_text(pathlib.Path(__file__).read_text(encoding="utf-8"), encoding="utf-8")
     print(f"DEEP_5_SOURCES_HARVEST_OK | NuevosAxiomas={added} | TotalEnRetículo={total}")
     return {"added": added, "total": total}
 
