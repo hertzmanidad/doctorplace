@@ -2,8 +2,8 @@
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
   "count": 13,
-  "merkle_root": "4b1cb2ce5357563f654df120a715ac12aa4b63371228ecf2973224992c5ab744",
-  "updated_utc": "2026-12-29T17:38:18.934713+00:00",
+  "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+  "updated_utc": "2026-12-29T18:22:46.536724+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -90,11 +90,11 @@
       "sha256": "42eb0146272452bb360f3eba9322a359841b68efb716b82847396f6a8d34252b"
     },
     {
-      "id": "self_disc_8364ea0c3f",
+      "id": "self_disc_01c5cdaad7",
       "node": "regeneracion",
-      "theorem": "Puente (forma) hacia regeneracion: [HEADLESS-SAT100 · GEN #261692] [HEADLESS-SAT100 · GEN #136692] La nacionalidad o ciudadanía hond ⋈ [HEADLESS-SAT100 · GEN #136942] El Estado nación es una forma de  ⇒ INVARIANTE; lo cual se integra con las formas y espacios funcionales y formalizados del estilo moderno se sustituyen por diversas estéticas: los estilos colisionan, la forma se adopta por sí misma y abundan las nuevas formas de ver estilos familiares y espacios.",
+      "theorem": "Puente (forma) hacia regeneracion: Del latín eurythmia.​ La euritmia es el arte o la cualidad de moverse de forma armoniosa y con belleza; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
       "sat": "SAT_100",
-      "sha256": "30356bd39aab9bd9388c1714d9101eaf71da1720acb20c965d1ff42eb40f1a5e"
+      "sha256": "e7e86f7f20a1b1f0392ad5e8c91e1eb207889f457cc12b371ff21f34b24441d3"
     }
   ]
 }

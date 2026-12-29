@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 113,
-  "merkle_root": "4b1cb2ce5357563f654df120a715ac12aa4b63371228ecf2973224992c5ab744",
-  "updated_utc": "2026-12-29T17:38:18.934713+00:00",
+  "count": 114,
+  "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+  "updated_utc": "2026-12-29T18:22:46.536724+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -795,6 +795,13 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: A Unified Formula for Gaussian and Regge Curvature in Cohesive $\\infty$-Toposes — The Gaussian curvature form on Riemannian surfaces and the integrated Regge curvature on piecewise-flat surfaces arise from a common categori",
       "sat": "SAT_100",
       "sha256": "3e9c4d337b727ced98aeb81892ded85e254515c6ba3571f9e0ab33a70e15c8f2"
+    },
+    {
+      "id": "lrn_9c2d02e07647",
+      "node": "garganta",
+      "theorem": "La criptografía se ha definido, tradicionalmente, como el ámbito de la criptología que se ocupa de las técnicas de cifrado o codificado destinadas a alterar las representaciones lingüísticas de ciertos mensajes con el fin de hacerlos incomprensibles a receptores no autorizados.",
+      "sat": "SAT_100",
+      "sha256": "7890671cecc6ec8867b3a2ffbbcda8be4e8b5a3dcbc8598e27578749f20a12c3"
     }
   ]
 }

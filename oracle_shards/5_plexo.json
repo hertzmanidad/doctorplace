@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 57,
-  "merkle_root": "4b1cb2ce5357563f654df120a715ac12aa4b63371228ecf2973224992c5ab744",
-  "updated_utc": "2026-12-29T17:38:18.934713+00:00",
+  "count": 61,
+  "merkle_root": "91d5fc2a543b06f8d7b01288ae5e720162986c6711368c544cae8f6dd097e159",
+  "updated_utc": "2026-12-29T18:22:46.536724+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -403,6 +403,34 @@
       "theorem": "La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.",
       "sat": "SAT_100",
       "sha256": "1f1ebb6c8bfea80089987f6f700d09e48c39e7c986f1c9c01dadbab65ada0264"
+    },
+    {
+      "id": "arx_fae4d0ee77e2",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
+      "sat": "SAT_100",
+      "sha256": "11962c081834a16dafff6bcd6a117152942a284d0e56398b0efd40cd234e11e9"
+    },
+    {
+      "id": "arx_7732add6d39a",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}",
+      "sat": "SAT_100",
+      "sha256": "9113e7d12e8025832481f1e4eb46ae47a4b935164877b3e65c9bfb3ea1e3be0a"
+    },
+    {
+      "id": "arx_591d01efcc40",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Low-Weight Codewords in Schur Products of Binary BCH Codes and Elliptic Curves with Full Rational 3-Torsion — Let $m\\ge6$ satisfy $m\\equiv2\\pmod4$, and set $s=2^{m/2}$ and $N=(2^m-1)/3$.",
+      "sat": "SAT_100",
+      "sha256": "67b79c096574730781164a752c7820385733e3418e1275bdb8a1808006abdae1"
+    },
+    {
+      "id": "arx_8f4e5bc37ff3",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h",
+      "sat": "SAT_100",
+      "sha256": "ee433a9704c072a01a2afc710b35f127fe4645fc071e9fd16540b85c068b1314"
     }
   ]
 }
