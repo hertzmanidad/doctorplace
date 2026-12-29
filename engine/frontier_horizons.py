@@ -1,4 +1,4 @@
-﻿import json, math, pathlib, time
+import json, math, pathlib, time
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

@@ -1,4 +1,4 @@
-﻿import json, os, re, sqlite3, sys, time
+import json, os, re, sqlite3, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

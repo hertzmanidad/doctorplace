@@ -1,4 +1,4 @@
-﻿import urllib.request, urllib.parse, json, sqlite3, pathlib, re, hashlib
+import urllib.request, urllib.parse, json, sqlite3, pathlib, re, hashlib
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

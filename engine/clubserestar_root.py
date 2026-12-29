@@ -1,4 +1,4 @@
-﻿import hashlib, json, pathlib, time
+import hashlib, json, pathlib, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 

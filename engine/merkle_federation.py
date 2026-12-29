@@ -1,4 +1,4 @@
-﻿import hashlib, json, time
+import hashlib, json, time
 from pathlib import Path
 
 def build_federated_index(brain_path="brain.json", out_path="federated_index.json"):

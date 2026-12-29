@@ -1,4 +1,4 @@
-﻿import pathlib, sqlite3, json, re, math
+import pathlib, sqlite3, json, re, math
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FREQS = [174.0, 285.0, 396.0, 417.0, 528.0, 639.0, 741.0, 852.0, 963.0]
