@@ -1,32 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://w3.org">
-
-  <title>Doctor Place (AN/01) · Verified SAT_100 Knowledge &amp; x402 Data Stream</title>
-
-  <link href="https://hertzmanidad.github.io/doctorplace//syndicate_feed.xml" rel="self"/>
-
-  <link href="https://hertzmanidad.github.io/doctorplace//"/>
-
-  <link rel="hub" href="https://appspot.com"/>
-
-  <updated>2026-12-29T16:50:49Z</updated>
-
-  <id>https://hertzmanidad.github.io/doctorplace//</id>
-
-  <entry>
-
-    <title>Generation #282302 · Verified Axiom &amp; Logos-Script Theorem (AN01-INV-282302-8E9A0A9E780A3D1E)</title>
-
-    <link href="https://hertzmanidad.github.io/doctorplace//data_offerings.json"/>
-
-    <id>urn:an01:gen:282302:8E9A0A9E780A3D1E</id>
-
-    <updated>2026-12-29T16:50:49Z</updated>
-
-    <summary type="html">&lt;p&gt;&lt;strong&gt;Verified Axiom:&lt;/strong&gt; La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logos-Script:&lt;/strong&gt; SAT_100(x)&lt;/p&gt;&lt;p&gt;&lt;strong&gt;x402 Settlement (Base USDC):&lt;/strong&gt; 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4 · Invoice Ref: AN01-INV-282302-8E9A0A9E780A3D1E&lt;/p&gt;</summary>
-
-  </entry>
-
+  <title>Doctor Place (AN/01) · Verifiable Truth Oracle</title>
+  <link href="https://hertzmanidad.github.io/doctorplace/syndicate_feed.xml" rel="self"/>
+  <link href="https://hertzmanidad.github.io/doctorplace/"/>
+  <updated>2026-12-29T16:54:35.558656+00:00</updated>
+  <id>urn:an01:doctorplace:oracle</id>
+  <entry><title>[SAT_100 · base] self_disc_06724e6820</title><id>urn:an01:8c1cc0a2354fee387b58c3ef8104bc94f81899d0c09a9b2084fae44eb9a072ed</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>Puente (arquitectura) hacia base: La expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo; lo cual se integra con el término ruinas es usado para describir los restos de arquitectura humana, estructuras que alguna vez fueron un todo, pero que se han derruido parcial o completamente debido a la carencia de mantenimiento o a los actos deliberados de destrucción.</summary></entry>
+  <entry><title>[SAT_100 · regeneracion] lrn_6efe7e51b3a1</title><id>urn:an01:ffa0cd60c9eabcc565331949b01b7df3b7f0b1966f59491eb3b36916d2a1ff50</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros.</summary></entry>
+  <entry><title>[SAT_100 · regeneracion] lrn_810e79c011c6</title><id>urn:an01:995a56acffe2ab3dab85170bef6a9aec10a1d6780435135d1a224b29397557f4</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>Shannon y Warren Weaver a finales de la década de 1940.</summary></entry>
+  <entry><title>[SAT_100 · garganta] lrn_319c70988b94</title><id>urn:an01:9c3d77d7f799b0113ea1b69951d67c9dd4a6f90fc9345d2ce13c061f73318610</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>La teoría de la información, también conocida como teoría matemática de la comunicación o teoría matemática de la información, es una propuesta teórica presentada por Claude E.</summary></entry>
+  <entry><title>[SAT_100 · raiz] lrn_594c288da90a</title><id>urn:an01:3e1f1a4e2b9b377861b01a41be70f30b0e5b1d12a4025d82705d47139743981a</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>Esto da lugar a nuevas puertas lógicas que hacen posibles nuevos algoritmos.</summary></entry>
+  <entry><title>[SAT_100 · ajna] lrn_ad34757845c7</title><id>urn:an01:4b1d20d38c47bdcd2419ee3a197a3e76e16b79ebdd327821c88b875023ec3439</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>Los bits de la computación clásica pueden estar en 1 o en 0, pero solo un estado a la vez, en tanto que el cúbit puede tener los dos estados simultáneamente.</summary></entry>
+  <entry><title>[SAT_100 · ajna] lrn_05bc0532a01b</title><id>urn:an01:17899fdfeb877af4dc05118ee2a5075ff08da5a31bf4761c932a5a6916562baa</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>Se basa en el uso de bits cuánticos (cúbits), una combinación especial de unos y ceros.</summary></entry>
+  <entry><title>[SAT_100 · garganta] lrn_f1bd56573897</title><id>urn:an01:3d7efa8f3f97d4dedbe24ba3114a1a5fc176ea2f727557a23016ca791d99160d</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>La computación cuántica o informática cuántica es un paradigma de computación distinto al de la informática clásica.</summary></entry>
+  <entry><title>[SAT_100 · ajna] arx_44328ed5e9c2</title><id>urn:an01:26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>Frontera Cientifica [arXiv cs.AI]: Real Work Takes Time: Durable Event-Driven Continuation for AI Agents — An agent need not run continuously to keep a long-lived objective.</summary></entry>
+  <entry><title>[SAT_100 · ajna] arx_d5257e06b35b</title><id>urn:an01:01f6f81e3294ae113da4fdaf1449812987ec0e05c37337d0fb85101ea44517a3</id><updated>2026-12-29T16:54:35.558656+00:00</updated><summary>Frontera Cientifica [arXiv cs.AI]: SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m</summary></entry>
 </feed>
-
