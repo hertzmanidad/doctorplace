@@ -84,7 +84,7 @@
     if(!m)return "";
     const topic=m[1].trim();
     try{
-      const iso=(window.AN01_MASTER_LANG?window.AN01_MASTER_LANG.detectLang(q,window.__DP_ACTIVE_LANG||"es"):"es");const r=await fetch("https://"+iso+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(topic));
+      const iso=(window.AN01_MULTILINGUAL?window.AN01_MULTILINGUAL.detectWorldLang(q,window.__DP_ACTIVE_LANG||"es"):(window.AN01_MASTER_LANG?window.AN01_MASTER_LANG.detectLang(q,window.__DP_ACTIVE_LANG||"es"):"es"));const r=await fetch("https://"+iso+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(topic));
       if(r.ok){
         const d=await r.json();
         if(d&&d.extract){
