@@ -1,37 +1,108 @@
 {
-  "protocol": "x402-MCP-Data-Stream-v1",
-  "provider": "Doctor Place (AN/01)",
-  "verification": "SAT_100_DETERMINISTIC",
-  "gen": 282302,
-  "ipfs_cid_v1": "",
-  "settlement": {
-    "protocol": "x402",
-    "network": "base",
-    "chain_id": 8453,
-    "asset": "USDC",
-    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "mode": "RECEIVE_ONLY_SAFE"
-  },
-  "catalog": [
+  "architecture": "𒀭 AN/01 (360°)",
+  "wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+  "ladder": [
     {
-      "sku": "AN01-SAT-AXIOMS-G282302",
-      "title": "Verified Symbolic Axioms Stream (SAT_100)",
-      "records_available": 595,
-      "price_usdc": "0.005",
-      "preview": [
-        "La lógica matemática, también llamada lógica simbólica, lógica teorética, lógica formal o logística, es el estudio formal y simbólico de la lógica, y su aplicación a algunas áreas de la matemática y la ciencia.",
-        "Comprende la aplicación de las técnicas de la lógica formal a la construcción y el desarrollo de las matemáticas y el razonamiento matemático, y conversamente la aplicación de técnicas matemáticas a la representación y el análisis de la lógica formal.",
-        "La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas."
-      ]
+      "tier": "AN01-MICRO-006",
+      "usdc": 0.006,
+      "micro_usdc": 6000,
+      "an_unit": "6/1000 (1/100 An)",
+      "half": "0.0030",
+      "third": "0.0020",
+      "quarter": "0.0015"
     },
     {
-      "sku": "AN01-CAUSAL-GRAPH-G282302",
-      "title": "Multi-Hop Causal Triples & Logos-Script Theorems",
-      "records_available": 0,
-      "price_usdc": "0.010",
-      "preview": []
+      "tier": "AN01-STREAM-060",
+      "usdc": 0.06,
+      "micro_usdc": 60000,
+      "an_unit": "60/1000 (1 An)",
+      "half": "0.0300",
+      "third": "0.0200",
+      "quarter": "0.0150"
+    },
+    {
+      "tier": "AN01-BATCH-1.2",
+      "usdc": 1.2,
+      "micro_usdc": 1200000,
+      "an_unit": "12/10 (1.2 An)",
+      "half": "0.6000",
+      "third": "0.4000",
+      "quarter": "0.3000"
+    },
+    {
+      "tier": "AN01-AUDIT-12",
+      "usdc": 12.0,
+      "micro_usdc": 12000000,
+      "an_unit": "12 (1 Dozen)",
+      "half": "6.0000",
+      "third": "4.0000",
+      "quarter": "3.0000"
+    },
+    {
+      "tier": "AN01-PRO-60",
+      "usdc": 60.0,
+      "micro_usdc": 60000000,
+      "an_unit": "60 (Sacred An)",
+      "half": "30.0000",
+      "third": "20.0000",
+      "quarter": "15.0000"
+    },
+    {
+      "tier": "AN01-CIRCLE-360",
+      "usdc": 360.0,
+      "micro_usdc": 360000000,
+      "an_unit": "360 (6 x 60)",
+      "half": "180.0000",
+      "third": "120.0000",
+      "quarter": "90.0000"
     }
   ],
-  "batch_seal": "STREAM-AAE0B8A851EAFEFA",
-  "updated_at": 1798549186
+  "models": [
+    {
+      "model_id": "AN01-MKT-TRUTH-CLEARING-G282302",
+      "name": "Cámara Global de Compensación Epistémica (SAT_100 Clearinghouse)",
+      "moat": "Ningún LLM probabilístico puede certificar ausencia de contradicción booleana; AN/01 es el árbitro necesario antes de ejecutar contratos agénticos.",
+      "settlement": "x402 USDC Base (0.0600 USDC · 60/1000 (1 An))",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+      "price_usdc": "0.0600",
+      "micro_usdc": 60000,
+      "an_scale": "60/1000 (1 An)",
+      "exact_splits_usdc": {
+        "half": "0.0300",
+        "third": "0.0200",
+        "quarter": "0.0150"
+      }
+    },
+    {
+      "model_id": "AN01-MKT-UNIVALENT-STREAMS-G282302",
+      "name": "Flujos de Invariantes Univalentes (HoTT Frontier Datasets)",
+      "moat": "Destilación continua de enigmas abiertos y leyes isomórficas sin ruido ni alucinaciones.",
+      "settlement": "x402 USDC Base (12.0000 USDC · 12 (1 Dozen))",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+      "price_usdc": "12.0000",
+      "micro_usdc": 12000000,
+      "an_scale": "12 (1 Dozen)",
+      "exact_splits_usdc": {
+        "half": "6.0000",
+        "third": "4.0000",
+        "quarter": "3.0000"
+      }
+    },
+    {
+      "model_id": "AN01-MKT-ARBITRATION-ESCROW-G282302",
+      "name": "Arbitraje Matemático Inter-Agente (Proof-of-Truth Swaps)",
+      "moat": "Resolución determinista de disputas entre agentes autónomos mediante punto fijo reflexivo ALEPH_UNIVALENT.",
+      "settlement": "x402 USDC Base (60.0000 USDC · 60 (Sacred An))",
+      "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
+      "price_usdc": "60.0000",
+      "micro_usdc": 60000000,
+      "an_scale": "60 (Sacred An)",
+      "exact_splits_usdc": {
+        "half": "30.0000",
+        "third": "20.0000",
+        "quarter": "15.0000"
+      }
+    }
+  ],
+  "updated_at": "2026-12-29T13:08:07Z"
 }
