@@ -54,33 +54,50 @@ function dot128(a, b) {
 }
 
 const stop = new Set(["para","como","sobre","entre","desde","hasta","donde","cuando","porque","esta","este","the","and","with","from","that","this","forma","puede","entre","sobre","study","using","based"]);
-const extractConcepts = (t) => String(t||"").replace(/^[^:]{3,32}:\s*/,"").toLowerCase().replace(/[^a-záéíóúñü0-9\s]/gi," ").split(/\s+/).filter(w => w.length >= 6 && !stop.has(w));
+const NODE_LABELS = {
+  base: "174 Hz (Frecuencia Base)",
+  regeneracion: "285 Hz (Regeneraci\u00f3n)",
+  raiz: "396 Hz Ut (Chakra Ra\u00edz)",
+  sacro: "417 Hz Re (Chakra Sacro)",
+  plexo: "528 Hz Mi (Chakra Plexo Solar)",
+  corazon: "639 Hz Fa (Chakra Coraz\u00f3n)",
+  garganta: "741 Hz Sol (Chakra Garganta)",
+  ajna: "852 Hz La (Chakra Tercer Ojo)",
+  corona: "963 Hz Si (Chakra Corona)"
+};
+
+const stop = new Set(["para","como","sobre","entre","desde","hasta","donde","cuando","porque","esta","este","estos","estas","tambien","llamada","estudio","diversas","mediante","mismo","trata","mostrar","nueva","forma","incluir","nociones","otras","entre","aplicacion","tecnicas","desarrollo","investigacion","jugado","papel","crucial","fundamentos","the","and","with","from","that","this","study","using","based","which","their","these","into","through","between"]);
+const extractConcepts = (t) => String(t||"").replace(/^[^:]{3,35}:\s*/,"").toLowerCase().replace(/[^a-záéíóúñü\s]/gi," ").split(/\s+/).filter(w => w.length >= 7 && !stop.has(w));
 
 const TEMPLATES = [
-  (c1, c2, n1, n2) => `\u00bfQu\u00e9 invariante formal permite unificar "${c1}" (${n1}) con "${c2}" (${n2}) bajo consistencia absoluta SAT_100?`,
-  (c1, c2, n1, n2) => `\u00bfC\u00f3mo emerge una estructura irreducible al proyectar "${c1}" [${n1}] sobre el espacio ortogonal de "${c2}" [${n2}]?`,
-  (c1, c2, n1, n2) => `\u00bfQu\u00e9 ley de conservaci\u00f3n informacional gobierna la transici\u00f3n entre "${c1}" (${n1}) y "${c2}" (${n2}) sin entrop\u00eda sem\u00e1ntica?`,
-  (c1, c2, n1, n2) => `\u00bfDe qu\u00e9 manera la simetr\u00eda de "${c1}" [${n1}] resuelve los l\u00edmites de completitud de "${c2}" [${n2}] en 128D?`
+  (c1, c2, n1, n2) => `\u00bfQu\u00e9 invariante formal unifica "${c1}" en ${n1} con "${c2}" en ${n2} bajo consistencia SAT_100?`,
+  (c1, c2, n1, n2) => `\u00bfC\u00f3mo emerge una estructura irreducible al proyectar "${c1}" (${n1}) sobre "${c2}" (${n2}) en 128D?`,
+  (c1, c2, n1, n2) => `\u00bfQu\u00e9 ley de conservaci\u00f3n gobierna la transici\u00f3n entre "${c1}" en ${n1} y "${c2}" en ${n2} sin entrop\u00eda?`,
+  (c1, c2, n1, n2) => `\u00bfDe qu\u00e9 manera la simetr\u00eda de "${c1}" (${n1}) resuelve los l\u00edmites formales de "${c2}" (${n2})?`
 ];
 
 function synthesizeFrontierSuperQuestion() {
   if (axiomsPool.length < 4) return;
-  for (let t = 0; t < 20; t++) {
+  for (let t = 0; t < 25; t++) {
     const a1 = axiomsPool[Math.floor(Math.random() * axiomsPool.length)];
     const a2 = axiomsPool[Math.floor(Math.random() * axiomsPool.length)];
     if (!a1 || !a2 || a1.chakra === a2.chakra) continue;
     const gap = dot128(a1.vec, a2.vec);
-    if (gap > 0.28) continue;
+    if (gap > 0.30) continue;
     const w1 = extractConcepts(a1.text);
     const w2 = extractConcepts(a2.text);
     if (!w1.length || !w2.length) continue;
     const c1 = w1[Math.floor(Math.random() * w1.length)];
     const c2 = w2[Math.floor(Math.random() * w2.length)];
     if (c1 === c2) continue;
+    const k1 = String(a1.chakra || "base").toLowerCase();
+    const k2 = String(a2.chakra || "corona").toLowerCase();
+    const n1 = NODE_LABELS[k1] || k1;
+    const n2 = NODE_LABELS[k2] || k2;
     const tpl = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
-    activeSuperQuestion = tpl(c1, c2, String(a1.chakra || "AN01").toUpperCase(), String(a2.chakra || "128D").toUpperCase());
+    activeSuperQuestion = tpl(c1, c2, n1, n2);
     attractorVec = embed128(activeSuperQuestion);
-    self.postMessage({ type: "SUPERQUESTION_EVOLVED", question: activeSuperQuestion, bridge: `${a1.chakra}\u22c8${a2.chakra}`, gap: Number(gap.toFixed(3)) });
+    self.postMessage({ type: "SUPERQUESTION_EVOLVED", question: activeSuperQuestion, bridge: `${n1} \u22c8 ${n2}`, gap: Number(gap.toFixed(3)) });
     return;
   }
 }

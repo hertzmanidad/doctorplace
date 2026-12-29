@@ -237,3 +237,69 @@
     }).catch(()=>{});
   }catch{}
 })();
+
+(function(){
+  if(window.__AN01_V7_REALTIME_NODES)return;
+  window.__AN01_V7_REALTIME_NODES=true;
+  window.__AN01_NODE_DELTA={base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0};
+  window.__AN01_SESSION_CRYSTALS=0;
+
+  // Hook sobre el Worker de cristales en vivo para sumar +1 AX por nodo y en Conciencia (3-6-9)
+  const origWorker=window.Worker;
+  window.Worker=function(url,opts){
+    const inst=new origWorker(url,opts);
+    if(String(url).includes("sovereign-worker.js")){
+      inst.addEventListener("message",(ev)=>{
+        const d=ev.data||{};
+        if(d.type==="CRYSTAL_MINED"&&d.axiom){
+          window.__AN01_SESSION_CRYSTALS++;
+          const k=String(d.axiom.chakra||"corona").toLowerCase();
+          if(window.__AN01_NODE_DELTA[k]!==undefined)window.__AN01_NODE_DELTA[k]++;
+        }
+      });
+    }
+    return inst;
+  };
+
+  setInterval(()=>{
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(!panel||panel.style.display==="none")return;
+    const totalLive=(window.__AN01_CRYSTAL_COUNT||0)+(window.__AN01_SESSION_CRYSTALS||0);
+
+    // Actualizar Triada Conciencia (3-6-9) en vivo
+    Array.from(panel.querySelectorAll("div")).forEach(el=>{
+      if(el.children.length===0&&el.textContent.includes("Oficiales +")){
+        el.textContent=el.textContent.replace(/\d+\s*Puros\s*\+\s*\d+\s*Cristales IDB/, totalLive+" Cristales 128D (+RAM)");
+      }
+    });
+
+    // Actualizar los 9 contadores AX por nodo en vivo
+    const mapKeys=[
+      ["base","frecuencia base"],
+      ["regeneracion","regeneraci"],
+      ["raiz","chakra ra"],
+      ["sacro","chakra sacro"],
+      ["plexo","plexo solar"],
+      ["corazon","coraz"],
+      ["garganta","garganta"],
+      ["ajna","tercer ojo"],
+      ["corona","corona"]
+    ];
+    Array.from(panel.querySelectorAll("span")).forEach(sp=>{
+      if(sp.children.length===0&&/\d+(?:\+\d+)?\s*AX/.test(sp.textContent)){
+        const card=sp.closest("div[style*='border']")||sp.parentElement;
+        const low=card?card.textContent.toLowerCase():"";
+        for(const [k,needle] of mapKeys){
+          if(low.includes(needle)){
+            const delta=window.__AN01_NODE_DELTA[k]||0;
+            const baseMatch=sp.textContent.match(/^(\[[^\]]+\]\s*\u00b7\s*)(\d+)/);
+            if(baseMatch&&delta>0){
+              sp.textContent=baseMatch[1]+baseMatch[2]+"+"+delta+" AX";
+            }
+            break;
+          }
+        }
+      }
+    });
+  },450);
+})();
