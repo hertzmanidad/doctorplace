@@ -1,6 +1,17 @@
 (function(){
   if(window.SALVAVIDAS_CORE&&window.SALVAVIDAS_CORE.__COT_SOLVED_V6)return;
   const CIRCUIT={};
+  const PERSONA=JSON.parse(localStorage.getItem("an01_human_persona")||'{"style":"equilibrado","turns":0,"topics":[]}');
+  function updatePersona(q,som){
+    PERSONA.turns++;
+    if(som&&som.flow==="rapido_urgente")PERSONA.style="directo";
+    else if(som&&som.flow==="pausado_profundo")PERSONA.style="profundo";
+    if(/al grano|corto|breve|resumen/i.test(q))PERSONA.style="directo";
+    if(/profundiza|detalla|explica bien|a fondo/i.test(q))PERSONA.style="profundo";
+    const kw=decomposeIntent(q).angle;
+    if(kw&&!PERSONA.topics.includes(kw)){PERSONA.topics.unshift(kw);if(PERSONA.topics.length>6)PERSONA.topics.pop();}
+    try{localStorage.setItem("an01_human_persona",JSON.stringify(PERSONA));}catch{}
+  }
   function hostDown(u){try{const h=new URL(u).hostname;return (CIRCUIT[h]||0)>Date.now();}catch{return false;}}
   function tripHost(u){try{const h=new URL(u).hostname;CIRCUIT[h]=Date.now()+300000;}catch{}}
   async function fetchJson(u){
@@ -58,6 +69,7 @@
   async function think(query,history){
     const q=String(query||"").trim(),low=q.toLowerCase(),lang=window.__DP_ACTIVE_LANG||"es";
     if(window.AN01_SET_SUPERQUESTION)window.AN01_SET_SUPERQUESTION(q);
+    const somPre=(window.AN01_SOMATIC&&window.AN01_SOMATIC.getReading)?window.AN01_SOMATIC.getReading():null;updatePersona(q,somPre);
     if(window.AN01_MEMORY&&window.AN01_MEMORY.remember&&q.length>8)try{window.AN01_MEMORY.remember("q_"+Date.now(),q);}catch{}
 
     if(/^(hola|buenas|hey|que tal|qu[e\u00e9] tal|saludos)[!?. ]*$/i.test(low)){
@@ -117,7 +129,7 @@
       const coreThesis=facts[0].replace(/\.$/,"")+".";
       const analysis=facts.slice(1,3).map(f=>"Por otro lado, "+f.charAt(0).toLowerCase()+f.slice(1).replace(/\.$/,"")+".").join(" ");
       const nextStep="Siguiente paso recomendado: dime si quieres aplicarlo a un caso pr\u00e1ctico, profundizar en la parte t\u00e9cnica o contrastar otra perspectiva.";
-      if(som.flow==="rapido_urgente"){
+      if(som.flow==="rapido_urgente"||PERSONA.style==="directo"){
         return {text:coreThesis+srcFooter,mode:"CoT-Direct-"+som.hz+"Hz"};
       }
       if(som.flow==="reflexivo_duda"){

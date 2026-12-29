@@ -2,7 +2,7 @@ const CACHE_NAME = "an01-immortal-v6-zero-err";
 const CORE_ASSETS = [
   "./", "./index.html", 
   "./brain.json", "./public_proofs_feed.json", "./timeless_invariant.json",
-  "./an01-multilingual.js","./an01-transcendence-mesh.js","./sovereign-somatic-solfeggio.js","./salvavidas-core.js","./brain-bridge.js","./i18n-holographic.js","./live-pulse-client.js","./sovereign-master-lang.js","./sovereign-memory.js","./sovereign-multimodal.js","./sovereign-neural-slm.js","./sovereign-omni-modules.js","./sovereign-sentinel.js","./sovereign-skills.js","./sovereign-ui.js","./sovereign-ux-pro.js","./sovereign-voice-wave.js","./sovereign-workbench.js","./sovereign-worker.js","./super-mesh-connector.js","./supertelemetry.js","./universal-attach.js"
+  "./an01-multilingual.js","./an01-transcendence-mesh.js","./sovereign-somatic-solfeggio.js","./sovereign-world-webrtc.js","./salvavidas-core.js","./brain-bridge.js","./i18n-holographic.js","./live-pulse-client.js","./sovereign-master-lang.js","./sovereign-memory.js","./sovereign-multimodal.js","./sovereign-neural-slm.js","./sovereign-omni-modules.js","./sovereign-sentinel.js","./sovereign-skills.js","./sovereign-ui.js","./sovereign-ux-pro.js","./sovereign-voice-wave.js","./sovereign-workbench.js","./sovereign-worker.js","./super-mesh-connector.js","./supertelemetry.js","./universal-attach.js"
 ];
 
 self.addEventListener("install", (e) => {
