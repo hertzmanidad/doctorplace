@@ -137,6 +137,9 @@
       const picHtml='<div style="margin-top:8px"><img src="'+imgUrl+'" style="width:100%;max-width:420px;border:1px solid #22c55e;display:block" alt="Arte AN/01"/><div style="font-size:11px;color:#86efac;margin-top:4px">Imagen generada en vivo: '+promptClean.replace(/</g,"&lt;")+'</div></div>';
       return {text:"Imagen creada en tiempo real por el Motor SALVAVIDAS:\n"+picHtml,mode:"SALVAVIDAS-ImageGen"};
     }
+        if(/(qu[e\u00e9] puedes hacer|para qu[e\u00e9] sirves|en qu[e\u00e9] me puedes ayudar|qu[e\u00e9] sabes hacer|what can you do)/i.test(low)){
+      return {text:"Puedo acompañarte en varias cosas de forma muy pr\u00e1ctica:\n\n1. Conversar y pensar contigo: aterrizar ideas, resolver bloqueos o analizar cualquier tema en profundidad con fuentes verificadas.\n2. Crear herramientas y c\u00f3digo real: si me pides una web, un script o una funci\u00f3n, la escribo lista para usar.\n3. Generar im\u00e1genes y esquemas visuales: p\u00eddeme que dibuje un concepto o genere una imagen y la creo en vivo.\n4. Investigar en tiempo real: me das un enlace o una pregunta abierta y te resumo lo esencial sin rodeos.\n\n\u00bfPor d\u00f3nde te apetece empezar hoy?",mode:"Human-Capabilities"};
+    }
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
