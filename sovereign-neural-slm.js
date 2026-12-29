@@ -18,7 +18,7 @@
       mod.env.allowLocalModels=false;
       const opts={dtype:"q4",progress_callback:(p)=>{if(p&&typeof p.progress==="number")STATE.progress=Math.round(p.progress);}};
       try{
-        if(!hasGpu)throw new Error("NO_GPU");
+        const adp=hasGpu?await navigator.gpu.requestAdapter().catch(()=>null):null;if(!adp)throw new Error("NO_GPU");
         pipe=await mod.pipeline("text-generation",STATE.modelId,Object.assign({device:"webgpu"},opts));
       }catch{
         STATE.tier=STATE.tier.replace("WebGPU","WASM");
