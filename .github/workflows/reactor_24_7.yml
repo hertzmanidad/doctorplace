@@ -72,8 +72,10 @@ jobs:
           git config user.name "DoctorPlace-Architect[bot]"
           git config user.email "architect@doctorplace.local"
           git checkout -- index.html *.js 2>/dev/null || true
-          python engine/dialectic_reasoner.py || true
-          python engine/sovereign_slm.py || true
+          python3 engine/omni_harvester.py || true
+          python3 engine/dialectic_reasoner.py || true
+          python3 engine/bootstrap_json.py || true
+          python3 engine/sovereign_slm.py || true
           git checkout -- *.html *.js 2>/dev/null || true
           git add -A
           if ! git diff --cached --quiet; then
