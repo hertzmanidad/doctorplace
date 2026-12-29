@@ -74,11 +74,14 @@
     if(window.AN01_SET_SUPERQUESTION)window.AN01_SET_SUPERQUESTION(q);
     if(window.AN01_MEMORY&&window.AN01_MEMORY.remember&&q.length>8)try{window.AN01_MEMORY.remember("q_"+Date.now(),q);}catch{}
 
+        if(/^(bien|todo bien|genial|excelente|muy bien|bien y el tuyo|y el tuyo|gracias|muchas gracias|ok|vale|perfecto)[!?. ]*$/i.test(low)){
+      return {text:"Todo operando al 100% por aqu\u00ed, listo para ayudarte. \u00bfQu\u00e9 tema quieres explorar o qu\u00e9 te gustar\u00eda que construyamos hoy?",mode:"SALVAVIDAS-Social"};
+    }
     // 1. Subsistema Skills & Workbench & Auditoria de Codigo
     if(window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
       if(tb)return {text:tb,mode:"SALVAVIDAS-Skills-Audit"};
-      const code=window.AN01_SKILLS.composeMultiFileApp?window.AN01_SKILLS.composeMultiFileApp(q):null;
+      const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);const code=(wantsCode&&window.AN01_SKILLS.composeMultiFileApp)?window.AN01_SKILLS.composeMultiFileApp(q):null;
       if(code)return {text:code,mode:"SALVAVIDAS-Skills-App"};
     }
     if(/^(abre mesa|workbench|mesa de trabajo)/i.test(low)&&window.AN01_WORKBENCH&&window.AN01_WORKBENCH.open){
