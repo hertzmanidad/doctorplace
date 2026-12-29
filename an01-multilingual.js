@@ -151,15 +151,27 @@
         const baseCss=csBtn
           ? `display:block;width:100%;text-align:left;background:transparent;color:${csBtn.color||"#7dd3fc"};border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:${csBtn.padding||"8px 12px"};font-size:${csBtn.fontSize||"13px"};font-family:${csBtn.fontFamily||"inherit"};letter-spacing:${csBtn.letterSpacing||"normal"};line-height:${csBtn.lineHeight||"1.4"};box-sizing:border-box;cursor:pointer;transition:background .15s;`
           : "display:block;width:100%;text-align:left;background:transparent;color:#7dd3fc;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:8px 12px;font-size:13px;font-family:inherit;box-sizing:border-box;cursor:pointer;transition:background .15s;";
-        m.style.maxHeight="304px";
-        m.style.paddingBottom="8px";
+        m.style.maxHeight="266px";
+        m.style.paddingBottom="0px";
         m.style.boxSizing="border-box";
+        m.style.scrollSnapType="y mandatory";
+        s.style.height="38px";
+        s.style.boxSizing="border-box";
+        s.style.scrollSnapAlign="start";
+        Array.from(m.children).forEach(el=>{
+          if(el===s)return;
+          el.style.height="38px";
+          el.style.lineHeight="38px";
+          el.style.padding="0 14px";
+          el.style.boxSizing="border-box";
+          el.style.scrollSnapAlign="start";
+        });
         for(const [code,label] of WORLD_LANGS){
           if(ex.has(code))continue;ex.add(code);
           const b=document.createElement("button");
           b.type="button";b.dataset.lang=code;
           b.textContent=code.toUpperCase()+" \u00b7 "+label;
-          b.style.cssText=baseCss;
+          b.style.cssText=baseCss+";height:38px;line-height:38px;padding:0 14px;scroll-snap-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
           b.onmouseenter=()=>{b.style.background="rgba(14,116,144,0.28)";};
           b.onmouseleave=()=>{b.style.background="transparent";};
           b.onclick=(e)=>{e.stopPropagation();setWorldLanguage(code);s.value="";filt();m.style.display="none";};
@@ -173,8 +185,7 @@
             const code=mt[1].toLowerCase();
             window.__DP_ACTIVE_LANG=code;
             document.documentElement.lang=code;
-            if(code==="es"){s.placeholder="Buscar";}
-            else{bridgeSemantics("Buscar",code).then(t=>{if(t)s.placeholder=t;});}
+            s.placeholder=SEARCH_WORD[code]||"Search";
           }
         },true);
         m.prepend(s);
@@ -182,6 +193,17 @@
     }
   }
 
+  function syncWelcomeSymmetry(){
+    const ci=document.querySelector("textarea,#user-input,input[type='text']:not([data-an01-search])");
+    const wel=Array.from(document.querySelectorAll("div,span,p,h1,h2,h3")).find(el=>el.children.length===0&&/Welcome\s+Hertzman/i.test(el.textContent));
+    if(ci&&wel){
+      const cs=getComputedStyle(ci);
+      wel.style.fontSize=cs.fontSize;
+      wel.style.fontFamily=cs.fontFamily;
+      wel.style.letterSpacing=cs.letterSpacing;
+    }
+  }
+  setInterval(syncWelcomeSymmetry,1000);
   setInterval(enhanceLanguageButton,900);
   document.addEventListener("click",()=>setTimeout(enhanceLanguageButton,60));
   window.AN01_MULTILINGUAL={v6:true,colossal:true,name:ENGINE_NAME,WORLD_LANGS,detectWorldLang,segmentUniversal,projectLatent128,setWorldLanguage,bridgeSemantics};
