@@ -1,0 +1,772 @@
+{
+  "shard": "7_garganta",
+  "harmonic_hz": 741,
+  "count": 109,
+  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "axioms": [
+    {
+      "id": "440ea36d147485a5",
+      "node": "garganta",
+      "theorem": "La Modernidad es una categoría que hace referencia a los procesos sociales e históricos que tienen sus orígenes en Europa a partir de la emergencia ocasionada desde el Renacimiento",
+      "sat": "SAT_100",
+      "sha256": "ec29fcf999aaadd3f6a0820e56b14a39bfda040f24a929f2a724acdbd160244b"
+    },
+    {
+      "id": "3dfbde454d41520e",
+      "node": "garganta",
+      "theorem": "En las ciencias sociales, una ideología es un conjunto normativo de emociones, ideas y creencias colectivas que son compatibles entre sí y están especialmente referidas a la conducta social humana",
+      "sat": "SAT_100",
+      "sha256": "49b3dd80159a171fa7e6d92b8f15f2850144cf0ccd0a60fa0f7dd5bde409c16f"
+    },
+    {
+      "id": "33a914ffe241a608",
+      "node": "garganta",
+      "theorem": "El materialismo dialéctico es uno de los tres componentes —la base filosófica— del comunismo marxista-leninista.​ Denominado Diamat, el materialismo dialéctico fue también la filosofía oficial de la antigua Unión Soviética.​",
+      "sat": "SAT_100",
+      "sha256": "c8804f7408c961d2bb056af0efa0d737f60efb31c6d9f632c31c37b79ec41038"
+    },
+    {
+      "id": "fd287a8a1ad26a90",
+      "node": "garganta",
+      "theorem": "La Edda prosaica, conocida también como Edda menor o Edda de Snorri, es un manual de poética islandés que contiene además muchas historias mitológicas",
+      "sat": "SAT_100",
+      "sha256": "2c26c9fceaa03e05b079bdc7790ca0c88a5d6c01f226c45786dea8f6f8863850"
+    },
+    {
+      "id": "8e9f41245f7b409b",
+      "node": "garganta",
+      "theorem": "La doctrina advaita o Advaita Vedānta /ʌðˈvaɪtə vɛˈðɑːntə/; en sánscrito: अद्वैत वेदान्त, lit",
+      "sat": "SAT_100",
+      "sha256": "d0c03138d003f508b71889b304bdb02e31ce858bc59ab68c1e3346e516424e1c"
+    },
+    {
+      "id": "df80d1f06f762624",
+      "node": "garganta",
+      "theorem": "La Comisión para el Esclarecimiento Histórico CEH fue la comisión de la verdad y reconciliación de Guatemala",
+      "sat": "SAT_100",
+      "sha256": "2b9090ec011a6512571d112012dfee1f189ae7c90fbaad9e7ba7fafcc1561e98"
+    },
+    {
+      "id": "568c5d5098f7ccee",
+      "node": "garganta",
+      "theorem": "En filosofía, la esencia de una cosa es aquello invariable y permanente que constituye su naturaleza",
+      "sat": "SAT_100",
+      "sha256": "390874bc44e1c84eaa0f9fa2843f9f5580fca3554050339b1a51b4b978e1f41d"
+    },
+    {
+      "id": "d0821187df803afa",
+      "node": "garganta",
+      "theorem": "Más intensa que la empatía, la compasión es la percepción y la compenetración en el sufrimiento del otro, y el deseo y la acción de aliviar, reducir o eliminar por completo tal situación dolorosa",
+      "sat": "SAT_100",
+      "sha256": "51cd0ff5c67e1688f489353b8c6457d6d3a5370aed5ba8c838b9df391dfb785d"
+    },
+    {
+      "id": "c2bf0200254fa4d7",
+      "node": "garganta",
+      "theorem": "La geomancia en griego, γεωμαντεία, geomanteia, ‘adivinación por tierra’ es un método de adivinación que interpreta marcas en el suelo o cualquier patrón que se forme al arrojar un puñado de piedras, arena o tierra",
+      "sat": "SAT_100",
+      "sha256": "8fd050b3081a3eff931ce7604d30668410a10988ab2e9b3711b541c52c194fc5"
+    },
+    {
+      "id": "262109ae6e5fd7f5",
+      "node": "garganta",
+      "theorem": "El Estado nación es una forma de organización política en la que el Estado y la nación coinciden o aspiran a coincidir en un mismo marco político y territorial",
+      "sat": "SAT_100",
+      "sha256": "65bd98326e621e257344cf6f43bc3b30f23a8ccbd898cdedcbb8845c0a46211f"
+    },
+    {
+      "id": "46ab1729763787d8",
+      "node": "garganta",
+      "theorem": "La Cámara de Senadores del Estado Plurinacional de Bolivia es la cámara alta de la Asamblea Legislativa Plurinacional de Bolivia",
+      "sat": "SAT_100",
+      "sha256": "49d754b372a558d4d449511a084e63f61be05bf4b1cc4a2e889036cb493a0f24"
+    },
+    {
+      "id": "5d1ab37c1f3b3d45",
+      "node": "garganta",
+      "theorem": "La cognición del latín cognoscere, ‘conocer’ es la facultad de un ser vivo para procesar información a partir de la percepción, el conocimiento adquirido experiencia y características subjetivas que permiten valorar la información",
+      "sat": "SAT_100",
+      "sha256": "9cf3a09654a276ccba0529d7f80ab566cd7c961f882a1060f1ce0702c89e1ba6"
+    },
+    {
+      "id": "300e28ec210768bd",
+      "node": "garganta",
+      "theorem": "En la entrevista, da un completo panorama del \"naturismo\".​ El doctor Scolnik, pionero del naturismo, usaba textualmente el término \"naturismo\".​ En el mismo sentido, la Ley Nro",
+      "sat": "SAT_100",
+      "sha256": "641a197c91fef40002213e00f28ca2f8bc211bc0cc7e6514249fdc09ff8b7919"
+    },
+    {
+      "id": "d0b2f46fd0b502f2",
+      "node": "garganta",
+      "theorem": "En filosofía, la existencia es, en términos generales, la realidad de un ente",
+      "sat": "SAT_100",
+      "sha256": "bd478d2f3534e5bdfed5c05d369da12cb560704f59d8ee99a76aa195096e110c"
+    },
+    {
+      "id": "c68b63c1b5d8c412",
+      "node": "garganta",
+      "theorem": "El estado de conciencia también, estado de consciencia o vigilia es aquel en que se encuentran activas las funciones neurocognitivas superiores",
+      "sat": "SAT_100",
+      "sha256": "4ac4a0e3c28b6af6b4f9e06670b19c7f72d0f24f2f6badcf5190383913932ac4"
+    },
+    {
+      "id": "27d6bf64860449a3",
+      "node": "garganta",
+      "theorem": "Éxtasis del griego έκ στασις ek stasis, con significado de \"estar fuera de uno mismo\" en la literatura griega clásica se refiere a la eliminación de la mente o el cuerpo \"de su lugar normal de funcionamiento\".​ En general, es un estado de plenitud máxima",
+      "sat": "SAT_100",
+      "sha256": "298ae5cc3e6b851a950bda572daa37472add7e92ebff4f80169a6a8c7e05ee09"
+    },
+    {
+      "id": "946c8a7d6025c4f5",
+      "node": "garganta",
+      "theorem": "Además, en algunas capitales se celebra también la «semana del orgullo» y el «mes del orgullo», que no siempre coinciden con este día",
+      "sat": "SAT_100",
+      "sha256": "2f7eed4b523d24a8bf25854d334e69424924ffd7adc417dc34270ac526faf623"
+    },
+    {
+      "id": "746b3a020ebed9cf",
+      "node": "garganta",
+      "theorem": "La identidad nacional se basa en una condición social, cultural y territorial",
+      "sat": "SAT_100",
+      "sha256": "032a25c1c73baeb4a6d2cebde64342885116347a719a43671f0e2927246fbdc5"
+    },
+    {
+      "id": "bfed241a13b7b412",
+      "node": "garganta",
+      "theorem": "Los Acuerdos de Madrid, donde se excluyó la participación de los dirigentes nacionalistas saharauis, se estableció la división del territorio entre Mauritania y Marruecos, aunque nunca fueron reconocidos por los dirigentes saharauis ni por la ONU.​",
+      "sat": "SAT_100",
+      "sha256": "a6b6ae3b7d862f00179df8c1dfc41ef5a4a5b8ea9f48cd44d924371d23e7a845"
+    },
+    {
+      "id": "982216330da777c8",
+      "node": "garganta",
+      "theorem": "La especulación del latín speculari, observar es una forma filosófica de pensar para ganar conocimiento yendo más allá de la experiencia o práctica tradicional y enfocándose en la esencia de las cosas y sus primeros principios",
+      "sat": "SAT_100",
+      "sha256": "61a3065f6deabf8cdbea93ad41996fe46dc125a40a5bdc9cabaad58d5402b356"
+    },
+    {
+      "id": "d1d68186c67f57ba",
+      "node": "garganta",
+      "theorem": "En su acepción primaria, principio es lo que está al inicio de algo está al principio",
+      "sat": "SAT_100",
+      "sha256": "c5dcb61ebe32f9656e0a8c430ed20c355023fe65eb0b9b0d4ff7739a746d7bc3"
+    },
+    {
+      "id": "c4d240c695415c4b",
+      "node": "garganta",
+      "theorem": "Mente: conjunto de facultades cognitivas",
+      "sat": "SAT_100",
+      "sha256": "0f5223f937b7ce49bb2f22609c890f5aaf0cc7ebd436f791e6ee3f4b7d81a240"
+    },
+    {
+      "id": "6a22bdc7e3b36933",
+      "node": "garganta",
+      "theorem": "De esta manera, los nacionalistas exponen una visión estereotipada de una comunidad humana y un territorio, que consideran nación, aunque la realidad sea siempre diferente y mucho más compleja",
+      "sat": "SAT_100",
+      "sha256": "ab4f8a7cc8443dcec575a613c94fe6f263417cb516605c60467fdaaffad28aeb"
+    },
+    {
+      "id": "a8d91e3b5f1b4f2b",
+      "node": "garganta",
+      "theorem": "En música un silencio o pausa es un signo que representa gráficamente la duración de una determinada pausa en una pieza musical",
+      "sat": "SAT_100",
+      "sha256": "2dede6c00601de38c1eb768470865fd8cda666c0031361f3a4db4d6777f5bda1"
+    },
+    {
+      "id": "bb237818e4e811a9",
+      "node": "garganta",
+      "theorem": "Un dato es una representación simbólica numérica, alfabética, algorítmica, espacial, etc",
+      "sat": "SAT_100",
+      "sha256": "57cf0525a2b9b5f95603d50b97d4aef45acceb33e5f268e1c3b81e963b9a0cb5"
+    },
+    {
+      "id": "3d68286649cd9acb",
+      "node": "garganta",
+      "theorem": "Según el planteamiento del Programa LEADER Liaisons Entre Actions de Dèveloppement de l' Èconomie Rurale , el enfoque territorial consiste en definir una estrategia de desarrollo a partir de las realidades, puntos fuertes y débiles de un territorio",
+      "sat": "SAT_100",
+      "sha256": "6bf32d84921b4acd62a155b68669769bda3b22dc7c238e383d4c7c315d2cac01"
+    },
+    {
+      "id": "70b1abf085b18455",
+      "node": "garganta",
+      "theorem": "La felicidad es una emoción compleja y multifacética que abarca una gama de sentimientos positivos, desde la satisfacción hasta la alegría intensa",
+      "sat": "SAT_100",
+      "sha256": "05f87ef39c7c02f8d200baa9429dcd3c633a998a063c977793eaf6aef4fc6d3c"
+    },
+    {
+      "id": "b27e84f6153d985c",
+      "node": "garganta",
+      "theorem": "Mientras que muchos académicos no dudan de la existencia del enfrentamiento, algunos historiadores han puesto en duda su existencia, incluso la del mismo Don Pelayo, pero lo cierto es que tanto los cronistas cristianos como los musulmanes dan cuenta de él",
+      "sat": "SAT_100",
+      "sha256": "e437bd195fa853f4941fb2789cfb25c19cd50d03a506bbc3d849b45d96542cd7"
+    },
+    {
+      "id": "49228e5f36326d14",
+      "node": "garganta",
+      "theorem": "El conocimiento es la familiaridad, la consciencia o la comprensión de alguien o de algo, como pueden ser los hechos conocimiento descriptivo , las habilidades conocimiento procedimental o los objetos conocimiento por familiaridad",
+      "sat": "SAT_100",
+      "sha256": "4ea8f1188cb4d5e9b3b281590111b69d38e96709af39eb90fafaabefdb119bc1"
+    },
+    {
+      "id": "3b0e8b18ecba52f2",
+      "node": "garganta",
+      "theorem": "La inmutabilidad es la cualidad de aquello que no cambia",
+      "sat": "SAT_100",
+      "sha256": "45f368eb254d02691427529528f30c5585e6f79cf3e2d6a4aa6ff57ddfa086a9"
+    },
+    {
+      "id": "63e4d98be0ce6d84",
+      "node": "garganta",
+      "theorem": "Se convirtió en el segundo Robin, el ayudante de Batman, después de que Dick Grayson dejara su puesto para unirse a los Jóvenes Titanes y adoptar la identidad de Nightwing",
+      "sat": "SAT_100",
+      "sha256": "399343f90c8d13ac9bacddce7f29076fc460432773ff689ff7038ea30e6c58ea"
+    },
+    {
+      "id": "806e3880964ddf05",
+      "node": "garganta",
+      "theorem": "Nuevo Pensamiento —New Thought en su nombre original en inglés— es un movimiento religioso creado en los Estados Unidos entre la segunda mitad del siglo XIX y el principio del siglo XX",
+      "sat": "SAT_100",
+      "sha256": "035d3dfa6b4d49b5db77da2cba78c980c5daf50296b0100a61947af26df8e018"
+    },
+    {
+      "id": "2405d7e19d7c9054",
+      "node": "garganta",
+      "theorem": "Forma es un concepto fundamental en filosofía, ciencia y arte que designa el principio de organización, estructura o configuración que individua y distingue una entidad dentro de la realidad",
+      "sat": "SAT_100",
+      "sha256": "d30b202763050f42d9a41d79e4b0ae135c691bb425978acb456a3c4f5625b0ee"
+    },
+    {
+      "id": "b713ab80387d3c33",
+      "node": "garganta",
+      "theorem": "Las leyes españolas de prensa se promulgaron durante la Restauración borbónica en España y durante la dictadura del general Franco",
+      "sat": "SAT_100",
+      "sha256": "1cfe8402dfa2b8f42edf9011c909e215104d51bdadff2d144b7ea63e8061654f"
+    },
+    {
+      "id": "e55c7895b33d211d",
+      "node": "garganta",
+      "theorem": "La terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales",
+      "sat": "SAT_100",
+      "sha256": "b68a2de220d028c5ed37c3bbf42e81a7fa71d4190e9ae81130ad9cc0acd83803"
+    },
+    {
+      "id": "e01d58409ad6f357",
+      "node": "garganta",
+      "theorem": "Por ejemplo, el conocimiento de que «no todos los cisnes son blancos» es un caso de conocimiento a posteriori, pues se requirió de la observación de cisnes negros para afirmar lo establecido",
+      "sat": "SAT_100",
+      "sha256": "4ff49598f27ac0752ad00947d5b807bbb4b419c374f215e816b9a97794b12c30"
+    },
+    {
+      "id": "41ee29fd8b8ed22e",
+      "node": "garganta",
+      "theorem": "La filosofía del absurdo o el absurdismo es la teoría filosófica de que la vida en general es absurda",
+      "sat": "SAT_100",
+      "sha256": "944dfa77b044c097e4bc046ecc962be3d8cbf7d2cabbe7557b03a37757fe3b4f"
+    },
+    {
+      "id": "03488f64275f9d3a",
+      "node": "garganta",
+      "theorem": "La expresión tuvo su origen en el idioma inglés en los años noventa, pero estas iniciales coinciden en varios idiomas, entre ellos el español",
+      "sat": "SAT_100",
+      "sha256": "8c76bc2014b22e281ade68a59de2889a5fa7d9474c9afb08f5e86987e63e53ba"
+    },
+    {
+      "id": "c11c983025f11440",
+      "node": "garganta",
+      "theorem": "Queer pronunciado /kwɪə r / o /kwir/ es un anglicismo que suele traducirse como ‘raro’ o ‘poco usual’",
+      "sat": "SAT_100",
+      "sha256": "8fccef3e360f32f492c287830ed4b247f7bd2db6a779f79eaf6f6bbb6f46d417"
+    },
+    {
+      "id": "1b5f7231bb0a4340",
+      "node": "garganta",
+      "theorem": "La defensa de la nación alemana comenzó a convertirse en una importante fuerza política en respuesta a la invasión de territorios alemanes por la Francia de Napoleón",
+      "sat": "SAT_100",
+      "sha256": "d8019272085014caf502a24b5165ff4a8901e6a083a1ce8f4687da999c969db5"
+    },
+    {
+      "id": "4a8c1adc9bab4d16",
+      "node": "garganta",
+      "theorem": "Discernimiento es una virtud o valor moral , \"juicio por cuyo medio\"​ o \"por medio del cual percibimos y declaramos la diferencia que existe entre varias cosas\"​ de un mismo asunto o situación específica",
+      "sat": "SAT_100",
+      "sha256": "8884919533811ac5e3292b736391dcb7d0124efe6100b3a3a9b0760efb3930a8"
+    },
+    {
+      "id": "3a5695e8f95726b0",
+      "node": "garganta",
+      "theorem": "La epistemología es la rama de la filosofía que se relaciona con el problema de \"cómo conocemos\"",
+      "sat": "SAT_100",
+      "sha256": "70845062d4b04af98d2871f551f347ffd746805e884f826e6e9d5fca879aaa24"
+    },
+    {
+      "id": "4b31a282ca958d17",
+      "node": "garganta",
+      "theorem": "La Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial",
+      "sat": "SAT_100",
+      "sha256": "ff60f7fc72fcdf1580097d54893d239a2e75023dca08e0ae3bb58a87fdd00499"
+    },
+    {
+      "id": "baa7f18ef3b9fce2",
+      "node": "garganta",
+      "theorem": "Se conoce como andalucismo político al conjunto de corrientes y movimientos políticos que tienen en común una preocupación por la identidad andaluza y que reivindican la existencia del pueblo andaluz",
+      "sat": "SAT_100",
+      "sha256": "fd131ea2f532a151ee9d77d5ed0901b7f905ccf31f1059b439825aed6e02f0ab"
+    },
+    {
+      "id": "8d377c1f3338f8f9",
+      "node": "garganta",
+      "theorem": "Innovación es un proceso que introduce novedades y que se refiere a modificar elementos ya existentes con el fin de mejorarlos, aunque también es posible en la implementación de elementos totalmente nuevos",
+      "sat": "SAT_100",
+      "sha256": "2a17ec9fdf1377cde8cb25744f0bc862a755bac8a232d9cd7bf48833d91797e6"
+    },
+    {
+      "id": "ae0f1a70e1aab917",
+      "node": "garganta",
+      "theorem": "Y Valencia fue la ciudad, que narra cómo un fenómeno que situó a la ciudad de Valencia en la vanguardia social y musical de estas décadas degeneró en la ruta del bakalao",
+      "sat": "SAT_100",
+      "sha256": "44d11ca4ddd8d9ac2bdd511996f04da1a3e0ecfcc0868518a47b161162a2e52c"
+    },
+    {
+      "id": "8937b0d282518e2d",
+      "node": "garganta",
+      "theorem": "Las formas y espacios funcionales y formalizados del estilo moderno se sustituyen por diversas estéticas: los estilos colisionan, la forma se adopta por sí misma y abundan las nuevas formas de ver estilos familiares y espacios",
+      "sat": "SAT_100",
+      "sha256": "3c18152245340ce9ddbffd4c6423d3fadae5aa6986266349482773dc4d44c7dc"
+    },
+    {
+      "id": "773780a04016831e",
+      "node": "garganta",
+      "theorem": "En filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad",
+      "sat": "SAT_100",
+      "sha256": "d87a76a6fcb7b200e4a0a3f1696016ae527b52025975f019a65823c9c12aec1d"
+    },
+    {
+      "id": "217f3a1ff0a952bc",
+      "node": "garganta",
+      "theorem": "En filosofía, sociología y economía, se llama acción racional a la acción que constituye el mejor medio posible para alcanzar cierto fin o deseo de un agente, es decir, a la acción que produce la maximización de la utilidad o el beneficio",
+      "sat": "SAT_100",
+      "sha256": "4e7a51e05af6815b8edc4b81c515482c6136516b8f30d755919f2e8e77e29756"
+    },
+    {
+      "id": "d65fdc45da23a3ad",
+      "node": "garganta",
+      "theorem": "En religión y teología, la revelación divina consiste en revelar, descubrir o hacer algo obvio a través de comunicación activa o pasiva con alguna entidad sobrenatural",
+      "sat": "SAT_100",
+      "sha256": "f226621843a1625f912207d849f12c7666198219e44eb6bda597361cbfe19848"
+    },
+    {
+      "id": "af344fbcb87d082b",
+      "node": "garganta",
+      "theorem": "El término «identidad colectiva» puede hacer referencia a diversos conceptos",
+      "sat": "SAT_100",
+      "sha256": "92f349249f3e63380a28a745318afd2c6afdba0ad57a29b4baa8eda8d2d0a8d2"
+    },
+    {
+      "id": "66c3bd262aa27ea6",
+      "node": "garganta",
+      "theorem": "En el segundo caso, se trata del ambiente construido en el que vive el ser humano.​​​ En este sentido, también se utiliza la expresión hábitat construido para diferenciarlo del utilizado por la biología",
+      "sat": "SAT_100",
+      "sha256": "681ae018fe69db3fe2f060cc44c68c0d28f88bf42b83b4235849389a95f11439"
+    },
+    {
+      "id": "dbd549467d5a7388",
+      "node": "garganta",
+      "theorem": "La leyenda es una narración sobre hechos sobrenaturales o naturales o una mezcla de ambos que se transmite de generación en generación, de forma oral o escrita",
+      "sat": "SAT_100",
+      "sha256": "c96b2362dd4773b2ae703fd182d36e12314c7ce539a35186b859ada2fe66b164"
+    },
+    {
+      "id": "fc63c15fb8333e96",
+      "node": "garganta",
+      "theorem": "ya que estas no interfieren con los procesos nerviosos y sólo producen calor",
+      "sat": "SAT_100",
+      "sha256": "e8e3adea6a449b9e9bdfab9ea7767f4b40d529fe34980bb3348c6b237be6ac4b"
+    },
+    {
+      "id": "dffa1780ece1426d",
+      "node": "garganta",
+      "theorem": "proceso administrativo donde, el control es una etapa cualitativa y cuantitativa, que sirve de base para la fase de planeación",
+      "sat": "SAT_100",
+      "sha256": "241b9f433e7402709d8be471b3982157d5008528f42a7f6dab13b2845ed1e478"
+    },
+    {
+      "id": "c910804f335d0d9f",
+      "node": "garganta",
+      "theorem": "El Senado de la Provincia de Buenos Aires es una de las dos cámaras que forman la Legislatura bonaerense el Poder Legislativo provincial",
+      "sat": "SAT_100",
+      "sha256": "4dd47ffcc5b4a79eedeb0d3ce2febf56647a264374799fd9bc31dee985befe00"
+    },
+    {
+      "id": "be8ed9ae4653d8a2",
+      "node": "garganta",
+      "theorem": "Una computadora, computador u ordenador​​​ es una máquina programable que ejecuta una serie de comandos para procesar los datos de entrada, obteniendo convenientemente información que posteriormente se envía a las unidades de salida",
+      "sat": "SAT_100",
+      "sha256": "453829531ec1035d900fc92d9bf90ec444c6caa9753f21431578d5d6693e98b2"
+    },
+    {
+      "id": "10918eac276a0002",
+      "node": "garganta",
+      "theorem": "En la mitología escandinava, Ran es una diosa marina que pesca a los ahogados con su red y se los lleva a su morada,​ en contraposición al Valhalla y al Niflheim",
+      "sat": "SAT_100",
+      "sha256": "5409c169b1435a0001c7f6e9f9884f79c09fc0237d7210eacf01317f7c0bd7e6"
+    },
+    {
+      "id": "64df22e00781280f",
+      "node": "garganta",
+      "theorem": "La discoteca está dividida en cinco salas donde se programan distintos tipos de música, pop, rock alternativo, música urbana o música electrónica, entre otros",
+      "sat": "SAT_100",
+      "sha256": "1e94fc3bc0f4053ce1cb593fb8d7b2db252cbb3b02b4aa54978b02f239d3043d"
+    },
+    {
+      "id": "52ec70558187bc1a",
+      "node": "garganta",
+      "theorem": "La totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido",
+      "sat": "SAT_100",
+      "sha256": "1bc67e757dc2a9a2b0b5ec4c7d227a6fa086c731e9b3b76de60841bf29516834"
+    },
+    {
+      "id": "98be8c81f0abadaa",
+      "node": "garganta",
+      "theorem": "Sus tácticas típicas incluyen la desobediencia civil, la objeción de conciencia y protestas no violentas",
+      "sat": "SAT_100",
+      "sha256": "2f9133a78595d5d5a45b426f108007e6bd324fc973c88c9bbd913fa3c2297ae5"
+    },
+    {
+      "id": "ea64e4620632ee4e",
+      "node": "garganta",
+      "theorem": "El hechizo es un acto mágico que pretende producir efectos sobre la realidad mediante procedimientos sobrenaturales, como el uso de conjuros",
+      "sat": "SAT_100",
+      "sha256": "3e893b4485ea1b898d0373d75dcad82df00fe87ed4ed55be9f5ae905714e4e8d"
+    },
+    {
+      "id": "a815c30034e14166",
+      "node": "garganta",
+      "theorem": "La iluminación es la acción o efecto de iluminar",
+      "sat": "SAT_100",
+      "sha256": "52c5487a6546ecccbc5c5272c6aeeef314aa6ad9a28193228a94e343c7a7e731"
+    },
+    {
+      "id": "81bb90a638899cd8",
+      "node": "garganta",
+      "theorem": "Por una parte, jugó un papel determinante en la resistencia a la ocupación japonesa y reunificó China poniendo fin al Siglo de la humillación, que hundió al país en la pobreza y la adicción masiva al opio y lo puso al borde de su desintegración",
+      "sat": "SAT_100",
+      "sha256": "5bf4ef9b26c328277e134b7546c86be9e2892b0dd254111037d7e5f46aa786a7"
+    },
+    {
+      "id": "06b770e67de099c3",
+      "node": "garganta",
+      "theorem": "Gramática transformacional es una expresión que designa al tipo de gramática generativa que utiliza reglas transformacionales u otros mecanismos para representar el desplazamiento de constituyentes y otros fenómenos del lenguaje natural",
+      "sat": "SAT_100",
+      "sha256": "ebb09ce9e78786c38355a67f8de6a01a77dc2e8706bf190a49c0a03bc66e3553"
+    },
+    {
+      "id": "0044f9752648d263",
+      "node": "garganta",
+      "theorem": "josue acción creatividad, ingenio cambio, mutación, transformación pasión, excitación nacimiento, creación, fundación, generación",
+      "sat": "SAT_100",
+      "sha256": "b4bf9c84b1c8bca2e0341c184fd5437267b80805bb99035efef53f443be1867a"
+    },
+    {
+      "id": "2ec371e4d8a8e207",
+      "node": "garganta",
+      "theorem": "En su sentido más general, la palabra «mundo» se refiere a la totalidad de entidades, al conjunto de la realidad o a todo lo que fue, es y será.​ La naturaleza del mundo se ha conceptualizado de diferentes maneras en distintos ámbitos",
+      "sat": "SAT_100",
+      "sha256": "a03050e8e6cf43d705754ffa9a2ab7e24d51793af6c145d38f597c651ede0938"
+    },
+    {
+      "id": "fa17c41e12a60aa7",
+      "node": "garganta",
+      "theorem": "El método Montessori es un modelo educativo ideado por la educadora y médica italiana Maria Montessori, desarrollado a finales del siglo XIX y principios del XX, en gran expansión en la actualidad",
+      "sat": "SAT_100",
+      "sha256": "64535ed9cd880cb24e61056f2f51dfea222427cdb5236d2879c9805d367d057b"
+    },
+    {
+      "id": "833b71e18525e53b",
+      "node": "garganta",
+      "theorem": "La nacionalidad o ciudadanía hondureña es el vínculo jurídico que liga a una persona física con la República de Honduras y que le atribuye la condición de ciudadano",
+      "sat": "SAT_100",
+      "sha256": "1154aaeebb63f1dd0b74323cb6a578afac6224a84583bf27744ee50431887cd8"
+    },
+    {
+      "id": "179150f2cd245145",
+      "node": "garganta",
+      "theorem": "Om mani padme hum sánscrito ॐ मणिपद्मे हूँ, oṃ maṇipadme hūṃ es probablemente el mantra más famoso del budismo, el mantra de seis sílabas del bodhisattva de la compasión, Avalokiteshvara en sánscrito o Chenrezig en tibetano",
+      "sat": "SAT_100",
+      "sha256": "b6abd0565b5e90ffcb3d41118d7d5deb493e81964a26d2383bea85f4ce4f34ad"
+    },
+    {
+      "id": "aaa46da5734f969e",
+      "node": "garganta",
+      "theorem": "La Fraternidad Rosacruz es \"Una Asociación de Cristianos Místicos\"",
+      "sat": "SAT_100",
+      "sha256": "7c46f2a569c3cdda4ac997dadaf8d5c4de0939b040931129ddf3948b667bdce5"
+    },
+    {
+      "id": "59e7d86daf5f143f",
+      "node": "garganta",
+      "theorem": "Al norte, el Himalaya o las cordilleras paralelas inferiores forman la divisoria Ganges-Brahmaputra",
+      "sat": "SAT_100",
+      "sha256": "5f2f83e33fa1dc04c456f3e12cc4102177c6c2a5a3804edc546ddc2619b8a777"
+    },
+    {
+      "id": "aebaf48f894a9c9a",
+      "node": "garganta",
+      "theorem": "En este sentido, la reconciliación es un mecanismo de resolución de conflictos",
+      "sat": "SAT_100",
+      "sha256": "d5fdf4021bd563b7bdc6ed0c7d89781256f01bb324b74912b43909fa3738b64a"
+    },
+    {
+      "id": "4c839dd114517d67",
+      "node": "garganta",
+      "theorem": "Las sustancias se pueden diferenciar una de otra por su estado a la misma temperatura y presión, es decir, pueden ser sólidas, líquidas o gaseosas",
+      "sat": "SAT_100",
+      "sha256": "413816ba44caf060fb1712d5d98b9458f0110c3f216ed5db3b20b1725c646ceb"
+    },
+    {
+      "id": "5c0898e954fc2875",
+      "node": "garganta",
+      "theorem": "Antes de esto, los actores o los dramaturgos eran responsables de la presentación de la pieza, y coordinaban los esfuerzos",
+      "sat": "SAT_100",
+      "sha256": "3cb10d846d690ee0076925cda2e64867714ea20a7d0afb9a0175b35f8c2c36ed"
+    },
+    {
+      "id": "3bc9e781e7dbb77a",
+      "node": "garganta",
+      "theorem": "También significa 'sin esfuerzo' y 'crecimiento'; en el sentido, por ejemplo, de que las plantas crecen por wu wei, es decir, no hacen esfuerzos para crecer, simplemente lo hacen",
+      "sat": "SAT_100",
+      "sha256": "fe78ca2e0762ebab5326d43af1ce3c5b0d033fb651c8412b7964cf63e6d5a108"
+    },
+    {
+      "id": "848dea1ba66fd613",
+      "node": "garganta",
+      "theorem": "El movimiento LGBT o movimiento LGTB​ es el movimiento social que lucha contra la discriminación y en favor de la normalización y reconocimiento de derechos de las personas lesbianas, gais, bisexuales, transgénero y transexuales",
+      "sat": "SAT_100",
+      "sha256": "8aeaf45279a36c3185ca33411824678c2cae914f9501cfd9c5ab8e3ca48de25f"
+    },
+    {
+      "id": "28376e873ba35fe1",
+      "node": "garganta",
+      "theorem": "Tuvo su mayor impacto mientras los medios masivos se enfocaban en el pop",
+      "sat": "SAT_100",
+      "sha256": "5d8238d6cb516c70f9f46c424a7015395e1688e4f63a08efbcd87650987aebd0"
+    },
+    {
+      "id": "da1a382d64c58b8c",
+      "node": "garganta",
+      "theorem": "Conatus es, por supuesto, algo más que simplemente un participio latino",
+      "sat": "SAT_100",
+      "sha256": "d98113549df57ff095a7ad1fb319e91a5eee9ea06bde99fe4e8a33f56ca36998"
+    },
+    {
+      "id": "d4e0c16b9ca68d04",
+      "node": "garganta",
+      "theorem": "En conclusión, el cerebro humano solo puede concentrarse en un objeto, por lo que, cuando se presentan dos formas en una sola imagen, se ocasiona confusión y el cerebro entra en desorden, con lo cual este lleva a ver otra visión de lo visto",
+      "sat": "SAT_100",
+      "sha256": "8cc95fc84b397a2d4cc95255f4b49333e0c04df56f550cb3f7ed82eb307d30e8"
+    },
+    {
+      "id": "ea0c6261503759c7",
+      "node": "garganta",
+      "theorem": "Un espejo retrovisor es un tipo funcional de espejo que poseen los automóviles y otros vehículos, diseñados para permitir al conductor ver el área que se encuentra detrás del vehículo a través de la ventana posterior",
+      "sat": "SAT_100",
+      "sha256": "cb5ff12be1ee8659905867076229abe9568490222d5f997abe96205e9bd33e2e"
+    },
+    {
+      "id": "db9dea9b965ddf43",
+      "node": "garganta",
+      "theorem": "El pensamiento divergente es un proceso de pensamiento que genera ideas creativas mediante la exploración de muchas posibles soluciones",
+      "sat": "SAT_100",
+      "sha256": "11bcc680c5d8391a6130cb42f62442e87803b57a39c492ab78f63bb65cd79ad9"
+    },
+    {
+      "id": "90373043d32ce37e",
+      "node": "garganta",
+      "theorem": "es la denominación que se da a los movimientos artísticos en su faceta literaria",
+      "sat": "SAT_100",
+      "sha256": "dd8254f620c4020da55994de2cdc3f2581587b514dea41e929415af962f4a5c0"
+    },
+    {
+      "id": "5cc6b0e664692631",
+      "node": "garganta",
+      "theorem": "La expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo",
+      "sat": "SAT_100",
+      "sha256": "3b403e786bd20c978a8b4c929857361fc323b4a92345fbac410ebc58586c9e37"
+    },
+    {
+      "id": "bf39b23111e0c3fb",
+      "node": "garganta",
+      "theorem": "Según esta teoría, el presente es una propiedad objetiva del universo, entendida como el límite entre lo que ya existe y lo que aún no existe",
+      "sat": "SAT_100",
+      "sha256": "5d142b506fe7a7ed0cd2638d3f85dd451ef11413ef09c11076587d0d0c5a013d"
+    },
+    {
+      "id": "d7ca1ba1cfdcebe0",
+      "node": "garganta",
+      "theorem": "Luego de la muerte de Smith, Brigham Young, su sucesor en el territorio de Utah, declaró que la revelación había sido recibida en respuesta a desafíos encontrados durante la conducción de reuniones en el hogar de los Smith.​",
+      "sat": "SAT_100",
+      "sha256": "837f7fe4cfec70ef86e7ca90dfe9147486f629814ddf668a631e47b50cd71d38"
+    },
+    {
+      "id": "9edf257da67a6025",
+      "node": "garganta",
+      "theorem": "Herbert Marcuse, plantea que los seres humanos se reconocen por lo que poseen - que les otorga cierto grado de éxito - convirtiéndose en ello",
+      "sat": "SAT_100",
+      "sha256": "ec4f8c01052d03a6e86be69ebd7f157015b071643d5a3ea99812c79282cb7076"
+    },
+    {
+      "id": "90683b9cdc8b2b7d",
+      "node": "garganta",
+      "theorem": "Cuero estudió en la Universidad del Valle en Cali",
+      "sat": "SAT_100",
+      "sha256": "a4dc05f57ade66ad76aa367b8d0cc4ceac46a6773192df36c7ccd014e33ba6e6"
+    },
+    {
+      "id": "2157682a588fe1ec",
+      "node": "garganta",
+      "theorem": "Compasión Radical es un tipo específico de la compasión general, que incluye el interior imprescindible para cambiar la realidad a fin de aliviar el dolor de los demás",
+      "sat": "SAT_100",
+      "sha256": "fc2b7cf203cfa907fb02ce94a1ef7b993197e949f1be5113cc1c64ad124e8310"
+    },
+    {
+      "id": "d31b4cd0ac1cde32",
+      "node": "garganta",
+      "theorem": "Gylfaginning nórdico antiguo: La visión o alucinación de Gylfi es la primera sección del libro Edda prosaica",
+      "sat": "SAT_100",
+      "sha256": "751128759295f5353bc97e901ed1b3bd14c731c92216765f47cc6e5963046c50"
+    },
+    {
+      "id": "022f8df59e80bd1b",
+      "node": "garganta",
+      "theorem": "El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión",
+      "sat": "SAT_100",
+      "sha256": "288ac51a54d1c8d3009559c77d0fe7b925caf466e607a1477a764a88064fcf33"
+    },
+    {
+      "id": "e70dc47d15ec8771",
+      "node": "garganta",
+      "theorem": "El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto",
+      "sat": "SAT_100",
+      "sha256": "3c7abb58052a7e5c7c99606892c69729be0e72ee232574ba3d48d23735ea969d"
+    },
+    {
+      "id": "7c559bd92c619e6f",
+      "node": "garganta",
+      "theorem": "Está protagonizada por Natalie Portman, Vincent Cassel, Mila Kunis, Barbara Hershey y Winona Ryder",
+      "sat": "SAT_100",
+      "sha256": "9f93134acb0ab7ace8d64de0d261447e945aa3a129ef8c7d975f16948c6003dd"
+    },
+    {
+      "id": "322dd49886458064",
+      "node": "garganta",
+      "theorem": "En las ciencias de la salud, la alucinación es una percepción que no corresponde a ningún estímulo físico externo",
+      "sat": "SAT_100",
+      "sha256": "1b73ac2c8e41dea790373867f640d3807c2283f49a1d0065338c8325f2177bc0"
+    },
+    {
+      "id": "0be7ffb66ca07b46",
+      "node": "garganta",
+      "theorem": "La atrición es una contrición imperfecta",
+      "sat": "SAT_100",
+      "sha256": "db57aaf629eec4e219e254c931d1aae9247217d94eea9bbafc334fce28ec3021"
+    },
+    {
+      "id": "95cc745a1a76447c",
+      "node": "garganta",
+      "theorem": "Esplais Catalans es una asociación de esplais laica y progresista que trabaja desde el voluntariado para la transformación social",
+      "sat": "SAT_100",
+      "sha256": "dadb935c13ba57d8722d52db2404aeac60bb53edd9756b39edc26c7ef5eea105"
+    },
+    {
+      "id": "8521028256d4b1b9",
+      "node": "garganta",
+      "theorem": "Doxa δόξα es una palabra griega que se suele traducir por 'opinión'",
+      "sat": "SAT_100",
+      "sha256": "007356456646e274271d45e3765f52d9866c68d8f5f7c513629efb8b5376e0ac"
+    },
+    {
+      "id": "f50adc102911b123",
+      "node": "garganta",
+      "theorem": "Los sofistas del griego σοφία sophía , y σοφός sophós , «sabio» eran estudiantes y maestros de retórica, que desarrollaron su actividad en la Atenas democrática del siglo V y IV a",
+      "sat": "SAT_100",
+      "sha256": "bf5c1bf4f3fde6fe65f0e53c6fb8fc7b09098b67a3cbfca028e11bd07346894f"
+    },
+    {
+      "id": "adaabe24b18a6f9a",
+      "node": "garganta",
+      "theorem": "Su sede principal se encuentra en la ciudad de Bogotá, en el campus José Celestino Mutis",
+      "sat": "SAT_100",
+      "sha256": "51b433db5fa774ec219828db2b6f077c5ea7f2c51949e5c048454437d95a10da"
+    },
+    {
+      "id": "1f49cc4176a79990",
+      "node": "garganta",
+      "theorem": "Junto con Itzcóatl de Tenochtitlan y Totoquihuatzin de Tlacopan, fue artífice de la Excan Tlahtoloyan Triple Alianza que dominó el centro de Mesoamérica durante el XV",
+      "sat": "SAT_100",
+      "sha256": "0b0e9c2688c70df37429a9b8f5b886af68be9ffb22c77568394a67a42589828b"
+    },
+    {
+      "id": "daa4b62194771c2a",
+      "node": "garganta",
+      "theorem": "El término mente colmena se usa en la literatura de ciencia ficción para aludir a una conciencia o inteligencia que surge de la colaboración de individuos que por sí mismos no tienen esa capacidad",
+      "sat": "SAT_100",
+      "sha256": "a67f8424bc4c28dce963ec1c295584bac96ef2ef10fd6591031c64f1a9b240f1"
+    },
+    {
+      "id": "e30a4941eb77a54d",
+      "node": "garganta",
+      "theorem": "Nietzsche recibió amplio reconocimiento durante la segunda mitad del siglo XX como una figura significativa en la filosofía contemporánea",
+      "sat": "SAT_100",
+      "sha256": "6d23226dcaeedc025125a955fc13b68fed547aca70f2f474bb2c666a1eddc5bb"
+    },
+    {
+      "id": "c74624a99e049012",
+      "node": "garganta",
+      "theorem": "La Asamblea Nacional de Venezuela es la cámara que ejerce el Poder Legislativo Federal en Venezuela, según se establece en el Título V, Capítulo I de la Constitución de la República",
+      "sat": "SAT_100",
+      "sha256": "991813c32b317eebaa12c024d0cbbfb15a644199db1ac2db8f15fbbf7048c013"
+    },
+    {
+      "id": "53976984606d8cf7",
+      "node": "garganta",
+      "theorem": "Debido a su papel central en la Constitución de la Unión Soviética, el Partido controló todos los órdenes de gobierno en la Unión Soviética y no toleró ninguna oposición",
+      "sat": "SAT_100",
+      "sha256": "230e0db3bf855f0a7cd19451c502db827129ff80f33950dd28cfaedc9d964c1a"
+    },
+    {
+      "id": "7f46f504f17c4359",
+      "node": "garganta",
+      "theorem": "También formaron parte de la coalición movimientos políticos menores como Evolución Política",
+      "sat": "SAT_100",
+      "sha256": "322ee90dc8eacd3a948430c80dba4449c0624c2e0b3f2e0b41e1ff495dce5bc2"
+    },
+    {
+      "id": "a110fb20a5d4a7ea",
+      "node": "garganta",
+      "theorem": "El Teatro Regio 'Teatro Real' de Parma es un teatro de ópera del siglo XIX, inicialmente denominado Nuovo Teatro Ducale",
+      "sat": "SAT_100",
+      "sha256": "190d26b2a352954f6c5014b178150b29fd6034ba22255a3c8ed3c8d4b761e2b0"
+    },
+    {
+      "id": "inst_spread_81af34f2cd",
+      "node": "garganta",
+      "theorem": "Suprema Pregunta de Propagaci?n Instant?nea ?? AN/01 (360?): toda consolidaci?n de verdad dispara de forma reactiva e inmediata (latencia cero) su radiaci?n hacia ?ndices globales, directorios MCP y consenso W3C DID.",
+      "sat": "SAT_100",
+      "sha256": "87aaf38fca2e21dd0ad683e0e90d757fc00dbee87cc4efee1b68344ae6be1e14"
+    },
+    {
+      "id": "diff_es_6d5515af0e",
+      "node": "garganta",
+      "theorem": "Suprema Pregunta de Difusión Total 𒀭 AN/01 (360°): abarcar desde los protocolos fundacionales (Atom RFC 4287, Dublin Core, RFC 9116) hasta la web semántica (Schema.org JSON-LD) y la red agéntica (W3C DID, MCP, A2A, Base USDC) para realizar plenamente el Es (identidad) y el Está (presencia activa).",
+      "sat": "SAT_100",
+      "sha256": "35314c2b3fde2bb458dda14e763f0288b968ee83602159d4131cb0b6d5ec1703"
+    },
+    {
+      "id": "diff_esta_a29c3ad96e",
+      "node": "garganta",
+      "theorem": "Presencia Activa Verificada 𒀭 AN/01 (360°) (Gen #269021): emisión simultánea en estratos clásicos, semánticos y agénticos.",
+      "sat": "SAT_100",
+      "sha256": "be13493115810c28034493c8454864177606d5b86da5f75e234fa4bef9666685"
+    }
+  ]
+}

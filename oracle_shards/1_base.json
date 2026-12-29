@@ -1,0 +1,30 @@
+{
+  "shard": "1_base",
+  "harmonic_hz": 174,
+  "count": 3,
+  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "axioms": [
+    {
+      "id": "1e5bd00c312315c4",
+      "node": "base",
+      "theorem": "Mente: río de Portugal",
+      "sat": "SAT_100",
+      "sha256": "8418c0e38172aaf3afdee523650a286ec8fd4f8928eec058a99ef88564b3c062"
+    },
+    {
+      "id": "self_disc_dae7f04ce0",
+      "node": "base",
+      "theorem": "Puente (proceso) hacia base: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras.",
+      "sat": "SAT_100",
+      "sha256": "ed533152da0db3b5e6969fe6faef12f7cdeb3c30eea69f853e5c65de572fb7b0"
+    },
+    {
+      "id": "dial_26F891D383A9",
+      "node": "base",
+      "theorem": "Síntesis dialéctica (base · φ=0.491): El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras; unificado estructuralmente con una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución.",
+      "sat": "SAT_100",
+      "sha256": "ae752a95146d6a80b42bffda43e82a229fbc0ebb02b02e565018174935559a42"
+    }
+  ]
+}

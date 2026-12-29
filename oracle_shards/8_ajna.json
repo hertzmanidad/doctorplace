@@ -1,0 +1,821 @@
+{
+  "shard": "8_ajna",
+  "harmonic_hz": 852,
+  "count": 116,
+  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "axioms": [
+    {
+      "id": "cbaecaf91609cfba",
+      "node": "ajna",
+      "theorem": "El concepto teológico, filosófico y antropológico de Dios​ del latín: Deus, que a su vez proviene de la raíz protoindoeuropea *deiwos~diewos, ‘brillo’, ‘resplandor’,​ al igual que el sánscrito deva, ‘ser celestial’, ‘dios’ hace referencia a una deidad suprema",
+      "sat": "SAT_100",
+      "sha256": "20e047d1bdfa1adfab77d3c91f3bc6c0240a2bb530a9c45119c7fcef582b77fc"
+    },
+    {
+      "id": "a72cbaf4c932f354",
+      "node": "ajna",
+      "theorem": "Reciben el nombre de monismo las posturas filosóficas que sostienen que el universo está constituido por una única sustancia arché , causa o sustancia primaria como realidad última",
+      "sat": "SAT_100",
+      "sha256": "658ebe7cb858d56f7cfd8ec6742747cab1a73b8e345f048932a75581d371ec13"
+    },
+    {
+      "id": "e63890b70a3f0814",
+      "node": "ajna",
+      "theorem": "Para atraparlo, Clarice deberá recurrir al asesoramiento del doctor Hannibal Lecter Anthony Hopkins , un brillante psiquiatra que es además un asesino en serie y caníbal",
+      "sat": "SAT_100",
+      "sha256": "84113c2e514367a7ed8c0819a5ec63a3724586251177f1d0255eb2815ccb008e"
+    },
+    {
+      "id": "f7acb88e57fe4d48",
+      "node": "ajna",
+      "theorem": "En esta novela, Llamazares vuelve a hacer uso de un léxico vivo, preciso y genuino para crear un clima poético y un universo muy personal",
+      "sat": "SAT_100",
+      "sha256": "e24810920951e4fad8f9e48155a5d32bf9b27fe82b66620fba388bba7be9cc2c"
+    },
+    {
+      "id": "06b01c42c3de54d0",
+      "node": "ajna",
+      "theorem": "El materialismo es la doctrina filosófica que postula que la materia es lo primario y que la conciencia existe como consecuencia de un estado altamente organizado de esta, lo que produce un cambio cualitativo",
+      "sat": "SAT_100",
+      "sha256": "27e9dcbfa7d5f2b52c0cd9575adea0f134a8463823996428612362ade1633dda"
+    },
+    {
+      "id": "8eb4ef78c4590a85",
+      "node": "ajna",
+      "theorem": "En filosofía de la mente, la intencionalidad del latín in-tendere, \"tender hacia\" es la propiedad de la mente que hace que los estados mentales siempre o casi siempre estén dirigidos a objetos internos o externos",
+      "sat": "SAT_100",
+      "sha256": "ec91f69415c5636bbd4a4d94f0b5dfdff7c25919d3bab587d6be3d5cac597de1"
+    },
+    {
+      "id": "d15127212e219861",
+      "node": "ajna",
+      "theorem": "En filosofía, el devenir es la posibilidad de cambio en una cosa que tiene que ser, que existe",
+      "sat": "SAT_100",
+      "sha256": "b3af96753d48a67240a8c562966cbfcc59440ddaff549abfa2a7d4af1e80f48b"
+    },
+    {
+      "id": "7e04cf2d0e4a3b8d",
+      "node": "ajna",
+      "theorem": "El Congreso Internacional de la Lengua Española CILE es un foro de reflexión sobre el idioma español, en que se discute sobre la situación, problemas y retos de la lengua",
+      "sat": "SAT_100",
+      "sha256": "58526705f25090b83d01cd391f25d3974719402e5ac23416f22bbf547901419e"
+    },
+    {
+      "id": "4b22efb78e2eec16",
+      "node": "ajna",
+      "theorem": "La técnica literaria es aquella que permite realizar diferentes modalizaciones dentro de un texto narrativo",
+      "sat": "SAT_100",
+      "sha256": "6b9fc646a34ae26e2ef70aeff0d0ff9e5cb0690843f4e6b1afc3c309ec920ca5"
+    },
+    {
+      "id": "b1ee9c7d4a82b228",
+      "node": "ajna",
+      "theorem": "El amor es un concepto universal relativo a la afinidad o armonía entre seres, definido de diversas formas según las diferentes ideologías y puntos de vista artístico, científico, filosófico, y religioso",
+      "sat": "SAT_100",
+      "sha256": "653d031d78dde534019e4736cc5d374eb3f6379d120ce9d4c56334fc0ad78098"
+    },
+    {
+      "id": "ba59adb8e581ed6d",
+      "node": "ajna",
+      "theorem": "En matemáticas, un tensor es un objeto algebraico que describe una relación multilineal entre conjuntos de objetos algebraicos relacionados con un espacio vectorial",
+      "sat": "SAT_100",
+      "sha256": "b5ff8bab7bc28ff63809dc16c2ad7a0035580e5bfe46ba0045c507ca1ff32380"
+    },
+    {
+      "id": "b445a775caca7e79",
+      "node": "ajna",
+      "theorem": "Este centro interactivo tiene como objetivo el fomentar la comprensión del mundo desde una perspectiva científica",
+      "sat": "SAT_100",
+      "sha256": "4590ad32c1c912ed2a94dd1087905de2341f494c09bf7e193789c5367bcca1b0"
+    },
+    {
+      "id": "05c59cf347f793f8",
+      "node": "ajna",
+      "theorem": "\"hijo del señor\" es un término filosófico chino traducido como \"caballero\" o \"persona superior\"​ y empleado tanto por el Rey Wen de Zhou en el I Ching como por Confucio en sus obras, para describir al hombre ideal.",
+      "sat": "SAT_100",
+      "sha256": "7eea8bcace861e7aae15b60278ab0db913e92d167e7a3b8f914a766b320c20b9"
+    },
+    {
+      "id": "36cc048de3f4f8b9",
+      "node": "ajna",
+      "theorem": "Ecopacifismo es la denominación de un movimiento filosófico y político que abraza simultáneamente al ecologismo y al pacifismo",
+      "sat": "SAT_100",
+      "sha256": "38b83eba949ca70d8428cadf8e37a2276bca2f0094614bbed37b1aaec0d4e83c"
+    },
+    {
+      "id": "lrn_cd3bb2e72c3c",
+      "node": "ajna",
+      "theorem": "El teatro es la rama de las artes escénicas relacionada con la actuación.",
+      "sat": "SAT_100",
+      "sha256": "77d7e27bf1172334f5cce371c55ed190c474c841bad99d57b31601dcd7ed4f61"
+    },
+    {
+      "id": "lrn_54f4b990c3fd",
+      "node": "ajna",
+      "theorem": "Representa historias actuadas frente a los espectadores o frente a una cámara usando una combinación de discurso, gestos, escenografía, música, sonido y espectáculo.",
+      "sat": "SAT_100",
+      "sha256": "daae308ea1fe5e153cb65e310bdfb1e222f243e5321b41139a82b07f14c6cb16"
+    },
+    {
+      "id": "lrn_a65985781d11",
+      "node": "ajna",
+      "theorem": "Teatro may refer to:Teatro (band), musical act signed to Sony BMG Teatro , 1998 Teatro , 2008",
+      "sat": "SAT_100",
+      "sha256": "9ed928fe402b9bcb522e859e41593f072be67e026bedf08152a27ed9a87ba2f9"
+    },
+    {
+      "id": "lrn_674928aa4df9",
+      "node": "ajna",
+      "theorem": "Un musical es una forma de expresión de arte escénico en el que la acción se desenvuelve con secciones cantadas y generalmente, bailadas justo después de un diálogo no muy extenso.",
+      "sat": "SAT_100",
+      "sha256": "d962f9f89283650f9d8cbe932183ba9e1e37d4e6e98ce3d5645654482ebcae50"
+    },
+    {
+      "id": "lrn_51e3816f4d55",
+      "node": "ajna",
+      "theorem": "Escenario es el espacio destinado únicamente a la representación de las diversas artes escénicas o utilizado para eventos públicos.",
+      "sat": "SAT_100",
+      "sha256": "5cea4ed74bdba013af53bdec026bfe95c89d39a2e5ee93254975975ce16acf80"
+    },
+    {
+      "id": "lrn_7385a3dd1220",
+      "node": "ajna",
+      "theorem": "Se llama caja del escenario al conjunto formado por el escenario en sí mismo, los fosos y las alturas.",
+      "sat": "SAT_100",
+      "sha256": "d59aa78d7e62959b202a8f2a8db87c1341a10508692e8efd342254c3995cd15d"
+    },
+    {
+      "id": "lrn_ac3d42c70e4f",
+      "node": "ajna",
+      "theorem": "Alturas, hace referencia a varios artículos:",
+      "sat": "SAT_100",
+      "sha256": "104f9cfb95bd84aa4df0d093452f744873ab99edafe3bae8f07e4b604933e426"
+    },
+    {
+      "id": "lrn_b008ed3019f0",
+      "node": "ajna",
+      "theorem": "Alturas is the only incorporated city in Modoc County, California, United States, of which it is also the county seat.",
+      "sat": "SAT_100",
+      "sha256": "87625a5f7a7087fdb4653b790f7496d574ff9cb41206c51180b3fec18b50e828"
+    },
+    {
+      "id": "lrn_839e34284098",
+      "node": "ajna",
+      "theorem": "Located in the Shasta Cascade region of Northern California, the city had a population of 2,715 at the 2020 census.",
+      "sat": "SAT_100",
+      "sha256": "157f0dfda5a4cc23330a7a6dd249754270c3075b9580c3283225b39840000224"
+    },
+    {
+      "id": "lrn_49b2a5e7aad9",
+      "node": "ajna",
+      "theorem": "Alturas is located at the confluence of the south and north forks of the Pit River, east of the center of Modoc County, at an elevation of 4,370 feet (1,330 m).",
+      "sat": "SAT_100",
+      "sha256": "9d5059e7be3480295c3429377e2d822f4ba3ffe9729a19560dad3c0e582b2c74"
+    },
+    {
+      "id": "lrn_bfed592f6f0d",
+      "node": "ajna",
+      "theorem": "Alturas is one of the largest cities in the region and a local economic hub.",
+      "sat": "SAT_100",
+      "sha256": "4f67a11bde7df8991d8f3fe89deed4972c0cf8b53a8a4e8a4bd6cc01bc58895e"
+    },
+    {
+      "id": "lrn_9a6998c93ae1",
+      "node": "ajna",
+      "theorem": "An economy is an area of the production, distribution and trade, as well as consumption of goods and services.",
+      "sat": "SAT_100",
+      "sha256": "63694990a51a8c990d25644bc0bea60d5733aaf7f8d048820f2216a077de80c9"
+    },
+    {
+      "id": "lrn_39a57a2b355b",
+      "node": "ajna",
+      "theorem": "In general, it is defined as a social domain that emphasize the practices, discourses, and material expressions associated with the production, use, and management of resources.",
+      "sat": "SAT_100",
+      "sha256": "158a40f9e0b086ff5cf8c00fed340dda7a8ea8c174f6e58c4d70f94c80d84cef"
+    },
+    {
+      "id": "lrn_a112ca687bda",
+      "node": "ajna",
+      "theorem": "A given economy is a set of processes that involves its culture, values, education, technological evolution, history, social organization, political structure, legal systems, and natural resources as main factors.",
+      "sat": "SAT_100",
+      "sha256": "49beef9228ce99bc4b5995bf3ac21337a550a033922bf3badedb97d3bd2b4943"
+    },
+    {
+      "id": "lrn_21818dc893df",
+      "node": "ajna",
+      "theorem": "These factors give context, content, and set the conditions and parameters in which an economy functions.",
+      "sat": "SAT_100",
+      "sha256": "a418af7331989a3436c133795bbf5f2b169f0753cc109f7a373362398531e90f"
+    },
+    {
+      "id": "lrn_115f318dd052",
+      "node": "ajna",
+      "theorem": "In other words, the economic domain is a social domain of interrelated human practices and transactions that does not stand alone.",
+      "sat": "SAT_100",
+      "sha256": "680b4e50d93b4bdb9c6d0da0d281e295d552f77f36693dfdd351fb972a3cdf53"
+    },
+    {
+      "id": "lrn_242ef453fc00",
+      "node": "ajna",
+      "theorem": "Wright is an occupational surname originating in England and Scotland.",
+      "sat": "SAT_100",
+      "sha256": "87f67f75ae38f53135e4d5d09b1c4f1fcc618f9b530e1d1078e09e111954c1f3"
+    },
+    {
+      "id": "lrn_78cc7f39ea8f",
+      "node": "ajna",
+      "theorem": "The term 'Wright' comes from the circa 700 AD Old English word wryhta or wyrhta, meaning \"worker or shaper of wood\".",
+      "sat": "SAT_100",
+      "sha256": "1aa1cff8e36f7b8ab7f96cf64974388b9e6c35e0f580fab76576ab0d03eda294"
+    },
+    {
+      "id": "lrn_ce6302f22bcf",
+      "node": "ajna",
+      "theorem": "Later, the word referred to any occupational worker and came to be used as a surname.",
+      "sat": "SAT_100",
+      "sha256": "ab3325b318dcd2bc012c29fdea62c958e8275c51503b25a928c0025ef757e764"
+    },
+    {
+      "id": "lrn_de66e18c7881",
+      "node": "ajna",
+      "theorem": "In many societies, a surname or family name is the mostly hereditary portion of one's personal name that indicates one's family.",
+      "sat": "SAT_100",
+      "sha256": "e1f66384a3e4954a2359444ef094a3ec3cd6a24ef6fb8647b9e317ddeec7d2a5"
+    },
+    {
+      "id": "lrn_cc12b3094591",
+      "node": "ajna",
+      "theorem": "It is typically combined with a given name to form the full name of a person, although several given names and surnames are possible in the full name.",
+      "sat": "SAT_100",
+      "sha256": "0dc98f7cb7dd09c7435fd0c715d6b07ebb8959391faadf3dc00bcb3c903b456f"
+    },
+    {
+      "id": "lrn_54cf0cbcd8dd",
+      "node": "ajna",
+      "theorem": "In modern times most surnames are hereditary, although in most countries a person has a legal right to change their name.",
+      "sat": "SAT_100",
+      "sha256": "add9d9fb9df1f20268600d3a50c14e81d2d396dc28d35bccdf4785d29b3d749a"
+    },
+    {
+      "id": "lrn_aeb996226d3f",
+      "node": "ajna",
+      "theorem": "In grammar, a conjunction is a part of speech that connects words, phrases, or clauses, which are called its conjuncts.",
+      "sat": "SAT_100",
+      "sha256": "117b44c3c5dbe722efe45331fbff3a022f57b7d8702c9d57c126b4e281132174"
+    },
+    {
+      "id": "lrn_a742da2a9c74",
+      "node": "ajna",
+      "theorem": "That description is vague enough to overlap with those of other parts of speech because what constitutes a \"conjunction\" must be defined for each language.",
+      "sat": "SAT_100",
+      "sha256": "2b04044c80b5d631caf1f8d1f3cd77c42709c17b6a3e44dc94080070f85f96a4"
+    },
+    {
+      "id": "lrn_3486a0a9f787",
+      "node": "ajna",
+      "theorem": "In English, a given word may have several senses and in some contexts be a preposition but a conjunction in others, depending on the syntax.",
+      "sat": "SAT_100",
+      "sha256": "d138c28a88df305a0cfd5429715b86e28e9b7133b46bdf58ed967535c7c7ca19"
+    },
+    {
+      "id": "lrn_8a3d56d115c2",
+      "node": "ajna",
+      "theorem": "For example, after is a preposition in \"he left after the fight\" but a conjunction in \"he left after they fought\".",
+      "sat": "SAT_100",
+      "sha256": "21785c6feba94401d2cde1705c7e48098d15599881a2c88224bcb0a4a79ac0f1"
+    },
+    {
+      "id": "lrn_aabddde6e800",
+      "node": "ajna",
+      "theorem": "Elliot John Gleave, conocido como Example, es un cantautor, productor y DJ británico perteneciente al sello discográfico Epic Records y Sony Music.",
+      "sat": "SAT_100",
+      "sha256": "93a90a015af6dfd142f66517fef91ace39ddd7bf47f601308c89e2762589112e"
+    },
+    {
+      "id": "lrn_447907ab6a81",
+      "node": "ajna",
+      "theorem": "Elliot is a personal name that can serve as either a surname or a given name.",
+      "sat": "SAT_100",
+      "sha256": "5fd20ad977a0328d7a0773fdfe3ad591a6cedbb6265d41df26aa435ac8ad7dbc"
+    },
+    {
+      "id": "lrn_2fc8ac16dd74",
+      "node": "ajna",
+      "theorem": "Although the given name has historically been given to males, females have increasingly been given the name as well in the United States.",
+      "sat": "SAT_100",
+      "sha256": "8e42787292286309bff7dfc451a668b4fbc0d236bdc3a72bc0ace05b50076000"
+    },
+    {
+      "id": "lrn_04f51a160d1f",
+      "node": "ajna",
+      "theorem": "United hace referencia a varios artículos:",
+      "sat": "SAT_100",
+      "sha256": "51c082e91c2e106ae51456c02001dd3cafb549270eb7166e5d9f74bb05ee2075"
+    },
+    {
+      "id": "lrn_12e79e10143c",
+      "node": "ajna",
+      "theorem": "Artículo puede referirse a:Artículo (gramática); en gramática, tipo de determinante.",
+      "sat": "SAT_100",
+      "sha256": "c829872d29f9928182ef3808414702082c2e892d264963de6ad906c4869b11f1"
+    },
+    {
+      "id": "lrn_5ac682fb148a",
+      "node": "ajna",
+      "theorem": "Artículo (derecho), cada una de las disposiciones, generalmente enumeradas de forma consecutiva, que conforman un cuerpo legal.",
+      "sat": "SAT_100",
+      "sha256": "0aadfaa5003bea580fa3cf5bc4c3bc9a7e57692b06c0de1e6e97e7865cc7737c"
+    },
+    {
+      "id": "lrn_17a5475c303a",
+      "node": "ajna",
+      "theorem": "Artículo (publicación), texto en una publicación que trata de un acontecimiento o asunto específico.",
+      "sat": "SAT_100",
+      "sha256": "59c4e11ccbfb3febe70dab6fdc30f706baccbdd37459a7c3b223bf8041ec161e"
+    },
+    {
+      "id": "lrn_83f70e5327b1",
+      "node": "ajna",
+      "theorem": "Artículo científico, trabajo de investigación publicado en alguna revista especializada.",
+      "sat": "SAT_100",
+      "sha256": "82e4c1f3bc5fc40de1c7c94ceadeae1c2b5723fd1cab0b30db2eda24c0ab4863"
+    },
+    {
+      "id": "lrn_9fec5714234e",
+      "node": "ajna",
+      "theorem": "Artículo periodístico, artículo publicado en un periódico o revista sobre temas noticiosos u otros de interés público y general.",
+      "sat": "SAT_100",
+      "sha256": "286c6dd1183de5d50c138f2e0b1b9ef5eff5a3f4907c8d9259d74442ff06d52f"
+    },
+    {
+      "id": "lrn_6fa0f543c96f",
+      "node": "ajna",
+      "theorem": "Artículo (Wikipedia), página del espacio principal de Wikipedia con contenido enciclopédico.",
+      "sat": "SAT_100",
+      "sha256": "1f48fd2ee31939e36b6dbe9b7807594c10225cf2099bc2263ee01852a888df33"
+    },
+    {
+      "id": "lrn_a3015ba73ef9",
+      "node": "ajna",
+      "theorem": "al contenido de CO2, un examen de sangre; al contenido GC, una característica del genoma; al contenido abierto: artículos, dibujos, audios o videos publicados bajo una licencia no restrictiva y bajo un formato que permita explícitamente su copia, distribución y modificación.",
+      "sat": "SAT_100",
+      "sha256": "286a7a7ee1b720470696dd10d6b7b2c5203735e4391a56db6d8b5ae21439ac01"
+    },
+    {
+      "id": "lrn_5db82f10b94b",
+      "node": "ajna",
+      "theorem": "al contenido libre: cualquier obra funcional, de arte u otro contenido creativo que no posee restricciones legales significativas en relación con el derecho de uso, la redistribución y la creación de versiones modificadas o derivadas por parte de terceros.",
+      "sat": "SAT_100",
+      "sha256": "03b29d3f33442fa6213fbd3c11c272830496f25fa3a4ead6c9450d82a828bd79"
+    },
+    {
+      "id": "lrn_256e62e4d973",
+      "node": "ajna",
+      "theorem": "al contenido energético, la cantidad de energía necesaria para la fabricación y suministro de un producto, material o servicio desde la extracción de la materia prima hasta su desecho o eliminación.",
+      "sat": "SAT_100",
+      "sha256": "abc969bbf97984491a6bc59b2227465f143cfdb5827f6b9d467874e92c764a65"
+    },
+    {
+      "id": "lrn_d600c8e88fa3",
+      "node": "ajna",
+      "theorem": "al contenido pornográfico, al material audiovisual que muestra actos sexuales de manera explícita.",
+      "sat": "SAT_100",
+      "sha256": "a211c06f492b7d81392d12aa564ed204aa82d8b9213353ce6d38f8a18eb6ffb5"
+    },
+    {
+      "id": "lrn_86537cab9009",
+      "node": "ajna",
+      "theorem": "a la creación de contenido, la producción de material audiovisual para difusión entre usuarios de internet.",
+      "sat": "SAT_100",
+      "sha256": "bf235eea21909020977d7faafd449a54c49b921f3bd064826b4e8b4e5d3483c1"
+    },
+    {
+      "id": "lrn_bae70f6275e5",
+      "node": "ajna",
+      "theorem": "Contenido is a Mexican monthly general interest magazine covering articles on the experience of people.",
+      "sat": "SAT_100",
+      "sha256": "0bb8266201c6f677848afef51d83b293249b480099958fd25535214e3dcd092a"
+    },
+    {
+      "id": "lrn_8011928c84ae",
+      "node": "ajna",
+      "theorem": "Una revista, magacín o magazín es una publicación, pública o privada, de edición periódica.",
+      "sat": "SAT_100",
+      "sha256": "bdca3c53f2b7560be9313434ce65ef7a4e3e902853c0feb079b8a20217af70af"
+    },
+    {
+      "id": "lrn_3fdde7b4bfdd",
+      "node": "ajna",
+      "theorem": "Suelen estar impresas en papel de mejor calidad, con encuadernación más cuidada y mayor espacio destinado a la documentación gráfica.",
+      "sat": "SAT_100",
+      "sha256": "9cca373067bbfb20cd905f43843690d53d6687708c6cf907e206a62f5b2093ec"
+    },
+    {
+      "id": "lrn_0dbaf09dec1e",
+      "node": "ajna",
+      "theorem": "Según el tema en el que se enfoque la revista, traerá contenidos que se suponen de interés general para el público de estas publicaciones.",
+      "sat": "SAT_100",
+      "sha256": "996dd43dd0d6790da70a1850c429604630a51a5e269764d515c7fa54cddccbc1"
+    },
+    {
+      "id": "lrn_f51ea5f42c1e",
+      "node": "ajna",
+      "theorem": "A magazine is a periodical publication, print or digital, produced on a regular schedule, that contains any of a variety of subject-oriented textual and visual content forms.",
+      "sat": "SAT_100",
+      "sha256": "ce6487e4b02b2e8a25ee74bcfeb40b1ea2238f755c474eed07b18eaaa3c87d3d"
+    },
+    {
+      "id": "lrn_510fb0395c3a",
+      "node": "ajna",
+      "theorem": "Magazines are generally financed by advertising, purchase price, prepaid subscriptions, or by a combination of the three.",
+      "sat": "SAT_100",
+      "sha256": "50a7a36b99a4d3000ecc5adee8c536c82b731282f1c541bcf90c750ed3dd48d0"
+    },
+    {
+      "id": "lrn_360e7dcbe32f",
+      "node": "ajna",
+      "theorem": "They are categorised by their frequency of publication, their target audiences, their subjects of focus, and their tones or approach.",
+      "sat": "SAT_100",
+      "sha256": "caa4b91ef1f986f944763d5dd1db5f222f044e00b34ae80f4724e01a6099f0be"
+    },
+    {
+      "id": "lrn_5c58483bff59",
+      "node": "ajna",
+      "theorem": "Classification is the activity of assigning objects to some pre-existing classes or categories.",
+      "sat": "SAT_100",
+      "sha256": "5912c72a91d59661e57141916cb123979ccd8579af5415b24dbd1ec947058978"
+    },
+    {
+      "id": "lrn_6dda18cf2f52",
+      "node": "ajna",
+      "theorem": "This is distinct from the task of establishing the classes themselves.",
+      "sat": "SAT_100",
+      "sha256": "d9628622fb659c1dc226c13b9cc097d0bf44d18ec355d57627c78ef4077966f2"
+    },
+    {
+      "id": "lrn_a2361c3edc6f",
+      "node": "ajna",
+      "theorem": "A class is generally a group or category defined by some classification.",
+      "sat": "SAT_100",
+      "sha256": "802e36d073f8ade7da68e107f7a01dd8e43e4933ba2d930bc57aeeb63dacbd68"
+    },
+    {
+      "id": "lrn_086b7806b9ef",
+      "node": "ajna",
+      "theorem": "A definition is a semantic statement of the meaning of a term.",
+      "sat": "SAT_100",
+      "sha256": "5161d3533c3b470055beb896d536fe62c74266375d4adccd008da598cf18e5ac"
+    },
+    {
+      "id": "lrn_a1999db9cfc0",
+      "node": "ajna",
+      "theorem": "Definitions can be classified into two large categories: intensional definitions, which try to give the sense of a term, such as a typical dictionary definition, and extensional definitions, which try to list the objects that a term describes.",
+      "sat": "SAT_100",
+      "sha256": "0edcabdf4e567c6a7ff5d5af3025166c8797caabd597a29faf1cbaec2ea2f413"
+    },
+    {
+      "id": "lrn_e35e5d6b6306",
+      "node": "ajna",
+      "theorem": "Another important category of definitions is the class of ostensive definitions, which convey the meaning of a term by pointing out examples.",
+      "sat": "SAT_100",
+      "sha256": "a483ae1e4fc1d52ff88264114374809cf5d8a221f31f3b204cc562cb955b4fe9"
+    },
+    {
+      "id": "lrn_9ca71cebbc45",
+      "node": "ajna",
+      "theorem": "A term may have many different senses and multiple meanings, and thus require multiple definitions.",
+      "sat": "SAT_100",
+      "sha256": "db24f26d231435b074d0078166b7d122c0679ae66a4ae7344be14cb5d5af4998"
+    },
+    {
+      "id": "lrn_b59d3474dced",
+      "node": "ajna",
+      "theorem": "El término Múltiple puede referirse a:Múltiples de un motor de combustión interna.",
+      "sat": "SAT_100",
+      "sha256": "7927abfde4b72434fb393a4a1086738940d6c324fcc0dfdf9916db6704171e00"
+    },
+    {
+      "id": "lrn_b6d57f3ac08b",
+      "node": "ajna",
+      "theorem": "Múltiple de escape de un motor de combustión interna.",
+      "sat": "SAT_100",
+      "sha256": "f7642853bd206cfc9d386886d447291a6d2fd7a9ce196c5b54621d90447e7d0a"
+    },
+    {
+      "id": "lrn_2ccdb3358fcd",
+      "node": "ajna",
+      "theorem": "Regleta multicontactos también conocida como Múltiple.",
+      "sat": "SAT_100",
+      "sha256": "94e975c65bfac118bc3f3d022c5eb8ce91d1d9fa19f48e8806f482c1692c91af"
+    },
+    {
+      "id": "lrn_a097ae1675dc",
+      "node": "ajna",
+      "theorem": "Una regleta multicontactos o, simplemente, multicontactos —también zapatilla eléctrica, en España y Guínea Ecuatorial también se le puede llamar ladrón; en Chile es llamado alargador; en Colombia, se le llama multitoma o extensión.",
+      "sat": "SAT_100",
+      "sha256": "a4e265b375654cb8be3ea076cfe020d4ffa60fe34ba71ac0b961de2ff89e0f03"
+    },
+    {
+      "id": "lrn_7160448e47c2",
+      "node": "ajna",
+      "theorem": "Suele tener un interruptor de encendido / apagado y un fusible anticortocircuitos.",
+      "sat": "SAT_100",
+      "sha256": "d977019a9ce35bec684eaac7fb181a321c84df59312992a27c7280a159b97d4c"
+    },
+    {
+      "id": "lrn_814a6030f4bf",
+      "node": "ajna",
+      "theorem": "En los últimos modelos se puede apagar o encender con un mando a distancia o un control X10.",
+      "sat": "SAT_100",
+      "sha256": "be7b0a4d255aa4a4ecb70ae6bf4f2ed3e151911b762cd3435b9f7dc3f18d64ea"
+    },
+    {
+      "id": "lrn_82442994d871",
+      "node": "ajna",
+      "theorem": "Se usa al haber varios aparatos eléctricos muy próximos, en especial los de audio/video y computadoras.",
+      "sat": "SAT_100",
+      "sha256": "a497ee0178c7586f19971c7afcda6b664157c2852a5a955d2d1e5126f38e0e57"
+    },
+    {
+      "id": "lrn_11ae077e6c94",
+      "node": "ajna",
+      "theorem": "Un aparato, es un conjunto de piezas organizadas en distintos dispositivos o mecanismos, eléctricos o electrónicos, que realizan una función específica.",
+      "sat": "SAT_100",
+      "sha256": "15079a35ecd4688f8877d587db2dffbfe5b448a607ea6aff77dc344a4a7781c3"
+    },
+    {
+      "id": "lrn_0fcdbbc2e128",
+      "node": "ajna",
+      "theorem": "Es decir, una butaca no es un aparato porque aunque es un conjunto de piezas no tiene elementos mecánicos o eléctricos para llevar a cabo su funcionamiento, pero una silla que tiene palancas para cambiar la altura de algunas de sus partes si puede ser un aparato.",
+      "sat": "SAT_100",
+      "sha256": "a35d76aadbbc62f7d461796a5ce992a7c4b8593369ba88d3c2b3e13a71ad8190"
+    },
+    {
+      "id": "lrn_953ad133847f",
+      "node": "ajna",
+      "theorem": "El término real hace referencia a varias definiciones:",
+      "sat": "SAT_100",
+      "sha256": "6ab73b9f25b07b5a7329f2f2d3329595851ee452dbbb16882c55934c21d0b65a"
+    },
+    {
+      "id": "lrn_06a65ff62774",
+      "node": "ajna",
+      "theorem": "Una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución.",
+      "sat": "SAT_100",
+      "sha256": "a2596242bb2362fb7d0e5ed4020bc1ba6fcfbad404d1b5d28a53463a09cef529"
+    },
+    {
+      "id": "lrn_8a143fcaefc9",
+      "node": "ajna",
+      "theorem": "Aspira a determinar, por escrito u oralmente, de modo claro y exacto, las cualidades esenciales del tema de que se trate.",
+      "sat": "SAT_100",
+      "sha256": "acb313262a9cd40950de39e377ec9a935fb2c978fd1926246bcf7b572ab424c3"
+    },
+    {
+      "id": "lrn_837729b6564a",
+      "node": "ajna",
+      "theorem": "EXACTO, un acrónimo de Extreme ACcuracy Tasked Ordnance es un rifle de francotirador que dispara balas inteligentes desarrolladas por DARPA por Lockheed Martin y Teledyne Scientific & Imaging en noviembre de 2008.",
+      "sat": "SAT_100",
+      "sha256": "51fa37d2a9a99d6f5353d489107e6dd89ab695855170ab9a85464fb981dae373"
+    },
+    {
+      "id": "lrn_084654d821a1",
+      "node": "ajna",
+      "theorem": "A mediados de 2016, Rusia reveló que estaba desarrollando una \"bala inteligente\" similar diseñada para golpear objetivos a una distancia de hasta 10 kilómetros.",
+      "sat": "SAT_100",
+      "sha256": "a42d5a576aa9e5f0f30c8b123b66e7cd6da841ed99b059094630d412d1703ede"
+    },
+    {
+      "id": "lrn_966fa8813e10",
+      "node": "ajna",
+      "theorem": "EXACTO, an acronym of \"Extreme Accuracy Tasked Ordnance\", is a sniper rifle firing smart bullets being developed for DARPA by Lockheed Martin and Teledyne Scientific & Imaging in November 2008.",
+      "sat": "SAT_100",
+      "sha256": "878725bf725bf91e41af1bd00ec1cd530bbe08b8bf268f80c7f92bb4387e4f97"
+    },
+    {
+      "id": "lrn_7b2bde74f469",
+      "node": "ajna",
+      "theorem": "Development or developing may refer to:",
+      "sat": "SAT_100",
+      "sha256": "7e3ffdf6c85b426d2a05b5e83c09eb47c0fb121d547e13ac762a813593d04d8e"
+    },
+    {
+      "id": "lrn_0a955c4ff96c",
+      "node": "ajna",
+      "theorem": "Development es el tercer álbum de la banda de Nu metal Nonpoint, también siendo su último álbum lanzado junto a MCA Records.",
+      "sat": "SAT_100",
+      "sha256": "262a2c4f51e01a596f9c8281c21ab7d47133c644937399c830dfbe5ea5416886"
+    },
+    {
+      "id": "lrn_5b790af19a8b",
+      "node": "ajna",
+      "theorem": "Nonpoint es una banda de metal alternativo y hard rock estadounidense, radicada en Fort Lauderdale, Florida, originaria de Bayamon, Puerto Rico.",
+      "sat": "SAT_100",
+      "sha256": "af0b88d9cc0fce4ffb17d1a095e89a820ebb131974a12bd0e8422eae1208229a"
+    },
+    {
+      "id": "lrn_d603d22ea46d",
+      "node": "ajna",
+      "theorem": "La banda, actualmente, está conformada por el vocalista Elias Soriano, el baterista Robb Rivera, el guitarrista rítmico Rasheed Thomas, el bajista Adam Woloszyn y el guitarrista principal Jaysin Zeilstra.",
+      "sat": "SAT_100",
+      "sha256": "eac74c39e976326047d9f13d99404492e88d3c1df0848c45287b7d67ed473330"
+    },
+    {
+      "id": "lrn_3d81e3c8b955",
+      "node": "ajna",
+      "theorem": "Nonpoint is an American heavy metal band from Fort Lauderdale, Florida.",
+      "sat": "SAT_100",
+      "sha256": "4bdaa9ce5e021145300dafee7f8e359df3dcc75fe8c09ea2b711169ce0d975a2"
+    },
+    {
+      "id": "lrn_ed181b7c819a",
+      "node": "ajna",
+      "theorem": "The band currently consists of drummer Robb Rivera, lead vocalist Elias Soriano, rhythm guitarist Rasheed Thomas, bassist Adam Woloszyn, and lead guitarist Jaysin Zeilstra.",
+      "sat": "SAT_100",
+      "sha256": "f7b0ce07687cb3048f2b1cba258b378bb7562f0beaa07ed2f139eaa966918169"
+    },
+    {
+      "id": "lrn_8a62e9147b29",
+      "node": "ajna",
+      "theorem": "Rhythm generally means a \"movement marked by the regulated succession of strong and weak elements, or of opposite or different conditions\".",
+      "sat": "SAT_100",
+      "sha256": "5045e28f6f5c6d66808c85e1e57e1230df44ad99eec74b9decd45336f935f21b"
+    },
+    {
+      "id": "lrn_90b1a0533629",
+      "node": "ajna",
+      "theorem": "It most commonly refers to such a movement of musical beats, for instance in music, poetry, mechanical operations, and biological processes.",
+      "sat": "SAT_100",
+      "sha256": "f9a1398e78ded4554025fe0d22f73c647ac135c2a058fc622bdbc35157fab8dd"
+    },
+    {
+      "id": "lrn_bea88cbae830",
+      "node": "ajna",
+      "theorem": "This general meaning of regular recurrence or pattern in time can apply to a wide variety of cyclical natural phenomena having a periodicity or frequency of anything from microseconds to several seconds ; to several minutes or hours, or, at the most extreme, even over many years.",
+      "sat": "SAT_100",
+      "sha256": "8eec789e92c6cc608657cb79034e719087afb22eb18c47a7614ab12df3be6852"
+    },
+    {
+      "id": "lrn_ad0ab32aaca1",
+      "node": "ajna",
+      "theorem": "A pattern is a regularity in the world, in human-made design, or in abstract ideas.",
+      "sat": "SAT_100",
+      "sha256": "c86a44721738dc717b0117cf9535bf2a78d9d466df2a53d53627667345032452"
+    },
+    {
+      "id": "lrn_d2c1f12a842c",
+      "node": "ajna",
+      "theorem": "As such, the elements of a pattern repeat in a predictable and logical manner.",
+      "sat": "SAT_100",
+      "sha256": "ac8493a405d60fba4a23f67a0a59029eafa76c595915e0e89e4a0d34532165fa"
+    },
+    {
+      "id": "lrn_21e3bfeb3ad7",
+      "node": "ajna",
+      "theorem": "There exists countless kinds of unclassified patterns, present in everyday nature, fashion, many artistic areas, as well as a connection with mathematics.",
+      "sat": "SAT_100",
+      "sha256": "4adf512d2e0a4b87a6ce914117f4d92fd44c04a621c40b1049ef706c252c586e"
+    },
+    {
+      "id": "lrn_dc5c5b072b47",
+      "node": "ajna",
+      "theorem": "A geometric pattern is a type of pattern formed of repeating geometric shapes and typically repeated like a wallpaper design.",
+      "sat": "SAT_100",
+      "sha256": "2c68351e0bc938aa26b75d26fb7b83bf5c2d347b7f09944b896c08b9ea29e872"
+    },
+    {
+      "id": "lrn_ebff2e1e454e",
+      "node": "ajna",
+      "theorem": "El fondo de pantalla es en ordenadores personales, tabletas y dispositivos de comunicación, la imagen que se utilizado en el fondo de una interfaz gráfica de usuario en una pantalla de ordenador y un dispositivo móvil.",
+      "sat": "SAT_100",
+      "sha256": "a88edec21cef1485814eff340beef22871984a10ffeccfdc33501c13b2d01668"
+    },
+    {
+      "id": "lrn_d501304936d0",
+      "node": "ajna",
+      "theorem": "Wallpaper is used in interior decoration to cover the interior walls of domestic and public buildings.",
+      "sat": "SAT_100",
+      "sha256": "565404d3b7d8704eb3e006a43de9b88b58279308807f160f7942c7506a31218a"
+    },
+    {
+      "id": "lrn_f9ed355b03f2",
+      "node": "ajna",
+      "theorem": "It is usually sold in rolls and is applied onto a wall using wallpaper paste.",
+      "sat": "SAT_100",
+      "sha256": "0f64b51d1a4d82ad41b4e4ef9a85866d3a9bff1e6eea2640dbdc9589940804ee"
+    },
+    {
+      "id": "lrn_b38c595876bb",
+      "node": "ajna",
+      "theorem": "Wallpapers can come plain as \"lining paper\" to help cover uneven surfaces and minor wall defects, \"textured\", plain with a regular repeating pattern design, or with a single non-repeating large design carried over a set of sheets.",
+      "sat": "SAT_100",
+      "sha256": "a0174466c7accd37361e68cc1867d3c2ecb0e4cd62767b0cc4c747b7823cb53a"
+    },
+    {
+      "id": "lrn_e76fd1818bd5",
+      "node": "ajna",
+      "theorem": "Estándar (del inglés standard, «estandarte») puede hacer referencia a:TecnologíaNorma (tecnología) Estandarización Estándares web, especificaciones de la World Wide Web.",
+      "sat": "SAT_100",
+      "sha256": "3cd8cc03a89811c999445b5277cb40be7a9ebdb34fa1b9abe9d05940935a4f82"
+    },
+    {
+      "id": "lrn_2e308d3e41c8",
+      "node": "ajna",
+      "theorem": "RIM-66 Standard, misil.MúsicaEstándar en música es un esquema básico para entender una pieza.",
+      "sat": "SAT_100",
+      "sha256": "80f245fcbfc82528520f430425fa03e4fadd4395e695123ec2b3e2663755f3c2"
+    },
+    {
+      "id": "lrn_339a84e2587a",
+      "node": "ajna",
+      "theorem": "Se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica.",
+      "sat": "SAT_100",
+      "sha256": "997bf5ed4562230370e369ba1b3c7fcfe7cc45feb7179bb3e73c6623ea27eed9"
+    },
+    {
+      "id": "lrn_41a040839f81",
+      "node": "ajna",
+      "theorem": "Estándar del jazz es un tema que ha adquirido cierta notoriedad, que es conocido por todos los músicos y ha sido objeto de numerosas versiones.",
+      "sat": "SAT_100",
+      "sha256": "7625f7bf82abe9b0ddfb5133edb0f8122daf1c65d6efdb7bd86dc6e96f3e7311"
+    },
+    {
+      "id": "lrn_c5ed7bccfa59",
+      "node": "ajna",
+      "theorem": "Estándar del bluesEmpresasStandard Bank, entidad bancaria.",
+      "sat": "SAT_100",
+      "sha256": "2140134f600bee0442920ed1ef17d8c311411cd2e44c4db717461817ff804a37"
+    },
+    {
+      "id": "lrn_54633415a4ae",
+      "node": "ajna",
+      "theorem": "The Standard, periódico de Kenia.MisceláneasStandard (Illinois), localidad estadounidense.",
+      "sat": "SAT_100",
+      "sha256": "a7e44200fe86d8b8048534e5b44c8b23edb2ac20308d75a7406461718054261f"
+    },
+    {
+      "id": "lrn_1d8a47236f2a",
+      "node": "ajna",
+      "theorem": "Localidad es una división territorial o administrativa genérica para cualquier núcleo de población, con identidad propia.",
+      "sat": "SAT_100",
+      "sha256": "a069610022dc40e9e193ee3ff1614f3b942ac90fdd442bdbe1e3382a0af4f57a"
+    },
+    {
+      "id": "lrn_82b3112b42bb",
+      "node": "ajna",
+      "theorem": "Puede ser tanto un núcleo de gran tamaño y muy poblado o núcleo de pequeño tamaño y pocos habitantes.",
+      "sat": "SAT_100",
+      "sha256": "3c4636665841194ca208f9fb7778013c7d02f03b1bd71bc2f4bef6015e32cc52"
+    },
+    {
+      "id": "lrn_17c9d7af03c6",
+      "node": "ajna",
+      "theorem": "También existen localidades despobladas.",
+      "sat": "SAT_100",
+      "sha256": "be2b8b766035309ed5144ee1bc6b7a9003b537522653454740d2bcf75d213f8d"
+    },
+    {
+      "id": "deep_EAD45EEFE00F",
+      "node": "ajna",
+      "theorem": "Investigación científica OpenAlex (2023): A neuro-vector-symbolic architecture for solving Raven’s progressive matrices.",
+      "sat": "SAT_100",
+      "sha256": "142d5805231c4978a174e715345a2e7446cfed88e70d0b128f094c77a8686e51"
+    },
+    {
+      "id": "deep_C1465089EEB6",
+      "node": "ajna",
+      "theorem": "Investigación científica OpenAlex (2020): Neuro-Symbolic Architectures for Context Understanding.",
+      "sat": "SAT_100",
+      "sha256": "51ec9c7cc5eb26ffd5768097b53f8badcfb8cc870d50c4492ff9635c6aca96c6"
+    },
+    {
+      "id": "deep_388D25CD932A",
+      "node": "ajna",
+      "theorem": "Investigación científica OpenAlex (2024): A Remedy to Compute-in-Memory with Dynamic Random Access Memory: 1FeFET-1C Technology for Neuro-Symbolic AI.",
+      "sat": "SAT_100",
+      "sha256": "665b09fc42edf24571a478d9ad39e81060902fdc56099757a5abb8bcc44f787a"
+    },
+    {
+      "id": "deep_CC3C4378A9A0",
+      "node": "ajna",
+      "theorem": "Investigación científica OpenAlex (2023): In-memory factorization of holographic perceptual representations.",
+      "sat": "SAT_100",
+      "sha256": "cde9005054215436642350ee2de3d38ab81dfded86e1eacf97b5038895ccb712"
+    },
+    {
+      "id": "deep_5670EC77BFA7",
+      "node": "ajna",
+      "theorem": "Investigación científica OpenAlex (2026): From Perception to Reasoning: Knowledge Graphs, Neuro-Symbolic AI, and Explainable Artificial Intelligence in Autonomous Vehicles.",
+      "sat": "SAT_100",
+      "sha256": "91be9dcbc98a92062fbcd6691abf9403fc062c833b6dc7fb752d5286178910e9"
+    },
+    {
+      "id": "deep_4CDE3D00926B",
+      "node": "ajna",
+      "theorem": "Investigación científica OpenAlex (2026): ALVIN - A schema for next generation Agential (non-Agentic, non-LLM) Artificial Intelligence with Agential Learning via Vector-Invariant Networks.",
+      "sat": "SAT_100",
+      "sha256": "9a5ececb4dca5ab820565b475b69ee8af66caa4a179d9d03e6cd43e61520bb37"
+    }
+  ]
+}

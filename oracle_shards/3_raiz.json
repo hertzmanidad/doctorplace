@@ -1,0 +1,23 @@
+{
+  "shard": "3_raiz",
+  "harmonic_hz": 396,
+  "count": 2,
+  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "axioms": [
+    {
+      "id": "inv_zero_srv_9d7e1df09d",
+      "node": "raiz",
+      "theorem": "Soberanía Sin Intermediarios AN/01: toda liquidación de verdad verificada SAT_100 opera directamente sobre el consenso público de Base Mainnet (USDC) y almacenamiento abierto inmutable sin pasarelas externas.",
+      "sat": "SAT_100",
+      "sha256": "eee2950570f33c723fc1bbe3ef6bdeae6a1c80cf8ef46428b041c63f2bbe2d03"
+    },
+    {
+      "id": "inv_surv_7cea7410c2",
+      "node": "raiz",
+      "theorem": "Ley de Supervivencia AN/01: todo fallo binario, sintáctico o de cuota se neutraliza mediante restauración determinista hacia el último invariante SAT_100.",
+      "sat": "SAT_100",
+      "sha256": "497c9556935909c91bd33a50082243ebb5c333e454387fc724b1b73918ac8565"
+    }
+  ]
+}

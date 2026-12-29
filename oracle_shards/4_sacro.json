@@ -1,0 +1,240 @@
+{
+  "shard": "4_sacro",
+  "harmonic_hz": 417,
+  "count": 33,
+  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "axioms": [
+    {
+      "id": "1ba1a823aa152335",
+      "node": "sacro",
+      "theorem": "El Movimiento metabolista es una corriente arquitectónica contemporánea conformada por un grupo de arquitectos japoneses y urbanistas unidos bajo el nombre de los Metabolistas unidos por Kenzō Tange",
+      "sat": "SAT_100",
+      "sha256": "0e81fe106638213eb509d79703950c3840686cc89d4bda53a593d75534eedecf"
+    },
+    {
+      "id": "da760053fccba6e4",
+      "node": "sacro",
+      "theorem": "Conciencia, en su forma más simple, es cuando el sujeto percibe algún objeto externo a un estado dentro de sí mismo.​ Sin embargo, su naturaleza ha dado lugar a milenios de análisis, explicaciones y debates por parte de filósofos, teólogos y toda la ciencia",
+      "sat": "SAT_100",
+      "sha256": "b8da2b6b94a3c35b59c7ad66e6cbec4fcdac55f68edbcd1ce6a8e3f2b6c9f8f6"
+    },
+    {
+      "id": "4c8d4fecab0c89ba",
+      "node": "sacro",
+      "theorem": "El concepto de yo​ y su etimología latina ego ​ es un término difícil de definir debido a sus diferentes acepciones.​ A lo largo de la historia su definición se ha relacionado con otros términos como psique, ser, alma o conciencia",
+      "sat": "SAT_100",
+      "sha256": "02aa59fa1a6241d11fb358816b54a9093df7fc8be8b5dd91a0c1622f39c463ac"
+    },
+    {
+      "id": "08711d9d816a5cbc",
+      "node": "sacro",
+      "theorem": "La palabra sánscrita līlā en sánscrito: लीला significa literalmente ‘pasatiempo’, ‘juego’ o ‘diversión’, asociado a características divinas",
+      "sat": "SAT_100",
+      "sha256": "dd782a29d120d0a67a850a60c0ead89699a0b6028b5a47871cfd10cbcd1bacb2"
+    },
+    {
+      "id": "a638a2b1537d4ec5",
+      "node": "sacro",
+      "theorem": "El espíritu humano es un componente filosófico, psicológico, artístico, y de conocimiento humano - la parte espiritual o mental de la humanidad",
+      "sat": "SAT_100",
+      "sha256": "245b08856af3d07087ab984ed5ea6aea3129450033da5add8c98917e1e2f8530"
+    },
+    {
+      "id": "5eba08487a26554a",
+      "node": "sacro",
+      "theorem": "La naturaleza humana o humanidad es el concepto filosófico según el cual los seres humanos tienden a compartir una serie de características distintivas inherentes, que incluyen formas de pensar, sentir y actuar.",
+      "sat": "SAT_100",
+      "sha256": "28255ac4742f8db2cea5422aa387cac74cd867037aa11f38f3673d12e61a10a3"
+    },
+    {
+      "id": "d8301b6a0ad09332",
+      "node": "sacro",
+      "theorem": "Sus indagaciones elementales se centran en la percepción extrasensorial, telepatía, precognición, clarividencia, psicoquinesis, psicometría, sincronicidad, etc",
+      "sat": "SAT_100",
+      "sha256": "ed1f022d718e2e1961ffea7d96ce427fd809b648916f5c2760ad52c6a9177d6a"
+    },
+    {
+      "id": "687d6d77ec2d00ae",
+      "node": "sacro",
+      "theorem": "Un estado alterado de consciencia ASC en inglés ​ o estado modificado de consciencia es una condición significativamente diferente al estado de vigilia atenta, es decir, distinta al estado de ondas beta propio de la fase circadiana en la que estamos despiertos",
+      "sat": "SAT_100",
+      "sha256": "e8f95bf685d876beb98a0de4346c96fdcc23514de53ef70a3f4c51ae127210e9"
+    },
+    {
+      "id": "b969f7daf958c7ca",
+      "node": "sacro",
+      "theorem": "La sabiduría convencional no es necesariamente verdadera",
+      "sat": "SAT_100",
+      "sha256": "443908138e146a3cb8736618e034b8f7dd32beedc3844984a2c76bedd9bdc3f6"
+    },
+    {
+      "id": "804042e3d1026c55",
+      "node": "sacro",
+      "theorem": "Asimismo, para obtener alguna fuente directa, por ejemplo la escritura, mediante métodos de lingüística comparativa se pueden reconstruir datos relativos a lenguas sumamente antiguas",
+      "sat": "SAT_100",
+      "sha256": "9d2162b8e43f769a3afa87fa4a78cf6da8eac12888f71fd001ded1b9e8d47f67"
+    },
+    {
+      "id": "f01a309f3d416171",
+      "node": "sacro",
+      "theorem": "El bar símbolo: bar es una unidad de presión, pero no es parte del Sistema Internacional de unidades SI",
+      "sat": "SAT_100",
+      "sha256": "0f5f87e919c931cbb67d3a824331204b58e1b5df359b8525a87e72ee4cde6039"
+    },
+    {
+      "id": "05a949008f2b11f7",
+      "node": "sacro",
+      "theorem": "El término energía del griego ἐνέργεια enérgeia, ‘actividad’; de ἐνεργóς energós, ‘fuerza de acción’ o ‘fuerza de trabajo’ tiene diversas acepciones y definiciones, relacionadas con la idea de una capacidad para obrar, surgir, transformar o poner en movimiento",
+      "sat": "SAT_100",
+      "sha256": "6f2ba7ad5911217b46b9c6a850d952978867eb9b428fdbc2c81fc3e564868749"
+    },
+    {
+      "id": "56c50426bb64444d",
+      "node": "sacro",
+      "theorem": "El término «filantropía» designa, en general, el amor por la especie humana y a todo lo que a la humanidad respecta, expresada en la ayuda desinteresada a los demás",
+      "sat": "SAT_100",
+      "sha256": "e77cb27a44453e0badb9ec36017eae2e66cc20409cd15be9fc632dd0d4bf5be1"
+    },
+    {
+      "id": "035be66fab3e3924",
+      "node": "sacro",
+      "theorem": "Esto sucede al explicar las revoluciones políticas y sociales por la contradicción entre las fuerzas productivas y las relaciones de producción y por la lucha de clases",
+      "sat": "SAT_100",
+      "sha256": "0a403580e4b12609b9e951a708d0a9fa69ce684a9eb440a618b6929ed6f07c42"
+    },
+    {
+      "id": "4813ce94e07131d4",
+      "node": "sacro",
+      "theorem": "El viaje a través del tiempo, también denominado viaje transtemporal, es un concepto que alude al desplazamiento hacia adelante o hacia atrás en diferentes puntos del tiempo, de forma análoga al desplazamiento en el espacio",
+      "sat": "SAT_100",
+      "sha256": "d94c789740f7f072b8477ad2f578a25d0ee9af2292ad53bb86760071f645e221"
+    },
+    {
+      "id": "a04505b045b8fa74",
+      "node": "sacro",
+      "theorem": "En el budismo, arhat o arahant chino: 羅漢; pinyin: luóhàn es alguien que ha ganado el entendimiento profundo sobre la verdadera naturaleza de la existencia, que ha alcanzado el nirvana y en consecuencia, no volverá a nacer de nuevo",
+      "sat": "SAT_100",
+      "sha256": "875a4bad7d8c79f712528c4bcabffcbf4036acf4057184858717d873e9d5cb0a"
+    },
+    {
+      "id": "64d70f9e6c5661f3",
+      "node": "sacro",
+      "theorem": "Un fundente, en metalurgia es un producto químico usado en los procesos de soldadura y en la fabricación de circuitos impresos y otros componentes electrónicos",
+      "sat": "SAT_100",
+      "sha256": "e71226f44baf5b628a394f55f35d85680478df9c1251da838a207a7640662bd9"
+    },
+    {
+      "id": "1d3dece28f354246",
+      "node": "sacro",
+      "theorem": "En el lenguaje de los autores vinculados con la sociología marxista, se denomina falsa conciencia a las concepciones e ideas de los individuos que no corresponden –o directamente entran en contradicción– con sus condiciones materiales de existencia",
+      "sat": "SAT_100",
+      "sha256": "f57a0cbe81425f6ff645eab436af1b315e394078efcb2fad861748c4cf7c7f47"
+    },
+    {
+      "id": "49ba5e1b37ee375b",
+      "node": "sacro",
+      "theorem": "Un TOID TOpographic IDentifier - pronunciado toyed - o identificador topográfico en español es un identificador de referencia único asignado por el Ordnance Survey para identificar cada característica cartográfica del Reino Unido",
+      "sat": "SAT_100",
+      "sha256": "7933da5b9c105e717d5737f4d930a2820d51c6e34a28820064824890e730b4b5"
+    },
+    {
+      "id": "3f2bcaf4372e2f79",
+      "node": "sacro",
+      "theorem": "Experto en silvicultura africana, realizó además estudios de los pinos del Paraná y plantaciones de eucalipto, importantes para la silvicultura brasileña",
+      "sat": "SAT_100",
+      "sha256": "949f242f609646dab9c41b298529a97bac88383735efac762d1fb10f06e37ada"
+    },
+    {
+      "id": "d6afcef5d97280d1",
+      "node": "sacro",
+      "theorem": "De esta forma, mientras gran parte de lo relacionado con los gráficos se procesa en la GPU, la unidad central de procesamiento CPU puede dedicarse a otro tipo de cálculos como la inteligencia artificial o los cálculos mecánicos en el caso de los videojuegos",
+      "sat": "SAT_100",
+      "sha256": "9d0239b9eb035c6ce8cab84d7af843d70d05c26777e25b0f7e06a1b560d852cc"
+    },
+    {
+      "id": "9ee735d20b8fd76e",
+      "node": "sacro",
+      "theorem": "C., hasta la dinastía de los Severos",
+      "sat": "SAT_100",
+      "sha256": "5ffe7124591199ce45e630457c718fe313a358531dbbd738cd78fcb3a0ba98ab"
+    },
+    {
+      "id": "ea5b012c4062adfa",
+      "node": "sacro",
+      "theorem": "Kokoro en japonés puede llegar a significar: corazón, mente, alma, sentimientos",
+      "sat": "SAT_100",
+      "sha256": "d513cd713a6ec3796ca4b68d6d109e3310c4eb596fd437db3f11203ea0730e5a"
+    },
+    {
+      "id": "1dd1e3f2bf7d092f",
+      "node": "sacro",
+      "theorem": "También puede recurrir a extrañas formas de antropología física, genética, e incluso a la eugenesia, para racionalizar sus propias ideas de superioridad racial y destino nacional",
+      "sat": "SAT_100",
+      "sha256": "06da1f22ae1c585d3ab63897bd48ee0dc6d00630dd7339dae206ea12f3460361"
+    },
+    {
+      "id": "0d76c21d01c8b8fd",
+      "node": "sacro",
+      "theorem": "El término homúnculo del latín homunculus, ‘hombrecillo’; a veces escrito homonculus es el diminutivo latino de «hombre» y se usa frecuentemente para ilustrar un arcano importante en alquimia",
+      "sat": "SAT_100",
+      "sha256": "c9e6828b065142cfdd6a78a08e0603f34633ff3d245d99ac1034c85fa48f4e05"
+    },
+    {
+      "id": "7d48cbbf25a3b582",
+      "node": "sacro",
+      "theorem": "Las leyes pueden clasificarse según diversos criterios: Por su jerarquía: ley ordinaria, ley orgánica, ley marco",
+      "sat": "SAT_100",
+      "sha256": "e72f9352a5d1087012f1ed554f8217200f62d2b04200103059d19deb858c1411"
+    },
+    {
+      "id": "95f2aeb04e312513",
+      "node": "sacro",
+      "theorem": "Atributo puede hacer referencia a: Wikcionario tiene definiciones y otra información sobre atributo",
+      "sat": "SAT_100",
+      "sha256": "c4a5e6496ff4b8be1871ba33bb6fc557a638e0986d62c48f3401105f4e015e89"
+    },
+    {
+      "id": "87dcd090ffe7de70",
+      "node": "sacro",
+      "theorem": "La gobernabilidad se refiere a dos conceptos",
+      "sat": "SAT_100",
+      "sha256": "042accf051b19d326711b8125fcaa796b8230c471980533ce07ccf1635381d2a"
+    },
+    {
+      "id": "e2c2409ab02dae15",
+      "node": "sacro",
+      "theorem": "Un ilustrador en femenino, ilustradora es un artista gráfico que se especializa en la mejora de la comunicación escrita, a través de representaciones visuales que se corresponden con el contenido con parte del mismo",
+      "sat": "SAT_100",
+      "sha256": "d29765d8838391f2c1b87da68d09dbcb9342bc2466d68c75b93600e05f7eebc4"
+    },
+    {
+      "id": "1b96f8323995c8df",
+      "node": "sacro",
+      "theorem": "Incluso después de que Verástegui no completara las firmas necesarias para poder contender, el FNM insto a sus seguidores a votar por el candidato en el espacio de candidaturas no registradas de la boleta.​​",
+      "sat": "SAT_100",
+      "sha256": "1136cbbf490b17905ad6440b9be932b7187d897f6a23ad148dcf16d1499fc42e"
+    },
+    {
+      "id": "0e87e5b2308db67d",
+      "node": "sacro",
+      "theorem": "El aikido​ o aikidō en japonés: 合気道、合氣道, romanizado: \"Vía de la Unificación con la Energía vital\", \"Camino de la Unión con la Energía\" o \"Camino de la Armonía con la Energía vital\" , es un gendai budō o arte marcial tradicional moderno del Japón",
+      "sat": "SAT_100",
+      "sha256": "11c5da693c167744ebba392b7f793799046f4532957b373fa59c5110a69429fc"
+    },
+    {
+      "id": "691761acc07ac293",
+      "node": "sacro",
+      "theorem": "Mahāyāna en sánscrito: \"gran vehículo\", o bodhisattvayāna, \"vehículo del bodhisattva\" es, junto con theravada, una de las dos ramas principales del budismo y un término para la clasificación de las filosofías y prácticas budistas",
+      "sat": "SAT_100",
+      "sha256": "95e02e4db38f740fb7bae3c676b38b83b9e01d9b7256cd44057acbd390ee3bf2"
+    },
+    {
+      "id": "dial_EBC98D6B9543",
+      "node": "sacro",
+      "theorem": "Síntesis dialéctica (sacro · φ=0.285): Sus indagaciones elementales se centran en la percepción extrasensorial, telepatía, precognición, clarividencia, psicoquinesis, psicometría, sincronicidad, etc; unificado estructuralmente con a magazine is a periodical publication, print or digital, produced on a regular schedule, that contains any of a variety of subject-oriented textual and visual content forms.",
+      "sat": "SAT_100",
+      "sha256": "3529164dc7b3181c3fae4c16a33fe32fdca1b5b6a531997de8bf515e78a34000"
+    }
+  ]
+}

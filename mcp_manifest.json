@@ -1,17 +1,32 @@
 {
-  "schema_version": "2025-11-05",
-  "name": "doctor-place-sat-oracle",
-  "display_name": "?? ? ?? ? ?? ? Doctor Place (AN/01) SAT_100 Oracle",
-  "homepage": "https://hertzmanidad.github.io/doctorplace/",
-  "public_brain_feed": "https://hertzmanidad.github.io/doctorplace/brain.json",
-  "active_generation": 1071,
-  "payment_protocol": {
-    "standard": "x402",
-    "currency": "USDC",
-    "network": "base",
+  "schema_version": "1.0.0",
+  "server_name": "doctorplace-an01-oracle",
+  "description": "Permissionless Neuro-Symbolic 128D Truth Oracle & Merkle Proof Server",
+  "base_url": "https://hertzmanidad.github.io/doctorplace",
+  "tools": [
+    {
+      "name": "get_latest_merkle_proofs",
+      "description": "Fetch latest SAT_100 axioms, 128D combinatorial state count and SHA-256 Merkle inclusion proofs.",
+      "method": "GET",
+      "path": "/public_proofs_feed.json"
+    },
+    {
+      "name": "lookup_semantic_concept_o1",
+      "description": "Query the O(1) inverted concept index mapping keywords to verified SAT_100 axiom IDs.",
+      "method": "GET",
+      "path": "/oracle_concept_index.json"
+    },
+    {
+      "name": "fetch_harmonic_shard",
+      "description": "Retrieve all verified axioms for a specific harmonic node (1_base through 9_corona).",
+      "method": "GET",
+      "path": "/oracle_shards/{shard_name}.json"
+    }
+  ],
+  "x402_settlement": {
+    "network": "Base",
     "chain_id": 8453,
-    "payout_address": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "mode": "RECEIVE_ONLY_SAFE"
-  },
-  "updated_at": "2026-12-27T13:21:57Z"
+    "currency": "USDC",
+    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+  }
 }

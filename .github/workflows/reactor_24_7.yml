@@ -80,6 +80,7 @@ jobs:
           python3 engine/estelar_harmony.py || true
           python3 engine/sovereign_slm.py || true
           python3 engine/oracle_live_publisher.py || true
+          python3 engine/institutional_oracle_engine.py || true
           git checkout -- *.html *.js 2>/dev/null || true
           python3 -c "import json,datetime; json.dump({'status':'IMMORTAL_ONLINE','utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}, open('swarm_reactor_status.json','w'))"
           git add -A
@@ -90,5 +91,5 @@ jobs:
             git push origin main
           fi
           curl -s -o /dev/null "https://bing.com" || true
-          curl -s -o /dev/null "https://indexnow.org" || true
-          curl -s -X POST "https://appspot.com" -d "hub.mode=publish&hub.url=https://github.io" || true
+          curl -s -o /dev/null "https://indexnow.orghttps://hertzmanidad.github.io/doctorplace/public_proofs_feed.json" || true
+          curl -s -X POST "https://appspot.com" -d "hub.mode=publish&hub.url=https://hertzmanidad.github.io/doctorplace/syndicate_feed.xml" || true

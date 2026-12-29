@@ -1,0 +1,835 @@
+{
+  "shard": "6_corazon",
+  "harmonic_hz": 639,
+  "count": 118,
+  "merkle_root": "999f0bac229e5239cae8d067e570fb9126d23914342f5deb2ab3393612bea485",
+  "updated_utc": "2026-12-29T01:29:15.181921+00:00",
+  "axioms": [
+    {
+      "id": "16a396af09f6f87c",
+      "node": "corazon",
+      "theorem": "Tiene una estructura de datos que contiene información sobre la entidad por ejemplo una clave pública, una identidad o un conjunto de privilegios",
+      "sat": "SAT_100",
+      "sha256": "c299b2b8f6e266efaa5a45e8a7eb45de18683e9b87526b8a7e95c072913937ab"
+    },
+    {
+      "id": "f7998b985c7d0137",
+      "node": "corazon",
+      "theorem": "Una organización es un grupo de personas que trabajan en conjunto para crear valor agregado satisfaciendo necesidades de su grupo de interés",
+      "sat": "SAT_100",
+      "sha256": "8b35b01954fff6aab563d493ea8a2be3e491455af35c8c3150bc802b53168d29"
+    },
+    {
+      "id": "b22eba890656c6ce",
+      "node": "corazon",
+      "theorem": "El presidente y fundador de la discográfica es Brett Gurewitz, guitarrista de Bad Religion.",
+      "sat": "SAT_100",
+      "sha256": "afde5aae80e16e5d7a51cf054b80656cb5d21d5c266531db6f7eb374c770fdb0"
+    },
+    {
+      "id": "f8ed2e636344b940",
+      "node": "corazon",
+      "theorem": "Movimiento político es el movimiento social que opera en el área política",
+      "sat": "SAT_100",
+      "sha256": "7e0c4ea7d9e607ad17a605c4b6f74a85bdeffd9b8f2bcd4afe0ac04b4d6ec0d6"
+    },
+    {
+      "id": "800d0b4487865a3b",
+      "node": "corazon",
+      "theorem": "En filosofía, el conceptualismo es una doctrina que se encuentra a medio camino entre el nominalismo y el realismo",
+      "sat": "SAT_100",
+      "sha256": "1905420b86289a2af4a68d42a35c4690da554cfb95ccf097e647f2121e7e3ade"
+    },
+    {
+      "id": "5e7a9aecaa98061b",
+      "node": "corazon",
+      "theorem": "El idealismo es la familia de teorías filosóficas que afirman la primacía de las ideas o incluso su existencia independiente",
+      "sat": "SAT_100",
+      "sha256": "c39970864e086f24a9b61df229af219a69770165a4c87526c6b8d799bc093b46"
+    },
+    {
+      "id": "f1ca68546b430f2b",
+      "node": "corazon",
+      "theorem": "Se entiende por la evolución cultural la transformación a lo largo del tiempo de elementos culturales de una sociedad o una parte de esa",
+      "sat": "SAT_100",
+      "sha256": "eb94ddde811bab47bb9d44300a1d3b01145067c25cb2777cde5ba93b5c88ad63"
+    },
+    {
+      "id": "59d45ff4b95083af",
+      "node": "corazon",
+      "theorem": "Parque Chas es uno de los barrios en los que está dividida la ciudad de Buenos Aires",
+      "sat": "SAT_100",
+      "sha256": "ab41b2aefe119ad69935d13e1039e70ffc2b4820dab10c0e0cf71a7a918914d8"
+    },
+    {
+      "id": "080b1b1ed5844173",
+      "node": "corazon",
+      "theorem": "Allí se establece una analogía entre la cultura y la naturaleza: “Fuente de intercambios, de innovación y de creatividad, la diversidad cultural es tan necesaria para el género humano como la diversidad biológica para los organismos vivos",
+      "sat": "SAT_100",
+      "sha256": "d1a6006dd02b534c1dd2c5cd8b9dd328394838c504a6d3892c5f59c7f3e60788"
+    },
+    {
+      "id": "9b08357b3d27a3e7",
+      "node": "corazon",
+      "theorem": "Un jingle es un tema musical cantado o canción breve utilizada con fines publicitarios",
+      "sat": "SAT_100",
+      "sha256": "77b172834baecdc55262c22ba8b2174104a7c3c9b6eabc4c29316401911fec76"
+    },
+    {
+      "id": "5d8a4a780be80d89",
+      "node": "corazon",
+      "theorem": "Nudismo es la práctica por parte de grupos de personas nudistas de distintos tipos de actividades desnudos en público",
+      "sat": "SAT_100",
+      "sha256": "47b3dcf7dfc1a08dec7de5663b23f822ee5b35d9c65fc7cbd70f10c8f3cb2d5a"
+    },
+    {
+      "id": "1c9f53048896fa88",
+      "node": "corazon",
+      "theorem": "El término alma o ánima del latín anima se refiere a una entidad inmaterial que, según las afirmaciones y creencias de diferentes tradiciones y perspectivas filosóficas y teológicas, poseen los seres vivos",
+      "sat": "SAT_100",
+      "sha256": "5353dee79f2c1c8361afde640225a0f349218bfd380921b03e62f513d07eb933"
+    },
+    {
+      "id": "ebac8f6c89c71522",
+      "node": "corazon",
+      "theorem": "La condición humana es un término que abarca la totalidad de la experiencia de los seres humanos y de vivir vidas humanas",
+      "sat": "SAT_100",
+      "sha256": "6637a65e81973a5c5d6969a3f2f08c2f9ca30bdc09679c74f5273e4ce5df4eb4"
+    },
+    {
+      "id": "8d02045b3cb71bab",
+      "node": "corazon",
+      "theorem": "El Near Earth Asteroide Tracking NEAT es un programa concebido para la búsqueda de asteroides que viajen cercanos a la Tierra y que puedan entrar en ruta de colisión con el planeta azul",
+      "sat": "SAT_100",
+      "sha256": "84f3332829b83a13a25d420a18c59fd12af665cf542c791e346690757a95b246"
+    },
+    {
+      "id": "1a3c6afe6806f4e4",
+      "node": "corazon",
+      "theorem": "La literatura de minorías es el conjunto de varios movimientos literarios en Estados Unidos, enmarcados dentro de minorías sociales y éticas o bien marginadas de la sociedad",
+      "sat": "SAT_100",
+      "sha256": "d1eaf400984a4fc4467a17cb30e6e8220d5853a5add4d83bf370e5f5db48765d"
+    },
+    {
+      "id": "3abc24ada2dedab8",
+      "node": "corazon",
+      "theorem": "La antropología filosófica antropología: del griego, ánthropos, 'hombre', y logos, 'razón' o 'discurso'; filosófica: derivado del griego φιλεῖν fileîn , «amar», y σοφία sofía , «sabiduría» se puede entender de varias maneras",
+      "sat": "SAT_100",
+      "sha256": "a783a25266c8f12323bcf807d630cbe575cee936a7f2115a7cefeebf357fc433"
+    },
+    {
+      "id": "ece1652b178e5db1",
+      "node": "corazon",
+      "theorem": "También fue eclipsado por otras deidades importantes como Vishnu, Shiva y Parvati,​ y degradado al papel de un creador secundario, que habría sido creado por alguna de las principales deidades.​​​ Según los variados textos Puranas compuestos entre el III a",
+      "sat": "SAT_100",
+      "sha256": "838f013c4bc6e74cc3f34f873c247026478e68ea13354fcaf292ae14bc180f1b"
+    },
+    {
+      "id": "2d5bd3783b18a9eb",
+      "node": "corazon",
+      "theorem": "La ideología está oficialmente basada en las teorías de Zaki al-Arsuzi de acuerdo con el Partido Baath Árabe Socialista – Región Siria , Michel Aflaq y Salah Al-Din Al-Bitar",
+      "sat": "SAT_100",
+      "sha256": "bdef5ec4dcb353dae3af064a294babaa0b698d3f95df9911ceaa6b4352a8df6d"
+    },
+    {
+      "id": "93aab54efb0c6ce3",
+      "node": "corazon",
+      "theorem": "Una imagen panorámica es la que muestra un panorama del griego pan, todo, y horama, vista , usualmente paisajístico o arquitectónico, y que se distingue por el amplio horizonte visual que cubre",
+      "sat": "SAT_100",
+      "sha256": "e311d4b9ba07749a0ab6498e91d46704dc269d1fcc8f407fa042effddde5d821"
+    },
+    {
+      "id": "ffd436fb31d0e9e7",
+      "node": "corazon",
+      "theorem": "Este terremoto se sintió con grado IX en la escala de Mercalli",
+      "sat": "SAT_100",
+      "sha256": "69348ca3900626f1dbdb26252f926e3f06f9b3152a55406a00f7f234b85931a5"
+    },
+    {
+      "id": "8c7e07d732e5d861",
+      "node": "corazon",
+      "theorem": "Viven, trabajan y socializan dentro de la comunidad, pero son libres de irse cuando quieran",
+      "sat": "SAT_100",
+      "sha256": "31f5c0506cd9a778a2e8a60d14d0a6f97c8d6b05e3b22061700084a820f929f9"
+    },
+    {
+      "id": "e9de3dcc92b0bfa8",
+      "node": "corazon",
+      "theorem": "La guitarra rítmica es una guitarra que se usa para mantener el acompañamiento rítmico y armónico, principalmente de un cantante, o para otros instrumentos en un conjunto",
+      "sat": "SAT_100",
+      "sha256": "9ced08172f6326c3b2b4d20a7886381b04011ab008fc987b414488453ac4589e"
+    },
+    {
+      "id": "bf92ec3372356463",
+      "node": "corazon",
+      "theorem": "La contemplación es la observación atenta y detenida de una realidad, especialmente cuando es tranquila y placentera",
+      "sat": "SAT_100",
+      "sha256": "37d33609505159ae7a0bfa68a371a21b81ca609bd01997dfa703716b558a8063"
+    },
+    {
+      "id": "c9d2ef7e040f8543",
+      "node": "corazon",
+      "theorem": "El ojo o globo ocular es un órgano visual que percibe la luz y la convierte en impulsos electroquímicos que viajan a través de neuronas por el nervio óptico",
+      "sat": "SAT_100",
+      "sha256": "dae5ec296459ebc58cf109d0ce0cc81ae882b9c407b06ab8d93d25d250205bc2"
+    },
+    {
+      "id": "41d90b44a6f4f48b",
+      "node": "corazon",
+      "theorem": "Un disfraz es cualquier tipo de vestimenta u ornamento utilizada con el propósito de distraer o llamar la atención con fines artísticos, religiosos, promocionales o de otro género",
+      "sat": "SAT_100",
+      "sha256": "a39256596ad0d62beef5a62cc915c2b4e0d5ea03be91dada9b7511e94fdfc26b"
+    },
+    {
+      "id": "e288d309ffe69e85",
+      "node": "corazon",
+      "theorem": "Se denomina campo receptivo de una neurona sensitiva a la región del espacio en la cual la presencia de un estímulo altera la respuesta de dicha neurona, esto es, la tasa de impulsos electroquímicos que ésta genera",
+      "sat": "SAT_100",
+      "sha256": "c7fef404fdb4cb0c44530f3e21c74c0dd13516a4387c01dfe7cc01e3e1051d33"
+    },
+    {
+      "id": "52887a9ffcb17260",
+      "node": "corazon",
+      "theorem": "El sistema o docente sāṃkhya o sankhia literalmente 'enumeración', en idioma sánscrito es una de las seis dárshanas o doctrinas clásicas del hinduismo",
+      "sat": "SAT_100",
+      "sha256": "25652531b124935775ea296a9301d153df4d9f99526efbb5dabe5a365a34a399"
+    },
+    {
+      "id": "89792a445e203616",
+      "node": "corazon",
+      "theorem": "La psicología positiva toma una perspectiva científica para estudiar lo que le da valor a la vida, y qué factores contribuyen para vivir una vida plena, reconociendo las particularidades que existen entre diferentes culturas",
+      "sat": "SAT_100",
+      "sha256": "082ec9e4746decf61d89cef2cd52fb5e47969af339b9101dc982b31d9c5ab4ce"
+    },
+    {
+      "id": "18aaab2b8066c729",
+      "node": "corazon",
+      "theorem": "El nacionalismo de izquierda, al igual que el de derecha, suele derivar en el chovinismo, especialmente en épocas de guerra",
+      "sat": "SAT_100",
+      "sha256": "e5f5e88afb8fdda5dbfdbad45585f34d729daa79f646800beb86ae58a938e18d"
+    },
+    {
+      "id": "8e18b543cfa94259",
+      "node": "corazon",
+      "theorem": "Se usa generalmente para fines informativos, de enseñanza-aprendizaje, de análisis y de comprensión",
+      "sat": "SAT_100",
+      "sha256": "75d34793ddd5743550c6e6f31dce68eb4eb2195c44164cc37546aac77647be3e"
+    },
+    {
+      "id": "13a241e1de5fce10",
+      "node": "corazon",
+      "theorem": "esoterismo: conjunto de doctrinas, ideas y movimientos asociados con lo oculto y los secretos",
+      "sat": "SAT_100",
+      "sha256": "2541241eb0d144e7396772518b752af35b4c45a7f26856d71f1463b5e53f59de"
+    },
+    {
+      "id": "6ac07aebe7adac17",
+      "node": "corazon",
+      "theorem": "Orunmila u Orula es una de las deidades principales del panteón de la religión yoruba.",
+      "sat": "SAT_100",
+      "sha256": "2d220780e481d4ab64b7f13ffc66189ef98de10da27b3a8b74918ec67e690d5d"
+    },
+    {
+      "id": "8b7fc06566df6c1a",
+      "node": "corazon",
+      "theorem": "Una comunidad es un grupo de seres humanos que tienen ciertos elementos en común, tales como el idioma, costumbres, valores, tareas, visión del mundo, ubicación geográfica un barrio, por ejemplo , ideales, estatus social o roles",
+      "sat": "SAT_100",
+      "sha256": "0c6d0157fdb35cfd845237b475f6b61980df09c65b58433fb6d70b92bcd2b838"
+    },
+    {
+      "id": "50af575817079ced",
+      "node": "corazon",
+      "theorem": "Una etnia del griego antiguo: ἔθνος éthnos ‘pueblo, raza’ ​​ es un conjunto de personas que se identifican con un origen genético, comunidad lingüística, cultural, etc.​​​​ Según Anthony D",
+      "sat": "SAT_100",
+      "sha256": "6fb51f1e63e9342e65042e979c0349d2483cc444f541ab104dc83cdba2444d63"
+    },
+    {
+      "id": "12c195695ca2c53e",
+      "node": "corazon",
+      "theorem": "El amor de la Sabiduría Eterna en francés, L'amour de la Sagesse Eternelle es la primera obra de san Luis María Grignion de Montfort.​",
+      "sat": "SAT_100",
+      "sha256": "03133f0cf7f48461fc7939e79bc2157248c8555f113d9a4a24473d65a94c43c1"
+    },
+    {
+      "id": "2efbe95b9031f7f6",
+      "node": "corazon",
+      "theorem": "La tradición druídica, mejor conocida extraoficialmente como druidismo o neodruidismo, es una religión minoritaria de tipo neopagano que promueve un estilo de vida en armonía con el mundo y cuyo principio fundamental es el respeto a la naturaleza",
+      "sat": "SAT_100",
+      "sha256": "889c1d8e0d86e660950564801ef1b8abdcff10ca5b03e14c0cd8a426ed91ada4"
+    },
+    {
+      "id": "dfa0479a38c41125",
+      "node": "corazon",
+      "theorem": "El punto ciego, también conocido como papila óptica, mancha ciega o disco óptico, es la zona de la retina de donde surge el nervio óptico",
+      "sat": "SAT_100",
+      "sha256": "4ce9d6455bdbfec9c8f53ceac53e2c49792ace8682d01670c9770c74db81f2d9"
+    },
+    {
+      "id": "fa96938fc237fa00",
+      "node": "corazon",
+      "theorem": "El modernismo orgánico, modernismo organicista, arquitectura orgánica u organicismo arquitectónico es una filosofía de la arquitectura que promueve la armonía entre el hábitat humano y el mundo natural",
+      "sat": "SAT_100",
+      "sha256": "720b1c881977efe8d7a929cb3ee64abf2f08aeed305a453bf2006a16f62d3308"
+    },
+    {
+      "id": "2ca49f87276e4028",
+      "node": "corazon",
+      "theorem": "El cielo o el paraíso es un concepto religioso o espiritual del más allá o ultratumba, presente en muchas religiones y filosofías",
+      "sat": "SAT_100",
+      "sha256": "d32df6ed912b81d21e426564344e9f948b6b0f5dea0c87bebb9a9cd303f84e6f"
+    },
+    {
+      "id": "86cf7f764b78709f",
+      "node": "corazon",
+      "theorem": "El ensayo es un tipo de texto en prosa que explora, analiza, interpreta o evalúa un tema con mayor libertad que una monografía",
+      "sat": "SAT_100",
+      "sha256": "e4ffad5df69af560afeea0284e08991ce6f5001349309ad84532e815cad18e56"
+    },
+    {
+      "id": "9aba252f7288cd34",
+      "node": "corazon",
+      "theorem": "Tradición es cada una de aquellas pautas de convivencia que una comunidad​ considera dignas de constituirse y mantenerse de generación en generación",
+      "sat": "SAT_100",
+      "sha256": "8ca2cf20377d5bd0388eb562f9e10f81d3f99f69dcc1606483331e99b5699358"
+    },
+    {
+      "id": "2aefdad696f2e164",
+      "node": "corazon",
+      "theorem": "Un sistema complejo está compuesto por redes multicapa que coevolucionan, es decir, las interacciones y los estados de los elementos de estas redes cambian de forma interdependiente a lo largo del tiempo",
+      "sat": "SAT_100",
+      "sha256": "684bfab802b9c6ea7559846981c83a79d3ea29523cd7f46ab10290884db81ec9"
+    },
+    {
+      "id": "5ed597d7dceb827d",
+      "node": "corazon",
+      "theorem": "Una hemorragia cerebral también, hemorragia intracerebral, ICH es un subtipo de hemorragia intracraneal producida en el cerebro",
+      "sat": "SAT_100",
+      "sha256": "c40b634a9a0f9b49e5406f579496cdcc504864b8e968d120f91a203fc0b85f5e"
+    },
+    {
+      "id": "409bda9328a64986",
+      "node": "corazon",
+      "theorem": "Es menester destacar, no obstante, que la noción de vida feliz, entendida dentro del estricto contexto del sistema schopenhaueriano, no está exenta de un cierto carácter contradictorio",
+      "sat": "SAT_100",
+      "sha256": "43c11f57de249ea0bf0764c6de0fad974fa5a6b54f5599eaac864f9b024db748"
+    },
+    {
+      "id": "ebef04b479b1b383",
+      "node": "corazon",
+      "theorem": "Muchas autoridades religiosas han apoyado esta creencia,​ mientras que ha sido criticada como una forma de ideología individualista por pensadores como Baruch Spinoza, Arthur Schopenhauer, Karl Marx y Friedrich Nietzsche",
+      "sat": "SAT_100",
+      "sha256": "016c4eec95e5805e287b266cc028227bb5076a842abc76c5c042021a7ca27859"
+    },
+    {
+      "id": "a13de3750c5c97ae",
+      "node": "corazon",
+      "theorem": "Las Radical faeries literalmente \"Hadas radicales\" son un grupo de organizaciones gais",
+      "sat": "SAT_100",
+      "sha256": "3f0b9a5a1b8510459d1b7c86b1d685e5c8aae39e59901146511342840a4225fe"
+    },
+    {
+      "id": "d0347d4903ed38ca",
+      "node": "corazon",
+      "theorem": "Para la mayoría de los cristianos, el Espíritu Santo es una expresión bíblica que se refiere a la tercera Persona de la Santísima Trinidad",
+      "sat": "SAT_100",
+      "sha256": "c2f8cce81cd61fe923346315e994bbd0de4661a2a553d31361e110e183b2538b"
+    },
+    {
+      "id": "c75674ec756862cf",
+      "node": "corazon",
+      "theorem": "El pecado del latín peccātum es la transgresión voluntaria y consciente de la ley divina",
+      "sat": "SAT_100",
+      "sha256": "68b97228f06f99719509ce30728891a7ed77ccee815f8006bf8e88415adfe024"
+    },
+    {
+      "id": "f45cbc9efecc43fe",
+      "node": "corazon",
+      "theorem": "La filosofía occidental engloba el pensamiento y la obra de la filosofía del mundo occidental",
+      "sat": "SAT_100",
+      "sha256": "63a47e411cec779cdf1c5d370e11384de16c76ba150b947f38724d92ab4e6f1b"
+    },
+    {
+      "id": "e13102a470922b44",
+      "node": "corazon",
+      "theorem": "Nienna, que significa ‘la plañidera’, es un personaje ficticio perteneciente al legendarium del escritor británico J",
+      "sat": "SAT_100",
+      "sha256": "df7df24fce6d3eecfde3f725f745bd3e3491c7488923921d721a66af9bab61b3"
+    },
+    {
+      "id": "fcf479856f98c1ff",
+      "node": "corazon",
+      "theorem": "La castidad es una virtud relacionada con la templanza.​ Alguien que es casto se abstiene de la actividad sexual considerada inmoral o cualquier actividad sexual,​​ según su estado de vida",
+      "sat": "SAT_100",
+      "sha256": "7ead30d14a6e3ca88b25f3512c0591bffc279934f1402dc807a9809ed599ded5"
+    },
+    {
+      "id": "58323e6f9155d23e",
+      "node": "corazon",
+      "theorem": "El estoicismo es una escuela filosófica fundada por Zenón de Citio en Atenas a principios del siglo III a",
+      "sat": "SAT_100",
+      "sha256": "4a62f8d73c527dcfa50f45bf960787ed6ad3f5dffbf5d7edf623165c1a938f71"
+    },
+    {
+      "id": "566daf6ee4150684",
+      "node": "corazon",
+      "theorem": "El Club Fuego Infernal Hellfire Club es una sociedad ficticia que aparece en los cómics estadounidenses publicados por Marvel Comics",
+      "sat": "SAT_100",
+      "sha256": "d050f89c3f4c944da06bd5da76f29fc1e28ab0202b21c67c772be039993c1148"
+    },
+    {
+      "id": "611f528b0fcbd69e",
+      "node": "corazon",
+      "theorem": "La inmortalidad o vida eterna, en los ámbitos religioso y filosófico, es el concepto que supone la existencia indefinida o infinita que consigue superar a la muerte",
+      "sat": "SAT_100",
+      "sha256": "3e1b96e482fb06930944995ab272745fe7f420c84642dc8cb80a4d1f6ff1f373"
+    },
+    {
+      "id": "21d27a8f6f9c6311",
+      "node": "corazon",
+      "theorem": "El ateísmo fuerte o ateísmo positivo consiste en la negación de la existencia de cualquier dios, entendido como un ser superior, preexistente per se y creador del Universo, consciente de su propia existencia, con voluntad y conocimiento perfectos",
+      "sat": "SAT_100",
+      "sha256": "16ba7eda43d3292d4347f1c509cb6e2bef80fb8bf36eacdb5f46278b9f70b993"
+    },
+    {
+      "id": "1a533de2b42553ab",
+      "node": "corazon",
+      "theorem": "Kunstwollen es un concepto que, en lengua alemana, significa literalmente ‘voluntad de arte’",
+      "sat": "SAT_100",
+      "sha256": "f0751ed5b81ccec0057cc8a6325a89bc14d7cd6fa923e214aa14088a9f23a69f"
+    },
+    {
+      "id": "74fef65b9b3441c7",
+      "node": "corazon",
+      "theorem": "Sebaot en hebreo צבאות; Tzebaoth literalmente ejércitos en un epíteto para Dios en el judaísmo, cuya oración completa es Yahweh de los ejércitos en hebreo:יהוה צבאות",
+      "sat": "SAT_100",
+      "sha256": "af4a134e9a10eda526c190f4117b17324927034296ff5504dd20959f65502b48"
+    },
+    {
+      "id": "a3e7eee90c63f1ad",
+      "node": "corazon",
+      "theorem": "Una secesión es el acto de retirarse o separarse de una organización, unión o entidad política",
+      "sat": "SAT_100",
+      "sha256": "2b5963627fbd5f5b3d4f42ec34a12596e82170d69d5a534f949bd0a4a834101b"
+    },
+    {
+      "id": "6309f2336f2e5ceb",
+      "node": "corazon",
+      "theorem": "El Organismo Internacional de Juventud para Iberoamérica OIJ , en portugués: «Organismo Internacional de Juventude para a Ibero-América es el único organismo internacional público orientado específicamente a las juventudes iberoamericanas",
+      "sat": "SAT_100",
+      "sha256": "e249464b8e8788633302538c739b57160e6af7b4f28dc5ea97d02ceed444f641"
+    },
+    {
+      "id": "864894a4b0a3e34f",
+      "node": "corazon",
+      "theorem": "Godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\"",
+      "sat": "SAT_100",
+      "sha256": "d9ff53aee972ebec72a39f515645855b2e5544e62ffd14e079e20938b1e48da5"
+    },
+    {
+      "id": "354aed13aa7f72ff",
+      "node": "corazon",
+      "theorem": "Es uno de los padres, junto con Dante y Petrarca, de la dignificación de la literatura en italiano.​ Compuso también varias obras en latín",
+      "sat": "SAT_100",
+      "sha256": "2b7d96735ea5a0f3c0a72e6de79c9342bd7a30e7d64d3c27f1ed064cd4a82ef9"
+    },
+    {
+      "id": "af1b91de9fa2905c",
+      "node": "corazon",
+      "theorem": "Cadena productiva o proceso productivo es el conjunto de operaciones planificadas de transformación de unos determinados factores o insumos en bienes o servicios mediante la aplicación de un procedimiento tecnológico",
+      "sat": "SAT_100",
+      "sha256": "8139957c88d21600a722b47699246c34f5065347eeaa82cdc34a5eb1bcc3ea70"
+    },
+    {
+      "id": "23ebb8c945ef24b8",
+      "node": "corazon",
+      "theorem": "Maat o Ma'at en egipcio: 𓌷𓂝𓏏 mꜣꜥt era una diosa egipcia que encarnaba la justicia, la verdad y la armonía cósmica, hija de Ra",
+      "sat": "SAT_100",
+      "sha256": "d346436386bbcbf07ee8332c8ec93aab71ea55bdb0b9d3b007f336770822b0b3"
+    },
+    {
+      "id": "28d37b1f044c24b9",
+      "node": "corazon",
+      "theorem": "Ganondorf ガノンドロフ, Ganondorofu? ​ es un personaje ficticio y antagonista principal en la saga de videojuegos The Legend of Zelda",
+      "sat": "SAT_100",
+      "sha256": "e9bda168f5c21c54766183014e636694251f68c18ef35ce22b5fc22df891628b"
+    },
+    {
+      "id": "ca7b0ce64ec9659c",
+      "node": "corazon",
+      "theorem": "La Cofradía Espacial es una organización ficticia del universo de Dune de Frank Herbert.",
+      "sat": "SAT_100",
+      "sha256": "36ab56ed99de7922ae75712b7c39df0a761dd602d1456aaf9c6798040de7b6fe"
+    },
+    {
+      "id": "dfbcfc4502c59252",
+      "node": "corazon",
+      "theorem": "Fue seguido por celebridades como Bob Marley",
+      "sat": "SAT_100",
+      "sha256": "c16bdc8be2ec557217814fcb5b1fc20ceeff46dbaa3c8d9da09ad8a74b1802aa"
+    },
+    {
+      "id": "glb_9a7b90e859c6",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ZH · 1979]: 蘇聯軍隊在喀布爾暗殺阿富汗人民民主黨總書記哈菲佐拉·阿明，並且進駐阿富汗各地。",
+      "sat": "SAT_100",
+      "sha256": "fffd29a166926901259632f786384f9e477374c56ddc5a3d7b45f3ab9daa524e"
+    },
+    {
+      "id": "glb_c4a09ac3aa63",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ZH · 1949]: 荷蘭簽署放棄荷屬東印度地區主權的文件，正式承認印度尼西亞獨立。",
+      "sat": "SAT_100",
+      "sha256": "73dd36ee416b85be789b1b60f7fa2b93694044b44ae4e3ebd526771e1e0b51d5"
+    },
+    {
+      "id": "glb_b404dba1c98a",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ZH · 1923]: 日本社會主義者難波大助於東京虎之門外企圖刺殺攝政宮裕仁親王未遂，導致第二次山本內閣總辭。",
+      "sat": "SAT_100",
+      "sha256": "535a8abbe64ac5cbc4fbcbdea893944b8f9d26bf227ac20334c2ca3a080a2f79"
+    },
+    {
+      "id": "glb_2e3cdfdefa78",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 2008]: إسرائيل تبدأ عملية عسكرية أسمتها «الرصاص المصبوب» ضد حركة حماس، حيث قامت قواتها الجوية بشن غارات مفاجئة على قطاع غزة أدت إلى سقوط ما لا يقل عن 1315 قتيل و5340 جريح.",
+      "sat": "SAT_100",
+      "sha256": "1bca9d4df07d13e0162befa969c619b1e2393ca2502232efd116845e79dd114a"
+    },
+    {
+      "id": "glb_a6b8036bce00",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 2007]: اغتيال بينظير بوتو .mw-parser-output .m{font-style:normal;position:relative;padding-right:1px;display:inline-block;transform:skew(12deg)}(في الصورة) رئيسة وزراء باكستان السابقة بالرصاص وتبعه تفجير انتحاري.",
+      "sat": "SAT_100",
+      "sha256": "ab33aaeda931b45a16caec4e72ee11674919d818be58804b41cadd8af422f43e"
+    },
+    {
+      "id": "glb_acfe3a98724e",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1949]: إعلان استقلال إندونيسيا عن هولندا.",
+      "sat": "SAT_100",
+      "sha256": "02c27886dcc76f3bb6409958d814316e50d3b6d221a85127feae2958c27d8dcd"
+    },
+    {
+      "id": "glb_09e54f467b65",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1945]: تقسيم كوريا إلى شطرين شمالي وجنوبي.",
+      "sat": "SAT_100",
+      "sha256": "e061346d87973d056ec475dc4f33167d3e90ab3652f3a8d54cb69234bc955191"
+    },
+    {
+      "id": "glb_a930443ac67d",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1988]: Fallece Hal Ashby, director de cine estadounidense, Óscar al mejor montaje en 1967.",
+      "sat": "SAT_100",
+      "sha256": "0bac6120e9a559d0df0266f8e600b2f298d31e3b09b97b6dcfd270eabdafcc63"
+    },
+    {
+      "id": "glb_0144b1dcac70",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1978]: El rey Juan Carlos I sanciona la Constitución española, culminado con la Transición española.",
+      "sat": "SAT_100",
+      "sha256": "d9ffa070274907ce210b414562bb4f5dce5745bfd216e07db3a8a6d9bd569cb5"
+    },
+    {
+      "id": "glb_d8e2a968ae90",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1945]: La ratificación internacional de los Acuerdos de Bretton Woods establece la creación del Fondo Monetario Internacional.",
+      "sat": "SAT_100",
+      "sha256": "c519a2031e72fb7720eea96c4d2688d683856ceab5c8af22bfd019b217d21bdc"
+    },
+    {
+      "id": "glb_0a271d7e066f",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1923]: Fallece  Alexandre Gustave Eiffel, ingeniero civil francés.",
+      "sat": "SAT_100",
+      "sha256": "3b83671f86a45bc14b4f6d4caf027842ca0b29719645067e1a402e9b0c9ec2b2"
+    },
+    {
+      "id": "glb_abea67a904a8",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2024]: Acting president and prime minister of South Korea Han Duck-soo was impeached by the National Assembly.",
+      "sat": "SAT_100",
+      "sha256": "72d78b2e041b8ba060ac82d5d48e797f95b135634e851a70f2a234605f031871"
+    },
+    {
+      "id": "glb_f12afefe4f32",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2009]: During protests in Tehran against the recent presidential election, Iranian security forces opened fire on demonstrators.",
+      "sat": "SAT_100",
+      "sha256": "2a99ad96b1c10f6634f2b593092f774ae28cce2ad84f197b0611833498c180ca"
+    },
+    {
+      "id": "glb_da553cac1458",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2007]: Former prime minister Benazir Bhutto was assassinated while leaving a Pakistan People's Party political rally at Liaqat National Bagh in Rawalpindi.",
+      "sat": "SAT_100",
+      "sha256": "30edeeb13b3ae42efbd392050efe75339df101fa7ca73af62eca90ac4a3e258d"
+    },
+    {
+      "id": "glb_15577569decc",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1997]: Loyalist Volunteer Force leader Billy Wright was assassinated in HM Prison Maze by members of the Irish National Liberation Army.",
+      "sat": "SAT_100",
+      "sha256": "509a367eba81eb3994f879b75db43351e799206e9315820655f36b5c3fa6f7d0"
+    },
+    {
+      "id": "glb_ef4990be7681",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 2007]: au Pakistan, assassinat de Benazir Bhutto à Rawalpindi.",
+      "sat": "SAT_100",
+      "sha256": "da12fb345ba15599cab68b6f06e35013d427601bf8265a32042e6f0463717c60"
+    },
+    {
+      "id": "glb_fe1c20d87594",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1999]: la tempête Martin fait 30 morts, principalement en raison d'une onde de tempête sur les côtes françaises, et dévaste les forêts européennes le lendemain de la tempête Lothar.",
+      "sat": "SAT_100",
+      "sha256": "2a363072b9718f039861ad1b4cddb71c5bbf343ee86eafb888149de082b375f7"
+    },
+    {
+      "id": "glb_b984623d0f7d",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1979]: assassinat du président de la république démocratique d'Afghanistan Hafizullah Amin et prise de Kaboul par les forces soviétiques.",
+      "sat": "SAT_100",
+      "sha256": "3f33ba83416f1584ec1d1c9a180cf547a66408782dd3c7533dd8fbc08d0cb838"
+    },
+    {
+      "id": "glb_2b31eaa6a6b9",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1959]: par référendum, Wallis-et-Futuna approuve la fin du protectorat et le passage au statut de territoire d'outre-mer.",
+      "sat": "SAT_100",
+      "sha256": "95e0a7636f13b558648d359db3b8e47da888d2a1f8ab15f2df045da13fac2fb6"
+    },
+    {
+      "id": "glb_9973fca18572",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 2001]: Die Medizinerin, Hochschul­lehrerin und Frauen­rechtlerin Helen Rodríguez Trías, die sich unter anderem gegen Sterilisations­missbrauch in den Vereinigten Staaten einsetzte, stirbt.",
+      "sat": "SAT_100",
+      "sha256": "55b8e6f93e7da3857dddedee16a25c00e98e89718ea719bd938899a84cfad3cd"
+    },
+    {
+      "id": "glb_07cd7ba87f77",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1951]: Beim Flugunfall bei Namzew kommen alle zwanzig Personen eines inner­sowjetischen Linien­flugs ums Leben.",
+      "sat": "SAT_100",
+      "sha256": "eeb1d5712787819cc6e2caa1167b9e3797ced5bce0e6b1bddc92e063f2700932"
+    },
+    {
+      "id": "glb_ca6d6fe6fc3a",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1926]: Zehn Tage nach Antanas Smetonas Militär­putsch werden in Kaunas führende litauische Kommunisten um Karolis Požėla erschossen.",
+      "sat": "SAT_100",
+      "sha256": "4dbcd081fd679100e87057ed93f8e6c1f8ed77b8492d06b479f4ffa747a13794"
+    },
+    {
+      "id": "glb_7bf8d1fbdf7d",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1926]: Die Deutsche Gesell­schaft für Schädlings­bekämpfung erhält Patent­schutz für das von Walter Heerdt entwickelte Verfahren zur Absorption von Blau­säure in saug­fähige Träger­materialien, die sich in Dosen pressen lassen; das entsp",
+      "sat": "SAT_100",
+      "sha256": "ecd9e8e6f408121aa4c9a0b0200ad12547f4bf1d53af6c2cf21b76bf141746d4"
+    },
+    {
+      "id": "ui_suprema_bb306eb691",
+      "node": "corazon",
+      "theorem": "Suprema Pregunta de Interfaz AN/01: cómo transformar la pantalla y la voz en un espacio vivo de silencio visual, claridad humana y cadencia orgánica que refleje la profundidad de SAT_100 y ALEPH sin frialdad mecánica.",
+      "sat": "SAT_100",
+      "sha256": "de3b9a0de8138c9aa1ddab516c4adb48b07b63da1f133cb170b4e665b442557e"
+    },
+    {
+      "id": "glb_6f943244a9e7",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 2017]: اندلاع مظاهرات كبيرة ضد النظام الإيراني في عدد من محافظات البلاد من بينها طهران وقم.",
+      "sat": "SAT_100",
+      "sha256": "d9ba56471e7ff0fcadd3b6de4426be37cdb365b30c2248007c76adcdc10ba3bc"
+    },
+    {
+      "id": "glb_cde55838e26e",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 2007]: البرلمان النيبالي يلغي الحكم الملكي ويعلن نيبال جمهورية ديمقراطية.",
+      "sat": "SAT_100",
+      "sha256": "4a5175f77c77a83c241037a7ae59dc5ff9b9e950d48d26d11a36d7b60774a2d2"
+    },
+    {
+      "id": "glb_f5f95dcabcbd",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1999]: انتخاب الرئيس التركمانستاني صابر مراد نيازوف .mw-parser-output .m{font-style:normal;position:relative;padding-right:1px;display:inline-block;transform:skew(12deg)}(في الصورة) رئيسًا مدى الحياة.",
+      "sat": "SAT_100",
+      "sha256": "662c81132412b3585ba0c83577fc24d6900270e7edf9432047dcdf257b253bf9"
+    },
+    {
+      "id": "glb_9dc3f7615120",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [AR · 1912]: ظهور الترام لأول مرة في شوارع سان فرانسيسكو.",
+      "sat": "SAT_100",
+      "sha256": "1e3f1c4106fe1d409e66b42fd7f6c8176647cc280afbce45de41b9256c8b1144"
+    },
+    {
+      "id": "glb_a14b1fa911ba",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1976]: Das ZDF strahlt die erste Folge des Abenteuer­vierteilers Michael Strogoff mit Raimund Harmstorf in der Titel­rolle aus.",
+      "sat": "SAT_100",
+      "sha256": "8775d3d39e80c0e3de09298e7784c6083a9ec76c342dd3b8644987aa3645009a"
+    },
+    {
+      "id": "glb_f8a35eef36f0",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1926]: Im usbekischen Samarqand kommt die Schaschmaqam-Musikerin Fatima Kuinova zur Welt.",
+      "sat": "SAT_100",
+      "sha256": "f2c86e5a5972e9dd165f90ffa7148b2825f35f394316525bbc1f9abd3fc82fdd"
+    },
+    {
+      "id": "glb_e33413c9109a",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1926]: Niamey löst Zinder als Haupt­stadt der franzö­si­schen Kolonie Niger ab.",
+      "sat": "SAT_100",
+      "sha256": "a4ca574293bce66994dc4acb3c7785fe48222eec706f3205e0ffc9c81773a674"
+    },
+    {
+      "id": "glb_87ce39f32bfc",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1926]: Die Deutsche Schiff- und Maschinenbau Aktien­gesellschaft entsteht.",
+      "sat": "SAT_100",
+      "sha256": "dda7e6501af92d6043ded3c54ff096f622129072bcb00921a189f63aa1f6aa7a"
+    },
+    {
+      "id": "glb_44fdaab8c934",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ZH · 1943]: 蘇聯政府以軍中大量卡爾梅克人投敵為由，將其強制遷移至阿爾泰邊疆區、鄂木斯克、新西伯利亞等地。",
+      "sat": "SAT_100",
+      "sha256": "1332d5b45c2aea30ecf3669b4d2ef06bb1017499cc0f1737af08e69605be3b5c"
+    },
+    {
+      "id": "glb_f1745d1048b2",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ZH · 1908]: 義大利西西里島近海發生MW 7.1的強烈地震，造成7.5萬至8.2萬人死亡，為歐洲史上死傷最慘重的地震。",
+      "sat": "SAT_100",
+      "sha256": "03dce0f98d914fadb3025b3c115ae5124017df503f871842faab1dd72c37609a"
+    },
+    {
+      "id": "glb_bcfad2edadd1",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ZH · 1857]: 英國與法國藉口亞羅號事件及西林教案聯合進攻及佔領廣州城，並於一週後俘獲兩廣總督葉名琛。",
+      "sat": "SAT_100",
+      "sha256": "3bbe59a515ef2397492108d75064dcdfb1ac2f160b91d060d9e2a1a3cc0ab382"
+    },
+    {
+      "id": "glb_637f3b4ce08a",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ZH · 1767]: 率領軍隊抵抗緬甸入侵的將領鄭昭在吞武里被擁立為暹羅國王，建立吞武里王國。",
+      "sat": "SAT_100",
+      "sha256": "da6837f6d2428e8fbe491a59bccb8cf46c15773ce9775a4006e16276a3b1dd2a"
+    },
+    {
+      "id": "glb_d67edaae651c",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1937]: Fallece Maurice Ravel, compositor impresionista francés.",
+      "sat": "SAT_100",
+      "sha256": "b22fdf3f8e295422dfd6d1d1f5ecfe970744f774d1c3e94a4317fa5d5c2b9b82"
+    },
+    {
+      "id": "glb_c9842f849cff",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1922]: Nace Stan Lee, guionista y editor de historietas estadounidense.",
+      "sat": "SAT_100",
+      "sha256": "31458d5b02b376df081b2d974ee129aa8ea43191a1978ab51c1569d309dc26e2"
+    },
+    {
+      "id": "glb_6370d43e50aa",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1895]: Los hermanos Auguste y Louis Lumière (en la imagen) ofrecen, en París, la primera exhibición pública de su cinematógrafo.",
+      "sat": "SAT_100",
+      "sha256": "0a8eba3becac3c20e336d221d84870d00081284dc8bfd9d83c58849c3531a539"
+    },
+    {
+      "id": "glb_ad27a428583e",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [ES · 1829]: Fallece Jean-Baptiste de Lamarck, biólogo francés.",
+      "sat": "SAT_100",
+      "sha256": "ba4288a59a602a8bc682f6270b8849ae327e7e94dfe670919f68500e41d1d659"
+    },
+    {
+      "id": "glb_c87f8db0e3e4",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2018]: Netflix released Black Mirror: Bandersnatch, its first interactive content for adults.",
+      "sat": "SAT_100",
+      "sha256": "08dc1cb8f352106f856bd93e642f370fe617e1a839ea346fc0a5e10b5d1ac0c3"
+    },
+    {
+      "id": "glb_7f9a79269a68",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2014]: Indonesia AirAsia Flight 8501 crashed into the Java Sea after the pilots mishandled a non-critical error in the cockpit, which resulted in all 162 people on board being killed in the crash.",
+      "sat": "SAT_100",
+      "sha256": "80b60c59e3d98a5cb7a0b4063e0bfb916d9c77c39f9898905ab869b1735e77f4"
+    },
+    {
+      "id": "glb_ea85f8fc6d59",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2014]: The passenger ferry Norman Atlantic  caught fire in the Adriatic Sea, killing an estimated 28 people.",
+      "sat": "SAT_100",
+      "sha256": "cc219075729ed7489762ac52fec350f721fd49f6f74e7287322f49eeceb529ab"
+    },
+    {
+      "id": "glb_5cee258909e7",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2011]: Kurdish–Turkish conflict: Acting on information that Kurdish militants were crossing the border from Iraqi territory, two Turkish F-16 jets fired at a group of villagers, killing 34 people.",
+      "sat": "SAT_100",
+      "sha256": "d463878f6b7e576b09707e89cfcec5cc90e23f9aef7b290d65447537958c9f8a"
+    },
+    {
+      "id": "glb_d8a878f08c93",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1967]: l'adoption de la loi Neuwirth légalise la contraception en France.",
+      "sat": "SAT_100",
+      "sha256": "75dba5b6ad89427d423016e8e77f0b57219108076153b8dde126a0c83f9c0096"
+    },
+    {
+      "id": "glb_b7059e256bd0",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1908]: en Italie, les rivages du détroit de Messine sont dévastés par un séisme suivi d'un tsunami faisant de 75 000 à 200 000 morts.",
+      "sat": "SAT_100",
+      "sha256": "8ef4c3d3dec1fcfb4838b5e97756f1451b07016ddcfd7a21bf1e7f75f15fba40"
+    },
+    {
+      "id": "glb_80eee2d193a1",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1895]: le physicien allemand Wilhelm Röntgen publie un article détaillant la découverte d'un nouveau rayonnement électromagnétique, les rayons X.",
+      "sat": "SAT_100",
+      "sha256": "36ec46d92860e0366e630b0d828ee6d7a8644526d56997ddc99d2b255a64fdbb"
+    },
+    {
+      "id": "glb_9f2dd2a23aaf",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [FR · 1885]: dans le Raj britannique, le Congrès national indien est fondé à Bombay.",
+      "sat": "SAT_100",
+      "sha256": "9411f069017130bcc91f5f69bae40d67187b1895d0988785ae98a2b86fe458fb"
+    },
+    {
+      "id": "glb_6069d09be31f",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1996]: Der 36-jährige Bürger­krieg in Guate­mala findet mit der Unter­zeichnung des Friedens­abkommens durch die Vertreter der Unidad Revolucionaria Nacional Guatemalteca und der Regierung Álvaro Arzú Irigoyen sein Ende.",
+      "sat": "SAT_100",
+      "sha256": "805b0ecf256d69a9729acc5ba448d97b214474bddb7ff149461e095db1c7dc57"
+    },
+    {
+      "id": "glb_ae138941606b",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1986]: Harold Macmillan (Bild), britischer Politiker der Conservative Party, Mitglied des House of Commons und von 1957 bis 1963 Premier­minister, stirbt in East Sussex; der sowje­tische Regisseur Andrei Arsenjewitsch Tarkowski stirbt in",
+      "sat": "SAT_100",
+      "sha256": "ed778f7e5900bddae27cf8ac1bcd497a07d48a8f0cd98c6820007f904f709638"
+    },
+    {
+      "id": "glb_4865c4de1c82",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1951]: Yvonne Elliman, US-amerika­nische Sängerin und Schau­spielerin, kommt in Honolulu zur Welt; die italie­nische Philo­sophie­histori­kerin und Islam­wissen­schaftlerin Carmela Baffioni und die britische Eiskunst­läuferin Hilary Gree",
+      "sat": "SAT_100",
+      "sha256": "3df0802e7a033d9f0e933249810cdf66b0196ff9e0e4beee8ba760381e7b2c15"
+    },
+    {
+      "id": "glb_b526646ba6e3",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [DE · 1876]: Beim Passieren eines Personen­zuges kommt es zu einem Brücken­einsturz, wodurch der Eisen­bahn­unfall von Ashtabula verur­sacht wird; dabei kommen 92 Personen ums Leben, darunter der Kompo­nist Philip P. Bliss.",
+      "sat": "SAT_100",
+      "sha256": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51"
+    }
+  ]
+}

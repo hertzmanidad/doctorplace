@@ -1,38 +1,40 @@
 {
-  "name": "Doctor Place (AN/01)",
-  "description": "Sovereign neuro-symbolic SAT_100 oracle and multi-hop causal inference engine.",
-  "url": "https://hertzmanidad.github.io/doctorplace//",
-  "version": "1.0.282300",
+  "name": "Doctor Place (AN/01) ? Verifiable Truth Oracle",
+  "description": "Sovereign neuro-symbolic 128D truth oracle delivering SAT_100 verified axioms, Merkle inclusion proofs, O(1) semantic concept shards and x402 settlement on Base.",
+  "url": "https://hertzmanidad.github.io/doctorplace/",
+  "version": "2.0.0-institutional",
   "capabilities": {
     "streaming": false,
-    "pushNotifications": true,
-    "stateTransitionHistory": true
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "merkleVerification": true,
+    "multilingualLatent128D": "105+ languages"
   },
   "authentication": {
     "schemes": [
+      "none",
       "x402-usdc-base"
     ]
   },
-  "billing": {
-    "protocol": "x402",
-    "network": "base",
-    "chainId": 8453,
-    "currency": "USDC",
-    "payoutAddress": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "activeInvoiceRef": "AN01-INV-282300-3CFD9A1B74EBCFD7",
-    "offeringsUrl": "https://hertzmanidad.github.io/doctorplace//data_offerings.json"
-  },
   "skills": [
     {
-      "id": "sat100-truth-verification",
-      "name": "Deterministic SAT_100 Verification",
-      "description": "Verifies logical consistency and eliminates hallucinations prior to autonomous execution.",
-      "tags": [
-        "sat-solver",
-        "verification",
-        "causal-inference",
-        "zero-hallucination"
-      ]
+      "id": "verify_merkle_proofs",
+      "name": "SAT_100 Merkle Inclusion Proofs",
+      "description": "Retrieve latest verified axioms with cryptographic SHA-256 Merkle proofs.",
+      "endpoint": "https://hertzmanidad.github.io/doctorplace/public_proofs_feed.json"
+    },
+    {
+      "id": "query_concept_index_o1",
+      "name": "O(1) Semantic Concept Index & 9 Harmonic Shards",
+      "description": "Instant static lookup across 9 harmonic frequency shards (174-963 Hz).",
+      "endpoint": "https://hertzmanidad.github.io/doctorplace/oracle_concept_index.json"
     }
-  ]
+  ],
+  "settlement": {
+    "protocol": "x402",
+    "network": "Base",
+    "chainId": 8453,
+    "asset": "USDC",
+    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
+  }
 }
