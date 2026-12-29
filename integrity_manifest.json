@@ -3,7 +3,7 @@
   "gen": 282302,
   "artifacts": {
     "README.md": {
-      "sha256": "55ff02b73651bdaa33fb3497d1f61aa176af954806c942e3156c16cefe519010",
+      "sha256": "ea77a57aff7a62a3bcc745f2d1e8cdeffc5477ccf42f002c0cc68d22feed6e91",
       "bytes": 2110
     },
     "ARCHITECTURE.md": {
@@ -27,21 +27,21 @@
       "bytes": 8911
     },
     "brain.json": {
-      "sha256": "43ec74bea8e684f522d642bad6257231043d0b5953d37744657711e655a24f3c",
+      "sha256": "4606c89e52691097f980cd1b61e3ab25cba32a915c466d28838e6696b1e45fe3",
       "bytes": 210706
     },
     "broker_contracts.json": {
-      "sha256": "bee99c3a4c80fb9933c481435bcdd2d13a6b23a86d2235a12a03d9a3aa01efec",
+      "sha256": "476be4aa403d67ba001bba49dac039b86efc2cad044019b07e05708adfb5da20",
       "bytes": 3701
     },
     "treasury_ledger.json": {
-      "sha256": "73de7d2f3fbd8fda742a6e92ffde7c0baf89de9c689d945c177777bf9b772665",
+      "sha256": "699540aee1bdf78fdf31f62565e261300a3f7ed27705c9bf86f6e1b59458dc20",
       "bytes": 385
     },
     "market_blueprints.json": {
-      "sha256": "ce962124e0c69890f55f653db77e712f5c8ba555eb6817fc07c7717b756abe0b",
+      "sha256": "a2b3aa5e45ad7c71b8ea43bea208c1d7e722bd57187e031a69e456d2b827dbaf",
       "bytes": 2348
     }
   },
-  "ts": 1798563050
+  "ts": 1798563268
 }
