@@ -136,7 +136,7 @@
     const lang=String(targetIso||window.__DP_ACTIVE_LANG||"es").slice(0,3).toLowerCase();
     if(!text||lang==="es")return text;
     try{
-      const u=new URL("https://translated.net");u.searchParams.set("q",text.slice(0,450));u.searchParams.set("langpair","es|"+lang);const url=u.toString();
+      const u=new URL("https://api.mymemory.translated.net/get");u.searchParams.set("q",text.slice(0,450));u.searchParams.set("langpair","es|"+lang);const url=u.toString();
       const r=await fetch(url);
       if(r.ok){
         const d=await r.json();

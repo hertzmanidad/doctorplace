@@ -92,7 +92,7 @@
           return "S?ntesis abierta sobre **"+(d.title||topic)+"**: "+clean+"\n\n?Quieres que conecte este hallazgo con alguno de los 9 nodos o que generemos un m?dulo sobre ello?";
         }
       }
-      const r2=await fetch("https://openalex.org"+encodeURIComponent(topic)+"&per-page=2&select=title,publication_year");
+      const r2=await fetch("https://api.openalex.org/works?search="+encodeURIComponent(topic)+"&per-page=2&select=title,publication_year");
       if(r2.ok){
         const d2=await r2.json();
         const hits=(d2.results||[]).map(w=>w.title+" ("+w.publication_year+")");
