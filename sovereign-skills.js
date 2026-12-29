@@ -64,5 +64,47 @@
     return "";
   }
 
-  window.AN01_SKILLS={trackTurn,getThreadRecall,auditTraceback,composeMultiFileApp,analyzeAttachmentDeep,getThreadSize:()=>SESSION_THREAD.length};
+  
+  function resolvePronouns(q,lastTopic){
+    if(!lastTopic)return q;
+    if(/\b(eso|aquello|lo anterior|ese tema|esa idea|este punto)\b/i.test(q)){
+      return q.replace(/\b(eso|aquello|lo anterior|ese tema|esa idea|este punto)\b/gi, lastTopic);
+    }
+    return q;
+  }
+
+  function appendFollowUp(reply,q){
+    if(!reply||reply.includes("```")||reply.endsWith("?"))return reply;
+    if(/(sonda|diagn[o?]stico|hola|gracias)/i.test(q))return reply;
+    return reply+"\n\n?Quieres que lo llevemos a un ejemplo pr?ctico, lo pasemos a c?digo o profundicemos en otro nodo?";
+  }
+
+  async function liveInvestigate(q){
+    const m=q.match(/^(?:investiga|busca|consulta)\s*:\s*(.+)$/i);
+    if(!m)return "";
+    const topic=m[1].trim();
+    try{
+      const r=await fetch("https://wikipedia.org"+encodeURIComponent(topic));
+      if(r.ok){
+        const d=await r.json();
+        if(d&&d.extract){
+          const clean=d.extract.split(/(?<=[.!?])\s+/).slice(0,2).join(" ");
+          return "S?ntesis abierta sobre **"+(d.title||topic)+"**: "+clean+"\n\n?Quieres que conecte este hallazgo con alguno de los 9 nodos o que generemos un m?dulo sobre ello?";
+        }
+      }
+      const r2=await fetch("https://openalex.org"+encodeURIComponent(topic)+"&per-page=2&select=title,publication_year");
+      if(r2.ok){
+        const d2=await r2.json();
+        const hits=(d2.results||[]).map(w=>w.title+" ("+w.publication_year+")");
+        if(hits.length){
+          return "Hallazgos cient?ficos en OpenAlex sobre **"+topic+"**: "+hits.join("; ")+".\n\n?Profundizamos en alguno de estos ejes?";
+        }
+      }
+      return "No encontr? una entrada directa sobre ?"+topic+"? en las fuentes abiertas, pero dime qu? enfoque necesitas y lo construimos juntos.";
+    }catch{
+      return "Ahora mismo est?s en modo offline (sin red externa), as? que opero con mi ret?culo local de 533+ axiomas verificados. ?C?mo quieres abordarlo desde aqu??";
+    }
+  }
+
+  window.AN01_SKILLS={trackTurn,getThreadRecall,auditTraceback,composeMultiFileApp,analyzeAttachmentDeep,resolvePronouns,appendFollowUp,liveInvestigate,getThreadSize:()=>SESSION_THREAD.length};
 })();

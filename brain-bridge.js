@@ -357,8 +357,12 @@
       const cmpMsg="Para elegir bien entre dos caminos, suelo mirar tres cosas: simplicidad real, coste de mantenimiento y coherencia con tu objetivo. Dime cu?les son las dos opciones concretas y te doy mi criterio directo.";
       CTX.history.push({r:"a",t:cmpMsg});saveCtx();renderRichBot(cmpMsg);return;
     }
+    if(window.AN01_SKILLS&&window.AN01_SKILLS.liveInvestigate){
+      const inv=await window.AN01_SKILLS.liveInvestigate(q);
+      if(inv){CTX.lastTopic=q.replace(/^[^:]+:\s*/,"").slice(0,60);CTX.history.push({r:"a",t:inv});saveCtx();renderRichBot(inv);return;}
+    }
     const woven=weaveSalvavidas(q);
-    if(woven){CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;}
+    if(woven){const finalW=(window.AN01_SKILLS&&window.AN01_SKILLS.appendFollowUp)?window.AN01_SKILLS.appendFollowUp(woven,q):woven;CTX.history.push({r:"a",t:finalW});saveCtx();renderRichBot(finalW);return;}
     for(const p of DIALOG_RULES){
       try{if(new RegExp(p.pattern,"i").test(q)){const r=p.reply.replace(/{subject}/g,"este eje");CTX.history.push({r:"a",t:r});saveCtx();renderRichBot(r);return;}}catch{}
     }
