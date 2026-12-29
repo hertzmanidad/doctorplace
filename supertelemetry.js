@@ -207,121 +207,45 @@
   requestAnimationFrame(frame60Hz);
 })();
 
-(function(){
-  if(window.__AN01_EXACT_UI_LOCK)return;
-  window.__AN01_EXACT_UI_LOCK=true;
-
-  function lockPrecisionUI(){
-    const panel=document.getElementById("dp-telemetry-overlay");
-    if(panel&&panel.style.display!=="none"){
-      const now=new Date();
-      const cet=now.toLocaleString("es-ES",{timeZone:"Europe/Madrid"});
-      const ms=String(now.getMilliseconds()).padStart(3,"0");
-      const utc=now.toISOString();
-
-      // 1. Reloj atomico arriba (detectando aunque tenga <span> hijo)
-      const statusBar=Array.from(panel.querySelectorAll("div")).find(d=>d.textContent.trim().startsWith("ESTADO:")||d.textContent.trim().startsWith("TIEMPO REAL AN/01"));
-      if(statusBar){
-        statusBar.innerHTML='ESTADO: <span style="color:#00BFFF;">TIEMPO REAL AN/01 (60Hz) \u00b7 '+cet+'.'+ms+' CET [UTC: '+utc+']</span>';
-      }
-
-      // 2. Forzar las 3 Triadas al 100% del ancho en 3 columnas iguales
-      const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
-      if(mat&&mat.parentElement&&mat.parentElement.parentElement){
-        const grid=mat.parentElement.parentElement;
-        if(grid.parentElement){
-          grid.parentElement.style.setProperty("display","block","important");
-          grid.parentElement.style.setProperty("width","100%","important");
-          grid.parentElement.style.setProperty("max-width","100%","important");
-        }
-        grid.style.setProperty("display","grid","important");
-        grid.style.setProperty("grid-template-columns","repeat(3, 1fr)","important");
-        grid.style.setProperty("gap","10px","important");
-        grid.style.setProperty("width","100%","important");
-        grid.style.setProperty("max-width","100%","important");
-        Array.from(grid.children).forEach((card,idx)=>{
-          card.style.setProperty("width","100%","important");
-          card.style.setProperty("max-width","none","important");
-          card.style.setProperty("text-align","center","important");
-          if(idx===3)card.style.setProperty("grid-column","1 / -1","important");
-        });
-      }
-    }
-    requestAnimationFrame(lockPrecisionUI);
-  }
-  requestAnimationFrame(lockPrecisionUI);
-})();
 
 (function(){
-  if(window.__AN01_MATCH_NODES_DESIGN)return;
-  window.__AN01_MATCH_NODES_DESIGN=true;
+  if(window.__AN01_EXACT_3COL_SEALED)return;
+  window.__AN01_EXACT_3COL_SEALED=true;
 
-  function alignTriadsToNodes(){
-    const panel=document.getElementById("dp-telemetry-overlay");
-    if(panel&&panel.style.display!=="none"){
-      const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
-      const n1=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("NODO 174 Hz"));
-      if(mat&&mat.parentElement&&mat.parentElement.parentElement&&n1&&n1.parentElement&&n1.parentElement.parentElement){
-        const triGrid=mat.parentElement.parentElement;
-        const nodesGrid=n1.parentElement.parentElement;
-
-        // Asegurar que el contenedor padre de las triadas tenga el mismo ancho exacto que el de los nodos
-        if(triGrid.parentElement){
-          triGrid.parentElement.style.setProperty("display","block","important");
-          triGrid.parentElement.style.setProperty("width","100%","important");
-          triGrid.parentElement.style.setProperty("max-width","100%","important");
-          triGrid.parentElement.style.setProperty("box-sizing","border-box","important");
-        }
-        triGrid.style.setProperty("display","grid","important");
-        triGrid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
-        triGrid.style.setProperty("gap","10px","important");
-        triGrid.style.setProperty("width","100%","important");
-        triGrid.style.setProperty("max-width","100%","important");
-        triGrid.style.setProperty("margin","10px 0","important");
-        triGrid.style.setProperty("padding","0","important");
-        triGrid.style.setProperty("box-sizing","border-box","important");
-
-        Array.from(triGrid.children).forEach((card,idx)=>{
-          card.style.setProperty("width","100%","important");
-          card.style.setProperty("max-width","none","important");
-          card.style.setProperty("padding","12px 14px","important");
-          card.style.setProperty("border-radius","0px","important");
-          card.style.setProperty("box-sizing","border-box","important");
-          card.style.setProperty("text-align","center","important");
-          if(idx===3)card.style.setProperty("grid-column","1 / -1","important");
-        });
-      }
-    }
-    requestAnimationFrame(alignTriadsToNodes);
-  }
-  requestAnimationFrame(alignTriadsToNodes);
-})();
-
-(function(){
-  if(window.__AN01_REPARENT_TRIADS_100)return;
-  window.__AN01_REPARENT_TRIADS_100=true;
-
-  function placeTriadsFullWidth(){
+  function enforce3Cols(){
     const panel=document.getElementById("dp-telemetry-overlay");
     if(!panel||panel.style.display==="none")return;
+
     const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
     const orb=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("\u00d3RBITA"));
     if(mat&&orb){
-      const triGrid=mat.parentElement.parentElement;
+      const triCard=mat.parentElement;
       const orbCard=orb.parentElement;
-      if(triGrid&&orbCard&&orbCard.parentElement&&triGrid.parentElement!==orbCard.parentElement){
-        orbCard.parentElement.insertBefore(triGrid,orbCard);
-      }
-      if(triGrid){
-        triGrid.style.setProperty("display","grid","important");
-        triGrid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
-        triGrid.style.setProperty("gap","10px","important");
-        triGrid.style.setProperty("width","100%","important");
-        triGrid.style.setProperty("max-width","100%","important");
-        triGrid.style.setProperty("margin","10px 0","important");
-        triGrid.style.setProperty("box-sizing","border-box","important");
+      const grid=triCard.parentElement;
+
+      // Si ORBITA esta en el mismo grid que las 3 triadas, forzar 3 columnas exactas y ORBITA spanning 1 / 4
+      if(grid&&orbCard&&orbCard.parentElement===grid){
+        grid.style.setProperty("display","grid","important");
+        grid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
+        grid.style.setProperty("gap","10px","important");
+        grid.style.setProperty("width","100%","important");
+        grid.style.setProperty("max-width","100%","important");
+        grid.style.setProperty("box-sizing","border-box","important");
+        orbCard.style.setProperty("grid-column","1 / 4","important");
+        orbCard.style.setProperty("width","100%","important");
+      }else if(grid&&orbCard&&orbCard.parentElement){
+        // Si estan en contenedores distintos, igualar exactamente el ancho de grid al de orbCard
+        const w=orbCard.getBoundingClientRect().width;
+        if(w>100){
+          grid.style.setProperty("width",w+"px","important");
+          grid.style.setProperty("max-width",w+"px","important");
+        }
+        grid.style.setProperty("display","grid","important");
+        grid.style.setProperty("grid-template-columns","repeat(3, minmax(0, 1fr))","important");
+        grid.style.setProperty("gap","10px","important");
+        grid.style.setProperty("box-sizing","border-box","important");
       }
     }
   }
-  setInterval(placeTriadsFullWidth,200);
+  setInterval(enforce3Cols,200);
 })();
