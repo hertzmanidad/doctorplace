@@ -146,7 +146,7 @@
         if(el.children.length!==0)return;const t=el.textContent||"";
         if(t.includes("Manifestaci\u00f3n F\u00edsica")||t.includes("(60Hz)"))el.textContent="Gen #"+gen+" (60Hz) \u00b7 "+heap+" \u00b7 "+iso.slice(11,23)+"Z";
         else if(t.includes("ops/s")||t.includes("Sinapsis"))el.textContent="9.959 ns \u00b7 "+(baseSyns+ramOps%99).toLocaleString("en-US")+" Sinapsis (+RAM) \u00b7 "+(baseStates+ramOps).toLocaleString("en-US")+" Estados 128D";
-        else if(t.includes("Axiomas")&&(t.includes("Unidad L\u00f3gica")||t.includes("Merkle")))el.textContent=baseAxioms+" Oficiales + "+ramAx+" Puros RAM ("+purityStr+") \u00b7 Merkle "+baseMerkle+"... \u00b7 "+ramSha;
+        else if(t.includes("Axiomas")&&(t.includes("Unidad L\u00f3gica")||t.includes("Merkle")))el.textContent=baseAxioms+" Oficiales + "+ramAx+" Puros + "+(window.__AN01_CRYSTAL_COUNT||0)+" Cristales IDB ("+purityStr+") \u00b7 Merkle "+baseMerkle+"... \u00b7 "+ramSha;
         else if(t.includes("N\u00daCLEO SIMBI\u00d3TICO")||t.includes("BUS NERVIOSO AN/01"))el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang.toUpperCase()+" (105) \u00b7 P2P: "+sw.activeNodes+" ["+sw.peerId+"] \u00b7 PULSOS P2P: "+p2pPulses+" ("+lastP2PSeal+") \u00b7 "+ramSha;
         else if(t.startsWith("Superpregunta activa")){el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];el.style.cursor="pointer";if(!el.dataset.sqb){el.dataset.sqb="1";el.onclick=()=>{sqIndex=(sqIndex+1)%SQ.length;el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];};}}
       });
@@ -157,4 +157,24 @@
   window.addEventListener("an01-mesh-sync",pullOracle);document.addEventListener("click",()=>setTimeout(pullOracle,100));
   document.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==="d")setTimeout(pullOracle,100);});
   pullOracle();setInterval(pullOracle,15000);requestAnimationFrame(tick);
+})();
+
+(function(){
+  if(window.__AN01_VAULT_TELEMETRY)return;
+  window.__AN01_VAULT_TELEMETRY=true;
+  window.__AN01_CRYSTAL_COUNT=0;
+  function pollVault(){
+    try{
+      const req=indexedDB.open("AN01_CRYSTAL_VAULT_128D",1);
+      req.onsuccess=(e)=>{
+        const db=e.target.result;
+        if(!db.objectStoreNames.contains("crystals")){db.close();return;}
+        const tx=db.transaction("crystals","readonly");
+        const cnt=tx.objectStore("crystals").count();
+        cnt.onsuccess=()=>{window.__AN01_CRYSTAL_COUNT=cnt.result||0;db.close();};
+      };
+    }catch{}
+  }
+  setInterval(pollVault,1200);
+  pollVault();
 })();
