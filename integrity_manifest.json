@@ -1,26 +1,26 @@
 {
   "protocol": "AN01-Seal-v1",
-  "gen": 282302,
+  "gen": 282304,
   "artifacts": {
     "README.md": {
       "sha256": "ec118cc2e91f9c7b787083f36de07582245a9773b9e7b92e66b8a0ff99dae1cb",
       "bytes": 2110
     },
     "ARCHITECTURE.md": {
-      "sha256": "405fe322ca883d0bfb69ca11a159581af441fba1fb33d59cdcbb6622fa21f734",
-      "bytes": 173
+      "sha256": "83365c63d715c55a7afcca359dd0c1428554bf9d93279f648df3614f1b5e75b6",
+      "bytes": 170
     },
     "mcp_manifest.json": {
-      "sha256": "4b901759c708c0079f418acdab9c0bdb6f489023485243fd152a30536e881c8a",
-      "bytes": 1137
+      "sha256": "51d8b6921de90186c3f66184bf7bebe19bde0f73a6ac10fa5e3deb0f5c90a7e5",
+      "bytes": 1106
     },
     "llms.txt": {
-      "sha256": "5cac151160082e47b1914cb4eb8c303bd7824a9ff6b25560ac69bf63d3177e89",
-      "bytes": 195
+      "sha256": "7f91e3ce5e589e886c9075116303c5c3c3c959015522f6fd565cb2b04e42fa72",
+      "bytes": 190
     },
     "index.html": {
-      "sha256": "5b92ebb54b7c5057b1bf4a37202af623957d9d77a0416c9c4bb6a3c732c08fbf",
-      "bytes": 44109
+      "sha256": "62f694de32a1a6c863158bb9d579b200b12bc6a911d8c1ea1c47bfdd0c991846",
+      "bytes": 42985
     },
     "safe_server.py": {
       "sha256": "b85183c26d881f0b2e95b360b471eebe23465c0cb01e8782f72e73332408801b",

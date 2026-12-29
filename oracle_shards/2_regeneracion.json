@@ -2,8 +2,8 @@
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
   "count": 12,
-  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
-  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
+  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
+  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -83,11 +83,11 @@
       "sha256": "9c6ac20b5c3dbc21419473eb744ba063f4d3b5abec8800c14240c438c9a00fd0"
     },
     {
-      "id": "lrn_448c003e68a7",
+      "id": "self_disc_ba4299c414",
       "node": "regeneracion",
-      "theorem": "En matemáticas, la geometría diferencial es el estudio de la geometría usando las herramientas del análisis matemático y del álgebra multilineal.",
+      "theorem": "Puente (frontera) hacia regeneracion: Frontera Cientifica [arXiv physics.gen-ph]: Dynamical Instability of Expansion-free Cylindrical Spacetime in Matter-Geometry Coupled Gravity Theory — This study examines the dynamical instability in cylindrical fluid configuration undergoing non-expanding evol; lo cual se integra con combining SMT with theorem proving for AMS verification : analytically verifying global convergence of a digital PLL.",
       "sat": "SAT_100",
-      "sha256": "642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94"
+      "sha256": "42eb0146272452bb360f3eba9322a359841b68efb716b82847396f6a8d34252b"
     }
   ]
 }

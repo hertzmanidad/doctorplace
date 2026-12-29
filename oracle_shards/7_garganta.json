@@ -2,8 +2,8 @@
   "shard": "7_garganta",
   "harmonic_hz": 741,
   "count": 113,
-  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
-  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
+  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
+  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",

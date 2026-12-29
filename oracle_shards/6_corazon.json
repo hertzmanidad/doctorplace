@@ -2,8 +2,8 @@
   "shard": "6_corazon",
   "harmonic_hz": 639,
   "count": 72,
-  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
-  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
+  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
+  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -503,11 +503,11 @@
       "sha256": "97cd8f70030b97e8b801ff27d7c6492e696b7e44bbfdbf3f010062978ecbad27"
     },
     {
-      "id": "lrn_9ddda4db2d20",
+      "id": "lrn_a536939040a5",
       "node": "corazon",
-      "theorem": "Los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.",
+      "theorem": "It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind.",
       "sat": "SAT_100",
-      "sha256": "f19d37c7fedfc0fd000568edff8e3495928042751ffdef4e69bf959a5add1702"
+      "sha256": "364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025"
     }
   ]
 }

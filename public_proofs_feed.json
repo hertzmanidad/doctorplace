@@ -1,23 +1,84 @@
 {
-  "protocol": "AN01-Proof-Of-Value-Magnet-v1",
-  "gen": 282302,
-  "free_verified_samples": [
-    "Arquitectura de Mercado AN/01 (MKT-D5A40CDA01A968CA): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-    "Guardian de Arquitectura verificado al 100.0%.",
-    "La lógica matemática, también llamada lógica simbólica, lógica teorética, lógica formal o logística, es el estudio formal y simbólico de la lógica, y su aplicación a algunas áreas de la matemática y la ciencia.",
-    "Comprende la aplicación de las técnicas de la lógica formal a la construcción y el desarrollo de las matemáticas y el razonamiento matemático, y conversamente la aplicación de técnicas matemáticas a la representación y el análisis de la lógica formal.",
-    "La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas."
-  ],
-  "unlock_full_lattice": {
-    "network": "base",
+  "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
+  "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
+  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
+  "cryptographic_state": {
+    "merkle_root_sha256": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
+    "pure_axioms": 532,
+    "purity": "100.0%",
+    "synapses": 19941,
+    "combinatorial_states_128d": 10555324416,
+    "tensor_dimensions": 128
+  },
+  "endpoints": {
+    "concept_index_o1": "https://hertzmanidad.github.io/doctorplace/oracle_concept_index.json",
+    "harmonic_shards": [
+      {
+        "node": "base",
+        "hz": 174,
+        "count": 10,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
+      },
+      {
+        "node": "regeneracion",
+        "hz": 285,
+        "count": 12,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
+      },
+      {
+        "node": "raiz",
+        "hz": 396,
+        "count": 13,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/3_raiz.json"
+      },
+      {
+        "node": "sacro",
+        "hz": 417,
+        "count": 34,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/4_sacro.json"
+      },
+      {
+        "node": "plexo",
+        "hz": 528,
+        "count": 59,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
+      },
+      {
+        "node": "corazon",
+        "hz": 639,
+        "count": 72,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/6_corazon.json"
+      },
+      {
+        "node": "garganta",
+        "hz": 741,
+        "count": 113,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/7_garganta.json"
+      },
+      {
+        "node": "ajna",
+        "hz": 852,
+        "count": 128,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
+      },
+      {
+        "node": "corona",
+        "hz": 963,
+        "count": 91,
+        "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
+      }
+    ],
+    "mcp_manifest": "https://hertzmanidad.github.io/doctorplace/mcp_manifest.json",
+    "a2a_agent_card": "https://hertzmanidad.github.io/doctorplace/.well-known/agent.json",
+    "consensus_witness": "https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json",
+    "x402_offerings": "https://hertzmanidad.github.io/doctorplace/data_offerings.json",
+    "llms_full": "https://hertzmanidad.github.io/doctorplace/llms-full.txt"
+  },
+  "settlement_x402": {
+    "network": "Base",
     "chain_id": 8453,
     "currency": "USDC",
-    "recipient_wallet": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "audit_fee_usdc": "0.0060",
-    "full_bundle_usdc": "0.0600",
-    "contracts_url": "https://hertzmanidad.github.io/doctorplace/broker_contracts.json",
-    "monthly_stream_usdc": "60.0000",
-    "enterprise_360_usdc": "360.0000"
+    "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
   "updated_at": "2026-12-29T16:40:48Z"
 }
