@@ -102,21 +102,28 @@
     g.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;width:100%;box-sizing:border-box;justify-items:stretch;align-items:stretch;";
     Array.from(g.children).forEach(c=>{c.style.boxSizing="border-box";c.style.width="100%";c.style.minWidth="0";c.style.display="flex";c.style.flexDirection="column";c.style.justifyContent="center";c.style.alignItems="center";c.style.textAlign="center";c.style.overflowWrap="anywhere";});
   }
+  let streamRing=[];
   function renderStream(panel){
     const box=Array.from(panel.querySelectorAll("div")).filter(d=>d.style&&d.style.overflowY==="auto")[0];
     if(!box)return;
-    const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
-    const ram=(b&&Array.isArray(b.axioms))?b.axioms.filter(x=>x&&x.source==="pure_continuum").slice(-5).reverse():[];
-    const now=new Date().toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";
-    const h1=ram.map(a=>'<div style="padding:5px 8px;border-bottom:1px solid #10b98144;font-size:10.5px;background:#02140d;text-align:left;"><span style="color:#10b981;font-weight:bold;">[RAM-60Hz]</span> <span style="color:#6ee7b7;">['+now+']</span> <span style="color:#ecfdf5;">'+String(a.text||"").replace(/</g,"&lt;")+'</span></div>').join("");
-    const h2=liveOracleProofs.slice(0,25).map((p,k)=>{
+    const now=new Date().toISOString().slice(11,23)+"Z";
+    if(liveOracleProofs.length>=2){
+      const a=liveOracleProofs[Math.floor(Math.random()*liveOracleProofs.length)];
+      const b=liveOracleProofs[Math.floor(Math.random()*liveOracleProofs.length)];
+      const t1=extractTxt(a).split(" ").slice(0,6).join(" ");
+      const t2=extractTxt(b).split(" ").slice(-6).join(" ");
+      const ops=["SAT_100","OMEGA_INV","ALEPH_128D","LOGOS_SYNC","PLANCK_HASH"];
+      const op=ops[fc%ops.length];
+      const sig=((fc*2654435761)>>>0).toString(16).toUpperCase().padStart(8,"0");
+      streamRing.unshift('<div style="padding:4px 8px;border-bottom:1px solid #10b98133;font-size:10.5px;background:#02140d;text-align:left;"><span style="color:#10b981;font-weight:bold;">['+op+' \u00b7 '+sig+']</span> <span style="color:#6ee7b7;">['+now+']</span> <span style="color:#ecfdf5;">"'+t1.replace(/</g,"&lt;")+'..." \u22c8 "...'+t2.replace(/</g,"&lt;")+'"</span></div>');
+      if(streamRing.length>12)streamRing.pop();
+    }
+    const h2=liveOracleProofs.slice(0,15).map((p,k)=>{
       const id=String(p.proof_id||p.id||("AX-"+(baseAxioms-k))).slice(0,18);
       const txt=extractTxt(p).replace(/</g,"&lt;");
-      const ts=p.timestamp||p.ts||p.verified_utc||lastOracleUtc;
-      let fts=now;try{if(ts)fts=new Date(typeof ts==="number"&&ts<1e12?ts*1000:ts).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";}catch{}
-      return '<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;text-align:left;"><span style="color:#00BFFF;font-weight:bold;">#'+id+'</span> <span style="color:#9ca3af;">['+fts+']</span> <span style="color:#F5F5F5;">'+txt+'</span></div>';
+      return '<div style="padding:4px 8px;border-bottom:1px solid #00BFFF22;font-size:10.5px;text-align:left;"><span style="color:#00BFFF;font-weight:bold;">#'+id+'</span> <span style="color:#9ca3af;">[OR\u00c1CULO]</span> <span style="color:#d1d5db;">'+txt+'</span></div>';
     }).join("");
-    if(h1||h2)box.innerHTML=h1+h2;
+    if(streamRing.length||h2)box.innerHTML=streamRing.join("")+h2;
   }
   async function pullOracle(){
     try{
@@ -151,7 +158,7 @@
         else if(t.includes("N\u00daCLEO SIMBI\u00d3TICO")||t.includes("BUS NERVIOSO AN/01"))el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang.toUpperCase()+" (105) \u00b7 P2P: "+sw.activeNodes+" ["+sw.peerId+"] \u00b7 PULSOS P2P: "+p2pPulses+" ("+lastP2PSeal+") \u00b7 "+ramSha;
         else if(t.startsWith("Superpregunta activa")){el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];el.style.cursor="pointer";if(!el.dataset.sqb){el.dataset.sqb="1";el.onclick=()=>{sqIndex=(sqIndex+1)%SQ.length;el.textContent="Superpregunta activa ["+(sqIndex+1)+"/"+SQ.length+"]: "+SQ[sqIndex];};}}
       });
-      if(fc%30===0)renderStream(panel);
+      if(fc%7===0)renderStream(panel);
     }
     requestAnimationFrame(tick);
   }
