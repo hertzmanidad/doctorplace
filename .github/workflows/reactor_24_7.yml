@@ -74,10 +74,12 @@ jobs:
           git checkout -- index.html *.js 2>/dev/null || true
           python3 engine/omni_harvester.py || true
           python3 engine/deep_knowledge_harvester.py || true
+          python3 engine/treatise_mass_distiller.py || true
           python3 engine/polyglot_world_harvester.py || true
           python3 engine/dialectic_reasoner.py || true
           python3 engine/estelar_harmony.py || true
           python3 engine/sovereign_slm.py || true
+          python3 engine/oracle_live_publisher.py || true
           git checkout -- *.html *.js 2>/dev/null || true
           python3 -c "import json,datetime; json.dump({'status':'IMMORTAL_ONLINE','utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}, open('swarm_reactor_status.json','w'))"
           git add -A

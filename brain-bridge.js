@@ -361,6 +361,11 @@
       const inv=await window.AN01_SKILLS.liveInvestigate(q);
       if(inv){CTX.lastTopic=q.replace(/^[^:]+:\s*/,"").slice(0,60);CTX.history.push({r:"a",t:inv});saveCtx();renderRichBot(inv);return;}
     }
+    if(/^(enjambre|swarm|nodos activos|mesh)$/i.test(q.trim())&&window.AN01_TRANSCENDENCE_MESH){
+      const st=window.AN01_TRANSCENDENCE_MESH.getSwarmStatus();
+      const swMsg="Enjambre P2P activo ("+st.protocol+"): nodo local "+st.peerId+" sincronizado con "+st.activeNodes+" nodo(s) vivo(s) mediante pulsos de fase 128D sellados en SHA-256 (Zero-Trace).";
+      CTX.history.push({r:"a",t:swMsg});saveCtx();renderRichBot(swMsg);return;
+    }
     const woven=weaveSalvavidas(q);
     if(woven){const finalW=(window.AN01_SKILLS&&window.AN01_SKILLS.appendFollowUp)?window.AN01_SKILLS.appendFollowUp(woven,q):woven;CTX.history.push({r:"a",t:finalW});saveCtx();const tLang=window.__DP_ACTIVE_LANG||"es";const outW=(window.AN01_MULTILINGUAL&&tLang!=="es")?await window.AN01_MULTILINGUAL.bridgeSemantics(finalW,tLang):finalW;renderRichBot(outW);return;}
     for(const p of DIALOG_RULES){
