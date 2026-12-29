@@ -314,19 +314,19 @@
       const tb=window.AN01_SKILLS.auditTraceback(q);
       if(tb){CTX.history.push({r:"a",t:tb});saveCtx();renderRichBot(tb);return;}
       if(/^(activar neural|enable neural|webgpu)/i.test(low)&&window.AN01_NEURAL){
-      reply("Iniciando descarga unica en cache local del Motor Neural SLM (SmolLM2-360M WebGPU/WASM, 100% offline tras cargar)...");
-      window.AN01_NEURAL.enable().then(ok=>reply(ok?"Motor Neural WebGPU/WASM activo al 100% en tu dispositivo (0 servidores). Ya puedes conversar con razonamiento generativo libre.":"No se pudo iniciar WebGPU/WASM ("+window.AN01_NEURAL.state.error+"). Sigo operando en modo neuro-simbolico instantaneo."));
+      renderRichBot("Iniciando descarga unica en cache local del Motor Neural SLM (SmolLM2-360M WebGPU/WASM, 100% offline tras cargar)...");
+      window.AN01_NEURAL.enable().then(ok=>renderRichBot(ok?"Motor Neural WebGPU/WASM activo al 100% en tu dispositivo (0 servidores). Ya puedes conversar con razonamiento generativo libre.":"No se pudo iniciar WebGPU/WASM ("+window.AN01_NEURAL.state.error+"). Sigo operando en modo neuro-simbolico instantaneo."));
       return;
     }
     if(window.AN01_NEURAL&&window.AN01_NEURAL.state.ready&&q.split(/\s+/).length>=3&&!/^(verifica|verify|sella|cristales|superpregunta)/i.test(low)){
       const ragHits=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.query)?window.DOCTOR_BRAIN.query(q,3).map(x=>x.text):[];
       const neuralAns=await window.AN01_NEURAL.generate(q,ragHits,CTX.history);
-      if(neuralAns){CTX.history.push({r:"a",t:neuralAns});saveCtx();reply(neuralAns);return;}
+      if(neuralAns){CTX.history.push({r:"a",t:neuralAns});saveCtx();renderRichBot(neuralAns);return;}
     }
     const mf=(window.AN01_SKILLS.composeMultiFileApp(q)||window.AN01_SKILLS.generateSpecialtyCode(q));
     if(!mf&&window.SALVAVIDAS_CORE&&q.split(/\s+/).length>=2&&!/^(verifica|verify|sella|cristales|superpregunta|abre mesa|investiga:)/i.test(low)){
       const res=await window.SALVAVIDAS_CORE.think(q,CTX.history);
-      if(res&&res.text){CTX.history.push({r:"a",t:res.text});saveCtx();reply(res.text);return;}
+      if(res&&res.text){CTX.history.push({r:"a",t:res.text});saveCtx();renderRichBot(res.text);return;}
     }
       if(mf){CTX.history.push({r:"a",t:mf});saveCtx();renderRichBot(mf);return;}
     }

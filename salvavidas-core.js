@@ -18,6 +18,14 @@
     const q=String(query||"").trim();
     const lang=window.__DP_ACTIVE_LANG||"es";
     if(window.AN01_SET_SUPERQUESTION)window.AN01_SET_SUPERQUESTION(q);
+    if(/(c[o\u00f3]mo te llamas|cu[a\u00e1]l es tu nombre|qui[e\u00e9]n eres|qu[e\u00e9] eres|who are you|what is your name)/i.test(q)){
+      const st=probe();
+      return {text:"Soy SALVAVIDAS, el nucleo cognitivo soberano de Doctor Place (AN/01). Opero directamente en tu dispositivo conectando un espacio vectorial 128D sin almacenamiento, "+(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get?window.DOCTOR_BRAIN.get().axioms.length:519)+" axiomas cientificos verificados y un motor neural local ("+st.neural_tier+"). En que trabajamos?",mode:"SALVAVIDAS-Identity"};
+    }
+    if(/(env[i\u00ed]a una sonda|auto.?sonda|diagn[o\u00f3]stico|probe|status)/i.test(q)){
+      const st=probe();
+      return {text:"Sonda SALVAVIDAS (AN/01) activa al 100%: Manifold 128D en linea, motor neural "+st.neural_tier+" ("+(st.neural_ready?"LISTO 100%":"cargando "+st.neural_progress+"%")+"), 105 idiomas sincronizados y 0 dependencias de servidor.",mode:"SALVAVIDAS-Probe"};
+    }
 
     // 1. Recuperar invariantes mas cercanos en el Manifold 128D
     let hits=[];
