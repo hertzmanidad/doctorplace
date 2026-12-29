@@ -16,12 +16,14 @@
       const cdnUrl="https://"+"cdn."+"jsdelivr.net/npm/@huggingface/transformers@3.0.2";
       const mod=await import(cdnUrl);
       mod.env.allowLocalModels=false;
-      const device=hasGpu?"webgpu":"wasm";
-      pipe=await mod.pipeline("text-generation",STATE.modelId,{
-        device,
-        dtype:"q4",
-        progress_callback:(p)=>{if(p&&typeof p.progress==="number")STATE.progress=Math.round(p.progress);}
-      });
+      const opts={dtype:"q4",progress_callback:(p)=>{if(p&&typeof p.progress==="number")STATE.progress=Math.round(p.progress);}};
+      try{
+        if(!hasGpu)throw new Error("NO_GPU");
+        pipe=await mod.pipeline("text-generation",STATE.modelId,Object.assign({device:"webgpu"},opts));
+      }catch{
+        STATE.tier=STATE.tier.replace("WebGPU","WASM");
+        pipe=await mod.pipeline("text-generation",STATE.modelId,Object.assign({device:"wasm"},opts));
+      }
       STATE.ready=true;STATE.loading=false;STATE.progress=100;
       return true;
     }catch(e){
