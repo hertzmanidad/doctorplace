@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 7,
-  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
-  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
+  "count": 11,
+  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -48,11 +48,39 @@
       "sha256": "f95c18c1b160308af06ecfcac68495f305b645313339b93530f451d4b4ae4773"
     },
     {
-      "id": "lrn_4dca7840823f",
+      "id": "self_disc_aee43d13ab",
       "node": "raiz",
-      "theorem": "Las partículas con esta propiedad pueden pertenecer a dos tipos distintos: fermiones o bosones.",
+      "theorem": "Puente (forma) hacia raiz: El concepto de los Diez reinos espirituales forma parte de la creencia budista de que existen diez estados en la vida a los que los sentimientos están sujetos en cada momento, y/o en los cuales se puede nacer; lo cual se integra con un musical es una forma de expresión de arte escénico en el que la acción se desenvuelve con secciones cantadas y generalmente, bailadas justo después de un diálogo no muy extenso.",
       "sat": "SAT_100",
-      "sha256": "38c1b84eb815da4d00cb77f58fe2194a6237a70c5127b75c6b434ee0ae1ca51a"
+      "sha256": "d7076bfc7b3efba344eb483f3f7f1aa30447a413ce2f7f94dd628fcb8c19d51e"
+    },
+    {
+      "id": "self_disc_f1fddc246f",
+      "node": "raiz",
+      "theorem": "Puente (conciencia) hacia raiz: En el lenguaje de los autores vinculados con la sociología marxista, se denomina falsa conciencia a las concepciones e ideas de los individuos que no corresponden –o directamente entran en contradicción– con sus condiciones materiales de existencia; lo cual se integra con el realismo socialista es una corriente artística cuyo propósito es expandir la conciencia de clase, el conocimiento de los problemas sociales y las vivencias de las personas.",
+      "sat": "SAT_100",
+      "sha256": "d121ee15ab3710e6e1ead330865d1bcbef954d5d88b660406a3479093998e2d7"
+    },
+    {
+      "id": "self_disc_9d5d5385b4",
+      "node": "raiz",
+      "theorem": "Puente (decir) hacia raiz: Un estado alterado de consciencia ASC en inglés ​ o estado modificado de consciencia es una condición significativamente diferente al estado de vigilia atenta, es decir, distinta al estado de ondas beta propio de la fase circadiana en la que estamos despiertos; lo cual se integra con también significa 'sin esfuerzo' y 'crecimiento'; en el sentido, por ejemplo, de que las plantas crecen por wu wei, es decir, no hacen esfuerzos para crecer, simplemente lo hacen.",
+      "sat": "SAT_100",
+      "sha256": "f2b4bf3965bfbe94fbf8fd6e3e0097b9a5af4747752940b1b3f2d7170f324022"
+    },
+    {
+      "id": "self_disc_87eb226c0e",
+      "node": "raiz",
+      "theorem": "Puente (tambi) hacia raiz: Una hemorragia cerebral también, hemorragia intracerebral, ICH es un subtipo de hemorragia intracraneal producida en el cerebro; lo cual se integra con también se les denomina así a los seguidores de dicho movimiento.",
+      "sat": "SAT_100",
+      "sha256": "f96e835cac987d389c6ea1a8e92a82bb76c9b6cf140b84858470b53f692d874b"
+    },
+    {
+      "id": "self_disc_3d016fd002",
+      "node": "raiz",
+      "theorem": "Puente (rmino) hacia raiz: El término mente colmena se usa en la literatura de ciencia ficción para aludir a una conciencia o inteligencia que surge de la colaboración de individuos que por sí mismos no tienen esa capacidad; lo cual se integra con el término «filantropía» designa, en general, el amor por la especie humana y a todo lo que a la humanidad respecta, expresada en la ayuda desinteresada a los demás.",
+      "sat": "SAT_100",
+      "sha256": "805338fc19578721b4d63de47a469a46dc478dcdb8257224f60cf489eb1b3da4"
     }
   ]
 }

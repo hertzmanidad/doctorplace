@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 11,
-  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
-  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
+  "count": 12,
+  "merkle_root": "b429375d4beeaca7e550d18d20f97ad44d07cef1ee71b6ef7ce4bb63a478afb2",
+  "updated_utc": "2026-12-29T15:10:43.918589+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -81,6 +81,13 @@
       "theorem": "Puente (hacer) hacia regeneracion: A menudo es utilizado para hacer referencia al socialismo de Estado, el cual utiliza la estatización, como un medio para gestionar la industria; lo cual se integra con wikcionario tiene definiciones y otra información sobre atributo.",
       "sat": "SAT_100",
       "sha256": "9c6ac20b5c3dbc21419473eb744ba063f4d3b5abec8800c14240c438c9a00fd0"
+    },
+    {
+      "id": "lrn_448c003e68a7",
+      "node": "regeneracion",
+      "theorem": "En matemáticas, la geometría diferencial es el estudio de la geometría usando las herramientas del análisis matemático y del álgebra multilineal.",
+      "sat": "SAT_100",
+      "sha256": "642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94"
     }
   ]
 }
