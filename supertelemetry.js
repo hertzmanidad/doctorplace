@@ -2,15 +2,15 @@
   if(window.__DP_T9_OK)return;window.__DP_T9_OK=true;
   let raf=null;
   const N=[
-    {n:"1",hz:"174 Hz",c:"#800000",t:"Frecuencia Base (Estrella Tierra)",g:"[Estar/Aqu\u00ed]",f:"Calma, conexi\u00f3n con la tierra y alivio del dolor."},
-    {n:"2",hz:"285 Hz",c:"#FF4500",t:"Regeneraci\u00f3n",g:"[Estar/Equilibrio]",f:"Renovaci\u00f3n de campos de energ\u00eda y reordenamiento."},
-    {n:"3 (Ut)",hz:"396 Hz",c:"#FF0000",t:"Chakra Ra\u00edz (Muladhara)",g:"[Estar/Paz]",f:"Liberaci\u00f3n de la culpa y el miedo."},
-    {n:"4 (Re)",hz:"417 Hz",c:"#FFA500",t:"Chakra Sacro (Svadhisthana)",g:"[Estar/Movimiento]",f:"Deshacer situaciones y simplificar el cambio."},
-    {n:"5 (Mi)",hz:"528 Hz",c:"#FFFF00",t:"Chakra Plexo Solar (Manipura)",g:"[Ser/Vida]",f:"Transformaci\u00f3n y milagros (reparaci\u00f3n)."},
-    {n:"6 (Fa)",hz:"639 Hz",c:"#008000",t:"Chakra Coraz\u00f3n (Anahata)",g:"[Ser/Uni\u00f3n]",f:"Armonizar las relaciones y el equilibrio interior."},
-    {n:"7 (Sol)",hz:"741 Hz",c:"#00BFFF",t:"Chakra Garganta (Vishuddha)",g:"[Ser/Verdad]",f:"Vivir m\u00e1s sano e impulsar cambios en el estilo de vida."},
-    {n:"8 (La)",hz:"852 Hz",c:"#4B0082",t:"Chakra Tercer Ojo (Ajna)",g:"[Ser/Luz]",f:"Retorno al orden mental y espiritual."},
-    {n:"9 (Si)",hz:"963 Hz",c:"#EE82EE",t:"Chakra Corona (Sahasrara)",g:"[Ser/Estar]",f:"Unidad y conexi\u00f3n superior."}
+    {n:"1",hz:"174 Hz",c:"#f87171",t:"Frecuencia Base",g:"[Estar/Aqu\u00ed]",f:"Calma, Conexi\u00f3n con la Tierra y Alivio del Dolor."},
+    {n:"2",hz:"285 Hz",c:"#fb923c",t:"Regeneraci\u00f3n",g:"[Estar/Equilibrio]",f:"Renovaci\u00f3n de Campos de Energ\u00eda y Reordenamiento."},
+    {n:"3 (Ut)",hz:"396 Hz (Ut)",c:"#facc15",t:"Chakra Ra\u00edz",g:"[Estar/Paz]",f:"Liberaci\u00f3n de la Culpa y el Miedo."},
+    {n:"4 (Re)",hz:"417 Hz (Re)",c:"#4ade80",t:"Chakra Sacro",g:"[Estar/Movimiento]",f:"Deshacer Situaciones y Simplificar el Cambio."},
+    {n:"5 (Mi)",hz:"528 Hz (Mi)",c:"#34d399",t:"Chakra Plexo Solar",g:"[Ser/Vida]",f:"Transformaci\u00f3n y Milagros."},
+    {n:"6 (Fa)",hz:"639 Hz (Fa)",c:"#22d3ee",t:"Chakra Coraz\u00f3n",g:"[Ser/Uni\u00f3n]",f:"Armonizar las Relaciones y el Equilibrio Interior."},
+    {n:"7 (Sol)",hz:"741 Hz (Sol)",c:"#60a5fa",t:"Chakra Garganta",g:"[Ser/Verdad]",f:"Vivir m\u00e1s Sano e Impulsar Cambios en el Estilo de Vida."},
+    {n:"8 (La)",hz:"852 Hz (La)",c:"#818cf8",t:"Chakra Tercer Ojo",g:"[Ser/Luz]",f:"Retorno al Orden Mental y Espiritual."},
+    {n:"9 (Si)",hz:"963 Hz (Si)",c:"#c084fc",t:"Chakra Corona",g:"[Ser/Estar]",f:"Unidad."}
   ];
   function drawT(cv){
     if(!cv)return;if(raf)cancelAnimationFrame(raf);
