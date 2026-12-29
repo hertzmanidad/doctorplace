@@ -87,7 +87,66 @@
   }
 
   
-async function setWorldLanguage(iso){const clean=String(iso||"eq").toLowerCase().split("-")[0].replace(/[^a-z]/g,"")||"es){window.__DP_ACTIVE_LANG=clean;document.documentElement.lang=clean;const base=Array.from(document.querySelectorAll("[id*='lang'] button,[class*='lang'] button")).find(el=>!el.dataset.lang&&el.textContent.trim().toLowerCase().startsWith(clean+" "));if(base)try{base.click();}catch{}const ci=document.querySelector("textarea,#user-input");const si=document.querySelector("input[data-an01-search]");if(clean==="es"){if(ci)ci.placeholder="Solo tienes que Ser";if(si){si.placeholder="Buscar idioma / Language...";}}else{if(ci)bridgeSemantics("Solo tienes que Ser",clean).then(t=>{if(t)ci.placeholder=t;});if(si)bridgeSemantics("Buscar idioma",clean).then(t=>{if(t){si.placeholder=t+"...";}});}window.dispatchEvent(new CustomEvent("an01:langchange",{detail:{lang:clean}}));return clean;}}
-function enhanceLanguageButton(){const menus=document.querySelectorAll("[id*='lang'],[class*='lang']");for(const m of menus){if(m.tagName==="DIV"&&m.children.length>=8&&!m.dataset.an01V5){m.dataset.an01V5="1";m.style.maxHeight="340px";m.style.overflowY="auto";m.style.minWidth="220px";m.style.scrollbarWidth="thin";m.style.scrollbarColor="#1e293b #020617";const old=m.querySelector("input");if(old)old.remove();const s=document.createElement("input");s.type="text";s.dataset.an01Sdrch="1";s.setAttribute("data-an01-search","1");s.placeholder="Buscar idioma / Language...";s.style.cssText="width:100%;box-sizing:border-box;background:#020617;color:#e0f2fe;border:0;border-bottom:1px solid #38bdf8;padding:9px 12px;font-size:12px;outline:none;position:sticky;top:0;z-index:5;";["click","mousedown","keydown","keyup","keypress"].forEach(ev=>s.addEventListener(ev,e=>e.stopPropagation()));const filt=()=>{const q=normStr(s.value);Array.from(m.children).forEach(el=>{if(el===s)return;if(!el.dataset.od)el.dataset.od=getComputedStyle(el).display||"block";const t=normStr(el.textContent+" "+(el.dataset.lang||""));el.style.display=(!q||t.includes(q))?el.dataset.od:"none";});};s.addEventListener("input",filt);s.addEventListener("keyup",filt);const ex=new Set(["es","en","ca","fr","de","it","pt","ru","zh","ja","ko","ar","hi","tr"]);for(const [code,label] of WORLD_LANGS){if(ex.has(code))continue;ex.add(code);const b=document.createElement("button");b.type="button";b.dataset.lang=code;b.textContent=code.toUpperCase()+" \u00b7 "+This.trim?label:label;b.style.cssText="display:block;width:100%;text-align:left;background:transparent;color:#7dd3fc;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:8px 12px;font-size:12px;cursor:pointer;";b.onclick=(e)=>{e.stopPropagation();setWorldLanguage(code);s.value="";filt();m.style.display="none";};m.appendChild(b);}m.prepend(s);}}}
-setInterval(enhanceLanguageButton,900);document.addEventListener("click",()=>setTimeout(enhanceLanguageButton,60));window.AN01_MULTILINGUAL={v5:true,colossal:true,name:ENGINE_NAME,WORLD_LANGS,detectWorldLang,segmentUniversal,projectLatent128,setWorldLanguage,bridgeSemantics};
+
+async function setWorldLanguage(iso){
+    const clean=String(iso||"es").toLowerCase().split("-")[0].replace(/[^a-z]/g,"")||"es";
+    window.__DP_ACTIVE_LANG=clean;
+    document.documentElement.lang=clean;
+    const baseItem=Array.from(document.querySelectorAll("[id*='lang'] button,[class*='lang'] button,[id*='lang'] div,[class*='lang'] div"))
+      .find(el=>!el.dataset.lang&&el.textContent.trim().toLowerCase().startsWith(clean+" "));
+    if(baseItem){try{baseItem.click();}catch{}}
+    const ci=document.querySelector("textarea,#user-input");
+    const si=document.querySelector("input[data-an01-search]");
+    if(clean==="es"){
+      if(ci)ci.placeholder="Solo tienes que Ser";
+      if(si)si.placeholder="Buscar idioma / Language...";
+    }else{
+      if(ci)bridgeSemantics("Solo tienes que Ser",clean).then(t=>{if(t)ci.placeholder=t;});
+      if(si)bridgeSemantics("Buscar idioma",clean).then(t=>{if(t)si.placeholder=t+"...";});
+    }
+    window.dispatchEvent(new CustomEvent("an01:langchange",{detail:{lang:clean}}));
+    return clean;
+  }
+
+  function enhanceLanguageButton(){
+    const menus=document.querySelectorAll("[id*='lang'],[class*='lang']");
+    for(const m of menus){
+      if(m.tagName==="DIV"&&m.children.length>=8&&!m.dataset.an01V6){
+        m.dataset.an01V6="1";
+        m.style.maxHeight="340px";m.style.overflowY="auto";m.style.minWidth="220px";
+        m.style.scrollbarWidth="thin";m.style.scrollbarColor="#1e293b #020617";
+        const old=m.querySelector("input");if(old)old.remove();
+        const s=document.createElement("input");
+        s.type="text";s.setAttribute("data-an01-search","1");
+        s.placeholder="Buscar idioma / Language...";
+        s.style.cssText="width:100%;box-sizing:border-box;background:#020617;color:#e0f2fe;border:0;border-bottom:1px solid #38bdf8;padding:9px 12px;font-size:12px;outline:none;position:sticky;top:0;z-index:5;";
+        ["click","mousedown","keydown","keyup","keypress"].forEach(ev=>s.addEventListener(ev,e=>e.stopPropagation()));
+        const filt=()=>{
+          const q=normStr(s.value);
+          Array.from(m.children).forEach(el=>{
+            if(el===s)return;
+            if(!el.dataset.od)el.dataset.od=getComputedStyle(el).display||"block";
+            const t=normStr(el.textContent+" "+(el.dataset.lang||""));
+            el.style.display=(!q||t.includes(q))?el.dataset.od:"none";
+          });
+        };
+        s.addEventListener("input",filt);s.addEventListener("keyup",filt);
+        const ex=new Set(["es","en","ca","fr","de","it","pt","ru","zh","ja","ko","ar","hi","tr"]);
+        for(const [code,label] of WORLD_LANGS){
+          if(ex.has(code))continue;ex.add(code);
+          const b=document.createElement("button");
+          b.type="button";b.dataset.lang=code;
+          b.textContent=code.toUpperCase()+" \u00b7 "+label;
+          b.style.cssText="display:block;width:100%;text-align:left;background:transparent;color:#7dd3fc;border:0;border-bottom:1px solid rgba(56,189,248,0.12);padding:8px 12px;font-size:12px;cursor:pointer;";
+          b.onclick=(e)=>{e.stopPropagation();setWorldLanguage(code);s.value="";filt();m.style.display="none";};
+          m.appendChild(b);
+        }
+        m.prepend(s);
+      }
+    }
+  }
+
+  setInterval(enhanceLanguageButton,900);
+  document.addEventListener("click",()=>setTimeout(enhanceLanguageButton,60));
+  window.AN01_MULTILINGUAL={v6:true,colossal:true,name:ENGINE_NAME,WORLD_LANGS,detectWorldLang,segmentUniversal,projectLatent128,setWorldLanguage,bridgeSemantics};
 })();
