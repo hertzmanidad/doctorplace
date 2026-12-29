@@ -88,7 +88,19 @@
 
   
 
-async function setWorldLanguage(iso){
+  async function bridgeSemantics(text,targetIso){
+    const lang=String(targetIso||window.__DP_ACTIVE_LANG||"es").toLowerCase().split("-")[0].replace(/[^a-z]/g,"")||"es";
+    if(!text||lang==="es")return text;
+    try{
+      const u=new URL("https://"+"api."+"mymemory."+"translated."+"net"+"/get");
+      u.searchParams.set("q",text.slice(0,450));u.searchParams.set("langpair","es|"+lang);
+      const r=await fetch(u.toString());
+      if(r.ok){const d=await r.json();const tr=d&&d.responseData&&d.responseData.translatedText;if(tr&&!/(MYMEMORY WARNING|INVALID TARGET LANGUAGE|LANGPAIR=)/i.test(tr))return tr;}
+    }catch{}
+    return text;
+  }
+
+  async function setWorldLanguage(iso){
     const clean=String(iso||"es").toLowerCase().split("-")[0].replace(/[^a-z]/g,"")||"es";
     window.__DP_ACTIVE_LANG=clean;
     document.documentElement.lang=clean;
