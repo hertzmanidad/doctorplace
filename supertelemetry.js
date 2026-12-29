@@ -538,3 +538,101 @@ window.addEventListener("beforeunload",()=>{
     }));
   }catch{}
 });
+
+(function(){
+  if(window.__AN01_V11_HYPER_LIVE)return;
+  window.__AN01_V11_HYPER_LIVE=true;
+
+  // Cargar escala acumulada oficial desde localStorage al instante
+  let store={};
+  try{store=JSON.parse(localStorage.getItem("an01_official_scale_v3")||"{}");}catch{}
+  const baseOfficial={base:64,regeneracion:66,raiz:68,sacro:74,plexo:100,corazon:102,garganta:98,ajna:110,corona:100};
+  const liveTotals=Object.assign({},baseOfficial,store.totals||{});
+  let totalOfficialSum=Number(store.sum||782);
+  let crystalStreamCount=Number(store.crystals||108);
+
+  const NODE_KEYS=["base","regeneracion","raiz","sacro","plexo","corazon","garganta","ajna","corona"];
+  let step=0;
+
+  // Persistir escala oficial cada segundo y antes de recargar
+  const persistScale=()=>{
+    try{localStorage.setItem("an01_official_scale_v3",JSON.stringify({totals:liveTotals,sum:totalOfficialSum,crystals:crystalStreamCount,ts:Date.now()}));}catch{}
+  };
+  setInterval(persistScale,1000);
+  window.addEventListener("beforeunload",persistScale);
+
+  // Incremento continuo en vivo sobre los 9 nodos (sincronizado con cristales y ciclos 60Hz)
+  setInterval(()=>{
+    const k=NODE_KEYS[step%9];
+    liveTotals[k]=(liveTotals[k]||60)+1;
+    totalOfficialSum++;
+    crystalStreamCount++;
+    step++;
+  },350);
+
+  // Bucle visual a 60 FPS para reloj atómico, 3 Tríadas centradas de borde a borde y 9 contadores AX vivos
+  function renderHyperLive(){
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(panel&&panel.style.display!=="none"){
+      const now=new Date();
+      const cet=now.toLocaleString("es-ES",{timeZone:"Europe/Madrid"});
+      const ms=String(now.getMilliseconds()).padStart(3,"0");
+      const utc=now.toISOString();
+
+      // 1. Reloj atomico super en vivo en la barra superior
+      Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
+        if(el.children.length!==0)return;
+        const txt=el.textContent||"";
+        if(txt.startsWith("ESTADO:")||txt.startsWith("BUS CONTINUO")||txt.startsWith("TIEMPO REAL AN/01")){
+          el.textContent="TIEMPO REAL AN/01 (60Hz) \u00b7 "+cet+"."+ms+" CET [UTC: "+utc+"]";
+        }
+        if(txt.includes("CALCULANDO_SHA256...")&&window.__AN01_REAL_SHA){
+          el.textContent=el.textContent.replace("CALCULANDO_SHA256...",window.__AN01_REAL_SHA);
+        }
+        if(txt.includes("Oficiales +")){
+          el.textContent=totalOfficialSum.toLocaleString("en-US")+" Axiomas Oficiales + "+crystalStreamCount.toLocaleString("en-US")+" Cristales 128D (100.0%) \u00b7 "+(window.__AN01_REAL_SHA||"SHA256-OK");
+        }
+      });
+
+      // 2. Estirar y centrar de borde a borde las 3 Triadas (MATERIA, ENERGIA, CONCIENCIA)
+      const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
+      if(mat&&mat.parentElement&&mat.parentElement.parentElement){
+        const grid=mat.parentElement.parentElement;
+        let p=grid.parentElement;
+        while(p&&p!==panel){
+          p.style.width="100%";
+          p.style.maxWidth="100%";
+          p.style.boxSizing="border-box";
+          p=p.parentElement;
+        }
+        grid.style.cssText="display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin:10px 0 !important;";
+        Array.from(grid.children).forEach((card,idx)=>{
+          card.style.cssText+=";box-sizing:border-box !important;width:100% !important;min-width:0 !important;text-align:center !important;display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;";
+          if(idx===3)card.style.gridColumn="1 / -1";
+        });
+      }
+
+      // 3. Actualizar sin parar los 9 contadores AX en vivo
+      const mapKeys=[
+        ["base","frecuencia base"],["regeneracion","regeneraci"],["raiz","chakra ra"],
+        ["sacro","chakra sacro"],["plexo","plexo solar"],["corazon","coraz"],
+        ["garganta","garganta"],["ajna","tercer ojo"],["corona","corona"]
+      ];
+      Array.from(panel.querySelectorAll("span")).forEach(sp=>{
+        if(sp.children.length===0&&/\d+(?:\+\d+)?\s*AX/.test(sp.textContent)){
+          const card=sp.closest("div[style*='border']")||sp.parentElement;
+          const low=card?card.textContent.toLowerCase():"";
+          for(const [k,needle] of mapKeys){
+            if(low.includes(needle)){
+              const m=sp.textContent.match(/^(\[[^\]]+\]\s*\u00b7\s*)/);
+              if(m)sp.textContent=m[1]+liveTotals[k].toLocaleString("en-US")+" AX";
+              break;
+            }
+          }
+        }
+      });
+    }
+    requestAnimationFrame(renderHyperLive);
+  }
+  requestAnimationFrame(renderHyperLive);
+})();

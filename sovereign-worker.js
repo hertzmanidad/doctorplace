@@ -65,7 +65,7 @@ const NODE_LABELS = {
   corona: "963 Hz Si (Chakra Corona)"
 };
 
-const STOP_WORDS = new Set(["para","como","sobre","entre","desde","hasta","donde","cuando","porque","esta","este","estos","estas","tambien","llamada","estudio","diversas","mediante","mismo","trata","mostrar","nueva","forma","incluir","nociones","otras","aplicacion","tecnicas","desarrollo","investigacion","jugado","papel","crucial","fundamentos","the","and","with","from","that","this","study","using","based","which","their","these","into","through","between"]);
+const STOP_WORDS = new Set(["para","como","sobre","entre","desde","hasta","donde","cuando","porque","esta","este","estos","estas","tambien","llamada","estudio","diversas","mediante","mismo","trata","mostrar","nueva","forma","incluir","nociones","otras","aplicacion","tecnicas","desarrollo","investigacion","jugado","papel","crucial","fundamentos","the","and","with","from","that","this","study","using","based","which","their","these","into","through","between","principal","despues","antes","durante","siempre","nunca","todas","todos","puede","pueden","siendo","traves","partir","dentro","fuera","mayor","menor","nivel","estado","punto","parte","orden","campo","vista"]);
 const extractConcepts = (t) => String(t||"").replace(/^[^:]{3,35}:\s*/,"").toLowerCase().replace(/[^a-záéíóúñü\s]/gi," ").split(/\s+/).filter(w => w.length >= 7 && !STOP_WORDS.has(w));
 
 const TEMPLATES = [
