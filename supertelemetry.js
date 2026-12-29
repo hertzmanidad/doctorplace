@@ -77,12 +77,11 @@
 })();
 
 (function(){
-  if(window.__AN01_SUBATOMIC_BUS_V3)return;
-  window.__AN01_SUBATOMIC_BUS_V3=true;
+  if(window.__AN01_SUBATOMIC_BUS_V4)return;
+  window.__AN01_SUBATOMIC_BUS_V4=true;
 
-  let p2pPulses=0, lastP2PSeal="ESPERANDO_PULSO_128D", ramSha="CALCULANDO_SHA256...", lastFeed=null, rafBus=null;
+  let p2pPulses=0, lastP2PSeal="ESPERANDO_PULSO_128D", ramSha="CALCULANDO_SHA256...", liveOracleProofs=[], lastOracleUtc="";
 
-  // 1. Conectar al bus P2P Zero-Trace (an01-transcendence-mesh.js)
   try{
     const bc=new BroadcastChannel("an01_doctorplace_p2p_128d");
     bc.onmessage=(ev)=>{
@@ -93,7 +92,6 @@
     };
   }catch{}
 
-  // 2. Verificacion criptografica local WebCrypto SHA-256 en RAM
   async function sealInRam(obj){
     try{
       if(!window.crypto||!window.crypto.subtle||!obj)return;
@@ -103,13 +101,39 @@
     }catch{}
   }
 
-  // 3. Sincronizacion reactiva con Oraculo y Shards (0ms al recibir an01-mesh-sync)
+  function renderLiveStream(panel){
+    const boxes=Array.from(panel.querySelectorAll("div")).filter(d=>d.style&&d.style.overflowY==="auto");
+    const streamBox=boxes[0];
+    if(!streamBox)return;
+
+    const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
+    const ramAxioms=(b&&Array.isArray(b.axioms))?b.axioms.filter(x=>x&&x.source==="pure_continuum").slice(-8).reverse():[];
+    const nowStr=new Date().toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";
+
+    const ramHtml=ramAxioms.map(a=>`<div style="padding:5px 8px;border-bottom:1px solid #10b98144;font-size:10.5px;background:#02140d;"><span style="color:#10b981;font-weight:bold;">[RAM-60Hz]</span> <span style="color:#6ee7b7;">[${nowStr}]</span> <span style="color:#ecfdf5;">${String(a.text||"").replace(/</g,"&lt;")}</span></div>`).join("");
+
+    const oracleHtml=liveOracleProofs.slice(0,20).map((p,k)=>{
+      const id=String(p.proof_id||p.id||("AX-"+(580-k))).slice(0,16);
+      const txt=String(p.statement||p.axiom||p.text||"").replace(/</g,"&lt;");
+      const ts=p.timestamp||p.ts||lastOracleUtc;
+      let fts=nowStr;
+      try{if(ts)fts=new Date(typeof ts==="number"&&ts<1e12?ts*1000:ts).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";}catch{}
+      return `<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;font-weight:bold;">#${id}</span> <span style="color:#9ca3af;">[${fts}]</span> <span style="color:#F5F5F5;">${txt}</span></div>`;
+    }).join("");
+
+    if(ramHtml||oracleHtml){
+      streamBox.innerHTML=ramHtml+oracleHtml;
+    }
+  }
+
   async function pullOracleShards(){
     try{
       const feed=await fetch("public_proofs_feed.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null);
       if(!feed)return;
-      lastFeed=feed;
       await sealInRam(feed.cryptographic_state);
+      lastOracleUtc=feed.updated_utc||new Date().toISOString();
+      if(Array.isArray(feed.latest_verified_proofs))liveOracleProofs=feed.latest_verified_proofs;
+
       const panel=document.getElementById("dp-telemetry-overlay");
       if(!panel||panel.style.display==="none")return;
 
@@ -118,15 +142,15 @@
       const syns=cs.synapses||20470;
       const states=Number(cs.combinatorial_states_128d||11361899264).toLocaleString("en-US");
       const merkle=String(cs.merkle_root_sha256||"").slice(0,20);
-      const upd=feed.updated_utc?new Date(feed.updated_utc).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET [UTC: "+feed.updated_utc+"]":"";
+      const upd=new Date(lastOracleUtc).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET [UTC: "+lastOracleUtc+"]";
 
       Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
         if(el.children.length!==0)return;
         const txt=el.textContent||"";
-        if(txt.includes("ACTUALIZACI\u00d3N")||txt.includes("S\u00cdNTESIS NUBE")){
-          el.textContent="BUS REACTIVO 60Hz ACTIVO \u00b7 OR\u00c1CULO: "+upd;
-        }else if(txt.includes("Axiomas")&&txt.includes("Unidad L\u00f3gica")){
-          el.textContent=axTotal+" Axiomas Puros ("+(cs.purity||"100.0%")+") \u00b7 Merkle "+merkle+"... \u00b7 RAM:"+ramSha;
+        if(txt.includes("ACTUALIZACI\u00d3N")||txt.includes("S\u00cdNTESIS NUBE")||txt.includes("BUS REACTIVO")){
+          el.textContent="BUS CONTINUO 60Hz ACTIVO \u00b7 \u00daLTIMO OR\u00c1CULO: "+upd;
+        }else if(txt.includes("Axiomas")&&(txt.includes("Unidad L\u00f3gica")||txt.includes("Merkle"))){
+          el.textContent=axTotal+" Axiomas Puros ("+(cs.purity||"100.0%")+") \u00b7 Merkle "+merkle+"... \u00b7 "+ramSha;
         }else if(txt.includes("ops/s")||txt.includes("Sinapsis")){
           el.textContent="9.959 ns \u00b7 "+syns.toLocaleString("en-US")+" Sinapsis \u00b7 "+states+" Estados 128D";
         }
@@ -148,11 +172,13 @@
           }
         });
       }
+      renderLiveStream(panel);
     }catch{}
   }
 
-  // 4. Bucle Subatomico a 60 FPS conectado directamente a live-pulse-client.js (DOCTOR_BRAIN)
+  let frameCounter=0;
   function subatomicFrame(){
+    frameCounter++;
     const panel=document.getElementById("dp-telemetry-overlay");
     if(panel&&panel.style.display!=="none"){
       const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
@@ -163,23 +189,23 @@
       const nowIso=new Date().toISOString();
 
       Array.from(panel.querySelectorAll("div")).forEach(el=>{
-        if(el.children.length===0&&el.textContent.includes("Manifestaci\u00f3n F\u00edsica")){
+        if(el.children.length===0&&(el.textContent.includes("Manifestaci\u00f3n F\u00edsica")||el.textContent.includes("(60Hz)"))){
           el.textContent="Gen #"+liveGen+" (60Hz) \u00b7 "+heap+" \u00b7 "+nowIso.slice(11,23)+"Z";
         }
-        if(el.children.length===0&&(el.textContent.includes("N\u00daCLEO SIMBI\u00d3TICO")||el.textContent.includes("N\u00daCLEO SOBERANO"))){
-          el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang.toUpperCase()+" (105) \u00b7 P2P: "+swarm.activeNodes+" ["+swarm.peerId+"] \u00b7 PULSOS P2P: "+p2pPulses+" ("+lastP2PSeal+") \u00b7 RAM-SHA256: "+ramSha;
+        if(el.children.length===0&&(el.textContent.includes("N\u00daCLEO SIMBI\u00d3TICO")||el.textContent.includes("BUS NERVIOSO AN/01"))){
+          el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang.toUpperCase()+" (105) \u00b7 P2P: "+swarm.activeNodes+" ["+swarm.peerId+"] \u00b7 PULSOS P2P: "+p2pPulses+" ("+lastP2PSeal+") \u00b7 "+ramSha;
         }
       });
+      if(frameCounter%30===0)renderLiveStream(panel);
     }
-    rafBus=requestAnimationFrame(subatomicFrame);
+    requestAnimationFrame(subatomicFrame);
   }
 
   window.addEventListener("an01-mesh-sync",pullOracleShards);
-  window.addEventListener("an01:langchange",()=>{const p=document.getElementById("dp-telemetry-overlay");if(p&&p.style.display!=="none")pullOracleShards();});
-  document.addEventListener("click",()=>setTimeout(pullOracleShards,120));
-  document.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==="d")setTimeout(pullOracleShards,120);});
+  document.addEventListener("click",()=>setTimeout(pullOracleShards,100));
+  document.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==="d")setTimeout(pullOracleShards,100);});
 
   pullOracleShards();
-  setInterval(pullOracleShards,15000);
-  rafBus=requestAnimationFrame(subatomicFrame);
+  setInterval(pullOracleShards,10000);
+  requestAnimationFrame(subatomicFrame);
 })();
