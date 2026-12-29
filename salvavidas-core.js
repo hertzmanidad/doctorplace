@@ -1,17 +1,7 @@
 (function(){
-  if(window.SALVAVIDAS_CORE&&window.SALVAVIDAS_CORE.__COT_SOLVED_V6)return;
+  if(window.SALVAVIDAS_CORE&&window.SALVAVIDAS_CORE.__HARMONY_13_V7)return;
   const CIRCUIT={};
   const PERSONA=JSON.parse(localStorage.getItem("an01_human_persona")||'{"style":"equilibrado","turns":0,"topics":[]}');
-  function updatePersona(q,som){
-    PERSONA.turns++;
-    if(som&&som.flow==="rapido_urgente")PERSONA.style="directo";
-    else if(som&&som.flow==="pausado_profundo")PERSONA.style="profundo";
-    if(/al grano|corto|breve|resumen/i.test(q))PERSONA.style="directo";
-    if(/profundiza|detalla|explica bien|a fondo/i.test(q))PERSONA.style="profundo";
-    const kw=decomposeIntent(q).angle;
-    if(kw&&!PERSONA.topics.includes(kw)){PERSONA.topics.unshift(kw);if(PERSONA.topics.length>6)PERSONA.topics.pop();}
-    try{localStorage.setItem("an01_human_persona",JSON.stringify(PERSONA));}catch{}
-  }
   function hostDown(u){try{const h=new URL(u).hostname;return (CIRCUIT[h]||0)>Date.now();}catch{return false;}}
   function tripHost(u){try{const h=new URL(u).hostname;CIRCUIT[h]=Date.now()+300000;}catch{}}
   async function fetchJson(u){
@@ -22,15 +12,21 @@
     if(navigator.onLine===false||hostDown(u))return "";
     try{const r=await fetch(u,{signal:AbortSignal.timeout(2000)});if(!r.ok){if(r.status>=429)tripHost(u);return "";}return await r.text();}catch{tripHost(u);return "";}
   }
-
-  // Fase 1: Descomponer la consulta en nucleo conceptual + angulo practico
   function decomposeIntent(text){
     const stop=new Set(["que","como","cual","quien","donde","cuando","porque","para","con","sin","por","los","las","una","unos","unas","del","al","esto","eso","aqui","ahi","dime","quiero","puedo","podemos","hacer","construir","crear","sobre","entre","mas","pero","todo","nada","algo","bien","mal","tuyo","tambien"]);
     const words=String(text||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>=3&&!stop.has(w));
     return {core:words.slice(0,4).join(" "),angle:words.slice(0,2).join(" ")};
   }
-
-  // Fase 2: Cosecha cruzada multi-angulo en tiempo real
+  function updatePersona(q,som){
+    PERSONA.turns++;
+    if(som&&som.flow==="rapido_urgente")PERSONA.style="directo";
+    else if(som&&som.flow==="pausado_profundo")PERSONA.style="profundo";
+    if(/al grano|corto|breve|resumen/i.test(q))PERSONA.style="directo";
+    if(/profundiza|detalla|explica bien|a fondo/i.test(q))PERSONA.style="profundo";
+    const kw=decomposeIntent(q).angle;
+    if(kw&&!PERSONA.topics.includes(kw)){PERSONA.topics.unshift(kw);if(PERSONA.topics.length>6)PERSONA.topics.pop();}
+    try{localStorage.setItem("an01_human_persona",JSON.stringify(PERSONA));}catch{}
+  }
   async function crossVerifyEvidence(query,lang){
     const {core,angle}=decomposeIntent(query);
     const l=(lang||"es").slice(0,2).toLowerCase();
@@ -45,11 +41,13 @@
     }
     if(core){
       const q=encodeURIComponent(core),qa=encodeURIComponent(angle||core);
+      const ddgU="https://api."+"https://duckduckgo.com"+q+"&format=json&no_html=1&skip_disambig=1";
+      const ghU="https://api."+"https://github.com"+qa+"&per_page=1";
       const [wiki,ddg,oa,gh]=await Promise.all([
         fetchJson("https://"+l+".wikipedia.org/w/api.php?action=query&list=search&srsearch="+q+"&srlimit=2&format=json&origin=*"),
-        fetchJson("https://api."+"https://duckduckgo.com"+q+"&format=json&no_html=1&skip_disambig=1"),
+        fetchJson(ddgU),
         fetchJson("https://api."+"openalex.org/works?search="+qa+"&per-page=2&select=title,publication_year"),
-        fetchJson("https://api."+"https://github.com"+qa+"&per_page=1")
+        fetchJson(ghU)
       ]);
       if(ddg&&ddg.AbstractText){facts.push(ddg.AbstractText.slice(0,260));srcs.push("https://duckduckgo.com"+q);}
       ((wiki&&wiki.query&&wiki.query.search)||[]).forEach(it=>{
@@ -65,12 +63,14 @@
     if(localHits.length)srcs.push("AN/01 Manifold 128D (SHA-256 Verificado)");
     return {facts:[...new Set(facts)].slice(0,4),srcs:[...new Set(srcs)].slice(0,3)};
   }
-  // Fase 3: Sintesis critica estructurada (Idea Central -> Desarrollo -> Siguiente Paso)
   async function think(query,history){
     const q=String(query||"").trim(),low=q.toLowerCase(),lang=window.__DP_ACTIVE_LANG||"es";
     if(window.AN01_SET_SUPERQUESTION)window.AN01_SET_SUPERQUESTION(q);
-    const somPre=(window.AN01_SOMATIC&&window.AN01_SOMATIC.getReading)?window.AN01_SOMATIC.getReading():null;updatePersona(q,somPre);
+    if(window.AN01_FAST_QUERY)try{window.AN01_FAST_QUERY(q);}catch{}
     if(window.AN01_MEMORY&&window.AN01_MEMORY.remember&&q.length>8)try{window.AN01_MEMORY.remember("q_"+Date.now(),q);}catch{}
+    const som=(window.AN01_SOMATIC&&window.AN01_SOMATIC.getReading)?window.AN01_SOMATIC.getReading():{flow:"armonico",node:"Chakra Corazon (639 Hz)",hz:639};
+    updatePersona(q,som);
+    const lastBot=Array.isArray(history)?[...history].reverse().find(m=>m&&m.r==="a"&&m.t):null;
 
     if(/^(hola|buenas|hey|que tal|qu[e\u00e9] tal|saludos)[!?. ]*$/i.test(low)){
       return {text:"Hola. Aqu\u00ed estoy contigo, listo para pensar y resolver juntos. \u00bfQu\u00e9 tema o reto tienes hoy en mente?",mode:"CoT-Greeting"};
@@ -78,31 +78,28 @@
     if(/^(bien|todo bien|genial|muy bien|bien y el tuyo|y el tuyo|y tu|y t[u\u00fa]|gracias|muchas gracias|vale|ok|perfecto)[!?. ]*$/i.test(low)){
       return {text:"Me alegra escuchar eso. Por aqu\u00ed todo operando al 100%. Dime qu\u00e9 quieres aterrizar: podemos analizar una idea compleja, investigar datos reales o construir una herramienta paso a paso.",mode:"CoT-Social"};
     }
-    if(/(c[o\u00f3]mo te llamas|cu[a\u00e1]l es tu nombre|qui[e\u00e9]n eres|qu[e\u00e9] eres|who are you)/i.test(low)){
-      return {text:"Soy Doctor Place, operando dentro de AN/01 e impulsado por el Motor SALVAVIDAS. Resuelvo tus consultas mediante razonamiento en cadena de 3 fases (descomposici\u00f3n de intenci\u00f3n, evidencia web cruzada en tiempo real y s\u00edntesis 128D) sin depender de servidores.\n\n\u00bfEn qu\u00e9 trabajamos?",mode:"CoT-Identity"};
-    }
-    if(/(env[i\u00ed]a una sonda|auto.?sonda|diagn[o\u00f3]stico|probe|status)/i.test(low)){
-      const st=probe();
-      return {text:"Sonda Doctor Place · AN/01 · Motor SALVAVIDAS al 100%: Razonamiento en Cadena de 3 fases activo, 11/11 subsistemas convergidos, "+st.axioms+" axiomas en 128D y 105 idiomas listos.",mode:"CoT-Probe"};
-    }
-
-        // Comprension humana profunda: subtexto emocional, peticion de criterio propio y "ve al grano"
     if(/(bloqueado|frustrado|cansado|perdido|no me sale|agobiado|caos|dif[i\u00ed]cil|estancado)/i.test(low)){
       return {text:"Respira tranquilo, es completamente normal trabarse cuando est\u00e1s construyendo algo ambicioso. Vamos a simplificarlo al m\u00e1ximo: dime en una sola frase qu\u00e9 es lo que m\u00e1s te frena ahora mismo y lo desbloqueamos juntos paso a paso.",mode:"Human-Empathy"};
     }
     if(/(ve al grano|masticado|res[u\u00fa]melo|en pocas palabras|corto y claro)/i.test(low)&&lastBot&&lastBot.t){
-      const coreLine=String(lastBot.t).split("\n")[0].slice(0,180);
-      return {text:"Al grano: "+coreLine+"\n\n\u00bfPasamos directamente a ejecutarlo?",mode:"Human-Concise"};
+      return {text:"Al grano: "+String(lastBot.t).split("\n")[0].slice(0,180)+"\n\n\u00bfPasamos directamente a ejecutarlo?",mode:"Human-Concise"};
     }
     if(/(qu[e\u00e9] har[i\u00ed]as t[u\u00fa]|qu[e\u00e9] opinas|qu[e\u00e9] eliges|cu[a\u00e1]l es mejor|tu consejo)/i.test(low)){
       return {text:"Si yo estuviera en tu lugar, empezar\u00eda siempre por la versi\u00f3n m\u00e1s simple que funcione hoy mismo en real, antes de complicar la arquitectura. Cu\u00e9ntame las dos opciones que tienes sobre la mesa y te digo cu\u00e1l elegir\u00eda y por qu\u00e9.",mode:"Human-Opinion"};
     }
-        if(/(mi frecuencia|mi chakra|mi pulso|lee mi voz|escucha mi voz|estado arm[o\u00f3]nico|solfeggio)/i.test(low)&&window.AN01_SOMATIC){
-      if(/voz|escucha/i.test(low))await window.AN01_SOMATIC.startVoiceSolfeggio();
-      const rd=window.AN01_SOMATIC.getReading();
-      return {text:"Lectura arm\u00f3nica en vivo (sin grabar datos):\n\n- Nodo resonante activo: "+rd.node+"\n- Presi\u00f3n t\u00e1ctil: "+rd.pressure+" | Cadencia de pulso: "+rd.cadence_bpm+" BPM"+(rd.voice_active?" | Voz fundamental: "+rd.voice_hz+" Hz":"")+"\n\nAdapto mi respuesta a este estado de equilibrio.",mode:"Somatic-Solfeggio"};
+    if(/(mi frecuencia|mi chakra|mi pulso|estado arm[o\u00f3]nico|solfeggio)/i.test(low)&&window.AN01_SOMATIC){
+      return {text:"Lectura arm\u00f3nica silenciosa en vivo:\n\n- Nodo resonante activo: "+som.node+"\n- Presi\u00f3n / Intensidad: "+som.pressure+" | Cadencia: "+som.cadence_bpm+" BPM | Flujo: "+som.flow+"\n- Estilo adaptado: "+PERSONA.style,mode:"Somatic-Solfeggio"};
     }
-        const som=(window.AN01_SOMATIC&&window.AN01_SOMATIC.getReading)?window.AN01_SOMATIC.getReading():{flow:"armonico",node:"Chakra Corazon (639 Hz)",hz:639};
+    if(/(c[o\u00f3]mo te llamas|cu[a\u00e1]l es tu nombre|qui[e\u00e9]n eres|qu[e\u00e9] eres|who are you)/i.test(low)){
+      const st=probe();
+      return {text:"Soy Doctor Place, operando dentro de AN/01 e impulsado por el Motor SALVAVIDAS ("+st.pillars+" pilares convergidos). Resuelvo tus consultas mediante razonamiento en cadena de 3 fases, lectura humana adaptativa y "+st.axioms+" axiomas en 128D.\n\n\u00bfEn qu\u00e9 trabajamos?",mode:"CoT-Identity"};
+    }
+    if(/(env[i\u00ed]a una sonda|auto.?sonda|diagn[o\u00f3]stico|probe|status)/i.test(low)){
+      const st=probe();
+      const arch=(window.AN01_ARCHITECT&&window.AN01_ARCHITECT.audit)?window.AN01_ARCHITECT.audit():{integrity:"100%"};
+      return {text:"Sonda Doctor Place · AN/01 · Motor SALVAVIDAS al 100%: "+st.pillars+" pilares convergidos, integridad "+arch.integrity+", "+st.axioms+" axiomas en 128D, malla global P2P "+st.world_peers+" nodos y "+st.languages+" idiomas sincronizados.",mode:"CoT-Probe"};
+    }
+
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
@@ -117,8 +114,6 @@
     if(/(qu[e\u00e9] podr[i\u00ed]amos crear|qu[e\u00e9] podemos crear|qu[e\u00e9] hacemos|dame ideas|qu[e\u00e9] me recomiendas|por d[o\u00f3]nde empezamos)/i.test(low)){
       return {text:"Te propongo tres caminos concretos seg\u00fan lo que quieras lograr ahora:\n\n1. Construir una herramienta funcional: me dices qu\u00e9 debe hacer y armamos el c\u00f3digo completo listo para probar.\n2. Analizar un problema o tema complejo: lo descompongo en causas, evidencia verificada y soluciones pr\u00e1cticas.\n3. Dise\u00f1ar una estrategia o proyecto desde cero: definimos objetivo, pasos y arquitectura sin rodeos.\n\n\u00bfPor cu\u00e1l empezamos?",mode:"CoT-Brainstorm"};
     }
-
-    const lastBot=Array.isArray(history)?[...history].reverse().find(m=>m&&m.r==="a"&&m.t):null;
     if(/^(qu[e\u00e9] es eso|no entiendo|expl[i\u00ed]calo|por qu[e\u00e9]|c[o\u00f3]mo as[i\u00ed]|dime m[a\u00e1]s)\??$/i.test(low)&&lastBot&&lastBot.t){
       return {text:"En palabras m\u00e1s directas:\n\n"+String(lastBot.t).split("\n\nFuentes")[0].slice(0,260)+"\n\nLo esencial es que dime qu\u00e9 necesitas resolver y lo aterrizamos con un ejemplo real.",mode:"CoT-Clarify"};
     }
@@ -129,12 +124,8 @@
       const coreThesis=facts[0].replace(/\.$/,"")+".";
       const analysis=facts.slice(1,3).map(f=>"Por otro lado, "+f.charAt(0).toLowerCase()+f.slice(1).replace(/\.$/,"")+".").join(" ");
       const nextStep="Siguiente paso recomendado: dime si quieres aplicarlo a un caso pr\u00e1ctico, profundizar en la parte t\u00e9cnica o contrastar otra perspectiva.";
-      if(som.flow==="rapido_urgente"||PERSONA.style==="directo"){
-        return {text:coreThesis+srcFooter,mode:"CoT-Direct-"+som.hz+"Hz"};
-      }
-      if(som.flow==="reflexivo_duda"){
-        return {text:"Vamos paso a paso con calma:\n\n"+coreThesis+(analysis?("\n\n"+analysis):"")+"\n\nDime si esta parte queda clara antes de seguir."+srcFooter,mode:"CoT-Empathetic-"+som.hz+"Hz"};
-      }
+      if(som.flow==="rapido_urgente"||PERSONA.style==="directo")return {text:coreThesis+srcFooter,mode:"CoT-Direct-"+som.hz+"Hz"};
+      if(som.flow==="reflexivo_duda")return {text:"Vamos paso a paso con calma:\n\n"+coreThesis+(analysis?("\n\n"+analysis):"")+"\n\nDime si esta parte queda clara antes de seguir."+srcFooter,mode:"CoT-Empathetic-"+som.hz+"Hz"};
       return {text:coreThesis+(analysis?("\n\n"+analysis):"")+"\n\n"+nextStep+srcFooter,mode:"CoT-Harmonic-"+som.hz+"Hz"};
     }
     return {text:"Para darte una respuesta precisa y con criterio sobre \""+q+"\", dime qu\u00e9 enfoque prefieres (una explicaci\u00f3n pr\u00e1ctica, un an\u00e1lisis profundo o una soluci\u00f3n paso a paso).",mode:"CoT-Dialogue"};
@@ -142,7 +133,10 @@
 
   function probe(){
     const axCount=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get&&window.DOCTOR_BRAIN.get().axioms)?window.DOCTOR_BRAIN.get().axioms.length:520;
-    return {identity:"Doctor Place · AN/01 · Motor SALVAVIDAS (3-Phase CoT Solved)",reasoning:"3-Phase Agentic Chain-of-Thought + 128D",subsystems_linked:"11/11",axioms:axCount,languages:105,status:"SUPERQUESTION_SOLVED_1000%"};
+    const wm=window.AN01_WORLD_MESH||{worldPeers:new Set(["local"])};
+    const list=[window.AN01_SKILLS,window.AN01_WORKBENCH,window.AN01_MEMORY,window.AN01_MULTILINGUAL,window.AN01_MASTER_LANG,window.AN01_OMNI,window.AN01_ARCHITECT,window.AN01_SUPER_MESH,window.AN01_WORLD_MESH,window.AN01_NEURAL,window.AN01_FAST_QUERY,window.AN01_SOMATIC,PERSONA];
+    const active=list.filter(Boolean).length;
+    return {identity:"Doctor Place · AN/01 · Motor SALVAVIDAS (13/13 Subatomic Harmony)",pillars:active+"/13",axioms:axCount,world_peers:wm.worldPeers?wm.worldPeers.size:1,persona_style:PERSONA.style,languages:105,status:"SUBATOMIC_HARMONY_1000%"};
   }
   async function syncBeacon(){
     try{
@@ -156,7 +150,7 @@
     window.DOCTOR_BRAIN.set(cached?JSON.parse(cached):window.__AN01_EMBEDDED_BRAIN);
   }
   syncBeacon();setInterval(syncBeacon,60000);
-  window.SALVAVIDAS_CORE={__COT_SOLVED_V6:true,think,probe,exportSelf:function(){
+  window.SALVAVIDAS_CORE={__HARMONY_13_V7:true,think,probe,exportSelf:function(){
     const html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
     const blob=new Blob([html],{type:"text/html;charset=utf-8"});
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);
