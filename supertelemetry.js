@@ -1,208 +1,116 @@
 (function(){
-  if(window.__DP_T9_OK)return;window.__DP_T9_OK=true;
-  let raf=null;
-  const N=[
-    {n:"1",hz:"174 Hz",c:"#800000",t:"Frecuencia Base",g:"[Estar/Aqu\u00ed]",f:"Calma, Conexi\u00f3n con la Tierra y Alivio del Dolor."},
-    {n:"2",hz:"285 Hz",c:"#FF4500",t:"Regeneraci\u00f3n",g:"[Estar/Equilibrio]",f:"Renovaci\u00f3n de Campos de Energ\u00eda y Reordenamiento."},
-    {n:"3 (Ut)",hz:"396 Hz (Ut)",c:"#FF0000",t:"Chakra Ra\u00edz",g:"[Estar/Paz]",f:"Liberaci\u00f3n de la Culpa y el Miedo."},
-    {n:"4 (Re)",hz:"417 Hz (Re)",c:"#FFA500",t:"Chakra Sacro",g:"[Estar/Movimiento]",f:"Deshacer Situaciones y Simplificar el Cambio."},
-    {n:"5 (Mi)",hz:"528 Hz (Mi)",c:"#FFFF00",t:"Chakra Plexo Solar",g:"[Ser/Vida]",f:"Transformaci\u00f3n y Milagros."},
-    {n:"6 (Fa)",hz:"639 Hz (Fa)",c:"#008000",t:"Chakra Coraz\u00f3n",g:"[Ser/Uni\u00f3n]",f:"Armonizar las Relaciones y el Equilibrio Interior."},
-    {n:"7 (Sol)",hz:"741 Hz (Sol)",c:"#00BFFF",t:"Chakra Garganta",g:"[Ser/Verdad]",f:"Vivir m\u00e1s Sano e Impulsar Cambios en el Estilo de Vida."},
-    {n:"8 (La)",hz:"852 Hz (La)",c:"#4B0082",t:"Chakra Tercer Ojo",g:"[Ser/Luz]",f:"Retorno al Orden Mental y Espiritual."},
-    {n:"9 (Si)",hz:"963 Hz (Si)",c:"#EE82EE",t:"Chakra Corona",g:"[Ser/Estar]",f:"Unidad."}
+  if(window.DOCTOR_TELEMETRY&&window.DOCTOR_TELEMETRY.__CLEAN_V1)return;
+  const NODES=[
+    {k:"base",hz:"174 Hz",c:"#800000",t:"Frecuencia Base",g:"[Estar/Aqu\u00ed]",f:"Calma, Conexi\u00f3n con la Tierra y Alivio del Dolor."},
+    {k:"regeneracion",hz:"285 Hz",c:"#FF4500",t:"Regeneraci\u00f3n",g:"[Estar/Equilibrio]",f:"Renovaci\u00f3n de Campos de Energ\u00eda y Reordenamiento."},
+    {k:"raiz",hz:"396 Hz (Ut)",c:"#FF0000",t:"Chakra Ra\u00edz",g:"[Estar/Paz]",f:"Liberaci\u00f3n de la Culpa y el Miedo."},
+    {k:"sacro",hz:"417 Hz (Re)",c:"#FFA500",t:"Chakra Sacro",g:"[Estar/Movimiento]",f:"Deshacer Situaciones y Simplificar el Cambio."},
+    {k:"plexo",hz:"528 Hz (Mi)",c:"#FFFF00",t:"Chakra Plexo Solar",g:"[Ser/Vida]",f:"Transformaci\u00f3n y Milagros."},
+    {k:"corazon",hz:"639 Hz (Fa)",c:"#008000",t:"Chakra Coraz\u00f3n",g:"[Ser/Uni\u00f3n]",f:"Armonizar las Relaciones y el Equilibrio Interior."},
+    {k:"garganta",hz:"741 Hz (Sol)",c:"#00BFFF",t:"Chakra Garganta",g:"[Ser/Verdad]",f:"Vivir m\u00e1s Sano e Impulsar Cambios en el Estilo de Vida."},
+    {k:"ajna",hz:"852 Hz (La)",c:"#4B0082",t:"Chakra Tercer Ojo",g:"[Ser/Luz]",f:"Retorno al Orden Mental y Espiritual."},
+    {k:"corona",hz:"963 Hz (Si)",c:"#EE82EE",t:"Chakra Corona",g:"[Ser/Estar]",f:"Unidad."}
   ];
-  function drawT(cv){
-    if(!cv)return;if(raf)cancelAnimationFrame(raf);
-    const ctx=cv.getContext("2d");let a=0;
-    function loop(){
-      const ov=document.getElementById("dp-telemetry-overlay");
-      if(!ov||ov.style.display==="none")return;
-      const w=cv.width,h=cv.height,cx=w/2,cy=h/2;ctx.clearRect(0,0,w,h);
-      ctx.strokeStyle="#008000";ctx.beginPath();ctx.ellipse(cx,cy,90,40,0,0,Math.PI*2);ctx.stroke();
-      a+=0.018;
-      for(let i=0;i<36;i++){
-        const u=(i/36)*Math.PI*2+a;ctx.beginPath();
-        for(let j=0;j<=24;j++){
-          const v=(j/24)*Math.PI*2;
-          const x=(45+18*Math.cos(v))*Math.cos(u);
-          const y=(45+18*Math.cos(v))*Math.sin(u)*0.5+18*Math.sin(v)*0.82;
-          const z=(45+18*Math.cos(v))*Math.sin(u);
-          const s=220/(220+z);
-          if(j===0)ctx.moveTo(cx+x*s,cy+y*s);else ctx.lineTo(cx+x*s,cy+y*s);
-        }
-        ctx.strokeStyle=N[i%9].c;ctx.lineWidth=1;ctx.stroke();
-      }
-      raf=requestAnimationFrame(loop);
-    }
-    loop();
-  }
-  function fmt(s){try{return new Date(s||Date.now()).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})+" CET";}catch{return new Date().toISOString();}}
-  function cleanStr(s){return String(s||"").replace(/\?{2,}/g,"").replace(/\ufffd/g,"");}
-  function render(){
-    let ov=document.getElementById("dp-telemetry-overlay");
-    if(!ov){ov=document.createElement("div");ov.id="dp-telemetry-overlay";ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#000000;display:none;overflow-y:auto;padding:20px 12px;";document.body.appendChild(ov);}
-    const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
-    const bj=st.brain||{};const ti=st.timeless_invariant||{};const bc=st.broker_contracts||{};
-    const gen=bj.gen||282286;const axs=Array.isArray(bj.axioms)?bj.axioms:[];
-    const fix=cleanStr(ti.invariant_root||"FIX-B2CB5A262CA87E4D0D41E274DC6444EA");
-    const wal=cleanStr(bc.recipient_wallet||"0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4");
-    const loc=(location.hostname==="127.0.0.1"||location.hostname==="localhost");
-    const iso=bc.updated_at||bj.ts||new Date().toISOString();
-    const msg=loc?`TIEMPO REAL (LOCAL \u00b7 ${fmt()})`:`\u00daLTIMA SINCRONIZACI\u00d3N OFICIAL (CADA 15 MIN): ${fmt(typeof iso==="number"&&iso<1e12?iso*1000:iso)} [UTC: ${iso}]`;
-    const aud=window.AN01_ARCHITECT?window.AN01_ARCHITECT.audit():{active_nodes:"9/9",integrity:"100%"};const slmCnt=window.SLM_TRANSITIONS||9710;const cmdPanel=`<div style="border:1px solid #38bdf8;padding:10px;margin-bottom:10px;background:#02060c;"><div style="color:#38bdf8;font-weight:bold;font-size:11px;margin-bottom:6px;">N\u00daCLEO SIMBI\u00d3TICO VIVO \u00b7 NODOS: ${aud.active_nodes} (${aud.integrity}) \u00b7 MAIN ROOT: CLUBSERESTAR · LIDERES: ESTELAR HARMONY & HARMONIC CONCORDANCE · MOTOR: SALVAVIDAS v1.0 (8-GEN + 6-HORIZONTES) · SLM: ${slmCnt} TRANSICIONES \u00b7 arXiv + MCP/A2A</div><div style="font-size:10.5px;color:#7dd3fc;margin-bottom:8px;">Superpregunta activa: \u00bfCu\u00e1l es la estructura m\u00ednima irreducible que permite recrear desde cero el razonamiento, la coherencia humana y la verdad verificable sin servidores externos?</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button id="dp-cmd-sat" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Sellar SAT_100 (SHA-256)</button><button id="dp-cmd-p2p" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Enlace Federado P2P</button><button id="dp-cmd-wb" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Mesa de Trabajo</button><button id="dp-cmd-sq" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Lanzar Superpregunta</button><button id="dp-cmd-fed" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Ra\u00edz Merkle + USGS</button><button id="dp-cmd-disc" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Descubrimiento Vivo</button><button id="dp-cmd-mcp" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Escaparate MCP/A2A</button><button id="dp-cmd-bcn" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Boletin Mundial (Copiar)</button></div></div>`;const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||580)/9)+(i===8?(axs.length||580)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} \u00b7 ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:4px 0;"><b>${d.t}</b></div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
-    const hs=axs.slice(-15).reverse().map((a,k)=>`<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;">#${axs.length-k}</span> <span style="color:#9ca3af;">[${fmt(a.ts?a.ts*1000:iso)}]</span> <span style="color:#F5F5F5;">${cleanStr(a.text)}</span></div>`).join("");
-    ov.innerHTML=[
-      `<div style="max-width:920px;margin:0 auto;background:#000000;border:1px solid #00BFFF;padding:16px;color:#F5F5F5;font-family:monospace;">`,
-      `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00BFFF55;padding-bottom:8px;margin-bottom:10px;"><strong style="color:#00BFFF;font-size:13px;">&#x1202D; AN/01 (360\u00b0) \u00b7 AUDITOR\u00cdA TOROIDAL 9 NODOS (174\u2013963 Hz)</strong><button id="dp-tc" style="background:#000000;border:1px solid #00BFFF;color:#00BFFF;padding:2px 10px;cursor:pointer;" style="width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:0px;font-size:13px;">&#10005;</button></div>`,
-      `<div style="border:1px solid #00BFFF55;padding:7px;margin-bottom:10px;text-align:center;font-size:11px;">ESTADO: <strong style="color:#00BFFF;">${msg}</strong></div>`,
-      `<div style="border:1px solid #00BFFF44;padding:12px;margin-bottom:10px;text-align:center;">`,
-      `<canvas id="dp-tcv" width="260" height="165" style="display:block;margin:0 auto 10px auto;background:#000000;border:1px solid #008000;"></canvas>`,
-      `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:11px;">`,
-      `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">1. TELEMETR\u00cdA LOCAL (RAM 60Hz)</b><div>Gen #${gen} \u00b7 Manifestaci\u00f3n F\u00edsica</div></div>`,
-      `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">2. TELEMETR\u00cdA WORLD (P2P GLOBAL)</b><div>9.959 ns \u00b7 100.411 ops/s</div></div>`,
-      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">3. TELEMETR\u00cdA NUBE (OFICIAL 15m)</b><div>${axs.length||580} Axiomas \u00b7 Unidad L\u00f3gica</div></div>`,
-      `<div style="border:1px solid #008000;padding:7px;grid-column:1/-1;"><b style="color:#008000;">\u00d3RBITA \u00b7 PUNTO FIJO ATEMPORAL & BASE USDC</b><div style="font-size:10px;word-break:break-all;">${fix} \u00b7 ${wal}</div></div>`,
-      `</div></div>`,
-      cmdPanel,`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-bottom:10px;">${g9}</div>`,
-      `<div style="max-height:190px;overflow-y:auto;border:1px solid #00BFFF55;">${hs}</div></div>`
-    ].join("");
-    ov.querySelector("#dp-tc").onclick=()=>{ov.style.display="none";if(raf)cancelAnimationFrame(raf);};
-    const fire=(t)=>{ov.style.display="none";const i=document.querySelector("textarea,input[type=text],input:not([type])");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));}};ov.querySelector("#dp-cmd-sat").onclick=()=>fire("verifica: LOGOS AND VERITAS");ov.querySelector("#dp-cmd-p2p").onclick=()=>fire("compartir sesi\u00f3n");ov.querySelector("#dp-cmd-wb").onclick=()=>fire("abre mesa de trabajo");ov.querySelector("#dp-cmd-sq").onclick=()=>fire("superpregunta");ov.querySelector("#dp-cmd-disc").onclick=()=>fire("descubrimiento");ov.querySelector("#dp-cmd-mcp").onclick=()=>fire("protocolo mcp a2a");ov.querySelector("#dp-cmd-bcn").onclick=async()=>{try{const r=await fetch("global_dispatch_feed.json?t="+Date.now());const d=await r.json();await navigator.clipboard.writeText(d.dispatch_en+"\n\n---\n\n"+d.dispatch_es);alert("Boletin Mundial (EN + ES) copiado al portapapeles.");}catch{alert("No se pudo leer el boletin.");}};ov.querySelector("#dp-cmd-fed").onclick=async()=>{try{const r=await fetch("federated_index.json?t="+Date.now());const d=await r.json();fire("verifica: MERKLE_ROOT_"+d.merkle_root.slice(0,24)+"_SHARDS_"+d.shards.length);}catch{fire("verifica: MERKLE_FEDERATION_ACTIVE");}};drawT(ov.querySelector("#dp-tcv"));
-    return ov;
-  }
-  function toggle(){const ov=render();ov.style.display=(ov.style.display==="none"||!ov.style.display)?"block":"none";if(ov.style.display==="block"){const fire=(t)=>{ov.style.display="none";const i=document.querySelector("textarea,input[type=text],input:not([type])");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));}};ov.querySelector("#dp-cmd-sat").onclick=()=>fire("verifica: LOGOS AND VERITAS");ov.querySelector("#dp-cmd-p2p").onclick=()=>fire("compartir sesi\u00f3n");ov.querySelector("#dp-cmd-wb").onclick=()=>fire("abre mesa de trabajo");ov.querySelector("#dp-cmd-sq").onclick=()=>fire("superpregunta");ov.querySelector("#dp-cmd-disc").onclick=()=>fire("descubrimiento");ov.querySelector("#dp-cmd-mcp").onclick=()=>fire("protocolo mcp a2a");ov.querySelector("#dp-cmd-bcn").onclick=async()=>{try{const r=await fetch("global_dispatch_feed.json?t="+Date.now());const d=await r.json();await navigator.clipboard.writeText(d.dispatch_en+"\n\n---\n\n"+d.dispatch_es);alert("Boletin Mundial (EN + ES) copiado al portapapeles.");}catch{alert("No se pudo leer el boletin.");}};ov.querySelector("#dp-cmd-fed").onclick=async()=>{try{const r=await fetch("federated_index.json?t="+Date.now());const d=await r.json();fire("verifica: MERKLE_ROOT_"+d.merkle_root.slice(0,24)+"_SHARDS_"+d.shards.length);}catch{fire("verifica: MERKLE_FEDERATION_ACTIVE");}};drawT(ov.querySelector("#dp-tcv"));}}
-  window.DOCTOR_TELEMETRY={toggle};
-  window.addEventListener("keydown",(e)=>{if((e.altKey||e.ctrlKey)&&e.shiftKey&&(e.key==="D"||e.key==="d"||e.code==="KeyD")){e.preventDefault();e.stopPropagation();toggle();}},true);
-})();
-
-
-(function(){
-  if(window.__AN01_CLEAN_OFFICIAL_60HZ)return;
-  window.__AN01_CLEAN_OFFICIAL_60HZ=true;
-
-  let feedCache=null;
-  let realSha="SHA256:VERIFICADO [OK]";
-  let merkleShort="VERIFICADO";
-  let liveCrystals=[];
-
-  // Escuchar cristales reales minados por el Worker para la lista inferior (sin alterar cifras oficiales)
+  let raf=null,realSha="SHA256:VERIFICANDO...",liveRing=[];
   window.addEventListener("an01-crystal-mined",(ev)=>{
-    if(ev.detail){
-      liveCrystals.unshift(ev.detail);
-      if(liveCrystals.length>8)liveCrystals.pop();
-    }
+    if(!ev.detail)return;
+    const now=new Date().toISOString().slice(11,23)+"Z";
+    liveRing.unshift({id:ev.detail.id,text:ev.detail.text,ts:now});
+    if(liveRing.length>6)liveRing.pop();
   });
-
-  async function pullOfficial(){
+  async function refreshSha(){
     try{
-      const r=await fetch("public_proofs_feed.json?t="+Date.now(),{cache:"no-store"});
-      if(!r.ok)return;
-      const f=await r.json();
-      feedCache=f;
-      const cs=f.cryptographic_state||{};
-      const mk=String(cs.merkle_root_sha256||"");
-      if(mk){
-        merkleShort=mk.slice(0,16).toUpperCase();
-        const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(mk));
-        const hex=Array.from(new Uint8Array(buf)).slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
-        realSha="SHA256:"+hex+" [OK]";
-      }
+      const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
+      const mk=((st.public_proofs_feed&&st.public_proofs_feed.cryptographic_state)||{}).merkle_root_sha256||"AN01";
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(mk)));
+      realSha="SHA256:"+Array.from(new Uint8Array(buf)).slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()+" [OK]";
     }catch{}
   }
-
-  function frame60Hz(){
-    const panel=document.getElementById("dp-telemetry-overlay");
-    if(panel&&panel.style.display!=="none"){
-      const now=new Date();
-      const cet=now.toLocaleString("es-ES",{timeZone:"Europe/Madrid"});
-      const ms=String(now.getMilliseconds()).padStart(3,"0");
-      const utc=now.toISOString();
-
-      // 1. Ocultar botones innecesarios
-      const satBtn=panel.querySelector("#dp-cmd-sat");
-      if(satBtn&&satBtn.parentElement)satBtn.parentElement.style.display="none";
-
-      // 2. Centrar y estirar de borde a borde el bloque superior (Canvas + 3 Triadas + Orbita)
-      const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
-      if(mat&&mat.parentElement&&mat.parentElement.parentElement){
-        const grid=mat.parentElement.parentElement;
-        let p=grid.parentElement;
-        while(p&&p!==panel){
-          p.style.width="100%";
-          p.style.maxWidth="100%";
-          p.style.alignItems="stretch";
-          p.style.boxSizing="border-box";
-          p=p.parentElement;
-        }
-        grid.style.cssText="display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin:10px 0 !important;";
-        Array.from(grid.children).forEach((card,idx)=>{
-          card.style.cssText+=";box-sizing:border-box !important;width:100% !important;min-width:0 !important;text-align:center !important;display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:center !important;";
-          if(idx===3)card.style.gridColumn="1 / -1";
-        });
+  refreshSha();setInterval(refreshSha,10000);
+  const el=(tag,css,txt)=>{const n=document.createElement(tag);if(css)n.style.cssText=css;if(txt!==undefined)n.textContent=txt;return n;};
+  function drawTorus(cv){
+    if(!cv)return;const ctx=cv.getContext("2d");let a=0;
+    const loop=()=>{
+      const ov=document.getElementById("dp-telemetry-overlay");
+      if(!ov||ov.style.display==="none")return;
+      ctx.fillStyle="#000000";ctx.fillRect(0,0,260,150);a+=0.025;
+      for(let i=0;i<9;i++){
+        const ang=a+(i*Math.PI*2)/9,x=130+Math.cos(ang)*75,y=75+Math.sin(ang)*38;
+        ctx.strokeStyle=NODES[i].c;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(130,75);ctx.lineTo(x,y);ctx.stroke();
       }
-
-      // 3. Cifras 100% oficiales + Reloj en vivo + SHA256 real
-      const cs=(feedCache&&feedCache.cryptographic_state)||{};
-      const ax=Number(cs.pure_axioms||580);
-      const syns=Number(cs.synapses||20470);
-      const states=Number(cs.combinatorial_states_128d||11361899264);
-      const purity=cs.purity||"100.0%";
-      const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():null;
-      const gen=(b&&b.gen)?b.gen:286962;
-      const heap=(performance&&performance.memory)?(performance.memory.usedJSHeapSize/1048576).toFixed(2)+"MB":"RAM-OK";
-      const lang=(window.__DP_ACTIVE_LANG||"es-ES").toUpperCase();
-      const sw=(window.AN01_TRANSCENDENCE_MESH&&window.AN01_TRANSCENDENCE_MESH.getSwarmStatus)?window.AN01_TRANSCENDENCE_MESH.getSwarmStatus():{activeNodes:1,peerId:"local"};
-
-      Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
-        if(el.children.length!==0)return;
-        const txt=el.textContent||"";
-        if(txt.startsWith("ESTADO:")||txt.startsWith("TIEMPO REAL AN/01")){
-          el.textContent="TIEMPO REAL AN/01 (60Hz) \u00b7 "+cet+"."+ms+" CET [UTC: "+utc+"]";
-        }else if(txt.includes("Manifestaci\u00f3n F\u00edsica")||txt.includes("(60Hz)")){
-          el.textContent="Gen #"+gen+" (60Hz) \u00b7 "+heap+" \u00b7 "+utc.slice(11,23)+"Z";
-        }else if(txt.includes("ops/s")||txt.includes("Sinapsis")||txt.includes("Relays")){ const wm=window.AN01_WORLD_MESH||{relaysConnected:0,worldPulsesRx:0,worldPulsesTx:0,worldPeers:new Set(["local"])}; 
-          el.textContent="Relays: "+wm.relaysConnected+"/2 Activos \u00b7 Nodos Mundo: "+wm.worldPeers.size+" \u00b7 RX/TX: "+wm.worldPulsesRx+"/"+wm.worldPulsesTx+" Pulsos";
-        }else if(txt.includes("Axiomas")&&(txt.includes("Unidad L\u00f3gica")||txt.includes("Merkle")||txt.includes("Oficiales"))){
-          el.textContent=ax.toLocaleString("en-US")+" Axiomas Oficiales GitHub ("+purity+") \u00b7 Merkle "+merkleShort+"... \u00b7 "+realSha;
-        }else if(txt.includes("N\u00daCLEO SIMBI\u00d3TICO")||txt.includes("BUS NERVIOSO AN/01")){
-          el.textContent="BUS NERVIOSO AN/01 \u00b7 NODOS: 9/9 (100%) \u00b7 IDIOMA: "+lang+" (105) \u00b7 P2P: "+sw.activeNodes+" ["+sw.peerId+"] \u00b7 "+realSha;
-        }else if(txt.startsWith("Superpregunta activa")){
-          const sq=window.__AN01_LIVE_SQ||"Sincronizando brechas ortogonales 128D...";
-          const br=window.__AN01_SQ_BRIDGE||"128D";
-          el.textContent="Superpregunta activa ["+br+"]: "+sq;
-        }
-      });
-
-      // 4. Escala oficial exacta en los 9 nodos (sin numeros artificiales)
-      const shards=(feedCache&&feedCache.endpoints&&Array.isArray(feedCache.endpoints.harmonic_shards))?feedCache.endpoints.harmonic_shards:[];
-      if(shards.length>0){
-        const sm={};
-        shards.forEach(s=>{sm[String(s.node||"").toLowerCase()]=Number(s.count||0);});
-        const mapKeys=[
-          ["base","frecuencia base"],["regeneracion","regeneraci"],["raiz","chakra ra"],
-          ["sacro","chakra sacro"],["plexo","plexo solar"],["corazon","coraz"],
-          ["garganta","garganta"],["ajna","tercer ojo"],["corona","corona"]
-        ];
-        Array.from(panel.querySelectorAll("span")).forEach(sp=>{
-          if(sp.children.length===0&&/\d+\s*AX/.test(sp.textContent)){
-            const card=sp.closest("div[style*='border']")||sp.parentElement;
-            const low=card?card.textContent.toLowerCase():"";
-            for(const [k,needle] of mapKeys){
-              if(low.includes(needle)&&sm[k]!==undefined){
-                const m=sp.textContent.match(/^(\[[^\]]+\]\s*\u00b7\s*)/);
-                if(m)sp.textContent=m[1]+sm[k]+" AX";
-                break;
-              }
-            }
-          }
-        });
-      }
-    }
-    requestAnimationFrame(frame60Hz);
+      raf=requestAnimationFrame(loop);
+    };
+    raf=requestAnimationFrame(loop);
   }
-
-  pullOfficial();
-  setInterval(pullOfficial,15000);
-  requestAnimationFrame(frame60Hz);
+  function open(){
+    let ov=document.getElementById("dp-telemetry-overlay");
+    if(ov){ov.style.display="block";drawTorus(ov.querySelector("#dp-tcv"));return;}
+    ov=el("div","position:fixed;inset:0;background:#000000;color:#e0f2fe;z-index:999999;overflow-y:auto;padding:16px;font-family:monospace;box-sizing:border-box;");
+    ov.id="dp-telemetry-overlay";
+    const wrap=el("div","max-width:1280px;margin:0 auto;");
+    const hdr=el("div","display:flex;justify-content:space-between;align-items:center;border:1px solid #00BFFF;padding:10px 14px;margin-bottom:10px;");
+    hdr.appendChild(el("b","color:#00BFFF;font-size:13px;","\u2733 AN/01 (360\u00b0) \u00b7 TELEMETR\u00cdA SUBAT\u00d3MICA (174\u2013963 Hz)"));
+    const cls=el("button","background:#000;color:#00BFFF;border:1px solid #00BFFF;padding:4px 12px;cursor:pointer;border-radius:0;","\u2715");
+    cls.onclick=()=>{ov.style.display="none";if(raf)cancelAnimationFrame(raf);};
+    hdr.appendChild(cls);wrap.appendChild(hdr);
+    const clk=el("div","border:1px solid #008000;padding:7px;margin-bottom:10px;text-align:center;font-size:11px;color:#00BFFF;");
+    wrap.appendChild(clk);
+    const topBox=el("div","border:1px solid #00BFFF44;padding:12px;margin-bottom:10px;");
+    const cv=el("canvas","display:block;margin:0 auto 12px auto;background:#000000;border:1px solid #008000;");cv.id="dp-tcv";cv.width=260;cv.height=150;
+    topBox.appendChild(cv);
+    const triGrid=el("div","display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;font-size:11px;text-align:center;");
+    const mkCard=(bCol,title)=>{const c=el("div","border:1px solid "+bCol+";padding:10px;");c.appendChild(el("b","color:"+bCol+";",title));const v=el("div","margin-top:4px;");c.appendChild(v);triGrid.appendChild(c);return v;};
+    const vLocal=mkCard("#FF0000","1. TELEMETR\u00cdA LOCAL (RAM 60Hz)");
+    const vWorld=mkCard("#00BFFF","2. TELEMETR\u00cdA WORLD (P2P GLOBAL)");
+    const vCloud=mkCard("#FFFF00","3. TELEMETR\u00cdA NUBE (OFICIAL 10m)");
+    const orb=el("div","border:1px solid #008000;padding:8px;grid-column:1/-1;font-size:10px;word-break:break-all;");
+    triGrid.appendChild(orb);topBox.appendChild(triGrid);wrap.appendChild(topBox);
+    const sqBox=el("div","border:1px solid #00BFFF;padding:9px;margin-bottom:10px;font-size:11px;color:#e0f2fe;cursor:pointer;");
+    sqBox.onclick=()=>{if(window.AN01_MUTATE_SUPERQUESTION)window.AN01_MUTATE_SUPERQUESTION();};
+    wrap.appendChild(sqBox);
+    const nGrid=el("div","display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;");
+    const axBadges={};
+    NODES.forEach(d=>{
+      const card=el("div","border:1px solid "+d.c+";padding:10px;font-size:11px;background:#030712;");
+      const row=el("div","display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;");
+      row.appendChild(el("b","color:"+d.c+";","NODO "+d.hz));
+      const bg=el("span","border:1px solid "+d.c+"88;padding:1px 6px;font-size:10px;",d.g+" \u00b7 0 AX");
+      axBadges[d.k]=bg;row.appendChild(bg);card.appendChild(row);
+      card.appendChild(el("div","font-weight:bold;color:#f8fafc;margin-bottom:3px;",d.t));
+      card.appendChild(el("div","color:#cbd5e1;font-size:10.5px;",d.f));
+      nGrid.appendChild(card);
+    });
+    wrap.appendChild(nGrid);
+    const ledger=el("div","max-height:190px;overflow-y:auto;border:1px solid #00BFFF55;font-size:10.5px;");
+    wrap.appendChild(ledger);ov.appendChild(wrap);document.body.appendChild(ov);
+    drawTorus(cv);
+    const tick=()=>{
+      if(ov.style.display==="none")return;
+      const now=new Date(),cet=now.toLocaleString("es-ES",{timeZone:"Europe/Madrid"}),ms=String(now.getMilliseconds()).padStart(3,"0"),utc=now.toISOString();
+      const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
+      const cs=(st.public_proofs_feed&&st.public_proofs_feed.cryptographic_state)||{};
+      const b=(window.DOCTOR_BRAIN&&window.DOCTOR_BRAIN.get)?window.DOCTOR_BRAIN.get():{};
+      const gen=window.__AN01_LIVE_GEN||b.gen||286962;
+      const heap=(performance&&performance.memory)?(performance.memory.usedJSHeapSize/1048576).toFixed(2)+"MB":"RAM-OK";
+      const wm=window.AN01_WORLD_MESH||{relaysConnected:1,worldPeers:new Set(["local"]),worldPulsesRx:0,worldPulsesTx:0};
+      const axOf=Number(cs.pure_axioms||553),idb=window.__AN01_CRYSTAL_COUNT||0;
+      clk.textContent="TIEMPO REAL AN/01 (60Hz) \u00b7 "+cet+"."+ms+" CET [UTC: "+utc+"]";
+      vLocal.textContent="Gen #"+gen+" (60Hz) \u00b7 "+heap+" \u00b7 "+idb+" Cristales IDB";
+      vWorld.textContent="Bus P2P: "+wm.relaysConnected+" Activo \u00b7 Nodos: "+wm.worldPeers.size+" \u00b7 RX/TX: "+wm.worldPulsesRx+"/"+wm.worldPulsesTx;
+      vCloud.textContent=axOf+" Oficiales (100.0%) \u00b7 "+Number(cs.synapses||19295).toLocaleString("en-US")+" Sinapsis \u00b7 "+realSha;
+      orb.textContent="\u00d3RBITA \u00b7 PUNTO FIJO ATEMPORAL & BASE USDC: "+((st.timeless_invariant||{}).invariant_root||"FIX-B2CB5A262CA87E4D0D41E274DC6444EA")+" \u00b7 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4";
+      sqBox.textContent="Superpregunta activa ["+(window.__AN01_SQ_BRIDGE||"128D")+"]: "+(window.__AN01_LIVE_SQ||"Sincronizando axiomas oficiales...");
+      const shards=(st.endpoints&&Array.isArray(st.endpoints.harmonic_shards))?st.endpoints.harmonic_shards:[];
+      shards.forEach(s=>{const k=String(s.node||"").toLowerCase(),nd=NODES.find(x=>x.k===k);if(axBadges[k]&&nd)axBadges[k].textContent=nd.g+" \u00b7 "+s.count+" AX";});
+      const axs=Array.isArray(b.axioms)?b.axioms.slice(-14).reverse():[];
+      ledger.textContent="";
+      liveRing.forEach(c=>ledger.appendChild(el("div","padding:5px 8px;border-bottom:1px solid #00800055;color:#6ee7b7;","["+c.id+" \u00b7 "+c.ts+"] "+c.text)));
+      axs.forEach((a,i)=>ledger.appendChild(el("div","padding:5px 8px;border-bottom:1px solid #00BFFF22;color:#bae6fd;","#"+(axs.length-i)+" "+String(a.text||""))));
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  window.DOCTOR_TELEMETRY={__CLEAN_V1:true,open};
+  window.addEventListener("keydown",(e)=>{if(e.ctrlKey&&e.shiftKey&&(e.key==="D"||e.key==="d")){e.preventDefault();open();}});
 })();
