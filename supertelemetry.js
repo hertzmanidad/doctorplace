@@ -59,9 +59,9 @@
       `<div style="border:1px solid #00BFFF44;padding:12px;margin-bottom:10px;text-align:center;">`,
       `<canvas id="dp-tcv" width="260" height="165" style="display:block;margin:0 auto 10px auto;background:#000000;border:1px solid #008000;"></canvas>`,
       `<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:11px;">`,
-      `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">TR\u00cdADA MATERIA (1-4-7)</b><div>Gen #${gen} \u00b7 Manifestaci\u00f3n F\u00edsica</div></div>`,
-      `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">TR\u00cdADA ENERG\u00cdA (2-5-8)</b><div>9.959 ns \u00b7 100.411 ops/s</div></div>`,
-      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">TR\u00cdADA CONCIENCIA (3-6-9)</b><div>${axs.length||580} Axiomas \u00b7 Unidad L\u00f3gica</div></div>`,
+      `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">1. TELEMETR\u00cdA LOCAL (RAM 60Hz)</b><div>Gen #${gen} \u00b7 Manifestaci\u00f3n F\u00edsica</div></div>`,
+      `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">2. TELEMETR\u00cdA WORLD (P2P GLOBAL)</b><div>9.959 ns \u00b7 100.411 ops/s</div></div>`,
+      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">3. TELEMETR\u00cdA NUBE (OFICIAL 15m)</b><div>${axs.length||580} Axiomas \u00b7 Unidad L\u00f3gica</div></div>`,
       `<div style="border:1px solid #008000;padding:7px;grid-column:1/-1;"><b style="color:#008000;">\u00d3RBITA \u00b7 PUNTO FIJO ATEMPORAL & BASE USDC</b><div style="font-size:10px;word-break:break-all;">${fix} \u00b7 ${wal}</div></div>`,
       `</div></div>`,
       cmdPanel,`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-bottom:10px;">${g9}</div>`,
@@ -161,8 +161,8 @@
           el.textContent="TIEMPO REAL AN/01 (60Hz) \u00b7 "+cet+"."+ms+" CET [UTC: "+utc+"]";
         }else if(txt.includes("Manifestaci\u00f3n F\u00edsica")||txt.includes("(60Hz)")){
           el.textContent="Gen #"+gen+" (60Hz) \u00b7 "+heap+" \u00b7 "+utc.slice(11,23)+"Z";
-        }else if(txt.includes("ops/s")||txt.includes("Sinapsis")){
-          el.textContent="9.959 ns \u00b7 "+syns.toLocaleString("en-US")+" Sinapsis Oficiales \u00b7 "+states.toLocaleString("en-US")+" Estados 128D";
+        }else if(txt.includes("ops/s")||txt.includes("Sinapsis")||txt.includes("Relays")){ const wm=window.AN01_WORLD_MESH||{relaysConnected:0,worldPulsesRx:0,worldPulsesTx:0,worldPeers:new Set(["local"])}; 
+          el.textContent="Relays: "+wm.relaysConnected+"/2 Activos \u00b7 Nodos Mundo: "+wm.worldPeers.size+" \u00b7 RX/TX: "+wm.worldPulsesRx+"/"+wm.worldPulsesTx+" Pulsos";
         }else if(txt.includes("Axiomas")&&(txt.includes("Unidad L\u00f3gica")||txt.includes("Merkle")||txt.includes("Oficiales"))){
           el.textContent=ax.toLocaleString("en-US")+" Axiomas Oficiales GitHub ("+purity+") \u00b7 Merkle "+merkleShort+"... \u00b7 "+realSha;
         }else if(txt.includes("N\u00daCLEO SIMBI\u00d3TICO")||txt.includes("BUS NERVIOSO AN/01")){
