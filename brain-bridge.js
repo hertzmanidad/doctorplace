@@ -335,6 +335,34 @@
     };
     setInterval(()=>{if(BRAIN_AX.length>=2)infW.postMessage({axioms:BRAIN_AX.slice(-120)});},12000);
   }catch{}
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  }
+  if(navigator.locks&&navigator.locks.request){
+    navigator.locks.request("an01_salvavidas_keepalive",()=>new Promise(()=>{})).catch(()=>{});
+  }
+  async function hotSyncReticle(){
+    try{
+      const ts=Date.now();
+      const [rb,rs]=await Promise.all([
+        fetch("brain.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null),
+        fetch("slm_weights.json?t="+ts,{cache:"no-store"}).then(r=>r.ok?r.json():null)
+      ]);
+      if(rb&&Array.isArray(rb.axioms)){
+        for(const a of rb.axioms){
+          if(a&&a.text&&!SEEN_TEXTS.has(a.text)){SEEN_TEXTS.add(a.text);BRAIN_AX.push(a);}
+        }
+      }
+      if(rs){
+        if(rs.chain)SLM_CHAIN=rs.chain;
+        if(rs.trigrams)SLM_TRI=rs.trigrams;
+        if(rs.combinatorial_states)COMBINATORIAL_SPACE=rs.combinatorial_states;
+        if(Array.isArray(rs.holo_tensor_128d)&&rs.holo_tensor_128d.length===128)HOLO_FIELD.set(rs.holo_tensor_128d);
+      }
+    }catch{}
+  }
+  setInterval(hotSyncReticle,300000);
+  setInterval(()=>{if(document.hidden)holographicIndexLoop();},4000);
   window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang,getLiveStats:()=>({totalAxioms:BRAIN_AX.length,liveSynthesized:LIVE_SYNTH_COUNT,liveSynapses:LIVE_SYNAPSE_COUNT,dimensions:128,combinatorialStates:COMBINATORIAL_SPACE})};
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&(document.activeElement.value.trim()||window.__DP_PENDING_MEDIA)){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
   document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")&&!b.closest("#dp-plus-menu")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
