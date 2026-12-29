@@ -2,7 +2,7 @@ let axiomsPool = [];
 let crystalCount = 0;
 let exploredStates = 0;
 let dbInstance = null;
-let activeSuperQuestion = "¿Cómo sintetizar billones de parámetros efectivos sin almacenarlos en Local, World ni Nube mediante proyección tensorial implícita en 128D sobre invariantes SHA-256?";
+let activeSuperQuestion = "¿Cómo replicar el razonamiento en cadena y la fluidez humana de los grandes modelos sin centros de datos mediante descomposición agéntica en 3 fases y proyección 128D?";
 let attractorVec = null;
 
 function openCrystalDB() {
