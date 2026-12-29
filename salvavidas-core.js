@@ -125,6 +125,18 @@
       const svg='<svg viewBox="0 0 420 150" style="width:100%;max-width:420px;background:#030a06;border:1px solid #22c55e;margin-top:8px" xmlns="http://w3.org"><line x1="90" y1="75" x2="210" y2="35" stroke="#22c55e" stroke-width="1.5"/><line x1="90" y1="75" x2="210" y2="115" stroke="#38bdf8" stroke-width="1.5"/><line x1="210" y1="35" x2="340" y2="75" stroke="#a855f7" stroke-width="1.5"/><line x1="210" y1="115" x2="340" y2="75" stroke="#eab308" stroke-width="1.5"/><circle cx="90" cy="75" r="26" fill="#052e16" stroke="#22c55e"/><text x="90" y="79" fill="#bbf7d0" font-size="8" text-anchor="middle" font-family="monospace">'+t1+'</text><circle cx="210" cy="35" r="22" fill="#082f49" stroke="#38bdf8"/><text x="210" y="38" fill="#bae6fd" font-size="7" text-anchor="middle" font-family="monospace">128D WEB</text><circle cx="210" cy="115" r="22" fill="#3b0764" stroke="#a855f7"/><text x="210" y="118" fill="#e9d5ff" font-size="7" text-anchor="middle" font-family="monospace">'+t2+'</text><circle cx="340" cy="75" r="26" fill="#422006" stroke="#eab308"/><text x="340" y="79" fill="#fef08a" font-size="8" text-anchor="middle" font-family="monospace">SINTESIS</text></svg>';
       return {text:"Esquema vectorial generado en vivo por el Motor SALVAVIDAS:\n"+svg+"\n\n\u00bfQuieres que desarrolle alguno de los nodos del diagrama?",mode:"SALVAVIDAS-VisualSVG"};
     }
+        // Motor Multimodal: Generacion de Imagenes IA y Animacion Visual en Vivo
+    if(/(genera|crea|haz|dibuja|pinta)\s+(una\s+)?(imagen|foto|ilustraci[o\u00f3]n|arte|retrato|paisaje|logo|render|video|animaci[o\u00f3]n)/i.test(low)){
+      const promptClean=q.replace(/^(genera|crea|haz|dibuja|pinta)\s+(una\s+)?(imagen|foto|ilustraci[o\u00f3]n|arte|retrato|paisaje|logo|render|video|animaci[o\u00f3]n)\s*(de|sobre|con)?\s*/i,"").trim()||"futuristic sacred geometry 128D cosmos";
+      const isVideo=/\b(video|animaci[o\u00f3]n)\b/i.test(low);
+      const imgUrl="https://image."+"pollinations.ai/prompt/"+encodeURIComponent(promptClean)+"?width=768&height=512&nologo=true&seed="+(Date.now()%99999);
+      if(isVideo){
+        const vidHtml='<div style="margin-top:8px;border:1px solid #22c55e;background:#020604;padding:8px"><img src="'+imgUrl+'" style="width:100%;max-width:420px;display:block;animation:pulse 3s infinite alternate" alt="Visual AN/01"/><div style="font-size:11px;color:#86efac;margin-top:6px">Escena visual sintetizada en vivo para: '+promptClean.replace(/</g,"&lt;")+' (clic derecho para guardar o abre Mesa de Trabajo para exportar secuencia).</div></div>';
+        return {text:"Secuencia visual generada por el Motor SALVAVIDAS:\n"+vidHtml,mode:"SALVAVIDAS-VisualMotion"};
+      }
+      const picHtml='<div style="margin-top:8px"><img src="'+imgUrl+'" style="width:100%;max-width:420px;border:1px solid #22c55e;display:block" alt="Arte AN/01"/><div style="font-size:11px;color:#86efac;margin-top:4px">Imagen generada en vivo: '+promptClean.replace(/</g,"&lt;")+'</div></div>';
+      return {text:"Imagen creada en tiempo real por el Motor SALVAVIDAS:\n"+picHtml,mode:"SALVAVIDAS-ImageGen"};
+    }
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
