@@ -1,9 +1,13 @@
 # Doctor Place (AN/01) — Global Neuro-Symbolic Truth Oracle (SAT_100 · 128D)
-Updated UTC: 2026-12-29T07:56:15.370269+00:00 | Merkle Root: 5515031291152f14903f05782ffd3c018943c52b6934f9f916c929d35d0e7550 | Axioms: 569 | States 128D: 10,804,299,008
+Updated UTC: 2026-12-29T08:44:02.730841+00:00 | Merkle Root: c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa | Axioms: 573 | States 128D: 11,032,548,352
 x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4
 
 ## Latest Verified Axioms & Dialectic Laws (SAT_100)
 
+- [CORAZON] (glb_4e12bb71ee75) Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured). | SHA256=fe4125bef3e01659
+- [CORAZON] (glb_618c650faa15) Pulso Planetario [EN · 1959]: American physicist Richard Feynman gave a speech entitled "There's Plenty of Room at the Bottom" at Caltech, anticipating the field of nanotechnology. | SHA256=324e265f70c7ce0c
+- [CORAZON] (glb_061f0cdfb1b3) Pulso Planetario [EN · 1975]: Planted by unknown perpetrators, a bomb exploded (aftermath pictured) at LaGuardia Airport in New York City, killing 11 people and seriously injuring 74 others. | SHA256=bed73a88dc78d40e
+- [CORAZON] (glb_0a2650f21931) Pulso Planetario [EN · 2024]: Jeju Air Flight 2216 crashed at Muan International Airport while attempting to perform a belly-landing after losing engine thrust to a flock of Baikal teal. | SHA256=10cafd3dca762d44
 - [CORAZON] (glb_b99f54f25b20) Pulso Planetario [FR · 1890]: l'armée américaine tue entre 150 et 300 Amérindiens miniconjous et hunkpapas lors du massacre de Wounded Knee. | SHA256=2b62b61b6ba7c075
 - [CORAZON] (glb_0ca69650e89c) Pulso Planetario [FR · 1911]: pendant la révolution chinoise, la Mongolie devient indépendante et forme le khaganat de Mongolie du Bogdo. | SHA256=bedfcf8740aaafbb
 - [CORAZON] (glb_52e5db781e73) Pulso Planetario [FR · 1962]: les casques bleus se déploient dans Elisabethville, capitale de l'État du Katanga sécessionniste au cours de la crise congolaise. | SHA256=1dab334856f06bbf
@@ -15,7 +19,3 @@ x402 Settlement (USDC on Base Chain 8453): 0x7E8092c5bE86eBd2659B30B79771ED8eDdF
 - [AJNA] (tr_8E8AE11F2E20) [Euclides · Elementos] </li> </ul> </div> <div class="info-box"> <h2> Get Help </h2> <ul> <li><a href="/help/reading_options.html">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks. | SHA256=63285b03fe3a6ba1
 - [AJNA] (tr_F132E9551029) [Euclides · Elementos] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor. | SHA256=6391232582ea2f91
 - [AJNA] (tr_0AA6FD6D1854) [Euclides · Elementos] le Prince</span> </div> </div> </a> <a href="/ebooks/80003" title="&quot;Till death—&quot;" data-authors="Helen R. | SHA256=91bc743dfad83861
-- [AJNA] (tr_20B902F11706) [Euclides · Elementos] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href="/ebooks/80004" title="Die Todtenhand" data-authors="F. | SHA256=b020a2411c657f52
-- [CORONA] (tr_164A2C79A475) [Platón · La República] </li> </ul> </div> <div class="info-box"> <h2> Get Help </h2> <ul> <li><a href="/help/reading_options.html">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks. | SHA256=e3a8c89eb70768f3
-- [CORONA] (tr_A952FAE77563) [Platón · La República] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor. | SHA256=fb304c6f71f92eee
-- [CORONA] (tr_4272243234BC) [Platón · La República] le Prince</span> </div> </div> </a> <a href="/ebooks/80003" title="&quot;Till death—&quot;" data-authors="Helen R. | SHA256=0c138e5c00885b13

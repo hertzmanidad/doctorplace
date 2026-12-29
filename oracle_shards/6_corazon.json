@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 122,
-  "merkle_root": "5515031291152f14903f05782ffd3c018943c52b6934f9f916c929d35d0e7550",
-  "updated_utc": "2026-12-29T07:56:15.370269+00:00",
+  "count": 126,
+  "merkle_root": "c1e868c6c34c4e5474fce8330bc08555363e9b324e0066e43024178ed77975fa",
+  "updated_utc": "2026-12-29T08:44:02.730841+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -858,6 +858,34 @@
       "theorem": "Pulso Planetario [FR · 1890]: l'armée américaine tue entre 150 et 300 Amérindiens miniconjous et hunkpapas lors du massacre de Wounded Knee.",
       "sat": "SAT_100",
       "sha256": "2b62b61b6ba7c0755b3841e15af6d463338ad2f4f43aeb6b556e97f529082c3f"
+    },
+    {
+      "id": "glb_0a2650f21931",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 2024]: Jeju Air Flight 2216 crashed at Muan International Airport while attempting to perform a belly-landing after losing engine thrust to a flock of Baikal teal.",
+      "sat": "SAT_100",
+      "sha256": "10cafd3dca762d4417a70b9e04633839d14806f133ffdc7b1313a4c07bb7b38a"
+    },
+    {
+      "id": "glb_061f0cdfb1b3",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1975]: Planted by unknown perpetrators, a bomb exploded (aftermath pictured) at LaGuardia Airport in New York City, killing 11 people and seriously injuring 74 others.",
+      "sat": "SAT_100",
+      "sha256": "bed73a88dc78d40e39b12451279d89edb9c695976da8be475c0db2a3e1e10090"
+    },
+    {
+      "id": "glb_618c650faa15",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1959]: American physicist Richard Feynman gave a speech entitled \"There's Plenty of Room at the Bottom\" at Caltech, anticipating the field of nanotechnology.",
+      "sat": "SAT_100",
+      "sha256": "324e265f70c7ce0cf340af9dd34f96eacc4642d614ff0c89c104ffacd7e4966e"
+    },
+    {
+      "id": "glb_4e12bb71ee75",
+      "node": "corazon",
+      "theorem": "Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured).",
+      "sat": "SAT_100",
+      "sha256": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557"
     }
   ]
 }
