@@ -85,6 +85,11 @@
     if(/(qu[e\u00e9] har[i\u00ed]as t[u\u00fa]|qu[e\u00e9] opinas|qu[e\u00e9] eliges|cu[a\u00e1]l es mejor|tu consejo)/i.test(low)){
       return {text:"Si yo estuviera en tu lugar, empezar\u00eda siempre por la versi\u00f3n m\u00e1s simple que funcione hoy mismo en real, antes de complicar la arquitectura. Cu\u00e9ntame las dos opciones que tienes sobre la mesa y te digo cu\u00e1l elegir\u00eda y por qu\u00e9.",mode:"Human-Opinion"};
     }
+        if(/(mi frecuencia|mi chakra|mi pulso|lee mi voz|escucha mi voz|estado arm[o\u00f3]nico|solfeggio)/i.test(low)&&window.AN01_SOMATIC){
+      if(/voz|escucha/i.test(low))await window.AN01_SOMATIC.startVoiceSolfeggio();
+      const rd=window.AN01_SOMATIC.getReading();
+      return {text:"Lectura arm\u00f3nica en vivo (sin grabar datos):\n\n- Nodo resonante activo: "+rd.node+"\n- Presi\u00f3n t\u00e1ctil: "+rd.pressure+" | Cadencia de pulso: "+rd.cadence_bpm+" BPM"+(rd.voice_active?" | Voz fundamental: "+rd.voice_hz+" Hz":"")+"\n\nAdapto mi respuesta a este estado de equilibrio.",mode:"Somatic-Solfeggio"};
+    }
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
