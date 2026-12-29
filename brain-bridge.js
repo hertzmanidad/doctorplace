@@ -368,7 +368,7 @@
     }catch{}
   }
   setInterval(hotSyncReticle,300000);
-  setInterval(()=>{if(document.hidden)holographicIndexLoop();},4000);
+  setInterval(()=>{if(document.hidden&&typeof holographicWaveCycle==="function")holographicWaveCycle();},4000);
   window.AN01_BRAIN_BRIDGE={send:deliberateAndReply,sendFromUI:sendFromUI,getContext:()=>CTX,getLang:getActiveLang,getLiveStats:()=>({totalAxioms:BRAIN_AX.length,liveSynthesized:LIVE_SYNTH_COUNT,liveSynapses:LIVE_SYNAPSE_COUNT,dimensions:128,combinatorialStates:COMBINATORIAL_SPACE})};
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&document.activeElement?.id==="ta"&&(document.activeElement.value.trim()||window.__DP_PENDING_MEDIA)){e.preventDefault();e.stopImmediatePropagation();sendFromUI();}},true);
   document.addEventListener("click",e=>{const b=e.target?.closest("button");if(b&&(b.id==="send-btn"||(b.textContent||"").trim()==="\u2191")&&!b.closest("#dp-plus-menu")){e.preventDefault();e.stopImmediatePropagation();if(!e.isTrusted)window.__DP_MIC_TURN=true;sendFromUI();}},true);
