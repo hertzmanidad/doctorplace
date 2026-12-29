@@ -5,6 +5,7 @@ const CORE_ASSETS = [
   "./brain.json",
   "./slm_weights.json",
   "./dialog_rules.json",
+  "./an01-multilingual.js",
   "./sovereign-master-lang.js",
   "./sovereign-skills.js",
   "./brain-bridge.js"

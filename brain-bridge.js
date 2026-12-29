@@ -362,7 +362,7 @@
       if(inv){CTX.lastTopic=q.replace(/^[^:]+:\s*/,"").slice(0,60);CTX.history.push({r:"a",t:inv});saveCtx();renderRichBot(inv);return;}
     }
     const woven=weaveSalvavidas(q);
-    if(woven){const finalW=(window.AN01_SKILLS&&window.AN01_SKILLS.appendFollowUp)?window.AN01_SKILLS.appendFollowUp(woven,q):woven;CTX.history.push({r:"a",t:finalW});saveCtx();renderRichBot(finalW);return;}
+    if(woven){const finalW=(window.AN01_SKILLS&&window.AN01_SKILLS.appendFollowUp)?window.AN01_SKILLS.appendFollowUp(woven,q):woven;CTX.history.push({r:"a",t:finalW});saveCtx();const tLang=window.__DP_ACTIVE_LANG||"es";const outW=(window.AN01_MULTILINGUAL&&tLang!=="es")?await window.AN01_MULTILINGUAL.bridgeSemantics(finalW,tLang):finalW;renderRichBot(outW);return;}
     for(const p of DIALOG_RULES){
       try{if(new RegExp(p.pattern,"i").test(q)){const r=p.reply.replace(/{subject}/g,"este eje");CTX.history.push({r:"a",t:r});saveCtx();renderRichBot(r);return;}}catch{}
     }
