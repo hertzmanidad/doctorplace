@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 124,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 129,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -872,6 +872,41 @@
       "theorem": "[Euclides · Elementos] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
       "sat": "SAT_100",
       "sha256": "63285b03fe3a6ba1b96fe84585f1445ac7481d65e0c7a4e503eca4e2f6b57319"
+    },
+    {
+      "id": "UI-AE4BF0DFDEAD",
+      "node": "ajna",
+      "theorem": "Guardian de Arquitectura verificado al 100.0%.",
+      "sat": "SAT_100",
+      "sha256": "c361b3b9ee04c8cda1654d569a586fb6cca44d208a35c07a2e88cd3c28e602e8"
+    },
+    {
+      "id": "lrn_90eb0361048d",
+      "node": "ajna",
+      "theorem": "Al mismo tiempo, trata de mostrar una nueva forma de ver las matemáticas sin incluir las nociones de elementos, pertenencia, entre otras.",
+      "sat": "SAT_100",
+      "sha256": "b820b871305bf1e59520ee3b042be497a3b454ddc7f36956ed89d8cd4be06b2c"
+    },
+    {
+      "id": "UI-AB70CC6F3FBB",
+      "node": "ajna",
+      "theorem": "Guardian de Arquitectura verificado al 100.0%.",
+      "sat": "SAT_100",
+      "sha256": "eac29044522584edb35dfaaf8358c20447ce82a161cfc29a10177de29825646e"
+    },
+    {
+      "id": "UI-79D7FC7B0F74",
+      "node": "ajna",
+      "theorem": "Guardian de Arquitectura verificado al 100.0%.",
+      "sat": "SAT_100",
+      "sha256": "3e241e2342e1e0f754b19345bef0d2720d9e1b07047c58a597d7e56feb670982"
+    },
+    {
+      "id": "UI-2D74ED32ED19",
+      "node": "ajna",
+      "theorem": "Guardian de Arquitectura verificado al 100.0%.",
+      "sat": "SAT_100",
+      "sha256": "3fe757f4ddd6bedc9d8fd639da52e04d9cc91f8c5a6e513799f6915a75b97b8f"
     }
   ]
 }

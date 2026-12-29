@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 101,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 102,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -711,6 +711,13 @@
       "theorem": "[Platón · La República] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
       "sat": "SAT_100",
       "sha256": "e3a8c89eb70768f3d555f7bde56cc8d2bc61a7249f4eed02324989912739c87b"
+    },
+    {
+      "id": "lrn_bcb828e45a64",
+      "node": "corona",
+      "theorem": "La teoría de categorías es un estudio matemático que trata de axiomatizar de forma abstracta diversas estructuras matemáticas como una sola, mediante el uso de objetos y morfismos.",
+      "sat": "SAT_100",
+      "sha256": "e8807cc282110e604b912bd2634801b2a1b4e7b8badf13327aa0f37c5017c6ce"
     }
   ]
 }

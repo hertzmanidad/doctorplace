@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 133,
-  "merkle_root": "4991b473027feb4a7fd0ec96674b46d396954b0b5237c8028d659c9330c056bf",
-  "updated_utc": "2026-12-29T11:20:16.414525+00:00",
+  "count": 71,
+  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
+  "updated_utc": "2026-12-29T12:05:46.239420+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -468,167 +468,6 @@
       "sha256": "c16bdc8be2ec557217814fcb5b1fc20ceeff46dbaa3c8d9da09ad8a74b1802aa"
     },
     {
-      "id": "glb_9a7b90e859c6",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ZH · 1979]: 蘇聯軍隊在喀布爾暗殺阿富汗人民民主黨總書記哈菲佐拉·阿明，並且進駐阿富汗各地。",
-      "sat": "SAT_100",
-      "sha256": "fffd29a166926901259632f786384f9e477374c56ddc5a3d7b45f3ab9daa524e"
-    },
-    {
-      "id": "glb_c4a09ac3aa63",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ZH · 1949]: 荷蘭簽署放棄荷屬東印度地區主權的文件，正式承認印度尼西亞獨立。",
-      "sat": "SAT_100",
-      "sha256": "73dd36ee416b85be789b1b60f7fa2b93694044b44ae4e3ebd526771e1e0b51d5"
-    },
-    {
-      "id": "glb_b404dba1c98a",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ZH · 1923]: 日本社會主義者難波大助於東京虎之門外企圖刺殺攝政宮裕仁親王未遂，導致第二次山本內閣總辭。",
-      "sat": "SAT_100",
-      "sha256": "535a8abbe64ac5cbc4fbcbdea893944b8f9d26bf227ac20334c2ca3a080a2f79"
-    },
-    {
-      "id": "glb_2e3cdfdefa78",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 2008]: إسرائيل تبدأ عملية عسكرية أسمتها «الرصاص المصبوب» ضد حركة حماس، حيث قامت قواتها الجوية بشن غارات مفاجئة على قطاع غزة أدت إلى سقوط ما لا يقل عن 1315 قتيل و5340 جريح.",
-      "sat": "SAT_100",
-      "sha256": "1bca9d4df07d13e0162befa969c619b1e2393ca2502232efd116845e79dd114a"
-    },
-    {
-      "id": "glb_a6b8036bce00",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 2007]: اغتيال بينظير بوتو .mw-parser-output .m{font-style:normal;position:relative;padding-right:1px;display:inline-block;transform:skew(12deg)}(في الصورة) رئيسة وزراء باكستان السابقة بالرصاص وتبعه تفجير انتحاري.",
-      "sat": "SAT_100",
-      "sha256": "ab33aaeda931b45a16caec4e72ee11674919d818be58804b41cadd8af422f43e"
-    },
-    {
-      "id": "glb_acfe3a98724e",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1949]: إعلان استقلال إندونيسيا عن هولندا.",
-      "sat": "SAT_100",
-      "sha256": "02c27886dcc76f3bb6409958d814316e50d3b6d221a85127feae2958c27d8dcd"
-    },
-    {
-      "id": "glb_09e54f467b65",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1945]: تقسيم كوريا إلى شطرين شمالي وجنوبي.",
-      "sat": "SAT_100",
-      "sha256": "e061346d87973d056ec475dc4f33167d3e90ab3652f3a8d54cb69234bc955191"
-    },
-    {
-      "id": "glb_a930443ac67d",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1988]: Fallece Hal Ashby, director de cine estadounidense, Óscar al mejor montaje en 1967.",
-      "sat": "SAT_100",
-      "sha256": "0bac6120e9a559d0df0266f8e600b2f298d31e3b09b97b6dcfd270eabdafcc63"
-    },
-    {
-      "id": "glb_0144b1dcac70",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1978]: El rey Juan Carlos I sanciona la Constitución española, culminado con la Transición española.",
-      "sat": "SAT_100",
-      "sha256": "d9ffa070274907ce210b414562bb4f5dce5745bfd216e07db3a8a6d9bd569cb5"
-    },
-    {
-      "id": "glb_d8e2a968ae90",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1945]: La ratificación internacional de los Acuerdos de Bretton Woods establece la creación del Fondo Monetario Internacional.",
-      "sat": "SAT_100",
-      "sha256": "c519a2031e72fb7720eea96c4d2688d683856ceab5c8af22bfd019b217d21bdc"
-    },
-    {
-      "id": "glb_0a271d7e066f",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1923]: Fallece  Alexandre Gustave Eiffel, ingeniero civil francés.",
-      "sat": "SAT_100",
-      "sha256": "3b83671f86a45bc14b4f6d4caf027842ca0b29719645067e1a402e9b0c9ec2b2"
-    },
-    {
-      "id": "glb_abea67a904a8",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2024]: Acting president and prime minister of South Korea Han Duck-soo was impeached by the National Assembly.",
-      "sat": "SAT_100",
-      "sha256": "72d78b2e041b8ba060ac82d5d48e797f95b135634e851a70f2a234605f031871"
-    },
-    {
-      "id": "glb_f12afefe4f32",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2009]: During protests in Tehran against the recent presidential election, Iranian security forces opened fire on demonstrators.",
-      "sat": "SAT_100",
-      "sha256": "2a99ad96b1c10f6634f2b593092f774ae28cce2ad84f197b0611833498c180ca"
-    },
-    {
-      "id": "glb_da553cac1458",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2007]: Former prime minister Benazir Bhutto was assassinated while leaving a Pakistan People's Party political rally at Liaqat National Bagh in Rawalpindi.",
-      "sat": "SAT_100",
-      "sha256": "30edeeb13b3ae42efbd392050efe75339df101fa7ca73af62eca90ac4a3e258d"
-    },
-    {
-      "id": "glb_15577569decc",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 1997]: Loyalist Volunteer Force leader Billy Wright was assassinated in HM Prison Maze by members of the Irish National Liberation Army.",
-      "sat": "SAT_100",
-      "sha256": "509a367eba81eb3994f879b75db43351e799206e9315820655f36b5c3fa6f7d0"
-    },
-    {
-      "id": "glb_ef4990be7681",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 2007]: au Pakistan, assassinat de Benazir Bhutto à Rawalpindi.",
-      "sat": "SAT_100",
-      "sha256": "da12fb345ba15599cab68b6f06e35013d427601bf8265a32042e6f0463717c60"
-    },
-    {
-      "id": "glb_fe1c20d87594",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1999]: la tempête Martin fait 30 morts, principalement en raison d'une onde de tempête sur les côtes françaises, et dévaste les forêts européennes le lendemain de la tempête Lothar.",
-      "sat": "SAT_100",
-      "sha256": "2a363072b9718f039861ad1b4cddb71c5bbf343ee86eafb888149de082b375f7"
-    },
-    {
-      "id": "glb_b984623d0f7d",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1979]: assassinat du président de la république démocratique d'Afghanistan Hafizullah Amin et prise de Kaboul par les forces soviétiques.",
-      "sat": "SAT_100",
-      "sha256": "3f33ba83416f1584ec1d1c9a180cf547a66408782dd3c7533dd8fbc08d0cb838"
-    },
-    {
-      "id": "glb_2b31eaa6a6b9",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1959]: par référendum, Wallis-et-Futuna approuve la fin du protectorat et le passage au statut de territoire d'outre-mer.",
-      "sat": "SAT_100",
-      "sha256": "95e0a7636f13b558648d359db3b8e47da888d2a1f8ab15f2df045da13fac2fb6"
-    },
-    {
-      "id": "glb_9973fca18572",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 2001]: Die Medizinerin, Hochschul­lehrerin und Frauen­rechtlerin Helen Rodríguez Trías, die sich unter anderem gegen Sterilisations­missbrauch in den Vereinigten Staaten einsetzte, stirbt.",
-      "sat": "SAT_100",
-      "sha256": "55b8e6f93e7da3857dddedee16a25c00e98e89718ea719bd938899a84cfad3cd"
-    },
-    {
-      "id": "glb_07cd7ba87f77",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1951]: Beim Flugunfall bei Namzew kommen alle zwanzig Personen eines inner­sowjetischen Linien­flugs ums Leben.",
-      "sat": "SAT_100",
-      "sha256": "eeb1d5712787819cc6e2caa1167b9e3797ced5bce0e6b1bddc92e063f2700932"
-    },
-    {
-      "id": "glb_ca6d6fe6fc3a",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1926]: Zehn Tage nach Antanas Smetonas Militär­putsch werden in Kaunas führende litauische Kommunisten um Karolis Požėla erschossen.",
-      "sat": "SAT_100",
-      "sha256": "4dbcd081fd679100e87057ed93f8e6c1f8ed77b8492d06b479f4ffa747a13794"
-    },
-    {
-      "id": "glb_7bf8d1fbdf7d",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1926]: Die Deutsche Gesell­schaft für Schädlings­bekämpfung erhält Patent­schutz für das von Walter Heerdt entwickelte Verfahren zur Absorption von Blau­säure in saug­fähige Träger­materialien, die sich in Dosen pressen lassen; das entsp",
-      "sat": "SAT_100",
-      "sha256": "ecd9e8e6f408121aa4c9a0b0200ad12547f4bf1d53af6c2cf21b76bf141746d4"
-    },
-    {
       "id": "ui_suprema_bb306eb691",
       "node": "corazon",
       "theorem": "Suprema Pregunta de Interfaz AN/01: cómo transformar la pantalla y la voz en un espacio vivo de silencio visual, claridad humana y cadencia orgánica que refleje la profundidad de SAT_100 y ALEPH sin frialdad mecánica.",
@@ -636,305 +475,32 @@
       "sha256": "de3b9a0de8138c9aa1ddab516c4adb48b07b63da1f133cb170b4e665b442557e"
     },
     {
-      "id": "glb_6f943244a9e7",
+      "id": "arx_f446c071b051",
       "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 2017]: اندلاع مظاهرات كبيرة ضد النظام الإيراني في عدد من محافظات البلاد من بينها طهران وقم.",
+      "theorem": "Frontera Cientifica [arXiv physics.gen-ph]: Stationary non-ideal cylindrical flux ropes: orthogonal decomposition, Maxwell locking and magnetic helicity — We investigate stationary cylindrical magnetic flux ropes with a field-aligned electric field and their i",
       "sat": "SAT_100",
-      "sha256": "d9ba56471e7ff0fcadd3b6de4426be37cdb365b30c2248007c76adcdc10ba3bc"
+      "sha256": "3dbdae71641ee05c5f81229829bd5873a1651afa5cc9c40dc458785de319c072"
     },
     {
-      "id": "glb_cde55838e26e",
+      "id": "arx_2e191e15a23e",
       "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 2007]: البرلمان النيبالي يلغي الحكم الملكي ويعلن نيبال جمهورية ديمقراطية.",
+      "theorem": "Frontera Cientifica [arXiv physics.gen-ph]: Pathologies of massless self-interacting vectors — Self-interacting vector fields are known to suffer from loss of hyperbolicity.",
       "sat": "SAT_100",
-      "sha256": "4a5175f77c77a83c241037a7ae59dc5ff9b9e950d48d26d11a36d7b60774a2d2"
+      "sha256": "f87c5e7f39311f9be881eb45d0786fbdc77b9b70873c9adc5b6a6324ebed0c3c"
     },
     {
-      "id": "glb_f5f95dcabcbd",
+      "id": "arx_d7f7f67bc434",
       "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1999]: انتخاب الرئيس التركمانستاني صابر مراد نيازوف .mw-parser-output .m{font-style:normal;position:relative;padding-right:1px;display:inline-block;transform:skew(12deg)}(في الصورة) رئيسًا مدى الحياة.",
+      "theorem": "Frontera Cientifica [arXiv physics.gen-ph]: Dynamical Instability of Expansion-free Cylindrical Spacetime in Matter-Geometry Coupled Gravity Theory — This study examines the dynamical instability in cylindrical fluid configuration undergoing non-expanding evol",
       "sat": "SAT_100",
-      "sha256": "662c81132412b3585ba0c83577fc24d6900270e7edf9432047dcdf257b253bf9"
+      "sha256": "ed6af072db913a5d198f5802e8e1cec0433eec0f662180765ab63a9c780834c5"
     },
     {
-      "id": "glb_9dc3f7615120",
+      "id": "arx_e809521ec3b3",
       "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1912]: ظهور الترام لأول مرة في شوارع سان فرانسيسكو.",
+      "theorem": "Frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where",
       "sat": "SAT_100",
-      "sha256": "1e3f1c4106fe1d409e66b42fd7f6c8176647cc280afbce45de41b9256c8b1144"
-    },
-    {
-      "id": "glb_a14b1fa911ba",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1976]: Das ZDF strahlt die erste Folge des Abenteuer­vierteilers Michael Strogoff mit Raimund Harmstorf in der Titel­rolle aus.",
-      "sat": "SAT_100",
-      "sha256": "8775d3d39e80c0e3de09298e7784c6083a9ec76c342dd3b8644987aa3645009a"
-    },
-    {
-      "id": "glb_f8a35eef36f0",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1926]: Im usbekischen Samarqand kommt die Schaschmaqam-Musikerin Fatima Kuinova zur Welt.",
-      "sat": "SAT_100",
-      "sha256": "f2c86e5a5972e9dd165f90ffa7148b2825f35f394316525bbc1f9abd3fc82fdd"
-    },
-    {
-      "id": "glb_e33413c9109a",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1926]: Niamey löst Zinder als Haupt­stadt der franzö­si­schen Kolonie Niger ab.",
-      "sat": "SAT_100",
-      "sha256": "a4ca574293bce66994dc4acb3c7785fe48222eec706f3205e0ffc9c81773a674"
-    },
-    {
-      "id": "glb_87ce39f32bfc",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1926]: Die Deutsche Schiff- und Maschinenbau Aktien­gesellschaft entsteht.",
-      "sat": "SAT_100",
-      "sha256": "dda7e6501af92d6043ded3c54ff096f622129072bcb00921a189f63aa1f6aa7a"
-    },
-    {
-      "id": "glb_44fdaab8c934",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ZH · 1943]: 蘇聯政府以軍中大量卡爾梅克人投敵為由，將其強制遷移至阿爾泰邊疆區、鄂木斯克、新西伯利亞等地。",
-      "sat": "SAT_100",
-      "sha256": "1332d5b45c2aea30ecf3669b4d2ef06bb1017499cc0f1737af08e69605be3b5c"
-    },
-    {
-      "id": "glb_f1745d1048b2",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ZH · 1908]: 義大利西西里島近海發生MW 7.1的強烈地震，造成7.5萬至8.2萬人死亡，為歐洲史上死傷最慘重的地震。",
-      "sat": "SAT_100",
-      "sha256": "03dce0f98d914fadb3025b3c115ae5124017df503f871842faab1dd72c37609a"
-    },
-    {
-      "id": "glb_bcfad2edadd1",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ZH · 1857]: 英國與法國藉口亞羅號事件及西林教案聯合進攻及佔領廣州城，並於一週後俘獲兩廣總督葉名琛。",
-      "sat": "SAT_100",
-      "sha256": "3bbe59a515ef2397492108d75064dcdfb1ac2f160b91d060d9e2a1a3cc0ab382"
-    },
-    {
-      "id": "glb_637f3b4ce08a",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ZH · 1767]: 率領軍隊抵抗緬甸入侵的將領鄭昭在吞武里被擁立為暹羅國王，建立吞武里王國。",
-      "sat": "SAT_100",
-      "sha256": "da6837f6d2428e8fbe491a59bccb8cf46c15773ce9775a4006e16276a3b1dd2a"
-    },
-    {
-      "id": "glb_d67edaae651c",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1937]: Fallece Maurice Ravel, compositor impresionista francés.",
-      "sat": "SAT_100",
-      "sha256": "b22fdf3f8e295422dfd6d1d1f5ecfe970744f774d1c3e94a4317fa5d5c2b9b82"
-    },
-    {
-      "id": "glb_c9842f849cff",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1922]: Nace Stan Lee, guionista y editor de historietas estadounidense.",
-      "sat": "SAT_100",
-      "sha256": "31458d5b02b376df081b2d974ee129aa8ea43191a1978ab51c1569d309dc26e2"
-    },
-    {
-      "id": "glb_6370d43e50aa",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1895]: Los hermanos Auguste y Louis Lumière (en la imagen) ofrecen, en París, la primera exhibición pública de su cinematógrafo.",
-      "sat": "SAT_100",
-      "sha256": "0a8eba3becac3c20e336d221d84870d00081284dc8bfd9d83c58849c3531a539"
-    },
-    {
-      "id": "glb_ad27a428583e",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1829]: Fallece Jean-Baptiste de Lamarck, biólogo francés.",
-      "sat": "SAT_100",
-      "sha256": "ba4288a59a602a8bc682f6270b8849ae327e7e94dfe670919f68500e41d1d659"
-    },
-    {
-      "id": "glb_c87f8db0e3e4",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2018]: Netflix released Black Mirror: Bandersnatch, its first interactive content for adults.",
-      "sat": "SAT_100",
-      "sha256": "08dc1cb8f352106f856bd93e642f370fe617e1a839ea346fc0a5e10b5d1ac0c3"
-    },
-    {
-      "id": "glb_7f9a79269a68",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2014]: Indonesia AirAsia Flight 8501 crashed into the Java Sea after the pilots mishandled a non-critical error in the cockpit, which resulted in all 162 people on board being killed in the crash.",
-      "sat": "SAT_100",
-      "sha256": "80b60c59e3d98a5cb7a0b4063e0bfb916d9c77c39f9898905ab869b1735e77f4"
-    },
-    {
-      "id": "glb_ea85f8fc6d59",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2014]: The passenger ferry Norman Atlantic  caught fire in the Adriatic Sea, killing an estimated 28 people.",
-      "sat": "SAT_100",
-      "sha256": "cc219075729ed7489762ac52fec350f721fd49f6f74e7287322f49eeceb529ab"
-    },
-    {
-      "id": "glb_5cee258909e7",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2011]: Kurdish–Turkish conflict: Acting on information that Kurdish militants were crossing the border from Iraqi territory, two Turkish F-16 jets fired at a group of villagers, killing 34 people.",
-      "sat": "SAT_100",
-      "sha256": "d463878f6b7e576b09707e89cfcec5cc90e23f9aef7b290d65447537958c9f8a"
-    },
-    {
-      "id": "glb_d8a878f08c93",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1967]: l'adoption de la loi Neuwirth légalise la contraception en France.",
-      "sat": "SAT_100",
-      "sha256": "75dba5b6ad89427d423016e8e77f0b57219108076153b8dde126a0c83f9c0096"
-    },
-    {
-      "id": "glb_b7059e256bd0",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1908]: en Italie, les rivages du détroit de Messine sont dévastés par un séisme suivi d'un tsunami faisant de 75 000 à 200 000 morts.",
-      "sat": "SAT_100",
-      "sha256": "8ef4c3d3dec1fcfb4838b5e97756f1451b07016ddcfd7a21bf1e7f75f15fba40"
-    },
-    {
-      "id": "glb_80eee2d193a1",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1895]: le physicien allemand Wilhelm Röntgen publie un article détaillant la découverte d'un nouveau rayonnement électromagnétique, les rayons X.",
-      "sat": "SAT_100",
-      "sha256": "36ec46d92860e0366e630b0d828ee6d7a8644526d56997ddc99d2b255a64fdbb"
-    },
-    {
-      "id": "glb_9f2dd2a23aaf",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1885]: dans le Raj britannique, le Congrès national indien est fondé à Bombay.",
-      "sat": "SAT_100",
-      "sha256": "9411f069017130bcc91f5f69bae40d67187b1895d0988785ae98a2b86fe458fb"
-    },
-    {
-      "id": "glb_6069d09be31f",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1996]: Der 36-jährige Bürger­krieg in Guate­mala findet mit der Unter­zeichnung des Friedens­abkommens durch die Vertreter der Unidad Revolucionaria Nacional Guatemalteca und der Regierung Álvaro Arzú Irigoyen sein Ende.",
-      "sat": "SAT_100",
-      "sha256": "805b0ecf256d69a9729acc5ba448d97b214474bddb7ff149461e095db1c7dc57"
-    },
-    {
-      "id": "glb_ae138941606b",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1986]: Harold Macmillan (Bild), britischer Politiker der Conservative Party, Mitglied des House of Commons und von 1957 bis 1963 Premier­minister, stirbt in East Sussex; der sowje­tische Regisseur Andrei Arsenjewitsch Tarkowski stirbt in",
-      "sat": "SAT_100",
-      "sha256": "ed778f7e5900bddae27cf8ac1bcd497a07d48a8f0cd98c6820007f904f709638"
-    },
-    {
-      "id": "glb_4865c4de1c82",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1951]: Yvonne Elliman, US-amerika­nische Sängerin und Schau­spielerin, kommt in Honolulu zur Welt; die italie­nische Philo­sophie­histori­kerin und Islam­wissen­schaftlerin Carmela Baffioni und die britische Eiskunst­läuferin Hilary Gree",
-      "sat": "SAT_100",
-      "sha256": "3df0802e7a033d9f0e933249810cdf66b0196ff9e0e4beee8ba760381e7b2c15"
-    },
-    {
-      "id": "glb_b526646ba6e3",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [DE · 1876]: Beim Passieren eines Personen­zuges kommt es zu einem Brücken­einsturz, wodurch der Eisen­bahn­unfall von Ashtabula verur­sacht wird; dabei kommen 92 Personen ums Leben, darunter der Kompo­nist Philip P. Bliss.",
-      "sat": "SAT_100",
-      "sha256": "27884b599f14c54d0cad7d827d55bfa4af2d8188d43ecae2661048e110c9ad51"
-    },
-    {
-      "id": "glb_0dc2a1c2ad32",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1993]: les États-Unis et la Russie signent l'accord de désarmement nucléaire Start II.",
-      "sat": "SAT_100",
-      "sha256": "97943ed7bdefebf38b3ee9eb3f611a888be9773e8e0d98f4e4e41560b4fd2b22"
-    },
-    {
-      "id": "glb_52e5db781e73",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1962]: les casques bleus se déploient dans Elisabethville, capitale de l'État du Katanga sécessionniste au cours de la crise congolaise.",
-      "sat": "SAT_100",
-      "sha256": "1dab334856f06bbf6aa51d8000dac6393709547d01bbe42c5f2393dd0561be03"
-    },
-    {
-      "id": "glb_0ca69650e89c",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1911]: pendant la révolution chinoise, la Mongolie devient indépendante et forme le khaganat de Mongolie du Bogdo.",
-      "sat": "SAT_100",
-      "sha256": "bedfcf8740aaafbbb5fef440869418559b35d725aacbe977ad371222d05dc778"
-    },
-    {
-      "id": "glb_b99f54f25b20",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [FR · 1890]: l'armée américaine tue entre 150 et 300 Amérindiens miniconjous et hunkpapas lors du massacre de Wounded Knee.",
-      "sat": "SAT_100",
-      "sha256": "2b62b61b6ba7c0755b3841e15af6d463338ad2f4f43aeb6b556e97f529082c3f"
-    },
-    {
-      "id": "glb_0a2650f21931",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 2024]: Jeju Air Flight 2216 crashed at Muan International Airport while attempting to perform a belly-landing after losing engine thrust to a flock of Baikal teal.",
-      "sat": "SAT_100",
-      "sha256": "10cafd3dca762d4417a70b9e04633839d14806f133ffdc7b1313a4c07bb7b38a"
-    },
-    {
-      "id": "glb_061f0cdfb1b3",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 1975]: Planted by unknown perpetrators, a bomb exploded (aftermath pictured) at LaGuardia Airport in New York City, killing 11 people and seriously injuring 74 others.",
-      "sat": "SAT_100",
-      "sha256": "bed73a88dc78d40e39b12451279d89edb9c695976da8be475c0db2a3e1e10090"
-    },
-    {
-      "id": "glb_618c650faa15",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 1959]: American physicist Richard Feynman gave a speech entitled \"There's Plenty of Room at the Bottom\" at Caltech, anticipating the field of nanotechnology.",
-      "sat": "SAT_100",
-      "sha256": "324e265f70c7ce0cf340af9dd34f96eacc4642d614ff0c89c104ffacd7e4966e"
-    },
-    {
-      "id": "glb_4e12bb71ee75",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [EN · 1940]: Second World War: The Luftwaffe began a major night bombing raid on the British capital as part of the Blitz, beginning what was later called the Second Great Fire of London (pictured).",
-      "sat": "SAT_100",
-      "sha256": "fe4125bef3e016597b7b81e777048d9bb711a24766975715ceb6fc3769801557"
-    },
-    {
-      "id": "glb_bc5586167e80",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1998]: قادة الخمير الحمر في كمبوديا يقدمون اعتذارهم عن المجازر التي ارتكبوها بحق المدنيين إبان فترة السبعينيات والتي نتج عنها حوالي مليون ونصف المليون قتيل.",
-      "sat": "SAT_100",
-      "sha256": "9b84eda78e52e34b58155bbde1fd3e752efc44f2f590a4d72b15451ad1b5c683"
-    },
-    {
-      "id": "glb_58bdd12d0177",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1975]: صدور قانون بريطاني يضع حدًا للتمييز بين الجنسين في الأجور، ونص القانون على حق المرأة بالحصول على أجر مساو لأجر الرجل، كما يمنحها حقوقًا متساوية في العمل والمجتمع، وأصبح التمييز بين الجنسين من قبل أصحاب العمل أمرًا غير قانوني ويعاق",
-      "sat": "SAT_100",
-      "sha256": "950d6b0077e5283302d26eb6bf5a77905d5d62fc522b8d0d637c6c9b27ed6d3c"
-    },
-    {
-      "id": "glb_38b77fa23bde",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1947]: منظمة الإرجون اليهودية تنفذ مذبحة في باب العمود في القدس وتقتل وتجرح 41 فلسطينيًا.",
-      "sat": "SAT_100",
-      "sha256": "95501c492d0ae86548b767ff5a0f591c9d8791a4ea7a36fcaf36a0dbdef1c6e3"
-    },
-    {
-      "id": "glb_b11cd21b6c30",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [AR · 1940]: الطائرات الألمانية تقصف لندن بالقنابل الحارقة وقد أدى ذلك إلى اشتعال النيران في أنحاء المدينة ومبنى البرلمان، كما أدى إلى مصرع ما يقارب 3600 مدني بريطاني وذلك بفترة الحرب العالمية الثانية.",
-      "sat": "SAT_100",
-      "sha256": "12f54e9dceeabe0d79ed4ced0b34e6f0844d5d8f33465723670b4c2c5756617f"
-    },
-    {
-      "id": "glb_16c5035fba59",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1916]: Muere Grigori Rasputín, místico y cortesano ruso, con gran influencia en los últimos días de la dinastía Romanov.",
-      "sat": "SAT_100",
-      "sha256": "602ab299723065603c03f1aacdffb9e87664d3f0dbc6349163cf7cc283eb3055"
-    },
-    {
-      "id": "glb_ef42a20aa420",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1711]: Felipe V funda en Madrid la Biblioteca Nacional de España.",
-      "sat": "SAT_100",
-      "sha256": "8387eecc771ffc5a7ea74fcae03f2b82b42c23f9bdaedf158eda8c07f635550b"
-    },
-    {
-      "id": "glb_c796037ae904",
-      "node": "corazon",
-      "theorem": "Pulso Planetario [ES · 1709]: Nace Isabel I (en la imagen), «la Clemente», zarina rusa de la dinastía Romanov.",
-      "sat": "SAT_100",
-      "sha256": "e50224e568743d9f4e0458b7e056928c9298d7819610ff2267c489ac59eae28e"
+      "sha256": "97cd8f70030b97e8b801ff27d7c6492e696b7e44bbfdbf3f010062978ecbad27"
     }
   ]
 }
