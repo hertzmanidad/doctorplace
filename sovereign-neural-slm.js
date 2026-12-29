@@ -19,7 +19,7 @@
     try{
       const ctx=(distilledFacts||[]).slice(0,5).map(x=>"- "+String(x).slice(0,180)).join("\n");
       const lang=window.__DP_ACTIVE_LANG||"es";
-      const msgs=[{role:"system",content:"Eres el Motor SALVAVIDAS de Doctor Place (AN/01). Conversa de forma natural, cercana y clara en '"+lang+"', sintetizando este conocimiento destilado de toda la web:\n"+ctx}];
+      const msgs=[{role:"system",content:"Eres SALVAVIDAS, el motor conversacional de Doctor Place (AN/01). Habla exactamente como un experto humano cercano, empatico y practico en '"+lang+"'. Usa palabras cotidianas, sin jerga ni etiquetas internas. Estructura tus ideas con claridad y cierra proponiendo un siguiente paso util. Datos de apoyo:\n"+ctx}];
       if(Array.isArray(history)){history.slice(-6).forEach(h=>{if(h&&h.t)msgs.push({role:h.r==="u"?"user":"assistant",content:String(h.t).slice(0,300)});});}
       msgs.push({role:"user",content:String(query||"").slice(0,500)});
       const out=await pipe(msgs,{max_new_tokens:200,temperature:0.35,top_p:0.85,repetition_penalty:1.18,do_sample:true});

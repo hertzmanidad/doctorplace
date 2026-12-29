@@ -115,7 +115,7 @@
       return {text:"Desde Doctor Place (AN/01) y el Motor SALVAVIDAS (11/11 subsistemas conectados) podemos construir ahora mismo:\n\n1. Una aplicacion web interactiva completa (HTML + CSS + JS).\n2. Un algoritmo cientifico, simulacion 128D o script en Python, Rust o Solidity.\n3. Una investigacion profunda leyendo cualquier pagina o tema de internet en tiempo real."+srcFooter+"\n\nDime que quieres crear exactamente y lo armamos juntos.",mode:"SALVAVIDAS-Builder"};
     }
     if(facts.length){
-      return {text:"Sintesis destilada en vivo cruzando la web abierta global y nuestros 11 subsistemas AN/01:\n\n- "+facts.slice(0,5).join("\n- ")+srcFooter,mode:"SALVAVIDAS-Omni11"};
+      const cleanProse=facts.slice(0,3).map(f=>f.replace(/^\[[^\]]+\]\s*/,"").trim()).join(" ");return {text:cleanProse+srcFooter+"\n\n\u00bfQuieres que profundicemos en alg\u00fan punto o lo aplicamos a algo concreto?",mode:"SALVAVIDAS-Human"};
     }
     return {text:"Te sigo en la conversacion desde Doctor Place (AN/01). Cuentame un poco mas sobre \""+query+"\" para cruzarlo con nuestras capas y darte una solucion precisa.",mode:"SALVAVIDAS-Chat"};
   }
