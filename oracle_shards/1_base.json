@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 10,
-  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
-  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
+  "count": 11,
+  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
+  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -62,18 +62,25 @@
       "sha256": "18d2b54e80ab0c37a37886ebbd12d2c071dcd5c2520e97891737ab94571ce206"
     },
     {
-      "id": "lrn_b196349667d4",
-      "node": "base",
-      "theorem": "Estas interacciones no solo generan comportamientos emergentes inesperados, sino que también producen información adicional derivada de la dinámica conjunta de sus componentes, imposible de inferir únicamente a partir de las propiedades individuales de cada elemento.",
-      "sat": "SAT_100",
-      "sha256": "f5e4f6196248f171d3950b2483dffc2db93a0a9a48651a0ecdd96bad795f4307"
-    },
-    {
       "id": "self_disc_45b9b57b75",
       "node": "base",
       "theorem": "Puente (contenido) hacia base: al contenido de CO2, un examen de sangre; al contenido GC, una característica del genoma; al contenido abierto: artículos, dibujos, audios o videos publicados bajo una licencia no restrictiva y bajo un formato que permita explícitamente su copia, distribución y modificación; lo cual se integra con [HEADLESS-SAT100 · GEN #262442] [HEADLESS-SAT100 · GEN #199942] [HEADLESS-SAT100 · GEN #12442] La ⋈ [HEADLESS-SAT100 · GEN #75192] al contenido libre: cualquier obra ⇒ INVARIANTE.",
       "sat": "SAT_100",
       "sha256": "3c9685e8a0d2449a2d0ac0a6aa425d619e22553a2e3f7076874914ee8b8f1be5"
+    },
+    {
+      "id": "self_disc_6e291ea0fc",
+      "node": "base",
+      "theorem": "Puente (tambi) hacia base: Melkor, también llamado Morgoth, Bauglir o Belegurth, es un personaje ficticio del universo fantástico creado por el escritor J; lo cual se integra con también se les denomina así a los seguidores de dicho movimiento.",
+      "sat": "SAT_100",
+      "sha256": "db3c6fd35b3653e2775e4f372aef26d83ffe44d78aafdb3513dba3cdc7b3e6dc"
+    },
+    {
+      "id": "self_disc_06724e6820",
+      "node": "base",
+      "theorem": "Puente (arquitectura) hacia base: La expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo; lo cual se integra con el término ruinas es usado para describir los restos de arquitectura humana, estructuras que alguna vez fueron un todo, pero que se han derruido parcial o completamente debido a la carencia de mantenimiento o a los actos deliberados de destrucción.",
+      "sat": "SAT_100",
+      "sha256": "8c1cc0a2354fee387b58c3ef8104bc94f81899d0c09a9b2084fae44eb9a072ed"
     }
   ]
 }

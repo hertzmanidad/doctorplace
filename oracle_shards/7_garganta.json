@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 113,
-  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
-  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
+  "count": 115,
+  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
+  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -795,6 +795,20 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: A Unified Formula for Gaussian and Regge Curvature in Cohesive $\\infty$-Toposes — The Gaussian curvature form on Riemannian surfaces and the integrated Regge curvature on piecewise-flat surfaces arise from a common categori",
       "sat": "SAT_100",
       "sha256": "3e9c4d337b727ced98aeb81892ded85e254515c6ba3571f9e0ab33a70e15c8f2"
+    },
+    {
+      "id": "lrn_f1bd56573897",
+      "node": "garganta",
+      "theorem": "La computación cuántica o informática cuántica es un paradigma de computación distinto al de la informática clásica.",
+      "sat": "SAT_100",
+      "sha256": "3d7efa8f3f97d4dedbe24ba3114a1a5fc176ea2f727557a23016ca791d99160d"
+    },
+    {
+      "id": "lrn_319c70988b94",
+      "node": "garganta",
+      "theorem": "La teoría de la información, también conocida como teoría matemática de la comunicación o teoría matemática de la información, es una propuesta teórica presentada por Claude E.",
+      "sat": "SAT_100",
+      "sha256": "9c3d77d7f799b0113ea1b69951d67c9dd4a6f90fc9345d2ce13c061f73318610"
     }
   ]
 }

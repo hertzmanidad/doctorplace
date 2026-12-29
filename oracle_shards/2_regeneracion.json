@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 12,
-  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
-  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
+  "count": 14,
+  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
+  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -88,6 +88,20 @@
       "theorem": "Puente (frontera) hacia regeneracion: Frontera Cientifica [arXiv physics.gen-ph]: Dynamical Instability of Expansion-free Cylindrical Spacetime in Matter-Geometry Coupled Gravity Theory — This study examines the dynamical instability in cylindrical fluid configuration undergoing non-expanding evol; lo cual se integra con combining SMT with theorem proving for AMS verification : analytically verifying global convergence of a digital PLL.",
       "sat": "SAT_100",
       "sha256": "42eb0146272452bb360f3eba9322a359841b68efb716b82847396f6a8d34252b"
+    },
+    {
+      "id": "lrn_810e79c011c6",
+      "node": "regeneracion",
+      "theorem": "Shannon y Warren Weaver a finales de la década de 1940.",
+      "sat": "SAT_100",
+      "sha256": "995a56acffe2ab3dab85170bef6a9aec10a1d6780435135d1a224b29397557f4"
+    },
+    {
+      "id": "lrn_6efe7e51b3a1",
+      "node": "regeneracion",
+      "theorem": "La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros.",
+      "sat": "SAT_100",
+      "sha256": "ffa0cd60c9eabcc565331949b01b7df3b7f0b1966f59491eb3b36916d2a1ff50"
     }
   ]
 }

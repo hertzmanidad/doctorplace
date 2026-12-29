@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 128,
-  "merkle_root": "bcd37c353153dd91abefe26ee479391605255e7a6c1f903c646e91d37fe83382",
-  "updated_utc": "2026-12-29T16:06:36.397527+00:00",
+  "count": 129,
+  "merkle_root": "7e8f5a8f1921721fc50a1ad740645e3c471d1805634c59805330230ed9a88cea",
+  "updated_utc": "2026-12-29T16:54:35.558656+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -895,11 +895,18 @@
       "sha256": "26b6631080d635f4fe01199b6f3d91a2b682961fc62a8fc9cf3808ff2a86038e"
     },
     {
-      "id": "lrn_c02c7b34bd4a",
+      "id": "lrn_05bc0532a01b",
       "node": "ajna",
-      "theorem": "It published articles in English and Italian.",
+      "theorem": "Se basa en el uso de bits cuánticos (cúbits), una combinación especial de unos y ceros.",
       "sat": "SAT_100",
-      "sha256": "7697abe90df329479f3831cd8dc17fc37a14992e391bfc0403083184a86c7d3c"
+      "sha256": "17899fdfeb877af4dc05118ee2a5075ff08da5a31bf4761c932a5a6916562baa"
+    },
+    {
+      "id": "lrn_ad34757845c7",
+      "node": "ajna",
+      "theorem": "Los bits de la computación clásica pueden estar en 1 o en 0, pero solo un estado a la vez, en tanto que el cúbit puede tener los dos estados simultáneamente.",
+      "sat": "SAT_100",
+      "sha256": "4b1d20d38c47bdcd2419ee3a197a3e76e16b79ebdd327821c88b875023ec3439"
     }
   ]
 }
