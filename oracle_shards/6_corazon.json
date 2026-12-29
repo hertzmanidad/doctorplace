@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 71,
-  "merkle_root": "732d80f42452711a48aaa51174ea2a68c0054cce9b1eea3cd7093f7af3119309",
-  "updated_utc": "2026-12-29T21:40:10.995163+00:00",
+  "count": 74,
+  "merkle_root": "f140899fc9d605628e4b422b6b9f59d214b610a2b59bb17498d36ec9fc1c6cd3",
+  "updated_utc": "2026-12-29T22:16:48.417399+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -501,6 +501,27 @@
       "theorem": "Frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where",
       "sat": "SAT_100",
       "sha256": "97cd8f70030b97e8b801ff27d7c6492e696b7e44bbfdbf3f010062978ecbad27"
+    },
+    {
+      "id": "lrn_ae43e10d208c",
+      "node": "corazon",
+      "theorem": "La semántica formal es el estudio de las interpretaciones de los lenguajes formales.",
+      "sat": "SAT_100",
+      "sha256": "a2992584d13249642b68d7aa027b694bfae09228d0a2118b9a4902f41a794c10"
+    },
+    {
+      "id": "lrn_b4dd34e1c018",
+      "node": "corazon",
+      "theorem": "Los lenguajes formales pueden definirse sin necesidad de dar ningún significado a sus expresiones.",
+      "sat": "SAT_100",
+      "sha256": "f245a405a6d4e2dacf9bf65650e3e3b2255b336b18c590579eaad9c0138bfa34"
+    },
+    {
+      "id": "lrn_6a1156e3d664",
+      "node": "corazon",
+      "theorem": "Una interpretación de un lenguaje formal es básicamente una asignación de significados a sus símbolos, y de condiciones de verdad a sus fórmulas bien formadas.",
+      "sat": "SAT_100",
+      "sha256": "4e7323a7b5169e7d363c2e851116fc36e6d9f3c0dc22a34797a8a3f87d92a2b5"
     }
   ]
 }

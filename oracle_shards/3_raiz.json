@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 14,
-  "merkle_root": "732d80f42452711a48aaa51174ea2a68c0054cce9b1eea3cd7093f7af3119309",
-  "updated_utc": "2026-12-29T21:40:10.995163+00:00",
+  "count": 15,
+  "merkle_root": "f140899fc9d605628e4b422b6b9f59d214b610a2b59bb17498d36ec9fc1c6cd3",
+  "updated_utc": "2026-12-29T22:16:48.417399+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -102,6 +102,13 @@
       "theorem": "Puente (tiempo) hacia raiz: Con el tiempo, se desarrolló una variedad de formas diferentes de Estados, empleando una variedad de justificaciones para su existencia como el derecho divino, la teoría del contrato social, etc; lo cual se integra con al mismo tiempo, trata de mostrar una nueva forma de ver las matemáticas sin incluir las nociones de elementos, pertenencia, entre otras.",
       "sat": "SAT_100",
       "sha256": "7956df489f6ed933d924fa2d22c161c1848c488bbef98fba3283e08db1dd65a9"
+    },
+    {
+      "id": "self_disc_e6ccd38a3a",
+      "node": "raiz",
+      "theorem": "Puente (otras) hacia raiz: Los flysch son facies rocosas de origen sedimentario compuestas por alternancia rítmica de capas de rocas duras cohesivas calizas, pizarras o areniscas intercaladas con otras más blandas friables margas o lutitas; lo cual se integra con el pacifismo es el conjunto de doctrinas encaminadas a mantener la paz entre las naciones.​ Se opone a la guerra y a otras formas de violencia a través de un movimiento político, religioso, o como una ideología específica.",
+      "sat": "SAT_100",
+      "sha256": "1e5ea6eb8b54af0bb62c3af7e7ce6e38f154d63dc214f823cc2bb7d453ce4226"
     }
   ]
 }
