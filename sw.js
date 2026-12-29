@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "an01-immortal-v1";
+const CACHE_NAME = "an01-immortal-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,7 @@ const CORE_ASSETS = [
   "./an01-multilingual.js",
   "./sovereign-master-lang.js",
   "./sovereign-skills.js",
-  "./brain-bridge.js"
+  "./brain-bridge.js", "./supertelemetry.js", "./sovereign-worker.js"
 ];
 
 self.addEventListener("install", (e) => {

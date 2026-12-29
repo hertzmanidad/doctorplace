@@ -1,47 +1,47 @@
 {
   "protocol": "AN01-Seal-v1",
-  "gen": 282300,
+  "gen": 282302,
   "artifacts": {
     "README.md": {
-      "sha256": "de416e31454e197731131c91942dc50a010b4f35c3851b1aef2237ed079ea503",
-      "bytes": 1954
+      "sha256": "bddf6d0dca4ea90d6aef5d5c64f1a385ac0fed26a3c6782125ab3becdc306651",
+      "bytes": 2110
     },
     "ARCHITECTURE.md": {
       "sha256": "405fe322ca883d0bfb69ca11a159581af441fba1fb33d59cdcbb6622fa21f734",
       "bytes": 173
     },
     "mcp_manifest.json": {
-      "sha256": "46284af528b149624918ffc1785039c2683f7adcf0cef33c9175f1cb07b73955",
-      "bytes": 595
+      "sha256": "4b901759c708c0079f418acdab9c0bdb6f489023485243fd152a30536e881c8a",
+      "bytes": 1137
     },
     "llms.txt": {
       "sha256": "5cac151160082e47b1914cb4eb8c303bd7824a9ff6b25560ac69bf63d3177e89",
       "bytes": 195
     },
     "index.html": {
-      "sha256": "347004971723f49a1fc0a338e6f4579a793116e79161234a9b0e9604a87105d2",
-      "bytes": 43341
+      "sha256": "2d74ed32ed19417f9f1b57bc9c28a038297c7b9ba9476c1c8f980ee7a9bceaa6",
+      "bytes": 43535
     },
     "safe_server.py": {
       "sha256": "b85183c26d881f0b2e95b360b471eebe23465c0cb01e8782f72e73332408801b",
       "bytes": 8911
     },
     "brain.json": {
-      "sha256": "1cabdc7810883b5d7a4a0dc47249b19a180ab74c7031e2600ffadbd4bca45843",
-      "bytes": 138332
+      "sha256": "809ef47a872312b8c21f4188c01fb0f0bc62fc180ab84fe087c208da289fa4fa",
+      "bytes": 210706
     },
     "broker_contracts.json": {
-      "sha256": "40db140b37d510fa7ea54262b4e20b47068a53423a4e8f3139b28cc448a61923",
+      "sha256": "895c39178a197ac522f5b90db0fd1b97d81f0c403bc7773bdac8874b95c4bb69",
       "bytes": 3701
     },
     "treasury_ledger.json": {
-      "sha256": "844e7bbae1b4e56057510f9202f5645cf268628048052a25a20ec701211691d5",
+      "sha256": "f76ac602604611f9d0498ac70b25f4695247d9aeed191481fe182f23f7a9c951",
       "bytes": 385
     },
     "market_blueprints.json": {
-      "sha256": "3e0503ac1de437337d6bb02f2f1ce0e3f9788230db23971d4319bc4c990613d4",
+      "sha256": "6dd901dc264f0df35dfd58a3f5f6dcc67dd4b84a5a3527b2c6bf6c279dc8733d",
       "bytes": 2348
     }
   },
-  "ts": 1798494555
+  "ts": 1798545206
 }

@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.AN01_MULTILINGUAL&&window.AN01_MULTILINGUAL.colossal)return;
 
   function normStr(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
@@ -207,4 +207,31 @@
   setInterval(enhanceLanguageButton,900);
   document.addEventListener("click",()=>setTimeout(enhanceLanguageButton,60));
   window.AN01_MULTILINGUAL={v6:true,colossal:true,name:ENGINE_NAME,WORLD_LANGS,detectWorldLang,segmentUniversal,projectLatent128,setWorldLanguage,bridgeSemantics};
+})();
+
+(function(){
+  if(window.__AN01_VOICE_105_SYNC)return;
+  window.__AN01_VOICE_105_SYNC=true;
+  function pickBestVoice(bcp47){
+    if(!("speechSynthesis" in window))return null;
+    const voices=speechSynthesis.getVoices()||[];
+    if(!voices.length)return null;
+    const target=String(bcp47||window.__DP_ACTIVE_LANG||"es-ES").toLowerCase();
+    const base=target.split("-")[0];
+    return voices.find(v=>v.lang.toLowerCase()===target&&v.localService)
+        || voices.find(v=>v.lang.toLowerCase()===target)
+        || voices.find(v=>v.lang.toLowerCase().startsWith(base+"-")&&v.localService)
+        || voices.find(v=>v.lang.toLowerCase().startsWith(base))
+        || null;
+  }
+  window.AN01_GET_BEST_VOICE=pickBestVoice;
+  function syncVoiceLang(ev){
+    const lang=(ev&&ev.detail&&ev.detail.bcp47)||window.__DP_ACTIVE_LANG||"es-ES";
+    window.__DP_BEST_VOICE=pickBestVoice(lang);
+  }
+  window.addEventListener("an01:langchange",syncVoiceLang);
+  if("speechSynthesis" in window){
+    speechSynthesis.onvoiceschanged=()=>syncVoiceLang();
+    syncVoiceLang();
+  }
 })();
