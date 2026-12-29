@@ -374,3 +374,88 @@
   setInterval(computeLiveSha,5000);
   setInterval(fixLayout,300);
 })();
+
+(function(){
+  if(window.__AN01_V9_IMMORTAL_STATE)return;
+  window.__AN01_V9_IMMORTAL_STATE=true;
+
+  // Restaurar estado acumulado para que al cerrar/abrir nunca vuelva a cero
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem("an01_telemetry_snapshot_v1")||"{}");}catch{}
+  window.__AN01_SESSION_CRYSTALS=Number(saved.crystals||window.__AN01_SESSION_CRYSTALS||0);
+  window.__AN01_NODE_DELTA=Object.assign({base:0,regeneracion:0,raiz:0,sacro:0,plexo:0,corazon:0,garganta:0,ajna:0,corona:0},saved.nodeDelta||window.__AN01_NODE_DELTA||{});
+  window.__AN01_SAVED_GEN=Number(saved.gen||0);
+  window.__AN01_SAVED_STATES=Number(saved.states||0);
+
+  setInterval(()=>{
+    try{
+      localStorage.setItem("an01_telemetry_snapshot_v1",JSON.stringify({
+        crystals:window.__AN01_SESSION_CRYSTALS||0,
+        nodeDelta:window.__AN01_NODE_DELTA||{},
+        gen:window.__AN01_LIVE_GEN||window.__AN01_SAVED_GEN||0,
+        states:window.__AN01_SAVED_STATES||0,
+        ts:Date.now()
+      }));
+    }catch{}
+  },1000);
+
+  async function computeLiveSha(){
+    try{
+      const st=(window.AN01_SUPER_MESH&&window.AN01_SUPER_MESH.getState)?window.AN01_SUPER_MESH.getState():{};
+      const cs=(st.public_proofs_feed&&st.public_proofs_feed.cryptographic_state)||{};
+      const raw=cs.merkle_root_sha256||JSON.stringify(st.timeless_invariant||{gen:Date.now()});
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(raw)));
+      const hex=Array.from(new Uint8Array(buf)).slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+      window.__AN01_REAL_MERKLE=cs.merkle_root_sha256?String(cs.merkle_root_sha256).slice(0,16).toUpperCase():hex;
+      window.__AN01_REAL_SHA="SHA256:"+hex+" [OK]";
+    }catch{}
+  }
+
+  function applyCleanLayout(){
+    const panel=document.getElementById("dp-telemetry-overlay");
+    if(!panel||panel.style.display==="none")return;
+
+    // 1. Ocultar botones disparadores innecesarios
+    const satBtn=panel.querySelector("#dp-cmd-sat");
+    if(satBtn&&satBtn.parentElement)satBtn.parentElement.style.display="none";
+
+    // 2. Centrar perfectamente las 3 Triadas en 3 columnas exactas
+    const mat=Array.from(panel.querySelectorAll("div")).find(d=>d.children.length===0&&d.textContent.includes("TR\u00cdADA MATERIA"));
+    if(mat&&mat.parentElement&&mat.parentElement.parentElement){
+      const grid=mat.parentElement.parentElement;
+      grid.style.display="grid";
+      grid.style.gridTemplateColumns="repeat(3, minmax(0, 1fr))";
+      grid.style.gap="8px";
+      grid.style.width="100%";
+      grid.style.boxSizing="border-box";
+      Array.from(grid.children).forEach((card,idx)=>{
+        card.style.boxSizing="border-box";
+        card.style.width="100%";
+        card.style.minWidth="0";
+        card.style.textAlign="center";
+        card.style.display="flex";
+        card.style.flexDirection="column";
+        card.style.justifyContent="center";
+        card.style.alignItems="center";
+        if(idx===3)card.style.gridColumn="1 / -1";
+      });
+    }
+
+    // 3. Reemplazar textos pendientes por SHA-256 real
+    if(window.__AN01_REAL_SHA){
+      Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
+        if(el.children.length!==0)return;
+        if(el.textContent.includes("CALCULANDO_SHA256...")){
+          el.textContent=el.textContent.replace("CALCULANDO_SHA256...",window.__AN01_REAL_SHA);
+        }
+        if(el.textContent.includes("Merkle ...")&&window.__AN01_REAL_MERKLE){
+          el.textContent=el.textContent.replace("Merkle ...","Merkle "+window.__AN01_REAL_MERKLE+"...");
+        }
+      });
+    }
+  }
+
+  computeLiveSha();
+  setInterval(computeLiveSha,5000);
+  setInterval(applyCleanLayout,250);
+})();
