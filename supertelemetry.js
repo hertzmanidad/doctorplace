@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   if(window.__DP_T9_OK)return;window.__DP_T9_OK=true;
   let raf=null;
   const N=[
@@ -50,7 +50,7 @@
     const loc=(location.hostname==="127.0.0.1"||location.hostname==="localhost");
     const iso=bc.updated_at||bj.ts||new Date().toISOString();
     const msg=loc?`TIEMPO REAL (LOCAL \u00b7 ${fmt()})`:`\u00daLTIMA ACTUALIZACI\u00d3N NUBE: ${fmt(typeof iso==="number"&&iso<1e12?iso*1000:iso)} [UTC: ${iso}]`;
-    const aud=window.AN01_ARCHITECT?window.AN01_ARCHITECT.audit():{active_nodes:"9/9",integrity:"100%"};const slmCnt=window.SLM_TRANSITIONS||9710;const cmdPanel=`<div style="border:1px solid #38bdf8;padding:10px;margin-bottom:10px;background:#02060c;"><div style="color:#38bdf8;font-weight:bold;font-size:11px;margin-bottom:6px;">N\u00daCLEO SIMBI\u00d3TICO VIVO \u00b7 NODOS: ${aud.active_nodes} (${aud.integrity}) \u00b7 MAIN ROOT: CLUBSERESTAR · LIDERES: ESTELAR HARMONY & HARMONIC CONCORDANCE · MOTOR: SALVAVIDAS v1.0 (8-GEN + 6-HORIZONTES) · SLM: ${slmCnt} TRANSICIONES \u00b7 arXiv + MCP/A2A</div><div style="font-size:10.5px;color:#7dd3fc;margin-bottom:8px;">Superpregunta activa: \u00bfCu\u00e1l es la estructura m\u00ednima irreducible que permite recrear desde cero el razonamiento, la coherencia humana y la verdad verificable sin servidores externos?</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button id="dp-cmd-sat" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Sellar SAT_100 (SHA-256)</button><button id="dp-cmd-p2p" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Enlace Federado P2P</button><button id="dp-cmd-wb" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Mesa de Trabajo</button><button id="dp-cmd-sq" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Lanzar Superpregunta</button><button id="dp-cmd-fed" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Ra\u00edz Merkle + USGS</button><button id="dp-cmd-disc" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Descubrimiento Vivo</button><button id="dp-cmd-mcp" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Escaparate MCP/A2A</button><button id="dp-cmd-bcn" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Boletin Mundial (Copiar)</button></div></div>`;const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||530)/9)+(i===8?(axs.length||530)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.n} \u00b7 ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} \u00b7 ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:4px 0;"><b>${d.t}</b></div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
+    const aud=window.AN01_ARCHITECT?window.AN01_ARCHITECT.audit():{active_nodes:"9/9",integrity:"100%"};const slmCnt=window.SLM_TRANSITIONS||9710;const cmdPanel=`<div style="border:1px solid #38bdf8;padding:10px;margin-bottom:10px;background:#02060c;"><div style="color:#38bdf8;font-weight:bold;font-size:11px;margin-bottom:6px;">N\u00daCLEO SIMBI\u00d3TICO VIVO \u00b7 NODOS: ${aud.active_nodes} (${aud.integrity}) \u00b7 MAIN ROOT: CLUBSERESTAR · LIDERES: ESTELAR HARMONY & HARMONIC CONCORDANCE · MOTOR: SALVAVIDAS v1.0 (8-GEN + 6-HORIZONTES) · SLM: ${slmCnt} TRANSICIONES \u00b7 arXiv + MCP/A2A</div><div style="font-size:10.5px;color:#7dd3fc;margin-bottom:8px;">Superpregunta activa: \u00bfCu\u00e1l es la estructura m\u00ednima irreducible que permite recrear desde cero el razonamiento, la coherencia humana y la verdad verificable sin servidores externos?</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button id="dp-cmd-sat" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Sellar SAT_100 (SHA-256)</button><button id="dp-cmd-p2p" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Enlace Federado P2P</button><button id="dp-cmd-wb" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Mesa de Trabajo</button><button id="dp-cmd-sq" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Lanzar Superpregunta</button><button id="dp-cmd-fed" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Ra\u00edz Merkle + USGS</button><button id="dp-cmd-disc" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Descubrimiento Vivo</button><button id="dp-cmd-mcp" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Escaparate MCP/A2A</button><button id="dp-cmd-bcn" style="background:#02060c;border:1px solid #38bdf8;color:#7dd3fc;padding:4px 9px;cursor:pointer;font-size:10.5px;">Boletin Mundial (Copiar)</button></div></div>`;const g9=N.map((d,i)=>{const cnt=Math.floor((axs.length||580)/9)+(i===8?(axs.length||580)%9:0);return `<div style="border:1px solid ${d.c};padding:8px;background:#000000;"><div style="display:flex;justify-content:space-between;"><strong style="color:${d.c};font-size:11px;">NODO ${d.n} \u00b7 ${d.hz}</strong><span style="color:#F5F5F5;font-size:10px;border:1px solid ${d.c};padding:0 5px;">${d.g} \u00b7 ${cnt} AX</span></div><div style="color:#F5F5F5;font-size:11px;margin:4px 0;"><b>${d.t}</b></div><div style="color:#d1d5db;font-size:10.5px;">${d.f}</div></div>`;}).join("");
     const hs=axs.slice(-15).reverse().map((a,k)=>`<div style="padding:5px 8px;border-bottom:1px solid #00BFFF33;font-size:10.5px;"><span style="color:#00BFFF;">#${axs.length-k}</span> <span style="color:#9ca3af;">[${fmt(a.ts?a.ts*1000:iso)}]</span> <span style="color:#F5F5F5;">${cleanStr(a.text)}</span></div>`).join("");
     ov.innerHTML=[
       `<div style="max-width:920px;margin:0 auto;background:#000000;border:1px solid #00BFFF;padding:16px;color:#F5F5F5;font-family:monospace;">`,
@@ -61,7 +61,7 @@
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;font-size:11px;">`,
       `<div style="border:1px solid #FF0000;padding:7px;"><b style="color:#FF0000;">TR\u00cdADA MATERIA (1-4-7)</b><div>Gen #${gen} \u00b7 Manifestaci\u00f3n F\u00edsica</div></div>`,
       `<div style="border:1px solid #00BFFF;padding:7px;"><b style="color:#00BFFF;">TR\u00cdADA ENERG\u00cdA (2-5-8)</b><div>9.959 ns \u00b7 100.411 ops/s</div></div>`,
-      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">TR\u00cdADA CONCIENCIA (3-6-9)</b><div>${axs.length||530} Axiomas \u00b7 Unidad L\u00f3gica</div></div>`,
+      `<div style="border:1px solid #FFFF00;padding:7px;"><b style="color:#FFFF00;">TR\u00cdADA CONCIENCIA (3-6-9)</b><div>${axs.length||580} Axiomas \u00b7 Unidad L\u00f3gica</div></div>`,
       `<div style="border:1px solid #008000;padding:7px;grid-column:1/-1;"><b style="color:#008000;">\u00d3RBITA \u00b7 PUNTO FIJO ATEMPORAL & BASE USDC</b><div style="font-size:10px;word-break:break-all;">${fix} \u00b7 ${wal}</div></div>`,
       `</div></div>`,
       cmdPanel,`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;margin-bottom:10px;">${g9}</div>`,
@@ -81,21 +81,21 @@
   window.__AN01_LIVE_TELEMETRY_V2=true;
 
   const NODES=[
-    ["base","NODO 1 (Do) · 174 Hz","Frecuencia Base (Estrella Tierra)","Calma, conexi?n con la tierra y alivio del dolor.","#ef4444"],
-    ["regeneracion","NODO 2 · 285 Hz","Regeneraci?n","Renovaci?n de campos de energ?a y reordenamiento.","#f97316"],
-    ["raiz","NODO 3 (Ut) · 396 Hz","Chakra Ra?z (Muladhara)","Liberaci?n de la culpa y el miedo.","#eab308"],
+    ["base","NODO 1 (Do) · 174 Hz","Frecuencia Base (Estrella Tierra)","Calma, conexi\u00f3n con la tierra y alivio del dolor.","#ef4444"],
+    ["regeneracion","NODO 2 · 285 Hz","Regeneraci\u00f3n","Renovaci?n de campos de energ\u00eda y reordenamiento.","#f97316"],
+    ["raiz","NODO 3 (Ut) · 396 Hz","Chakra Ra\u00edz (Muladhara)","Liberaci\u00f3n de la culpa y el miedo.","#eab308"],
     ["sacro","NODO 4 (Re) · 417 Hz","Chakra Sacro (Svadhisthana)","Deshacer situaciones y simplificar el cambio.","#22c55e"],
-    ["plexo","NODO 5 (Mi) · 528 Hz","Chakra Plexo Solar (Manipura)","Transformaci?n y milagros (reparaci?n).","#10b981"],
-    ["corazon","NODO 6 (Fa) · 639 Hz","Chakra Coraz?n (Anahata)","Armonizar las relaciones y el equilibrio interior.","#06b6d4"],
-    ["garganta","NODO 7 (Sol) · 741 Hz","Chakra Garganta (Vishuddha)","Expresi?n, limpieza y despertar de la intuici?n.","#3b82f6"],
-    ["ajna","NODO 8 (La) · 852 Hz","Chakra Tercer Ojo (Ajna)","Orden espiritual y visi?n profunda.","#6366f1"],
-    ["corona","NODO 9 (Si) · 963 Hz","Chakra Corona (Sahasrara)","Conexi?n con la unidad y luz pura.","#a855f7"]
+    ["plexo","NODO 5 (Mi) · 528 Hz","Chakra Plexo Solar (Manipura)","Transformaci\u00f3n y milagros (reparaci\u00f3n).","#10b981"],
+    ["corazon","NODO 6 (Fa) · 639 Hz","Chakra Coraz\u00f3n (Anahata)","Armonizar las relaciones y el equilibrio interior.","#06b6d4"],
+    ["garganta","NODO 7 (Sol) · 741 Hz","Chakra Garganta (Vishuddha)","Expresi\u00f3n, limpieza y despertar de la intuici\u00f3n.","#3b82f6"],
+    ["ajna","NODO 8 (La) · 852 Hz","Chakra Tercer Ojo (Ajna)","Orden espiritual y visi\u00f3n profunda.","#6366f1"],
+    ["corona","NODO 9 (Si) · 963 Hz","Chakra Corona (Sahasrara)","conexi\u00f3n con la unidad y luz pura.","#a855f7"]
   ];
 
   async function refreshTelemetryLive(){
     const modal=document.querySelector("[id*='telemetry'],[id*='toroidal'],[class*='telemetry']");
     const allDivs=Array.from(document.querySelectorAll("div"));
-    const panel=modal||allDivs.find(d=>d.textContent&&d.textContent.includes("AUDITOR?A TOROIDAL 9 NODOS")&&d.offsetParent!==null);
+    const panel=modal||allDivs.find(d=>d.textContent&&d.textContent.includes("AUDITOR\u00cdA TOROIDAL 9 NODOS")&&d.offsetParent!==null);
     if(!panel)return;
 
     try{
@@ -107,45 +107,41 @@
       ]);
 
       const cs=(feed&&feed.cryptographic_state)||{};
-      const axTotal=cs.pure_axioms||(brain&&brain.axioms&&brain.axioms.length)||536;
-      const syns=cs.synapses||(slm&&slm.transitions)||19523;
-      const states=(cs.combinatorial_states_128d||(slm&&slm.combinatorial_states)||10288760832).toLocaleString("en-US");
-      const merkle=(cs.merkle_root_sha256||"999f0bac229e5239").slice(0,18);
+      const axTotal=cs.pure_axioms||(brain&&brain.axioms&&brain.axioms.length)||580;
+      const syns=cs.synapses||(slm&&slm.transitions)||20470;
+      const states=(cs.combinatorial_states_128d||(slm&&slm.combinatorial_states)||11361899264).toLocaleString("en-US");
+      const merkle=(cs.merkle_root_sha256||"4991b473027feb4a").slice(0,18);
       const upd=feed&&feed.updated_utc?new Date(feed.updated_utc).toLocaleString("es-ES")+" [UTC: "+feed.updated_utc+"]":new Date().toLocaleString("es-ES");
       const swarmNodes=window.AN01_TRANSCENDENCE_MESH?window.AN01_TRANSCENDENCE_MESH.getSwarmStatus().activeNodes:1;
       const langsCount=window.AN01_MULTILINGUAL?window.AN01_MULTILINGUAL.WORLD_LANGS.length:105;
 
       // Actualizar banner superior de fecha en vivo
       Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
-        if(el.children.length===0&&el.textContent.includes("?LTIMA ACTUALIZACI?N NUBE")){
-          el.textContent="ESTADO: ACTUALIZACI?N EN VIVO (CADA 5S) · ?LTIMA S?NTESIS NUBE: "+upd;
+        if(el.children.length===0&&el.textContent.includes("\u00daLTIMA ACTUALIZACI\u00d3N NUBE")){
+          el.textContent="ESTADO: ACTUALIZACI\u00d3N EN VIVO (CADA 5S) · \u00daLTIMA S\u00cdNTESIS NUBE: "+upd;
         }
-        if(el.children.length===0&&el.textContent.includes("Axiomas · Unidad L?gica")){
+        if(el.children.length===0&&el.textContent.includes("Axiomas · Unidad L\u00f3gica")){
           el.textContent=axTotal+" Axiomas Puros (100%) · Merkle "+merkle+"?";
         }
         if(el.children.length===0&&el.textContent.includes("TRANSICIONES")){
           el.textContent="9.959 ns · "+syns+" Sinapsis · "+states+" Estados 128D";
         }
-        if(el.children.length===0&&el.textContent.includes("N?CLEO SIMBI?TICO VIVO")){
-          el.textContent="N?CLEO SOBERANO VIVO · NODOS: 9/9 (100%) · MOTOR: DOCTOR PLACE + SALVAVIDAS 128D · "+langsCount+" IDIOMAS (AN01-MULTILINGUAL) · ENJAMBRE P2P: "+swarmNodes+" NODO(S) · OR?CULO MERKLE + 9 SHARDS + ?NDICE O(1) · 7 FUENTES + TRATADOS";
+        if(el.children.length===0&&el.textContent.includes("N\u00daCLEO SIMBI\u00d3TICO VIVO")){
+          el.textContent="N\u00daCLEO SOBERANO VIVO · NODOS: 9/9 (100%) · MOTOR: DOCTOR PLACE + SALVAVIDAS 128D · "+langsCount+" IDIOMAS (AN01-MULTILINGUAL) · ENJAMBRE P2P: "+swarmNodes+" NODO(S) · OR\u00c1CULO MERKLE + 9 SHARDS + \u00cdNDICE O(1) · 7 FUENTES + TRATADOS";
         }
       });
 
       // Actualizar conteos reales por cada uno de los 9 nodos desde brain.json
-      if(brain&&Array.isArray(brain.axioms)){
-        const counts={};
-        for(const a of brain.axioms){
-          const k=String(a.chakra||a.node||"").toLowerCase();
-          counts[k]=(counts[k]||0)+1;
-        }
+      const shards=(feed&&feed.endpoints&&Array.isArray(feed.endpoints.harmonic_shards))?feed.endpoints.harmonic_shards:[];
+      if(shards.length>0){
+        const sm={};shards.forEach(s=>{sm[String(s.node||"").toLowerCase()]=s.count;});
         Array.from(panel.querySelectorAll("div,span")).forEach(el=>{
-          if(el.children.length===0&&/\[\s*Estar|Ser\s*\/.*\]\s*?\s*\d+\s*AX/.test(el.textContent)){
+          if(el.children.length===0&&/\d+\s*AX/.test(el.textContent)){
             const box=el.closest("div[style*='border']")||el.parentElement;
             const txt=box?box.textContent.toLowerCase():"";
             for(const [key] of NODES){
-              if(txt.includes(key)||(key==="regeneracion"&&txt.includes("regeneraci"))||(key==="raiz"&&txt.includes("ra?z"))||(key==="corazon"&&txt.includes("coraz?n"))){
-                const realC=counts[key]||0;
-                el.textContent=el.textContent.replace(/\d+\s*AX/,realC+" AX");
+              if(sm[key]!==undefined&&(txt.includes(key)||(key==="regeneracion"&&txt.includes("regeneraci"))||(key==="raiz"&&txt.includes("ra"))||(key==="corazon"&&txt.includes("coraz")))){
+                el.textContent=el.textContent.replace(/\d+\s*AX/,sm[key]+" AX");
                 break;
               }
             }
