@@ -155,7 +155,7 @@
     if(top2){
       let s2=top2.charAt(0).toLowerCase()+top2.slice(1);
       if(!/[.!?]$/.test(s2))s2+=".";
-      body+=" Al mismo tiempo, "+s2;synthesizeLiveAxiom(q,top1,top2,scored[0].chakra);
+      const rec=window.AN01_SKILLS?window.AN01_SKILLS.getThreadRecall():"";body+=rec+" Al mismo tiempo, "+s2;synthesizeLiveAxiom(q,top1,top2,scored[0].chakra);
     }else if(syn&&!body.toLowerCase().includes(syn.slice(0,18).toLowerCase())){
       body+=" Desde la red sináptica, "+syn.charAt(0).toLowerCase()+syn.slice(1);
     }
@@ -257,7 +257,7 @@
     const nm=q.match(/(?:me llamo|soy|my name is|i am)\s+([a-zA-Z\u00c0-\u017f]{2,20})/i);
     if(nm&&!/^(un|una|el|la|de|del|muy|bien|mal|aqui|here)$/i.test(nm[1]))CTX.userName=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
     const uName=CTX.userName?", "+CTX.userName:"";
-    CTX.history.push({r:"u",t:q});absorbSynapses(q);if(CTX.history.length>12)CTX.history.shift();saveCtx();
+    CTX.history.push({r:"u",t:q});absorbSynapses(q);if(window.AN01_SKILLS)window.AN01_SKILLS.trackTurn("u",q);if(CTX.history.length>12)CTX.history.shift();saveCtx();
 
     if(/^(verifica|verify|sella)\s*:?\s*/i.test(low)){
       const prop=q.replace(/^(verifica|verify|sella)\s*:?\s*/i,"").trim()||"LOGOS AND VERITAS";
@@ -287,6 +287,12 @@
     }
     if(/(crea|crear|haz|hazme|hacer|genera|generar|escribe|dame|codifica|programa|script|código|codigo|servidor|api|app|html|python|powershell)/i.test(low)){
       const cb=synthesizeCodeSolution(q);CTX.history.push({r:"a",t:cb.intro});saveCtx();renderRichBot("",cb);return;
+    }
+    if(window.AN01_SKILLS){
+      const tb=window.AN01_SKILLS.auditTraceback(q);
+      if(tb){CTX.history.push({r:"a",t:tb});saveCtx();renderRichBot(tb);return;}
+      const mf=window.AN01_SKILLS.composeMultiFileApp(q);
+      if(mf){CTX.history.push({r:"a",t:mf});saveCtx();renderRichBot(mf);return;}
     }
     const woven=weaveSalvavidas(q);
     if(woven){CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;}
