@@ -35,7 +35,7 @@ def evolve_sovereign_interface():
     db = ROOT / "engine" / "brain.db"
     if db.exists():
         conn = sqlite3.connect(str(db))
-        conn.execute("INSERT OR IGNORE INTO axioms(id, chakra, modalidad, tesis) VALUES (?, ?, ?, ?)",
+        conn.execute("INSERT OR IGNORE INTO axioms(id, chakra, modalidad, text) VALUES (?, ?, ?, ?)",
                      (seal, "AJNA", "SER", f"Guardian de Arquitectura verificado al {health_pct}%."))
         conn.commit()
         conn.close()

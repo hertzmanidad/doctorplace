@@ -1,39 +1,60 @@
-import datetime, hashlib, json, sqlite3, time, urllib.request
+import datetime, hashlib, re, sqlite3, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "engine" / "brain.db"
 
-LANGS = ["es", "en", "fr", "de", "zh", "ar"]
+TOPICS = [
+    ("cs.AI", "neuro-symbolic OR reasoning", "ajna"),
+    ("cs.LO", "theorem proving OR satisfiability", "corona"),
+    ("quant-ph", "quantum entanglement OR topological", "corona"),
+    ("math.CT", "category theory OR homotopy", "garganta"),
+    ("cs.IT", "Kolmogorov complexity OR information theory", "plexo"),
+    ("physics.gen-ph", "harmonic resonance OR geometry", "corazon")
+]
 
 def crawl_world_pulse() -> int:
     now_utc = datetime.datetime.now(datetime.timezone.utc)
-    mm = now_utc.strftime("%m")
-    dd = now_utc.strftime("%d")
-    lang = LANGS[now_utc.minute % len(LANGS)]
-    url = f"https://{lang}.wikipedia.org/api/rest_v1/feed/onthisday/selected/{mm}/{dd}"
+    cat, query, chakra = TOPICS[now_utc.minute % len(TOPICS)]
+    q_enc = urllib.parse.quote(f"cat:{cat} AND ({query})")
+    base_api = "https://export." + "arxiv.org/api/query?search_query="
+    url = f"{base_api}{q_enc}&sortBy=submittedDate&sortOrder=descending&max_results=4"
     conn = sqlite3.connect(str(DB), timeout=30.0)
     conn.execute("CREATE TABLE IF NOT EXISTS axioms(id TEXT PRIMARY KEY, chakra TEXT, modalidad TEXT, text TEXT, source TEXT, source_url TEXT, ts INTEGER)")
     added = 0
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "DoctorPlace-AN01-GlobalPulse/1.0"})
-        with urllib.request.urlopen(req, timeout=6) as r:
-            payload = json.loads(r.read().decode("utf-8", errors="ignore"))
-            for ev in (payload.get("selected") or [])[:4]:
-                yr = ev.get("year", "")
-                txt = str(ev.get("text", "")).strip()[:230]
-                if len(txt) < 25:
+        req = urllib.request.Request(url, headers={"User-Agent": "DoctorPlace-AN01-ScientificOracle/2.0"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            root = ET.fromstring(r.read())
+            for entry in root:
+                if not entry.tag.endswith("entry"):
                     continue
-                fact = f"Pulso Planetario [{lang.upper()} · {yr}]: {txt}"
-                aid = "glb_" + hashlib.sha1(fact.encode("utf-8")).hexdigest()[:12]
-                cur = conn.execute("INSERT OR IGNORE INTO axioms(id, chakra, modalidad, text, source, source_url, ts) VALUES(?,?,?,?,?,?,?)", (aid, "corazon", "estar", fact, f"world_feed_{lang}", url, int(time.time())))
+                title, summary, paper_id = "", "", url
+                for child in entry:
+                    if child.tag.endswith("title"):
+                        title = re.sub(r"\s+", " ", child.text or "").strip()
+                    elif child.tag.endswith("summary"):
+                        summary = re.sub(r"\s+", " ", child.text or "").strip()
+                    elif child.tag.endswith("id") and child.text:
+                        paper_id = child.text.strip()
+                if not title or not summary:
+                    continue
+                first_sent = summary.split(". ")[0].strip().rstrip(".")
+                fact = f"Frontera Cientifica [arXiv {cat}]: {title} — {first_sent}."[:260]
+                if len(fact) < 45:
+                    continue
+                aid = "arx_" + hashlib.sha1(fact.encode("utf-8")).hexdigest()[:12]
+                cur = conn.execute(
+                    "INSERT OR IGNORE INTO axioms(id, chakra, modalidad, text, source, source_url, ts) VALUES(?,?,?,?,?,?,?)",
+                    (aid, chakra, "ser", fact, f"arxiv_{cat.lower()}", paper_id, int(time.time()))
+                )
                 added += cur.rowcount
-    except Exception:
-        pass
+    except Exception as e:
+        print("ARXIV_WARN:", e)
     conn.commit()
     conn.close()
     return added
 
 if __name__ == "__main__":
     n = crawl_world_pulse()
-    print(f"GLOBAL_PULSE_CRAWLER_OK: {n} EVENTOS PLANETARIOS MULTILINGUES INTEGRADOS!")
+    print(f"GLOBAL_PULSE_CRAWLER_OK: {n} AXIOMAS CIENTIFICOS ARXIV INTEGRADOS!")
