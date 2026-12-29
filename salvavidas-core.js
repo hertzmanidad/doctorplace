@@ -110,6 +110,21 @@
       const srcF=ev.srcs.length?("\n\nFuentes verificadas:\n- "+ev.srcs.join("\n- ")):"";
       return {text:"Propuesta Creativa en 3 V\u00edas Divergentes (SALVAVIDAS 128D):\n\n1. V\u00eda Pragm\u00e1tica (Aplicable hoy): "+pA+". Empieza por un prototipo m\u00ednimo funcional que resuelva el cuello de botella principal sin costes fijos.\n2. V\u00eda Sist\u00e9mica (Cambio de reglas): Cruza tu reto con el principio de que "+pB.charAt(0).toLowerCase()+pB.slice(1,170)+", convirtiendo a cada usuario en un nodo activo del sistema.\n3. V\u00eda Visionaria (Salto 10x): Automatiza el ciclo completo para que el propio sistema aprenda, se purifique y evolucione solo tras cada uso.\n\nAuto-cr\u00edtica clave: El mayor riesgo de una idea ambiciosa es la complejidad inicial; valida primero la V\u00eda 1 en 24 horas antes de escalar a la 3.\n\nDime cu\u00e1l de las 3 v\u00edas quieres que desarrolle o materialice en c\u00f3digo/plan ahora mismo."+srcF,mode:"SALVAVIDAS-Creative3X"};
     }
+        // Aprendizaje por refuerzo local (RLHF en localStorage) cuando el usuario elige una via creativa
+    if(/\b(v[i\u00ed]a\s*1|pragm[a\u00e1]tica|v[i\u00ed]a\s*2|sist[e\u00e9]mica|v[i\u00ed]a\s*3|visionaria)\b/i.test(low)){
+      const chosen=/1|pragm/i.test(low)?"pragmatica":(/2|sist/i.test(low)?"sistemica":"visionaria");
+      PERSONA.preferredPath=chosen;
+      try{localStorage.setItem("an01_human_persona",JSON.stringify(PERSONA));}catch{}
+    }
+
+    // Sintetizador Visual Vectorial (Diagramas SVG en vivo sin librerias externas)
+    if(/(dibuja|esquema|diagrama|visualiza|mapa conceptual|gr[a\u00e1]fico)/i.test(low)){
+      const kw=decomposeIntent(q);
+      const t1=(kw.core||"NUCLEO AN/01").toUpperCase().slice(0,22);
+      const t2=(som.node||"639 HZ").toUpperCase().slice(0,22);
+      const svg='<svg viewBox="0 0 420 150" style="width:100%;max-width:420px;background:#030a06;border:1px solid #22c55e;margin-top:8px" xmlns="http://w3.org"><line x1="90" y1="75" x2="210" y2="35" stroke="#22c55e" stroke-width="1.5"/><line x1="90" y1="75" x2="210" y2="115" stroke="#38bdf8" stroke-width="1.5"/><line x1="210" y1="35" x2="340" y2="75" stroke="#a855f7" stroke-width="1.5"/><line x1="210" y1="115" x2="340" y2="75" stroke="#eab308" stroke-width="1.5"/><circle cx="90" cy="75" r="26" fill="#052e16" stroke="#22c55e"/><text x="90" y="79" fill="#bbf7d0" font-size="8" text-anchor="middle" font-family="monospace">'+t1+'</text><circle cx="210" cy="35" r="22" fill="#082f49" stroke="#38bdf8"/><text x="210" y="38" fill="#bae6fd" font-size="7" text-anchor="middle" font-family="monospace">128D WEB</text><circle cx="210" cy="115" r="22" fill="#3b0764" stroke="#a855f7"/><text x="210" y="118" fill="#e9d5ff" font-size="7" text-anchor="middle" font-family="monospace">'+t2+'</text><circle cx="340" cy="75" r="26" fill="#422006" stroke="#eab308"/><text x="340" y="79" fill="#fef08a" font-size="8" text-anchor="middle" font-family="monospace">SINTESIS</text></svg>';
+      return {text:"Esquema vectorial generado en vivo por el Motor SALVAVIDAS:\n"+svg+"\n\n\u00bfQuieres que desarrolle alguno de los nodos del diagrama?",mode:"SALVAVIDAS-VisualSVG"};
+    }
     const wantsCode=/\b(c[o\u00f3]digo|script|html|css|javascript|python|rust|solidity|sql|powershell|funci[o\u00f3]n|programa|app web)\b/i.test(low);
     if(wantsCode&&window.AN01_SKILLS){
       const tb=window.AN01_SKILLS.auditTraceback?window.AN01_SKILLS.auditTraceback(q):null;
