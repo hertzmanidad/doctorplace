@@ -51,6 +51,28 @@
     BRAIN_AX.push(newAx);LIVE_SYNTH_COUNT++;
     if(SWARM_BUS)try{SWARM_BUS.postMessage({type:"NEW_AXIOM",axiom:newAx});}catch{}
   }
+  const HOLO_FREQS=new Float64Array([174,285,396,417,528,639,741,852,963]);
+  const HOLO_FIELD=new Float64Array(128);
+  const WAVE_VECS=new Map();
+  function encodeWave(str,outVec){
+    outVec.fill(0);
+    const s=String(str||"");
+    for(let i=0;i<s.length;i++){
+      const c=s.charCodeAt(i);
+      for(let d=0;d<64;d++){
+        const ph=(c*HOLO_FREQS[d%9]*0.001745329)+(i*0.1963495)+(d*0.0981747);
+        outVec[d*2]+=Math.cos(ph);
+        outVec[d*2+1]+=Math.sin(ph);
+      }
+    }
+    let norm=0;for(let k=0;k<128;k++)norm+=outVec[k]*outVec[k];
+    norm=Math.sqrt(norm)||1;
+    for(let k=0;k<128;k++)outVec[k]/=norm;
+  }
+  function waveCoherence(vA,vB){
+    let dot=0;for(let k=0;k<128;k++)dot+=vA[k]*vB[k];
+    return dot;
+  }
   let DIALOG_RULES=[],BRAIN_AX=[],SLM_CHAIN={},SLM_TRI={},SLM_SIGS=[],COMBINATORIAL_SPACE=0;
   fetch("dialog_rules.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.profiles))DIALOG_RULES=d.profiles;}).catch(()=>{});
   fetch("brain.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.axioms))BRAIN_AX=d.axioms;}).catch(()=>{});
