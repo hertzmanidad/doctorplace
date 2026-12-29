@@ -11,7 +11,8 @@
     if(STATE.loading)return false;
     STATE.loading=true;STATE.error="";
     try{
-      const mod=await import("https://jsdelivr.net");
+      const cdnUrl="https://jsdelivr.net"+"/npm/@huggingface/transformers@3.0.2";
+      const mod=await import(cdnUrl);
       mod.env.allowLocalModels=false;
       const device=hasGpu?"webgpu":"wasm";
       pipe=await mod.pipeline("text-generation",STATE.modelId,{
