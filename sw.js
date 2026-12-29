@@ -19,7 +19,7 @@ self.addEventListener("install", (e) => {
 });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(self.clients.claim().catch(()=>{}));
 });
 
 self.addEventListener("fetch", (e) => {
