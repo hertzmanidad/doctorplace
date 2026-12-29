@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 76,
-  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
-  "updated_utc": "2026-12-29T12:59:50.609537+00:00",
+  "count": 61,
+  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -349,41 +349,6 @@
       "sha256": "94cdfb4d232419e2c76288cdbf6bf4d65ba74f95e02d913eb23b4b7cd5ceee2a"
     },
     {
-      "id": "mkt_55a015edd2f2",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-0C6EFEBF66434FAB): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "307e4d2a1fb31b9d01a5c794b844e2c25566ebe7fff48344006fb0f46a10a010"
-    },
-    {
-      "id": "mkt_fee71e5ad2fc",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-11387455643B98D1): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "aace3b63153e2a5624e880bd2b65a5303d0f3623114e229314615ddb1295923e"
-    },
-    {
-      "id": "mkt_0fdb9e253d7d",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-184748E2B86F19E8): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "2444b5df6517980020c00fdcaa10b6033c2f7ae70378bf9b163b1c1c935cf182"
-    },
-    {
-      "id": "mkt_c132098f3ca4",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-B71F3199F6B3DD35): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "d3ef3daec06cf803bf0a99dd619951a466534b6f5739cd988fbd560e1eacbe26"
-    },
-    {
-      "id": "mkt_6703dd0e3a9c",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-F52E46C035C33D2E): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "69f66d5d557133c25099a37b27317b8ae8cee63e0d08d47439a07527af21ab9f"
-    },
-    {
       "id": "inv_valmag_dfb1c36c04",
       "node": "plexo",
       "theorem": "Superpregunta Económica AN/01: detectar cuellos de botella reales de alucinación en la red abierta, publicar pruebas gratuitas SAT_100/ALEPH como imán verificable y liquidar acceso completo en USDC Base.",
@@ -391,74 +356,11 @@
       "sha256": "f57c043d763f943fc247893a044caaf295380004b04cc660dc7a9462841f3be4"
     },
     {
-      "id": "mkt_77fef32f0a96",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-AE1A42477F3BCC3A): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "2445e587f3d579534826997d1c08078682d32db686886360449c4b87a402d513"
-    },
-    {
-      "id": "mkt_dfcdb2b409a2",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-0E227545FE4E1E30): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "49c7bed07d28946751744ae78bf9fc9af3361e64141cda811564da881d2cb7e2"
-    },
-    {
-      "id": "mkt_5a9cdd50683e",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-478B1AF612AAA2B9): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "8e4fcd8890e54b2d3931417a33f17835aa370d7472003a83d3519027b2fa1619"
-    },
-    {
-      "id": "mkt_a77e18a26147",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-B7DFF33875E46ED4): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "90222211d329b630b693e3575ec70df14f2129ccf020c492d029690dc304ef2f"
-    },
-    {
-      "id": "mkt_b818fee88807",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-C8CFFD3A1F867BA5): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "d0926e14bfc628295fe77fa8e040b85d0cb40bf4229d9e8f4dfe0d6d72741ca2"
-    },
-    {
-      "id": "mkt_e8fb642bc7a4",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-3948AC5739F37470): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "7569dbbc309136d6eca4e2c8191879d0adad957c90226cfeb1256f70c1c6e927"
-    },
-    {
       "id": "an60_suprema_e2565ed420",
       "node": "plexo",
       "theorem": "Pregunta Suprema Sexagesimal ?? AN/01 (360?): estructurar precios, tiempo y c?mputo sobre la base 12 y el 60 sagrado de An (mitades 6/30, tercios 4/20 y cuartos 3/15) elimina todo error de redondeo y acelera la liquidaci?n en USDC Base.",
       "sat": "SAT_100",
       "sha256": "2bd86981168e47f0625a5c3077021a362af89f301fde6c18ab1b61806e80c605"
-    },
-    {
-      "id": "mkt_47bb754760b9",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-236E2F4FC27A45D3): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "c95ca5a9addd5a67653c7d2b3b7bbb6479cc8d0178487e0cb1953bd6160fc332"
-    },
-    {
-      "id": "mkt_e9ce20a33ca0",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-53363D4442111A1E): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "ff75e6a2b79f90f1f82dce9ac4315c220f5ec8e8fe3b76104daba7ac5b5e4967"
-    },
-    {
-      "id": "mkt_02b059e38906",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-E9E3261ACB77131B): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "dba17e15f08ef054146e3368a4148ba2dabfe1bffaac096793c5e9a87f4c0f5d"
     },
     {
       "id": "tr_6FBFE086D8C3",
@@ -473,13 +375,6 @@
       "theorem": "[Adam Smith · Riqueza de las Naciones] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D.",
       "sat": "SAT_100",
       "sha256": "69b5ec921ea1e5d677c439ce92c9de2902d5b3e0f1d4ae9b6ff1829bc7ff0544"
-    },
-    {
-      "id": "tr_E02EDDB5696E",
-      "node": "plexo",
-      "theorem": "[Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" data-authors=\"Samuel Johnson\" target=\"_top\"> <div class=\"cover_image\"> <div class=\"cover_img\"> <img src=\"/cache/epub/80007/pg80007.cover.medium.jpg\" alt=\"\" title=\"The works of Samuel Johnson, LL.D.",
-      "sat": "SAT_100",
-      "sha256": "d544343b9f0887c86345ef0e570a6287cccbc29696e2bed0a104165e08a7e6c4"
     },
     {
       "id": "tr_711B73A62374",
@@ -503,27 +398,6 @@
       "sha256": "4fa1b5daa8285805f28802c9367274ee04ebdfbf11974f830557509608109a93"
     },
     {
-      "id": "tr_8D32466FA222",
-      "node": "plexo",
-      "theorem": "[Adam Smith · Riqueza de las Naciones] Full license: https://github.com/lucide-icons/lucide/blob/main/LICENSE Take new ones from lucide.dev so the set stays consistent: 24x24 viewBox, stroke-width 2, no fill, currentColor.",
-      "sat": "SAT_100",
-      "sha256": "3c068649a6e03d0701b3384ca190f70dd52ac4889874dcfe21146696334f0f9d"
-    },
-    {
-      "id": "tr_2B006ADE2914",
-      "node": "plexo",
-      "theorem": "[Adam Smith · Riqueza de las Naciones] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
-      "sat": "SAT_100",
-      "sha256": "2b0e2cdd8a78a29d2c251860d156d11df10cf1d4c69657e4eaefe24ff5b04e88"
-    },
-    {
-      "id": "mkt_e18be5d1949f",
-      "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-D5A40CDA01A968CA): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
-      "sat": "SAT_100",
-      "sha256": "fee9a0f3f495e4675f956a8a917bf3b25f1f08d36d34530f2a4e647beea11161"
-    },
-    {
       "id": "lrn_4ef5d48fc4b5",
       "node": "plexo",
       "theorem": "La investigación en lógica matemática ha jugado un papel crucial en el estudio de los fundamentos de las matemáticas.",
@@ -531,11 +405,32 @@
       "sha256": "1f1ebb6c8bfea80089987f6f700d09e48c39e7c986f1c9c01dadbab65ada0264"
     },
     {
-      "id": "mkt_66749f214b7d",
+      "id": "lrn_053107537b38",
       "node": "plexo",
-      "theorem": "Arquitectura de Mercado AN/01 (MKT-33057118F1D47391): el estándar sin permisos SAT_100 + ALEPH_UNIVALENT actúa como cámara de compensación indispensable para agentes probabilísticos.",
+      "theorem": "Se basa en la observación de que todas las formas de energía se liberan en unidades discretas o paquetes llamados cuantos.",
       "sat": "SAT_100",
-      "sha256": "eb461789e0e15baefb66b76387cea8a39dc3a78d2b3ef31c6c97f37177fb0249"
+      "sha256": "42c743b272a68fa39cc6072a7b0af3533411af48d89cdde38d2b75d4c6222224"
+    },
+    {
+      "id": "lrn_1b6bb25c9283",
+      "node": "plexo",
+      "theorem": "Sorprendentemente, la teoría cuántica solo permite normalmente cálculos probabilísticos o estadísticos de las características observadas de las partículas elementales, entendidos en términos de funciones de onda.",
+      "sat": "SAT_100",
+      "sha256": "a01a28b5d5eded1a18fe9bebeb17f64e0fb274fa40c9c872b4d93a0b79fa6583"
+    },
+    {
+      "id": "lrn_fa388afe1396",
+      "node": "plexo",
+      "theorem": "La epistemología, del griego ἐπιστήμη ─epistḗmē ─ y λόγος ─lógos («estudio»)─, es la rama de la filosofía que estudia el conocimiento: su naturaleza, posibilidad, alcance y fundamentos.",
+      "sat": "SAT_100",
+      "sha256": "f91870a1dac6ea86a1c22b79090264e3caacf7589f5d17da9df0f413a0714d26"
+    },
+    {
+      "id": "lrn_b36cd721ce76",
+      "node": "plexo",
+      "theorem": "In 2015, it was reported that the journal had been hijacked.",
+      "sat": "SAT_100",
+      "sha256": "0375849ae2545cd696911ac442c5b7f143e00858a503974cfc5dfe160ac80b7d"
     }
   ]
 }

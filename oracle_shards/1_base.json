@@ -1,37 +1,16 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 6,
-  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
-  "updated_utc": "2026-12-29T12:59:50.609537+00:00",
+  "count": 9,
+  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
   "axioms": [
-    {
-      "id": "1e5bd00c312315c4",
-      "node": "base",
-      "theorem": "Mente: río de Portugal",
-      "sat": "SAT_100",
-      "sha256": "8418c0e38172aaf3afdee523650a286ec8fd4f8928eec058a99ef88564b3c062"
-    },
-    {
-      "id": "self_disc_dae7f04ce0",
-      "node": "base",
-      "theorem": "Puente (proceso) hacia base: El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras.",
-      "sat": "SAT_100",
-      "sha256": "ed533152da0db3b5e6969fe6faef12f7cdeb3c30eea69f853e5c65de572fb7b0"
-    },
     {
       "id": "dial_26F891D383A9",
       "node": "base",
       "theorem": "Síntesis dialéctica (base · φ=0.491): El término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión; lo cual se integra con invento o invención del latín invenire, \"encontrar\" —véase también inventio— es un objeto, técnica o proceso que posee características novedosas y transformadoras; unificado estructuralmente con una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución.",
       "sat": "SAT_100",
       "sha256": "ae752a95146d6a80b42bffda43e82a229fbc0ebb02b02e565018174935559a42"
-    },
-    {
-      "id": "self_disc_f8d5b866f7",
-      "node": "base",
-      "theorem": "Puente (propia) hacia base: Es parte de la idea de que todos del grupo están de acuerdo, por voluntad propia, con el contrato social, en virtud de lo cual admiten la existencia de una autoridad, de unas normas morales y de unas leyes a las que se someten; lo cual se integra con localidad es una división territorial o administrativa genérica para cualquier núcleo de población, con identidad propia.",
-      "sat": "SAT_100",
-      "sha256": "79e72c5767bca30cea55e7bf47e493eac91c7cf0f676ff589855a50b74dcd101"
     },
     {
       "id": "self_disc_2065e9b84e",
@@ -46,6 +25,48 @@
       "theorem": "Puente (elementos) hacia base: [Euclides · Elementos] in nine volumes, volume 09 by Samuel Johnson</span> </div> </div> </a> <a href=\"/ebooks/80004\" title=\"Die Todtenhand\" data-authors=\"F; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
       "sat": "SAT_100",
       "sha256": "ff66d0f8ad39c35b4eef5dd9bfd101fbbc11ac24cf2283ed5f150178da5011a2"
+    },
+    {
+      "id": "self_disc_17f305a4ca",
+      "node": "base",
+      "theorem": "Puente (filos) hacia base: La filosofía del absurdo o el absurdismo es la teoría filosófica de que la vida en general es absurda; lo cual se integra con \"hijo del señor\" es un término filosófico chino traducido como \"caballero\" o \"persona superior\"​ y empleado tanto por el Rey Wen de Zhou en el I Ching como por Confucio en sus obras, para describir al hombre ideal.",
+      "sat": "SAT_100",
+      "sha256": "69ba4faa679260d53baa34856db7a6076997a1b7c88ffcec18a4e0169acd6bad"
+    },
+    {
+      "id": "self_disc_dc9d4c3971",
+      "node": "base",
+      "theorem": "Puente (social) hacia base: Y Valencia fue la ciudad, que narra cómo un fenómeno que situó a la ciudad de Valencia en la vanguardia social y musical de estas décadas degeneró en la ruta del bakalao; lo cual se integra con es parte de la idea de que todos del grupo están de acuerdo, por voluntad propia, con el contrato social, en virtud de lo cual admiten la existencia de una autoridad, de unas normas morales y de unas leyes a las que se someten.",
+      "sat": "SAT_100",
+      "sha256": "6528526fdd111a9deee0f8e6c110b3d4c75efd3fae4be0444ffb087d00729166"
+    },
+    {
+      "id": "self_disc_1d7455695c",
+      "node": "base",
+      "theorem": "Puente (componentes) hacia base: El materialismo dialéctico es uno de los tres componentes —la base filosófica— del comunismo marxista-leninista.​ Denominado Diamat, el materialismo dialéctico fue también la filosofía oficial de la antigua Unión Soviética.​; lo cual se integra con un fundente, en metalurgia es un producto químico usado en los procesos de soldadura y en la fabricación de circuitos impresos y otros componentes electrónicos.",
+      "sat": "SAT_100",
+      "sha256": "1f9d2053f619f57f735f043afcccc0b4230b09054186eb60ccc91a2f1d51d23b"
+    },
+    {
+      "id": "self_disc_1a2cd60c3c",
+      "node": "base",
+      "theorem": "Puente (forma) hacia base: Las formas y espacios funcionales y formalizados del estilo moderno se sustituyen por diversas estéticas: los estilos colisionan, la forma se adopta por sí misma y abundan las nuevas formas de ver estilos familiares y espacios; lo cual se integra con del latín eurythmia.​ La euritmia es el arte o la cualidad de moverse de forma armoniosa y con belleza.",
+      "sat": "SAT_100",
+      "sha256": "4da27691c14a760918caa849818e16894fe4302f1cb259ea895badcd7a5d0a10"
+    },
+    {
+      "id": "self_disc_8e9d3c7114",
+      "node": "base",
+      "theorem": "Puente (rmino) hacia base: El concepto de yo​ y su etimología latina ego ​ es un término difícil de definir debido a sus diferentes acepciones.​ A lo largo de la historia su definición se ha relacionado con otros términos como psique, ser, alma o conciencia; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
+      "sat": "SAT_100",
+      "sha256": "18d2b54e80ab0c37a37886ebbd12d2c071dcd5c2520e97891737ab94571ce206"
+    },
+    {
+      "id": "self_disc_7ebff80c81",
+      "node": "base",
+      "theorem": "Puente (parte) hacia base: bar es una unidad de presión, pero no es parte del Sistema Internacional de unidades SI; lo cual se integra con por una parte, jugó un papel determinante en la resistencia a la ocupación japonesa y reunificó China poniendo fin al Siglo de la humillación, que hundió al país en la pobreza y la adicción masiva al opio y lo puso al borde de su desintegración.",
+      "sat": "SAT_100",
+      "sha256": "b1740ce49fbe8dfb4262a5c89c7b6cedaff88883001ab06d0fdc6d3bb04ee08d"
     }
   ]
 }

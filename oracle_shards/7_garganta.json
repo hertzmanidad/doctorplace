@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 113,
-  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
-  "updated_utc": "2026-12-29T12:59:50.609537+00:00",
+  "count": 115,
+  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -795,6 +795,20 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: A Unified Formula for Gaussian and Regge Curvature in Cohesive $\\infty$-Toposes — The Gaussian curvature form on Riemannian surfaces and the integrated Regge curvature on piecewise-flat surfaces arise from a common categori",
       "sat": "SAT_100",
       "sha256": "3e9c4d337b727ced98aeb81892ded85e254515c6ba3571f9e0ab33a70e15c8f2"
+    },
+    {
+      "id": "lrn_a0e5ad3812f6",
+      "node": "garganta",
+      "theorem": "Algunos de estos últimos están ligados a una interacción fundamental.",
+      "sat": "SAT_100",
+      "sha256": "9c731016e7d776bfe1d00ab85edd1187aa4bb21e0837d6ba1a15a2a8e783b844"
+    },
+    {
+      "id": "lrn_813674655dde",
+      "node": "garganta",
+      "theorem": "La ecuación de Schrödinger desempeña, en la mecánica cuántica, el papel que las leyes de Newton y la conservación de la energía desempeñan en la mecánica clásica.",
+      "sat": "SAT_100",
+      "sha256": "1493a880bd3aab42737a71928d4ae14373e037fdc5ab346a093a746971d048ec"
     }
   ]
 }

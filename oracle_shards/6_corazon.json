@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 71,
-  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
-  "updated_utc": "2026-12-29T12:59:50.609537+00:00",
+  "count": 72,
+  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -501,6 +501,13 @@
       "theorem": "Frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where",
       "sat": "SAT_100",
       "sha256": "97cd8f70030b97e8b801ff27d7c6492e696b7e44bbfdbf3f010062978ecbad27"
+    },
+    {
+      "id": "lrn_a536939040a5",
+      "node": "corazon",
+      "theorem": "It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind.",
+      "sat": "SAT_100",
+      "sha256": "364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 5,
-  "merkle_root": "2fef7b5fe4db5ceeb56317a2de272b1c2be64f785d3a6691f2f3b7bfc0b026fe",
-  "updated_utc": "2026-12-29T12:59:50.609537+00:00",
+  "count": 11,
+  "merkle_root": "8f861a0bb6ef114e10d07dac0d23a0dfe5e40aa437c2e63c335d769b5ce7caec",
+  "updated_utc": "2026-12-29T14:19:48.811836+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -34,11 +34,53 @@
       "sha256": "a2f10aa72f6956e2ed903784c6dba679157bcc30e532abd1f92d13ffd8503841"
     },
     {
-      "id": "self_disc_1acf8f8523",
+      "id": "self_disc_5788a0b5d6",
       "node": "regeneracion",
-      "theorem": "Puente (caracter) hacia regeneracion: La hidrocefalia término que deriva de las palabras griegas «hidro» que significa agua y «céfalo» que significa cabeza es un trastorno cuya principal característica es la acumulación excesiva de líquido cerebroespinal, antes cefalorraquídeo, dentro del cráneo; lo cual se integra con el síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto.",
+      "theorem": "Puente (texto) hacia regeneracion: La técnica literaria es aquella que permite realizar diferentes modalizaciones dentro de un texto narrativo; lo cual se integra con el ensayo es un tipo de texto en prosa que explora, analiza, interpreta o evalúa un tema con mayor libertad que una monografía.",
       "sat": "SAT_100",
-      "sha256": "1e9285d74ec365034fd68d48172ece1954798429dab65033adcf4469d04b49b7"
+      "sha256": "33d030f3542bb09fccc5bbef189bdbd2df91f3a856ff355c8aa08d6fb3214e0b"
+    },
+    {
+      "id": "self_disc_744c390b33",
+      "node": "regeneracion",
+      "theorem": "Puente (filosof) hacia regeneracion: En filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad; lo cual se integra con en filosofía de la mente, la intencionalidad del latín in-tendere, \"tender hacia\" es la propiedad de la mente que hace que los estados mentales siempre o casi siempre estén dirigidos a objetos internos o externos.",
+      "sat": "SAT_100",
+      "sha256": "06e396e4d8d6352e6def6ee34f3368146cd4226c72a909dec3f6cf1de673c68e"
+    },
+    {
+      "id": "self_disc_8f6487afcc",
+      "node": "regeneracion",
+      "theorem": "Puente (social) hacia regeneracion: Es parte de la idea de que todos del grupo están de acuerdo, por voluntad propia, con el contrato social, en virtud de lo cual admiten la existencia de una autoridad, de unas normas morales y de unas leyes a las que se someten; lo cual se integra con el movimiento LGBT o movimiento LGTB​ es el movimiento social que lucha contra la discriminación y en favor de la normalización y reconocimiento de derechos de las personas lesbianas, gais, bisexuales, transgénero y transexuales.",
+      "sat": "SAT_100",
+      "sha256": "78aa90cdfced57e09845ef1baac628da7aa6c2df83443520ec08ccff88919e99"
+    },
+    {
+      "id": "self_disc_5933f61617",
+      "node": "regeneracion",
+      "theorem": "Puente (blica) hacia regeneracion: La nacionalidad o ciudadanía hondureña es el vínculo jurídico que liga a una persona física con la República de Honduras y que le atribuye la condición de ciudadano; lo cual se integra con [Platón · La República] le Prince</span> </div> </div> </a> <a href=\"/ebooks/80003\" title=\"&quot;Till death—&quot;\" data-authors=\"Helen R.",
+      "sat": "SAT_100",
+      "sha256": "670fea1e5665fdb80fe56acb131c18fd7f4e041632a98fa5196f37a653fecddd"
+    },
+    {
+      "id": "self_disc_1212d017a4",
+      "node": "regeneracion",
+      "theorem": "Puente (conflictos) hacia regeneracion: En este sentido, la reconciliación es un mecanismo de resolución de conflictos; lo cual se integra con en psicología y psicoterapia, las crisis existenciales son conflictos internos caracterizados por la impresión de que la vida carece de sentido.",
+      "sat": "SAT_100",
+      "sha256": "14ecebeb3ebbfa53028efabd0ed8e5b494a21306fd312af4088baeb1bbe03447"
+    },
+    {
+      "id": "self_disc_6e01f7b0fe",
+      "node": "regeneracion",
+      "theorem": "Puente (rmino) hacia regeneracion: Chicano es un término que se refiere a un estadounidense de origen mexicano, empleado coloquialmente en los Estados Unidos para referirse a los mexicanoestadounidenses; lo cual se integra con el término real hace referencia a varias definiciones:.",
+      "sat": "SAT_100",
+      "sha256": "eb1f9065dadfabe3b03a1c1e472ed25b74b8bbc7d865d89070d14b6f6a89a5b4"
+    },
+    {
+      "id": "self_disc_a471caa67a",
+      "node": "regeneracion",
+      "theorem": "Puente (hacer) hacia regeneracion: A menudo es utilizado para hacer referencia al socialismo de Estado, el cual utiliza la estatización, como un medio para gestionar la industria; lo cual se integra con wikcionario tiene definiciones y otra información sobre atributo.",
+      "sat": "SAT_100",
+      "sha256": "9c6ac20b5c3dbc21419473eb744ba063f4d3b5abec8800c14240c438c9a00fd0"
     }
   ]
 }
