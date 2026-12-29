@@ -131,7 +131,7 @@
       const dTks=new Set(gateTokens(clean));
       if(!dTks.size)continue;
       let hit=0;for(const w of qTks)if(dTks.has(w))hit++;
-      if(hit>0){
+      const qVecTmp=new Float64Array(128);encodeWave(queryStr,qVecTmp);const aVecTmp=WAVE_VECS.get(BRAIN_AX[i].text);const pCoh=aVecTmp?waveCoherence(qVecTmp,aVecTmp):0;if(hit>0||pCoh>0.32){
         const score=hit/Math.sqrt(qTks.length*dTks.size);
         scored.push({score,clean,chakra:BRAIN_AX[i].chakra||""});
       }
@@ -288,11 +288,11 @@
     if(/(crea|crear|haz|hazme|hacer|genera|generar|escribe|dame|codifica|programa|script|código|codigo|servidor|api|app|html|python|powershell)/i.test(low)){
       const cb=synthesizeCodeSolution(q);CTX.history.push({r:"a",t:cb.intro});saveCtx();renderRichBot("",cb);return;
     }
-    for(const p of DIALOG_RULES){
-      try{if(new RegExp(p.pattern,"i").test(q)){const r=p.reply.replace(/{subject}/g,CTX.lastTopic||"esto");CTX.history.push({r:"a",t:r});saveCtx();renderRichBot(r);return;}}catch{}
-    }
     const woven=weaveSalvavidas(q);
     if(woven){CTX.history.push({r:"a",t:woven});saveCtx();renderRichBot(woven);return;}
+    for(const p of DIALOG_RULES){
+      try{if(new RegExp(p.pattern,"i").test(q)){const r=p.reply.replace(/{subject}/g,"este eje");CTX.history.push({r:"a",t:r});saveCtx();renderRichBot(r);return;}}catch{}
+    }
     const fb=["Te sigo"+uName+". Dame un poco más de detalle sobre lo que buscas y lo estructuramos juntos.","Entiendo por dónde vas"+uName+". ¿Quieres que lo abordemos desde el diseño lógico o pasamos directo a código?","Interesante punto"+uName+". Cuéntame qué resultado concreto quieres lograr."];
     const rep=fb[Math.floor(Math.random()*fb.length)];CTX.history.push({r:"a",t:rep});saveCtx();renderRichBot(rep);
   }
