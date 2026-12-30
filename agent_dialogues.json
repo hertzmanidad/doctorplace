@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282325,
+  "gen": 282327,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "La ecuación de Schrödinger desempeña, en la mecánica cuántica, el papel que las leyes de Newton y la conservación de la energía desempeñan en la mecánica clásica.",
-  "certificate_id": "CERT-AN01-761C7D0BA171",
+  "verified_proposition": "Un sistema complejo está compuesto por redes multicapa que coevolucionan, es decir, las interacciones y los estados de los elementos de estas redes cambian de forma interdependiente a lo largo del tiempo.",
+  "certificate_id": "CERT-AN01-4B85EC94196C",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T06:33:21Z"
+  "updated_at": "2026-12-30T07:48:00Z"
 }

@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 20,
-  "merkle_root": "f55c27422c8565c66739cf679d5916cb8f76e9bfa276c55463099b94d7e8b9f4",
-  "updated_utc": "2026-12-30T06:33:27.577313+00:00",
+  "count": 21,
+  "merkle_root": "6f767163f6fb189cfe3474778ec46e6a7979f22dd8643475c0821db623e7296b",
+  "updated_utc": "2026-12-30T07:48:06.436624+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -144,6 +144,13 @@
       "theorem": "Puente (parte) hacia regeneracion: Nudismo es la práctica por parte de grupos de personas nudistas de distintos tipos de actividades desnudos en público; lo cual se integra con conciencia, en su forma más simple, es cuando el sujeto percibe algún objeto externo a un estado dentro de sí mismo.​ Sin embargo, su naturaleza ha dado lugar a milenios de análisis, explicaciones y debates por parte de filósofos, teólogos y toda la ciencia.",
       "sat": "SAT_100",
       "sha256": "7989bb822ac8bf3592a813d583c45f955863449d06c71aa0ec061dd42b6b997a"
+    },
+    {
+      "id": "self_disc_8cdd1c9de8",
+      "node": "regeneracion",
+      "theorem": "Puente (arxiv) hacia regeneracion: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con creaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems.",
+      "sat": "SAT_100",
+      "sha256": "979c332cdf63ef3ebb05a7f66f85f7a4cd560d7c3b6427e8133099fcdc47e683"
     }
   ]
 }
