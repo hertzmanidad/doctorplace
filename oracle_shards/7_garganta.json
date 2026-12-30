@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 116,
-  "merkle_root": "82f4bfb2c49d7828c03b5011ae07269eed802f69fc4b907a0790899e5a6758a1",
-  "updated_utc": "2026-12-30T01:02:21.834562+00:00",
+  "count": 117,
+  "merkle_root": "ea6faff8313f6ca9dcecee62247ec3f5e2cb8683877db1d806f355d6a15cc488",
+  "updated_utc": "2026-12-30T02:03:55.355688+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -816,6 +816,13 @@
       "theorem": "La Teoría de juegos se divide en dos grandes ramas, Teoría de Juegos No Cooperativos y la Teoría de Juegos Cooperativos, otras divisiones del campo se caracterizan por la estructura del juego.",
       "sat": "SAT_100",
       "sha256": "e1506387c3d43bbe083e466d3c5170bc868bce1eacf3d6c1dcbfc3fa1123edb7"
+    },
+    {
+      "id": "arx_6002b4875626",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: The Adams spectral sequence in homotopy type theory — The Adams spectral sequence is the main tool for computing the stable homotopy groups.",
+      "sat": "SAT_100",
+      "sha256": "e5013a20f40682eb11ecccb63c3c8ae32b38a820a58e6a24296d715be89564fd"
     }
   ]
 }

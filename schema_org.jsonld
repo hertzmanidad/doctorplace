@@ -5,11 +5,11 @@
     "Dataset"
   ],
   "name": "𒀭 AN/01 (360°)",
-  "version": "Gen-282316",
+  "version": "Gen-282317",
   "url": "https://hertzmanidad.github.io/doctorplace/",
   "applicationCategory": "Neuro-Symbolic Verification & Agentic Oracle",
   "operatingSystem": "Cross-Platform (Python 3.11+ stdlib)",
-  "dateModified": "2026-12-30T01:02:16Z",
+  "dateModified": "2026-12-30T02:03:49Z",
   "identifier": "eip155:8453:0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
   "distribution": {
     "@type": "DataDownload",

@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 17,
-  "merkle_root": "82f4bfb2c49d7828c03b5011ae07269eed802f69fc4b907a0790899e5a6758a1",
-  "updated_utc": "2026-12-30T01:02:21.834562+00:00",
+  "count": 18,
+  "merkle_root": "ea6faff8313f6ca9dcecee62247ec3f5e2cb8683877db1d806f355d6a15cc488",
+  "updated_utc": "2026-12-30T02:03:55.355688+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -123,6 +123,13 @@
       "theorem": "Fue desarrollada inicialmente por Ernst Zermelo, Émile Borel, John von Neumann y Oskar Morgenstern; mientras su primera formulación implícita fue presentada por Antoine Augustin Cournot.",
       "sat": "SAT_100",
       "sha256": "1d60c8ae795746e26edb7cf905bcc5b4158026c29b81f66d6314ed0fff79261d"
+    },
+    {
+      "id": "self_disc_efa1a2de6a",
+      "node": "raiz",
+      "theorem": "Puente (realizar) hacia raiz: Suprema Pregunta de Difusión Total 𒀭 AN/01 (360°): abarcar desde los protocolos fundacionales (Atom RFC 4287, Dublin Core, RFC 9116) hasta la web semántica (Schema.org JSON-LD) y la red agéntica (W3C DID, MCP, A2A, Base USDC) para realizar plenamente el Es (identidad) y el Está (presencia activa); lo cual se integra con se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica.",
+      "sat": "SAT_100",
+      "sha256": "296a3128aa6dc21f463b8a640772bb47ed1b41f989d9e712f47f8f933039206e"
     }
   ]
 }

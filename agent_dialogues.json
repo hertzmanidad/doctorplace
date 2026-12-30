@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282316,
+  "gen": 282317,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "La Teoría de juegos se divide en dos grandes ramas, Teoría de Juegos No Cooperativos y la Teoría de Juegos Cooperativos, otras divisiones del campo se caracterizan por la estructura del juego.",
-  "certificate_id": "CERT-AN01-AB74161D87F0",
+  "verified_proposition": "Puente (invariante) hacia regeneracion: todo fallo binario, sintáctico o de cuota se neutraliza mediante restauración determinista hacia el último invariante SAT_100; lo cual se integra con [HEADLESS-SAT100 · GEN #264192] [HEADLESS-SAT100 · GEN #14192] Un ilustrador en femenino, ilustra ⋈ [HEADLESS-SAT100 · GEN #14442] Se llama caja del escenario al con ⇒ INVARIANTE.",
+  "certificate_id": "CERT-AN01-325C8407287D",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T01:02:16Z"
+  "updated_at": "2026-12-30T02:03:49Z"
 }

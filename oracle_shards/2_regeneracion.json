@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 17,
-  "merkle_root": "82f4bfb2c49d7828c03b5011ae07269eed802f69fc4b907a0790899e5a6758a1",
-  "updated_utc": "2026-12-30T01:02:21.834562+00:00",
+  "count": 18,
+  "merkle_root": "ea6faff8313f6ca9dcecee62247ec3f5e2cb8683877db1d806f355d6a15cc488",
+  "updated_utc": "2026-12-30T02:03:55.355688+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -123,6 +123,13 @@
       "theorem": "Puente (invariante) hacia regeneracion: todo fallo binario, sintáctico o de cuota se neutraliza mediante restauración determinista hacia el último invariante SAT_100; lo cual se integra con [HEADLESS-SAT100 · GEN #264192] [HEADLESS-SAT100 · GEN #14192] Un ilustrador en femenino, ilustra ⋈ [HEADLESS-SAT100 · GEN #14442] Se llama caja del escenario al con ⇒ INVARIANTE.",
       "sat": "SAT_100",
       "sha256": "9e7c7f24dce3e0f349b0f72d392547498268195a29cf7b4d43ab1d21b4f9f6b6"
+    },
+    {
+      "id": "self_disc_f4314bed46",
+      "node": "regeneracion",
+      "theorem": "Puente (junto) hacia regeneracion: Development es el tercer álbum de la banda de Nu metal Nonpoint, también siendo su último álbum lanzado junto a MCA Records; lo cual se integra con \"gran vehículo\", o bodhisattvayāna, \"vehículo del bodhisattva\" es, junto con theravada, una de las dos ramas principales del budismo y un término para la clasificación de las filosofías y prácticas budistas.",
+      "sat": "SAT_100",
+      "sha256": "22457bdf7536d5071229e2cf63090777b9d2f18119ada366b7ae0d15086a25d6"
     }
   ]
 }
