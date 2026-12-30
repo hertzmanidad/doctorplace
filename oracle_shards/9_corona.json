@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 97,
-  "merkle_root": "a6b90bfb47afdb3130fb58c540779a7accdebcc73ec14b3b22441a69a8e19b0d",
-  "updated_utc": "2026-12-30T09:30:21.964009+00:00",
+  "count": 101,
+  "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+  "updated_utc": "2026-12-30T10:19:16.703182+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -683,6 +683,34 @@
       "theorem": "Utiliza modelos para estudiar interacciones en estructuras formalizadas de incentivos.",
       "sat": "SAT_100",
       "sha256": "8273132696e6df2b94677b322e74e8346990201a10d2e8a2544687ecd2d2bd72"
+    },
+    {
+      "id": "arx_ee1895db065f",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: A Mechanized Theory of Modularity — Modularity is key to organizing code, providing abstraction, and enabling reuse.",
+      "sat": "SAT_100",
+      "sha256": "ffd8fef485c5d7be65c27b6129f7ecfeb2243627b9b2a29f3f13fc9ee9b2dde0"
+    },
+    {
+      "id": "arx_76b02ad4ad5e",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Russian and Brazilian draughts are solved — We prove that both Russian and Brazilian draughts, two relatives of checkers, are draws: From the starting position, neither player can force a win.",
+      "sat": "SAT_100",
+      "sha256": "e925c6dd024010dd420293497681f77a40689210bfd3d08b47765109c8129a6a"
+    },
+    {
+      "id": "arx_090780ae81d0",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Comonadic Approach to Hypertree Parameters and Loosely-guarded Logics — Game comonads organise the tacit connections between tree-like decompositions, combinatorial parameters, logical equivalences, and their associated Spoil",
+      "sat": "SAT_100",
+      "sha256": "7ddbec078e9208715eb6977cf1505495924993c4456754c7ee5267eac4f0eeeb"
+    },
+    {
+      "id": "arx_edb36e5ef038",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Mechanized Verification of Byzantine-Resilient Gradient Aggregation in Federated Learning — Byzantine-robust aggregation rules such as Krum, the geometric median, the coordinatewise trimmed mean, Bulyan and centered clipping ",
+      "sat": "SAT_100",
+      "sha256": "58f9d9a0f70f0e4bcf7d6961f3508c45b5c7d45cd56b9a676db25e676a95f53b"
     }
   ]
 }

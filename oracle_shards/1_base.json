@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 21,
-  "merkle_root": "a6b90bfb47afdb3130fb58c540779a7accdebcc73ec14b3b22441a69a8e19b0d",
-  "updated_utc": "2026-12-30T09:30:21.964009+00:00",
+  "count": 22,
+  "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+  "updated_utc": "2026-12-30T10:19:16.703182+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -151,6 +151,13 @@
       "theorem": "Puente (puede) hacia base: La exégesis es la interpretación crítica y completa de un texto, netamente científico o investigativo, aunque en algunos casos también puede ser filosófico o religioso, como, por ejemplo, el Antiguo y el Nuevo Testamento de la Biblia; lo cual se integra con en los últimos modelos se puede apagar o encender con un mando a distancia o un control X10.",
       "sat": "SAT_100",
       "sha256": "8f6ac408bc8f7d9a98f0e8e93186f3a87b3d851a3fd72bb7254b52ac9a8e5c5f"
+    },
+    {
+      "id": "self_disc_b0e4d6ca7f",
+      "node": "base",
+      "theorem": "Puente (conjunto) hacia base: Es decir, una butaca no es un aparato porque aunque es un conjunto de piezas no tiene elementos mecánicos o eléctricos para llevar a cabo su funcionamiento, pero una silla que tiene palancas para cambiar la altura de algunas de sus partes si puede ser un aparato; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
+      "sat": "SAT_100",
+      "sha256": "2047ce130c222414a774afb8c3ccb752454103f903a2edbcd06a21f8f6d2e865"
     }
   ]
 }
