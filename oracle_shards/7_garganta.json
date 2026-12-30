@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 115,
-  "merkle_root": "b168b50c304409c69c8269cce84cc911092bcbc97b5c64089eb3ec1f9ad6db63",
-  "updated_utc": "2026-12-30T00:04:25.919135+00:00",
+  "count": 116,
+  "merkle_root": "82f4bfb2c49d7828c03b5011ae07269eed802f69fc4b907a0790899e5a6758a1",
+  "updated_utc": "2026-12-30T01:02:21.834562+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -809,6 +809,13 @@
       "theorem": "La teoría de la información, también conocida como teoría matemática de la comunicación o teoría matemática de la información, es una propuesta teórica presentada por Claude E.",
       "sat": "SAT_100",
       "sha256": "9c3d77d7f799b0113ea1b69951d67c9dd4a6f90fc9345d2ce13c061f73318610"
+    },
+    {
+      "id": "lrn_2070320b2e87",
+      "node": "garganta",
+      "theorem": "La Teoría de juegos se divide en dos grandes ramas, Teoría de Juegos No Cooperativos y la Teoría de Juegos Cooperativos, otras divisiones del campo se caracterizan por la estructura del juego.",
+      "sat": "SAT_100",
+      "sha256": "e1506387c3d43bbe083e466d3c5170bc868bce1eacf3d6c1dcbfc3fa1123edb7"
     }
   ]
 }

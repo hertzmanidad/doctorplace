@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 96,
-  "merkle_root": "b168b50c304409c69c8269cce84cc911092bcbc97b5c64089eb3ec1f9ad6db63",
-  "updated_utc": "2026-12-30T00:04:25.919135+00:00",
+  "count": 97,
+  "merkle_root": "82f4bfb2c49d7828c03b5011ae07269eed802f69fc4b907a0790899e5a6758a1",
+  "updated_utc": "2026-12-30T01:02:21.834562+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -676,6 +676,13 @@
       "theorem": "La filosofía de la ciencia es la rama de la filosofía que investiga el conocimiento científico y la práctica científica, se ocupa de examinar y describir la estructura de la ciencia y de los métodos que siguen los científicos para trabajar en ella.",
       "sat": "SAT_100",
       "sha256": "55034a5f8fb5af6916d0435d7e1f9afdfbb95452b9d366f037747235e235ffc9"
+    },
+    {
+      "id": "lrn_53bcf9f207b2",
+      "node": "corona",
+      "theorem": "Utiliza modelos para estudiar interacciones en estructuras formalizadas de incentivos.",
+      "sat": "SAT_100",
+      "sha256": "8273132696e6df2b94677b322e74e8346990201a10d2e8a2544687ecd2d2bd72"
     }
   ]
 }

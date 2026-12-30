@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 63,
-  "merkle_root": "b168b50c304409c69c8269cce84cc911092bcbc97b5c64089eb3ec1f9ad6db63",
-  "updated_utc": "2026-12-30T00:04:25.919135+00:00",
+  "count": 64,
+  "merkle_root": "82f4bfb2c49d7828c03b5011ae07269eed802f69fc4b907a0790899e5a6758a1",
+  "updated_utc": "2026-12-30T01:02:21.834562+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -445,6 +445,13 @@
       "theorem": "In 2015, it was reported that the journal had been hijacked.",
       "sat": "SAT_100",
       "sha256": "0375849ae2545cd696911ac442c5b7f143e00858a503974cfc5dfe160ac80b7d"
+    },
+    {
+      "id": "lrn_4cdfee349d00",
+      "node": "plexo",
+      "theorem": "Constituye teóricamente a la ciencia económica, informática y biología; con importantes aplicaciones en la sociología, la politología, la psicología, la filosofía, la administración, la ingeniería y otras ciencias de la vida.",
+      "sat": "SAT_100",
+      "sha256": "d4c69e69c6b4e3d743266fde230e35f3fde5c56ec3e049ef6db5652f70a18011"
     }
   ]
 }
