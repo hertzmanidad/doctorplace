@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282343,
+  "gen": 282345,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (diferentes) hacia regeneracion: Se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica; lo cual se integra con el término alma o ánima del latín anima se refiere a una entidad inmaterial que, según las afirmaciones y creencias de diferentes tradiciones y perspectivas filosóficas y teológicas, poseen los seres vivos.",
-  "certificate_id": "CERT-AN01-CA7D7E8891E1",
+  "verified_proposition": "Puente (filos) hacia raiz: La naturaleza humana o humanidad es el concepto filosófico según el cual los seres humanos tienden a compartir una serie de características distintivas inherentes, que incluyen formas de pensar, sentir y actuar; lo cual se integra con el materialismo dialéctico es uno de los tres componentes —la base filosófica— del comunismo marxista-leninista.​ Denominado Diamat, el materialismo dialéctico fue también la filosofía oficial de la antigua Unión Soviética.​.",
+  "certificate_id": "CERT-AN01-121BEA7EB6E3",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T18:25:26Z"
+  "updated_at": "2026-12-30T19:25:05Z"
 }
