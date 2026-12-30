@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282334,
+  "gen": 282336,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
   "verified_proposition": "Puente (graphs) hacia regeneracion: Investigación científica OpenAlex (2026): From Perception to Reasoning: Knowledge Graphs, Neuro-Symbolic AI, and Explainable Artificial Intelligence in Autonomous Vehicles; lo cual se integra con large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}.",
-  "certificate_id": "CERT-AN01-B0444629C310",
+  "certificate_id": "CERT-AN01-2FF032731989",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T11:45:37Z"
+  "updated_at": "2026-12-30T12:27:15Z"
 }
