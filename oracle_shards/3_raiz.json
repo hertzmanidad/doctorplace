@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 25,
-  "merkle_root": "bac123b2157c53d007b62c0469914c28528c782e1d21175f56f954f6021aacd7",
-  "updated_utc": "2026-12-30T21:39:00.870046+00:00",
+  "count": 26,
+  "merkle_root": "d83ce341df4f5e0d1d4a78b1440047f98c60a10d3a18a53b45d17e1b9d9373a0",
+  "updated_utc": "2026-12-30T22:21:37.100198+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -179,6 +179,13 @@
       "theorem": "Puente (filos) hacia raiz: La naturaleza humana o humanidad es el concepto filosófico según el cual los seres humanos tienden a compartir una serie de características distintivas inherentes, que incluyen formas de pensar, sentir y actuar; lo cual se integra con el materialismo dialéctico es uno de los tres componentes —la base filosófica— del comunismo marxista-leninista.​ Denominado Diamat, el materialismo dialéctico fue también la filosofía oficial de la antigua Unión Soviética.​.",
       "sat": "SAT_100",
       "sha256": "e83ac7e5c1d3c2b5776e9ff1a4e0a2f8b1d086ee05a291a3a20af96cc2d3c5c1"
+    },
+    {
+      "id": "self_disc_a21020c9e7",
+      "node": "raiz",
+      "theorem": "Puente (entidad) hacia raiz: El término alma o ánima del latín anima se refiere a una entidad inmaterial que, según las afirmaciones y creencias de diferentes tradiciones y perspectivas filosóficas y teológicas, poseen los seres vivos; lo cual se integra con वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo.",
+      "sat": "SAT_100",
+      "sha256": "b89b809b19ffbde6fd53479b034a57dac43c7c6f8386cd272b4c8ef076ae7238"
     }
   ]
 }

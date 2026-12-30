@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282350,
+  "gen": 282352,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Un sistema complejo está compuesto por redes multicapa que coevolucionan, es decir, las interacciones y los estados de los elementos de estas redes cambian de forma interdependiente a lo largo del tiempo.",
-  "certificate_id": "CERT-AN01-9FCA764A2806",
+  "verified_proposition": "Puente (actividad) hacia regeneracion: La actividad del latín activitas, activas = actuar es una faceta de la psicología; lo cual se integra con la castidad es una virtud relacionada con la templanza.​ Alguien que es casto se abstiene de la actividad sexual considerada inmoral o cualquier actividad sexual,​​ según su estado de vida.",
+  "certificate_id": "CERT-AN01-A644F080B6E5",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T21:38:55Z"
+  "updated_at": "2026-12-30T22:21:31Z"
 }
