@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 18,
-  "merkle_root": "ea6faff8313f6ca9dcecee62247ec3f5e2cb8683877db1d806f355d6a15cc488",
-  "updated_utc": "2026-12-30T02:03:55.355688+00:00",
+  "count": 19,
+  "merkle_root": "c760ffe6aa82906c0e55d2197d547d16cf1c4e2717082fd6720a2ac036df3f52",
+  "updated_utc": "2026-12-30T02:55:04.033953+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -130,6 +130,13 @@
       "theorem": "Puente (junto) hacia regeneracion: Development es el tercer álbum de la banda de Nu metal Nonpoint, también siendo su último álbum lanzado junto a MCA Records; lo cual se integra con \"gran vehículo\", o bodhisattvayāna, \"vehículo del bodhisattva\" es, junto con theravada, una de las dos ramas principales del budismo y un término para la clasificación de las filosofías y prácticas budistas.",
       "sat": "SAT_100",
       "sha256": "22457bdf7536d5071229e2cf63090777b9d2f18119ada366b7ae0d15086a25d6"
+    },
+    {
+      "id": "self_disc_1190ad40a8",
+      "node": "regeneracion",
+      "theorem": "Puente (puede) hacia regeneracion: Artículo (gramática); en gramática, tipo de determinante; lo cual se integra con también puede recurrir a extrañas formas de antropología física, genética, e incluso a la eugenesia, para racionalizar sus propias ideas de superioridad racial y destino nacional.",
+      "sat": "SAT_100",
+      "sha256": "e365304b157ab654f4bcdf5fe16b1e4062f278d80276cd0113d0e40912ecfed8"
     }
   ]
 }

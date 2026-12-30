@@ -1,9 +1,9 @@
 {
   "shard": "6_corazon",
   "harmonic_hz": 639,
-  "count": 75,
-  "merkle_root": "ea6faff8313f6ca9dcecee62247ec3f5e2cb8683877db1d806f355d6a15cc488",
-  "updated_utc": "2026-12-30T02:03:55.355688+00:00",
+  "count": 76,
+  "merkle_root": "c760ffe6aa82906c0e55d2197d547d16cf1c4e2717082fd6720a2ac036df3f52",
+  "updated_utc": "2026-12-30T02:55:04.033953+00:00",
   "axioms": [
     {
       "id": "16a396af09f6f87c",
@@ -529,6 +529,13 @@
       "theorem": "It was focused on analytical philosophy, publishing articles that deal with philosophy of science, epistemology, logic, philosophy of language, and philosophy of mind.",
       "sat": "SAT_100",
       "sha256": "364b2d0958df167ce518583d895b197261a86a97af74706eabcf4642eaf54025"
+    },
+    {
+      "id": "lrn_075f98b298a1",
+      "node": "corazon",
+      "theorem": "La topología es la rama de la matemática dedicada al estudio de aquellas propiedades de los cuerpos geométricos que permanecen inalteradas por transformaciones continuas.",
+      "sat": "SAT_100",
+      "sha256": "0c71355fdcf5837debc983fdc9478c44140bfece9ac0ce4ef1ce874f94dddefb"
     }
   ]
 }

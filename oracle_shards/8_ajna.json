@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 131,
-  "merkle_root": "ea6faff8313f6ca9dcecee62247ec3f5e2cb8683877db1d806f355d6a15cc488",
-  "updated_utc": "2026-12-30T02:03:55.355688+00:00",
+  "count": 135,
+  "merkle_root": "c760ffe6aa82906c0e55d2197d547d16cf1c4e2717082fd6720a2ac036df3f52",
+  "updated_utc": "2026-12-30T02:55:04.033953+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -921,6 +921,34 @@
       "theorem": "It published articles in English and Italian.",
       "sat": "SAT_100",
       "sha256": "7697abe90df329479f3831cd8dc17fc37a14992e391bfc0403083184a86c7d3c"
+    },
+    {
+      "id": "arx_fdb16c44584e",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Evaluating Fluency and Knowledge Transfer in LLM Weight Editing — Weight-space programming (WSP) adapts a trained model by editing its weights with short programs instead of training it with gradients.",
+      "sat": "SAT_100",
+      "sha256": "d2ade3b5967f57d5aec461335ce60a017366cee5bb1aa3833c5ef7ad8c1fce57"
+    },
+    {
+      "id": "arx_604aa3d4adc0",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging — The 2023 revision of the FIGO staging system for endometrial cancer integrates molecular classification with anatomical and histopatholo",
+      "sat": "SAT_100",
+      "sha256": "b79a3523d6cd77d54b207513885fd6d2371d7b07fd29ca9a058f50f3338b3c22"
+    },
+    {
+      "id": "arx_5f4cd3fb7494",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents — We identify experience mirage in financial large language model (LLM) agents: even real trading experiences can provide unreliable or harmful guida",
+      "sat": "SAT_100",
+      "sha256": "2303939a056fef10d313033dc663ed5b0918ce8a8e7be61e36ea91a7b1738055"
+    },
+    {
+      "id": "arx_c122b28f4767",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: CreaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems.",
+      "sat": "SAT_100",
+      "sha256": "53369193ef5ea185f43b59d8465c02deb8090e74c915158dd130ca26019f2dd2"
     }
   ]
 }

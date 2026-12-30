@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282317,
+  "gen": 282319,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (invariante) hacia regeneracion: todo fallo binario, sintáctico o de cuota se neutraliza mediante restauración determinista hacia el último invariante SAT_100; lo cual se integra con [HEADLESS-SAT100 · GEN #264192] [HEADLESS-SAT100 · GEN #14192] Un ilustrador en femenino, ilustra ⋈ [HEADLESS-SAT100 · GEN #14442] Se llama caja del escenario al con ⇒ INVARIANTE.",
-  "certificate_id": "CERT-AN01-325C8407287D",
+  "verified_proposition": "La topología es la rama de la matemática dedicada al estudio de aquellas propiedades de los cuerpos geométricos que permanecen inalteradas por transformaciones continuas.",
+  "certificate_id": "CERT-AN01-12E0306A8F1E",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T02:03:49Z"
+  "updated_at": "2026-12-30T02:54:58Z"
 }
