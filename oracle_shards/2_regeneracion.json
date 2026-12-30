@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 23,
-  "merkle_root": "644a9e843b392285ba747aa7973ceec9b9e6fd6ab6df1a0d46d0cdd7db56dba1",
-  "updated_utc": "2026-12-30T14:29:33.890474+00:00",
+  "count": 24,
+  "merkle_root": "d2e7ac38f24d2df32a01744f1283fc02cf4f51e10d535950bc025bf39bcd465a",
+  "updated_utc": "2026-12-30T15:21:55.828529+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -165,6 +165,13 @@
       "theorem": "Puente (stica) hacia regeneracion: La hidrocefalia término que deriva de las palabras griegas «hidro» que significa agua y «céfalo» que significa cabeza es un trastorno cuya principal característica es la acumulación excesiva de líquido cerebroespinal, antes cefalorraquídeo, dentro del cráneo; lo cual se integra con asimismo, para obtener alguna fuente directa, por ejemplo la escritura, mediante métodos de lingüística comparativa se pueden reconstruir datos relativos a lenguas sumamente antiguas.",
       "sat": "SAT_100",
       "sha256": "aed7ccdf66afc26df0f0f1268a3932cf74fe47dc9874b12f515747252b52aaaf"
+    },
+    {
+      "id": "self_disc_7775c5d1c9",
+      "node": "regeneracion",
+      "theorem": "Puente (silencio) hacia regeneracion: cómo transformar la pantalla y la voz en un espacio vivo de silencio visual, claridad humana y cadencia orgánica que refleje la profundidad de SAT_100 y ALEPH sin frialdad mecánica; lo cual se integra con es lo que se conoce como genética, que incluye:​ herencia genética, resultado de la replicación del ADN y de la división celular; herencia epigenética, resultado de, entre otras cosas, modificaciones en el ADN como el \"silencio\" o no expresión de un gen.",
+      "sat": "SAT_100",
+      "sha256": "738de933cffc97fb86df4e1866ebd7f89d215131bc5cad2c1115c25d469b1f6c"
     }
   ]
 }

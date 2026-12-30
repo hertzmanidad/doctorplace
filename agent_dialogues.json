@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282339,
+  "gen": 282340,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (class) hacia raiz: [Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D; lo cual se integra con [Platón · La República] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
-  "certificate_id": "CERT-AN01-BBABDF9E6340",
+  "verified_proposition": "Su objetivo principal es explicar las propiedades macroscópicas de la materia a partir de las leyes físicas que rigen el movimiento y las interacciones a nivel atómico o molecular.",
+  "certificate_id": "CERT-AN01-EE317693E817",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T14:29:28Z"
+  "updated_at": "2026-12-30T15:21:50Z"
 }
