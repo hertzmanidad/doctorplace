@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 18,
-  "merkle_root": "c760ffe6aa82906c0e55d2197d547d16cf1c4e2717082fd6720a2ac036df3f52",
-  "updated_utc": "2026-12-30T02:55:04.033953+00:00",
+  "count": 19,
+  "merkle_root": "7122781f62a29242c1ce05c13682a7d3e6d5957015ebf63f91b32f736a553623",
+  "updated_utc": "2026-12-30T03:45:53.224792+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -130,6 +130,13 @@
       "theorem": "La teoría de juegos es la rama de las matemáticas que estudia modelos matemáticos de interacciones estratégicas.",
       "sat": "SAT_100",
       "sha256": "62a8423a497fbe5fd8012b129b3e5d52f8b482d9c7d10fcafa3058cb1b646b54"
+    },
+    {
+      "id": "self_disc_2f25d461ed",
+      "node": "base",
+      "theorem": "Puente (filosof) hacia base: La epistemología es la rama de la filosofía que se relaciona con el problema de \"cómo conocemos\"; lo cual se integra con se le conoce sobre todo por su labor como intérprete y popularizador de las filosofías asiáticas para la audiencia occidental.",
+      "sat": "SAT_100",
+      "sha256": "583df031fbcc19d763f0d9fc6b32abc41cad561414299cd260bc724263fe97d0"
     }
   ]
 }
