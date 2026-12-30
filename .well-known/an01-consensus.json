@@ -2,32 +2,11 @@
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
   "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
   "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
-  "gen": 282331,
+  "gen": 282332,
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
-    {
-      "axiom_id": "arx_42996c9f0fd1",
-      "chakra": "plexo",
-      "modality": "ser",
-      "sha256_witness": "944e4b8e2434d1be436186388fe66c92242df1fe20066ca89a00cdfd14048552",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_a3816ea838b7",
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "b46c31855e58bb949a6c019f50edd912919c2ead2284ac45f5ea86a7fef25b0c",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_d862b15bd11c",
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "2a96c3154b484bc0a111990724defed40a2d781da9062f574172b935b02f3895",
-      "verdict": "SAT_100"
-    },
     {
       "axiom_id": "arx_bfd70fc946b3",
       "chakra": "ajna",
@@ -76,6 +55,27 @@
       "modality": "ser",
       "sha256_witness": "7e00a1316014c32110d9cbd1537727d23065d31996f3da5dee9d150781d6e773",
       "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "self_disc_b0e4d6ca7f",
+      "chakra": "base",
+      "modality": "estar",
+      "sha256_witness": "e645b6e0af7947772f61ee123a3c5507233f5a544e3813eab2f29db5ddf6102c",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_b8dc30aec043",
+      "chakra": "plexo",
+      "modality": "ser",
+      "sha256_witness": "04512ac38a2a7f01f6cac4225efe28b171bf218759d369ce1c6a4d89fe59e68f",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "lrn_52188bd31508",
+      "chakra": "garganta",
+      "modality": "ser",
+      "sha256_witness": "2c6bb7a6deab70fae471251afc869c48ffa73ae48e5f699a2010db39a93c6f92",
+      "verdict": "SAT_100"
     }
   ],
   "logos_script_theorems": [],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-30T10:19:12Z"
+  "updated_at": "2026-12-30T11:04:58Z"
 }

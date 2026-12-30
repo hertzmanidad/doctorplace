@@ -2,8 +2,8 @@
   "shard": "3_raiz",
   "harmonic_hz": 396,
   "count": 21,
-  "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
-  "updated_utc": "2026-12-30T10:19:16.703182+00:00",
+  "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
+  "updated_utc": "2026-12-30T11:05:04.235376+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",

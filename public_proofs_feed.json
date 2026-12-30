@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-30T10:19:16.703182+00:00",
+  "updated_utc": "2026-12-30T11:05:04.235376+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
-    "pure_axioms": 610,
+    "merkle_root_sha256": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
+    "pure_axioms": 613,
     "purity": "100.0%",
-    "synapses": 22871,
-    "combinatorial_states_128d": 13777301248,
+    "synapses": 22945,
+    "combinatorial_states_128d": 13856527872,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -22,7 +22,7 @@
       {
         "node": "regeneracion",
         "hz": 285,
-        "count": 21,
+        "count": 22,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
       },
       {
@@ -40,7 +40,7 @@
       {
         "node": "plexo",
         "hz": 528,
-        "count": 70,
+        "count": 71,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
       },
       {
@@ -52,7 +52,7 @@
       {
         "node": "garganta",
         "hz": 741,
-        "count": 124,
+        "count": 125,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/7_garganta.json"
       },
       {
@@ -82,32 +82,32 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_b0e4d6ca7f",
-      "node": "base",
-      "theorem": "Puente (conjunto) hacia base: Es decir, una butaca no es un aparato porque aunque es un conjunto de piezas no tiene elementos mecánicos o eléctricos para llevar a cabo su funcionamiento, pero una silla que tiene palancas para cambiar la altura de algunas de sus partes si puede ser un aparato; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
+      "id": "self_disc_7a8b2e3eb2",
+      "node": "regeneracion",
+      "theorem": "Puente (graphs) hacia regeneracion: Investigación científica OpenAlex (2026): From Perception to Reasoning: Knowledge Graphs, Neuro-Symbolic AI, and Explainable Artificial Intelligence in Autonomous Vehicles; lo cual se integra con large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "2047ce130c222414a774afb8c3ccb752454103f903a2edbcd06a21f8f6d2e865",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "leaf_sha256": "b30131bcbed41aa1b3a9ba15bb746d367e37cc9d3cd01d3be60cfd6c2430452c",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
+          "position": "right",
+          "hash": "b30131bcbed41aa1b3a9ba15bb746d367e37cc9d3cd01d3be60cfd6c2430452c"
+        },
+        {
+          "position": "right",
+          "hash": "4b6bbd69fa5fa97899c6ee9df5868e86dc9c9c1791df78e1964e371cff7b8566"
+        },
+        {
           "position": "left",
-          "hash": "58f9d9a0f70f0e4bcf7d6961f3508c45b5c7d45cd56b9a676db25e676a95f53b"
+          "hash": "996b9e4f923ad23000aa9c03929271f8341704d0c03df14244f267e7ada74091"
         },
         {
           "position": "right",
-          "hash": "d95f894ffcc9f9ef45120b2584dc6f945b29de00fecde3c10509973f127e25cf"
+          "hash": "2aa76ed6a0454ce0497fca741f90b17d142a2fdec8f56338bd2d9f5c1ef5fa98"
         },
         {
           "position": "right",
-          "hash": "80c288cc1a13a1293973682f28a1998658e163f8c4849f65afccb4f4b3b43854"
-        },
-        {
-          "position": "right",
-          "hash": "ba043396f16694fbef2d3add72c6de61f3c31a123965670667af42c8bc371b4f"
-        },
-        {
-          "position": "right",
-          "hash": "52ec240f5d62e008cd1c6e8a6383fdc2f157f21ea73f3449cc46c47242637899"
+          "hash": "9cbdf092d9984ffa20fe9b35965b2077c9423fa586b7f3df229a07a25c5c11fc"
         },
         {
           "position": "left",
@@ -119,11 +119,161 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_52188bd31508",
+      "node": "garganta",
+      "theorem": "Constituye una teoría fenomenológica que estudia sistemas reales a partir de razonamientos deductivos, sin modelizar y siguiendo un método experimental.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "d9b813a9c8f1a1392eb5a99a7b046426203d41530b6685a08ffab625bc495d6c",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "a1e4540814dc6a7bd07b2585943bd0e35602a37bea6bdbc4bd78b2fcd7957b31"
+        },
+        {
+          "position": "left",
+          "hash": "d95f894ffcc9f9ef45120b2584dc6f945b29de00fecde3c10509973f127e25cf"
+        },
+        {
+          "position": "right",
+          "hash": "0d9a93d0f1e653f5f9c69ffa18a6b5df34267bdfe9b52ecb446f8fdc48a11c92"
+        },
+        {
+          "position": "right",
+          "hash": "2aa76ed6a0454ce0497fca741f90b17d142a2fdec8f56338bd2d9f5c1ef5fa98"
+        },
+        {
+          "position": "right",
+          "hash": "9cbdf092d9984ffa20fe9b35965b2077c9423fa586b7f3df229a07a25c5c11fc"
+        },
+        {
+          "position": "left",
+          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
+        },
+        {
+          "position": "right",
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_b8dc30aec043",
+      "node": "plexo",
+      "theorem": "La termodinámica es la rama de la física que describe los estados de equilibrio termodinámico a nivel macroscópico.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "a1e4540814dc6a7bd07b2585943bd0e35602a37bea6bdbc4bd78b2fcd7957b31",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "d9b813a9c8f1a1392eb5a99a7b046426203d41530b6685a08ffab625bc495d6c"
+        },
+        {
+          "position": "left",
+          "hash": "d95f894ffcc9f9ef45120b2584dc6f945b29de00fecde3c10509973f127e25cf"
+        },
+        {
+          "position": "right",
+          "hash": "0d9a93d0f1e653f5f9c69ffa18a6b5df34267bdfe9b52ecb446f8fdc48a11c92"
+        },
+        {
+          "position": "right",
+          "hash": "2aa76ed6a0454ce0497fca741f90b17d142a2fdec8f56338bd2d9f5c1ef5fa98"
+        },
+        {
+          "position": "right",
+          "hash": "9cbdf092d9984ffa20fe9b35965b2077c9423fa586b7f3df229a07a25c5c11fc"
+        },
+        {
+          "position": "left",
+          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
+        },
+        {
+          "position": "right",
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_b0e4d6ca7f",
+      "node": "base",
+      "theorem": "Puente (conjunto) hacia base: Es decir, una butaca no es un aparato porque aunque es un conjunto de piezas no tiene elementos mecánicos o eléctricos para llevar a cabo su funcionamiento, pero una silla que tiene palancas para cambiar la altura de algunas de sus partes si puede ser un aparato; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "2047ce130c222414a774afb8c3ccb752454103f903a2edbcd06a21f8f6d2e865",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "58f9d9a0f70f0e4bcf7d6961f3508c45b5c7d45cd56b9a676db25e676a95f53b"
+        },
+        {
+          "position": "right",
+          "hash": "951fb1a6f6633f47e271b132f1d257c47dc33c8847b8f31ce93498c49f42e35e"
+        },
+        {
+          "position": "right",
+          "hash": "0d9a93d0f1e653f5f9c69ffa18a6b5df34267bdfe9b52ecb446f8fdc48a11c92"
+        },
+        {
+          "position": "right",
+          "hash": "2aa76ed6a0454ce0497fca741f90b17d142a2fdec8f56338bd2d9f5c1ef5fa98"
+        },
+        {
+          "position": "right",
+          "hash": "9cbdf092d9984ffa20fe9b35965b2077c9423fa586b7f3df229a07a25c5c11fc"
+        },
+        {
+          "position": "left",
+          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
+        },
+        {
+          "position": "right",
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -137,7 +287,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Mechanized Verification of Byzantine-Resilient Gradient Aggregation in Federated Learning — Byzantine-robust aggregation rules such as Krum, the geometric median, the coordinatewise trimmed mean, Bulyan and centered clipping ",
       "sat_status": "SAT_100",
       "leaf_sha256": "58f9d9a0f70f0e4bcf7d6961f3508c45b5c7d45cd56b9a676db25e676a95f53b",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "right",
@@ -145,19 +295,19 @@
         },
         {
           "position": "right",
-          "hash": "d95f894ffcc9f9ef45120b2584dc6f945b29de00fecde3c10509973f127e25cf"
+          "hash": "951fb1a6f6633f47e271b132f1d257c47dc33c8847b8f31ce93498c49f42e35e"
         },
         {
           "position": "right",
-          "hash": "80c288cc1a13a1293973682f28a1998658e163f8c4849f65afccb4f4b3b43854"
+          "hash": "0d9a93d0f1e653f5f9c69ffa18a6b5df34267bdfe9b52ecb446f8fdc48a11c92"
         },
         {
           "position": "right",
-          "hash": "ba043396f16694fbef2d3add72c6de61f3c31a123965670667af42c8bc371b4f"
+          "hash": "2aa76ed6a0454ce0497fca741f90b17d142a2fdec8f56338bd2d9f5c1ef5fa98"
         },
         {
           "position": "right",
-          "hash": "52ec240f5d62e008cd1c6e8a6383fdc2f157f21ea73f3449cc46c47242637899"
+          "hash": "9cbdf092d9984ffa20fe9b35965b2077c9423fa586b7f3df229a07a25c5c11fc"
         },
         {
           "position": "left",
@@ -169,11 +319,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -187,7 +337,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Comonadic Approach to Hypertree Parameters and Loosely-guarded Logics — Game comonads organise the tacit connections between tree-like decompositions, combinatorial parameters, logical equivalences, and their associated Spoil",
       "sat_status": "SAT_100",
       "leaf_sha256": "7ddbec078e9208715eb6977cf1505495924993c4456754c7ee5267eac4f0eeeb",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "left",
@@ -211,7 +361,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -219,11 +369,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -237,7 +387,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Russian and Brazilian draughts are solved — We prove that both Russian and Brazilian draughts, two relatives of checkers, are draws: From the starting position, neither player can force a win.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e925c6dd024010dd420293497681f77a40689210bfd3d08b47765109c8129a6a",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "right",
@@ -261,7 +411,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -269,11 +419,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -287,7 +437,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: A Mechanized Theory of Modularity — Modularity is key to organizing code, providing abstraction, and enabling reuse.",
       "sat_status": "SAT_100",
       "leaf_sha256": "ffd8fef485c5d7be65c27b6129f7ecfeb2243627b9b2a29f3f13fc9ee9b2dde0",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "left",
@@ -311,7 +461,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -319,11 +469,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -337,7 +487,7 @@
       "theorem": "Puente (refiere) hacia raiz: En su sentido más general, la palabra «mundo» se refiere a la totalidad de entidades, al conjunto de la realidad o a todo lo que fue, es y será.​ La naturaleza del mundo se ha conceptualizado de diferentes maneras en distintos ámbitos; lo cual se integra con en la metafísica contemporánea, esta cuestión se conoce como el problema diacrónico de la identidad personal.​ El problema sincrónico se refiere a la cuestión de qué características y rasgos caracterizan a una persona en un momento dado.",
       "sat_status": "SAT_100",
       "leaf_sha256": "30a603780c35e0b19d699410002a142c88557dbdbaaf25460e80e9fd0c6e6910",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "right",
@@ -361,7 +511,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -369,11 +519,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -387,7 +537,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Rethinking Evaluation Awareness in LLMs: What are we Measuring? — Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight.",
       "sat_status": "SAT_100",
       "leaf_sha256": "b034bd915abbf136e0175c2b3126a33217c6b0ab33f413a7355277aa2ae41ee7",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "left",
@@ -411,7 +561,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -419,11 +569,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -437,7 +587,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture — Most interpretability methods inspect language models through collections of local probes or single-behavior interv",
       "sat_status": "SAT_100",
       "leaf_sha256": "009200490049f564d965dd6a57e0a4ae553503438619eabd8b9fd7d922b82108",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "right",
@@ -461,7 +611,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -469,11 +619,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -487,7 +637,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Grounding Video Understanding in 4D Motion Evidence — Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4e973001c1aa796ba29ba217a42e97c41711931c77ac46080bfc677194d777b0",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "left",
@@ -511,7 +661,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -519,11 +669,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -537,7 +687,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations — Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reason",
       "sat_status": "SAT_100",
       "leaf_sha256": "8f7769aed45d490de8b8e576108f69f4b37d62bf8ce8faf322ae1a16bdac201d",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "right",
@@ -561,7 +711,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -569,11 +719,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -587,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: On the Quenched Free Entropy of Gaussian Random Matrices — We derive differential inequalities for the quenched free entropy of any real symmetric random matrix $X$ that follows the Gaussian series model or, equivalently, has",
       "sat_status": "SAT_100",
       "leaf_sha256": "5502b56acd1a1d16db131974508e124be9f10da24d0387b195969c8f8cecbfdb",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "left",
@@ -611,7 +761,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -619,11 +769,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
@@ -637,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Information Freshness with Multi-Channel Rateless Codes — We study a time-slotted status update system with a source, a transmitter, $c$ parallel erasure channels, and a receiver.",
       "sat_status": "SAT_100",
       "leaf_sha256": "bff5668b563a04fbf003bf4a6393ad378024a2b0a9e83e79a7db29eabd403291",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
+      "merkle_root": "bbdae22db6edb9300035cd0e66cb072d2dd4c6ccc0a30417b5ba294829015b7f",
       "merkle_proof": [
         {
           "position": "right",
@@ -661,7 +811,7 @@
         },
         {
           "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
+          "hash": "d158d94f7a815b486117e570e7495a9ecd147f6b156c2eca272b9f171630dda2"
         },
         {
           "position": "left",
@@ -669,161 +819,11 @@
         },
         {
           "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
+          "hash": "43c5f20283bc5cbad3e1ebf045c91eaba623d94766a9c729c2ed38eb5011fd89"
         },
         {
           "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_aaf0014fd7d7",
-      "node": "plexo",
-      "theorem": "Frontera Cientifica [arXiv cs.IT]: Optimal Sampling for Matrix Completion — How many observations are needed for exact matrix completion when the sampling law can be designed in advance? We compare independent draws, independent entry inclusion, and jointly ch",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "ed067f5e05aa16330b8b1d695ca1d431ace450541687ad4235d60cb8ecb42156",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "b06361702e99ec765a6571ad46dfa10cbc1a90e6445157e86127d6f043fa53ed"
-        },
-        {
-          "position": "right",
-          "hash": "dc6c90fa33011d16a949cffbf9a32e54a3e5fde8b2f8e17b00a78713c9924cab"
-        },
-        {
-          "position": "left",
-          "hash": "141aad352d1d557247cc3119a0eb529b0f79202b4639cc11e73a4d8ce1cb8aae"
-        },
-        {
-          "position": "right",
-          "hash": "c377f7c98167c50fce090bd227b57be9e3d7cbe908a7667506375bd28a626677"
-        },
-        {
-          "position": "left",
-          "hash": "5acf33f849f826660e6d194d668288a6072d010bb2e87ec2ffed54be15b59095"
-        },
-        {
-          "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
-        },
-        {
-          "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_8e1cf0173bc3",
-      "node": "plexo",
-      "theorem": "Frontera Cientifica [arXiv cs.IT]: Exact multiplicativity under conjugate pairing: $\\mathsf{QMA}(k)$ parallel repetition, channel norms, and entanglement — When unentangled parties repeat a test or a sender reuses a channel, entangling inputs across copies bre",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "b06361702e99ec765a6571ad46dfa10cbc1a90e6445157e86127d6f043fa53ed",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "ed067f5e05aa16330b8b1d695ca1d431ace450541687ad4235d60cb8ecb42156"
-        },
-        {
-          "position": "right",
-          "hash": "dc6c90fa33011d16a949cffbf9a32e54a3e5fde8b2f8e17b00a78713c9924cab"
-        },
-        {
-          "position": "left",
-          "hash": "141aad352d1d557247cc3119a0eb529b0f79202b4639cc11e73a4d8ce1cb8aae"
-        },
-        {
-          "position": "right",
-          "hash": "c377f7c98167c50fce090bd227b57be9e3d7cbe908a7667506375bd28a626677"
-        },
-        {
-          "position": "left",
-          "hash": "5acf33f849f826660e6d194d668288a6072d010bb2e87ec2ffed54be15b59095"
-        },
-        {
-          "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
-        },
-        {
-          "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_8cdd1c9de8",
-      "node": "regeneracion",
-      "theorem": "Puente (arxiv) hacia regeneracion: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con creaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "979c332cdf63ef3ebb05a7f66f85f7a4cd560d7c3b6427e8133099fcdc47e683",
-      "merkle_root": "7b499fec7170bb2cee808c1e41620baabf584d95696d67cedced07106f803ba3",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "8f6ac408bc8f7d9a98f0e8e93186f3a87b3d851a3fd72bb7254b52ac9a8e5c5f"
-        },
-        {
-          "position": "left",
-          "hash": "5686b2b76b1e4826097eee035ca0f3287b75b4e4568d214612d9f40fb6eca767"
-        },
-        {
-          "position": "right",
-          "hash": "d304ead9af8050665752b01857717f0c78142768373b431ea2296d8f301ba8ad"
-        },
-        {
-          "position": "right",
-          "hash": "c377f7c98167c50fce090bd227b57be9e3d7cbe908a7667506375bd28a626677"
-        },
-        {
-          "position": "left",
-          "hash": "5acf33f849f826660e6d194d668288a6072d010bb2e87ec2ffed54be15b59095"
-        },
-        {
-          "position": "right",
-          "hash": "172eab1ba677b7d95671f05b8362dd8e5fa7c1f7a4fc45a4f1af62f9db5b12fd"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "d763bce0fb8561ed6dcd24528db09ee62cf746790964d2ba5e984aba6aece7a2"
-        },
-        {
-          "position": "right",
-          "hash": "9323cb578c7609c2a07baedb46256b0eb86a37262a963f6bc8b5ae0d818fd712"
+          "hash": "2f67a87f4a777d03507fd9b99fa359b28b78892c81570ae4e9191c71987b642b"
         },
         {
           "position": "left",
