@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282354,
+  "gen": 282356,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (entidad) hacia raiz: El término alma o ánima del latín anima se refiere a una entidad inmaterial que, según las afirmaciones y creencias de diferentes tradiciones y perspectivas filosóficas y teológicas, poseen los seres vivos; lo cual se integra con वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo.",
-  "certificate_id": "CERT-AN01-8EB850029C05",
+  "verified_proposition": "Puente (tambi) hacia base: El viaje a través del tiempo, también denominado viaje transtemporal, es un concepto que alude al desplazamiento hacia adelante o hacia atrás en diferentes puntos del tiempo, de forma análoga al desplazamiento en el espacio; lo cual se integra con melkor, también llamado Morgoth, Bauglir o Belegurth, es un personaje ficticio del universo fantástico creado por el escritor J.",
+  "certificate_id": "CERT-AN01-9A37DDDE9435",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T23:04:04Z"
+  "updated_at": "2026-12-30T23:41:03Z"
 }
