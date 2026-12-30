@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 66,
-  "merkle_root": "6f767163f6fb189cfe3474778ec46e6a7979f22dd8643475c0821db623e7296b",
-  "updated_utc": "2026-12-30T07:48:06.436624+00:00",
+  "count": 70,
+  "merkle_root": "a14a82be48f9daa31dfe03c071c0340873a931cc870cfa6efd8ae5aa74e76b9b",
+  "updated_utc": "2026-12-30T08:40:16.632618+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -466,6 +466,34 @@
       "theorem": "Sorprendentemente, la teoría cuántica solo permite normalmente cálculos probabilísticos o estadísticos de las características observadas de las partículas elementales, entendidos en términos de funciones de onda.",
       "sat": "SAT_100",
       "sha256": "a01a28b5d5eded1a18fe9bebeb17f64e0fb274fa40c9c872b4d93a0b79fa6583"
+    },
+    {
+      "id": "arx_8e1cf0173bc3",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Exact multiplicativity under conjugate pairing: $\\mathsf{QMA}(k)$ parallel repetition, channel norms, and entanglement — When unentangled parties repeat a test or a sender reuses a channel, entangling inputs across copies bre",
+      "sat": "SAT_100",
+      "sha256": "b06361702e99ec765a6571ad46dfa10cbc1a90e6445157e86127d6f043fa53ed"
+    },
+    {
+      "id": "arx_aaf0014fd7d7",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Optimal Sampling for Matrix Completion — How many observations are needed for exact matrix completion when the sampling law can be designed in advance? We compare independent draws, independent entry inclusion, and jointly ch",
+      "sat": "SAT_100",
+      "sha256": "ed067f5e05aa16330b8b1d695ca1d431ace450541687ad4235d60cb8ecb42156"
+    },
+    {
+      "id": "arx_0d70865fbb75",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Information Freshness with Multi-Channel Rateless Codes — We study a time-slotted status update system with a source, a transmitter, $c$ parallel erasure channels, and a receiver.",
+      "sat": "SAT_100",
+      "sha256": "bff5668b563a04fbf003bf4a6393ad378024a2b0a9e83e79a7db29eabd403291"
+    },
+    {
+      "id": "arx_42996c9f0fd1",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: On the Quenched Free Entropy of Gaussian Random Matrices — We derive differential inequalities for the quenched free entropy of any real symmetric random matrix $X$ that follows the Gaussian series model or, equivalently, has",
+      "sat": "SAT_100",
+      "sha256": "5502b56acd1a1d16db131974508e124be9f10da24d0387b195969c8f8cecbfdb"
     }
   ]
 }
