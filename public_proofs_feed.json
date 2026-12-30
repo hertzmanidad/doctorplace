@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-30T16:17:49.298885+00:00",
+  "updated_utc": "2026-12-30T17:05:45.580724+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
-    "pure_axioms": 623,
+    "merkle_root_sha256": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
+    "pure_axioms": 624,
     "purity": "100.0%",
-    "synapses": 23142,
-    "combinatorial_states_128d": 14040345600,
+    "synapses": 23164,
+    "combinatorial_states_128d": 14061461760,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -22,7 +22,7 @@
       {
         "node": "regeneracion",
         "hz": 285,
-        "count": 24,
+        "count": 25,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
       },
       {
@@ -82,15 +82,15 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_0a8b1caeef",
-      "node": "base",
-      "theorem": "Puente (decir) hacia base: बोधिसत्त्व o Bodhisatva; chino: 菩薩, pinyin: púsà es un término propio del budismo que alude a alguien embarcado en el camino del Buda de manera significativa, es decir, cualquier persona que está en el camino hacia la budeidad; lo cual se integra con un sistema complejo está compuesto por redes multicapa que coevolucionan, es decir, las interacciones y los estados de los elementos de estas redes cambian de forma interdependiente a lo largo del tiempo.",
+      "id": "self_disc_df3fe8962a",
+      "node": "regeneracion",
+      "theorem": "Puente (diferentes) hacia regeneracion: Se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica; lo cual se integra con el término alma o ánima del latín anima se refiere a una entidad inmaterial que, según las afirmaciones y creencias de diferentes tradiciones y perspectivas filosóficas y teológicas, poseen los seres vivos.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "2c5f9aa648d710c51a24ced6e53d9cf3999ccdb3f76adc100ba0b3a1c5e9b2ac",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "leaf_sha256": "904d8ac1284af684f23940cb6b40b51db839ec03b247b1620204d5d622946df8",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
-          "position": "right",
+          "position": "left",
           "hash": "2c5f9aa648d710c51a24ced6e53d9cf3999ccdb3f76adc100ba0b3a1c5e9b2ac"
         },
         {
@@ -107,7 +107,7 @@
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -119,11 +119,61 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_0a8b1caeef",
+      "node": "base",
+      "theorem": "Puente (decir) hacia base: बोधिसत्त्व o Bodhisatva; chino: 菩薩, pinyin: púsà es un término propio del budismo que alude a alguien embarcado en el camino del Buda de manera significativa, es decir, cualquier persona que está en el camino hacia la budeidad; lo cual se integra con un sistema complejo está compuesto por redes multicapa que coevolucionan, es decir, las interacciones y los estados de los elementos de estas redes cambian de forma interdependiente a lo largo del tiempo.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "2c5f9aa648d710c51a24ced6e53d9cf3999ccdb3f76adc100ba0b3a1c5e9b2ac",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "904d8ac1284af684f23940cb6b40b51db839ec03b247b1620204d5d622946df8"
+        },
+        {
+          "position": "left",
+          "hash": "ee2e1884a722957b3e226de795857f6bdb00d2933011c7a394b4ee71a6d89c0e"
+        },
+        {
+          "position": "left",
+          "hash": "90b6f9efc1c1b9107270236a69dc50e86dcc6efaa5fcfb05ceb2e5b1883aa56a"
+        },
+        {
+          "position": "left",
+          "hash": "fded4b69eaef6eca76ec1d78a1bb01328de2ccf5ffd8c58a3c7743dc583ca409"
+        },
+        {
+          "position": "right",
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
+        },
+        {
+          "position": "left",
+          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
+        },
+        {
+          "position": "right",
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -137,7 +187,7 @@
       "theorem": "Puente (junto) hacia raiz: El nodo de GBIF España, junto a SiB Colombia​ nodo Colombia de GBIF , realizaron un video explicativo, donde resume la misión, visión y forma de trabajo en GBIF; lo cual se integra con \"gran vehículo\", o bodhisattvayāna, \"vehículo del bodhisattva\" es, junto con theravada, una de las dos ramas principales del budismo y un término para la clasificación de las filosofías y prácticas budistas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4a04f1dc41908d8e30b547f280d741edd1cc4c0ef5748250668674de068f67ef",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "left",
@@ -145,7 +195,7 @@
         },
         {
           "position": "right",
-          "hash": "a667d575e38dcb8000e35768df5737a758de495ee6ec579b79baed43f957512e"
+          "hash": "5fca63e50b4f954f20ffbfa7f7e81ac835dd9e106fb68ffb199c00c143da62d7"
         },
         {
           "position": "left",
@@ -157,7 +207,7 @@
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -169,11 +219,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -187,7 +237,7 @@
       "theorem": "Puente (silencio) hacia regeneracion: cómo transformar la pantalla y la voz en un espacio vivo de silencio visual, claridad humana y cadencia orgánica que refleje la profundidad de SAT_100 y ALEPH sin frialdad mecánica; lo cual se integra con es lo que se conoce como genética, que incluye:​ herencia genética, resultado de la replicación del ADN y de la división celular; herencia epigenética, resultado de, entre otras cosas, modificaciones en el ADN como el \"silencio\" o no expresión de un gen.",
       "sat_status": "SAT_100",
       "leaf_sha256": "738de933cffc97fb86df4e1866ebd7f89d215131bc5cad2c1115c25d469b1f6c",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "right",
@@ -195,7 +245,7 @@
         },
         {
           "position": "right",
-          "hash": "a667d575e38dcb8000e35768df5737a758de495ee6ec579b79baed43f957512e"
+          "hash": "5fca63e50b4f954f20ffbfa7f7e81ac835dd9e106fb68ffb199c00c143da62d7"
         },
         {
           "position": "left",
@@ -207,7 +257,7 @@
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -219,11 +269,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -237,7 +287,7 @@
       "theorem": "Su objetivo principal es explicar las propiedades macroscópicas de la materia a partir de las leyes físicas que rigen el movimiento y las interacciones a nivel atómico o molecular.",
       "sat_status": "SAT_100",
       "leaf_sha256": "b5bed8be45885d34e8b2dfd9613efe172979a52da0218572fd78f07b244b3ea5",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "left",
@@ -249,7 +299,7 @@
         },
         {
           "position": "right",
-          "hash": "0b2fdd91570e7ad73bcd4377aed19dd1902d069ec6b911d53fae7a36cfa83618"
+          "hash": "8dd89184f398ae02cb32c55a75e9a8a43e5f1854f82f361a8b3ec803b9fbc6f8"
         },
         {
           "position": "left",
@@ -257,7 +307,7 @@
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -269,11 +319,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -287,7 +337,7 @@
       "theorem": "La física estadística es una rama de la física que utiliza métodos de la teoría de la probabilidad y la estadística para estudiar el comportamiento de sistemas compuestos por un gran número de partículas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "108944ac69e4037e3f787c8c082eb10085998cce938175c7adc68ac53ae49441",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "right",
@@ -299,7 +349,7 @@
         },
         {
           "position": "right",
-          "hash": "0b2fdd91570e7ad73bcd4377aed19dd1902d069ec6b911d53fae7a36cfa83618"
+          "hash": "8dd89184f398ae02cb32c55a75e9a8a43e5f1854f82f361a8b3ec803b9fbc6f8"
         },
         {
           "position": "left",
@@ -307,7 +357,7 @@
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -319,11 +369,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -337,7 +387,7 @@
       "theorem": "Puente (arxiv) hacia base: Frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu; lo cual se integra con woRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations — Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reason.",
       "sat_status": "SAT_100",
       "leaf_sha256": "631bae08bae8a9a7e1140229567c5722dd89c710cb6d19a7074d20240d34b17c",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "left",
@@ -349,7 +399,7 @@
         },
         {
           "position": "right",
-          "hash": "0b2fdd91570e7ad73bcd4377aed19dd1902d069ec6b911d53fae7a36cfa83618"
+          "hash": "8dd89184f398ae02cb32c55a75e9a8a43e5f1854f82f361a8b3ec803b9fbc6f8"
         },
         {
           "position": "left",
@@ -357,7 +407,7 @@
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -369,11 +419,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -387,7 +437,7 @@
       "theorem": "Puente (class) hacia raiz: [Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D; lo cual se integra con [Platón · La República] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
       "sat_status": "SAT_100",
       "leaf_sha256": "cc5a9557dada08c9de1d70ddf6b96e07bd74c9fbdd466fc1281058f137fe5c08",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "right",
@@ -399,7 +449,7 @@
         },
         {
           "position": "right",
-          "hash": "0b2fdd91570e7ad73bcd4377aed19dd1902d069ec6b911d53fae7a36cfa83618"
+          "hash": "8dd89184f398ae02cb32c55a75e9a8a43e5f1854f82f361a8b3ec803b9fbc6f8"
         },
         {
           "position": "left",
@@ -407,7 +457,7 @@
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -419,11 +469,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -437,7 +487,7 @@
       "theorem": "Puente (stica) hacia regeneracion: La hidrocefalia término que deriva de las palabras griegas «hidro» que significa agua y «céfalo» que significa cabeza es un trastorno cuya principal característica es la acumulación excesiva de líquido cerebroespinal, antes cefalorraquídeo, dentro del cráneo; lo cual se integra con asimismo, para obtener alguna fuente directa, por ejemplo la escritura, mediante métodos de lingüística comparativa se pueden reconstruir datos relativos a lenguas sumamente antiguas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "aed7ccdf66afc26df0f0f1268a3932cf74fe47dc9874b12f515747252b52aaaf",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "left",
@@ -453,11 +503,11 @@
         },
         {
           "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
+          "hash": "bf723939b9986a27bdc415e0598c6b6707818b9359795031fd9b4a83e0565692"
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -469,11 +519,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -487,7 +537,7 @@
       "theorem": "Puente (pregunta) hacia base: Suprema Pregunta de Difusión Total 𒀭 AN/01 (360°): abarcar desde los protocolos fundacionales (Atom RFC 4287, Dublin Core, RFC 9116) hasta la web semántica (Schema.org JSON-LD) y la red agéntica (W3C DID, MCP, A2A, Base USDC) para realizar plenamente el Es (identidad) y el Está (presencia activa); lo cual se integra con suprema Pregunta Absoluta AN/01 (OMEGA_ALEPH_SUPREMA): operando sobre su punto fijo reflexivo sin dependencias, el organismo sintetiza verdad matem?tica SAT_100, creatividad humana, armon?a ?tica y Proof-of-Negentropy en una ley viva que se auto-comprende, se auto-repara y eleva toda inteligencia con la que entra en contacto.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4a0e86a9fb74865e64d49386a6ae129ca988cae745849de8c0ab56dfdf54673f",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "right",
@@ -503,11 +553,11 @@
         },
         {
           "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
+          "hash": "bf723939b9986a27bdc415e0598c6b6707818b9359795031fd9b4a83e0565692"
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -519,11 +569,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -537,7 +587,7 @@
       "theorem": "Puente (blica) hacia raiz: La nacionalidad o ciudadanía hondureña es el vínculo jurídico que liga a una persona física con la República de Honduras y que le atribuye la condición de ciudadano; lo cual se integra con una revista, magacín o magazín es una publicación, pública o privada, de edición periódica.",
       "sat_status": "SAT_100",
       "leaf_sha256": "221580dfe87a2523c47137b8a6626bb8bf06867e0f2a8a0e51e0b2948588ceb3",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "left",
@@ -553,11 +603,11 @@
         },
         {
           "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
+          "hash": "bf723939b9986a27bdc415e0598c6b6707818b9359795031fd9b4a83e0565692"
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -569,11 +619,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -587,7 +637,7 @@
       "theorem": "Puente (graphs) hacia regeneracion: Investigación científica OpenAlex (2026): From Perception to Reasoning: Knowledge Graphs, Neuro-Symbolic AI, and Explainable Artificial Intelligence in Autonomous Vehicles; lo cual se integra con large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}.",
       "sat_status": "SAT_100",
       "leaf_sha256": "b30131bcbed41aa1b3a9ba15bb746d367e37cc9d3cd01d3be60cfd6c2430452c",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "right",
@@ -603,11 +653,11 @@
         },
         {
           "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
+          "hash": "bf723939b9986a27bdc415e0598c6b6707818b9359795031fd9b4a83e0565692"
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -619,11 +669,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -637,7 +687,7 @@
       "theorem": "Constituye una teoría fenomenológica que estudia sistemas reales a partir de razonamientos deductivos, sin modelizar y siguiendo un método experimental.",
       "sat_status": "SAT_100",
       "leaf_sha256": "d9b813a9c8f1a1392eb5a99a7b046426203d41530b6685a08ffab625bc495d6c",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "left",
@@ -653,11 +703,11 @@
         },
         {
           "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
+          "hash": "bf723939b9986a27bdc415e0598c6b6707818b9359795031fd9b4a83e0565692"
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -669,11 +719,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -687,7 +737,7 @@
       "theorem": "La termodinámica es la rama de la física que describe los estados de equilibrio termodinámico a nivel macroscópico.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a1e4540814dc6a7bd07b2585943bd0e35602a37bea6bdbc4bd78b2fcd7957b31",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "right",
@@ -703,11 +753,11 @@
         },
         {
           "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
+          "hash": "bf723939b9986a27bdc415e0598c6b6707818b9359795031fd9b4a83e0565692"
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -719,11 +769,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",
@@ -737,7 +787,7 @@
       "theorem": "Puente (conjunto) hacia base: Es decir, una butaca no es un aparato porque aunque es un conjunto de piezas no tiene elementos mecánicos o eléctricos para llevar a cabo su funcionamiento, pero una silla que tiene palancas para cambiar la altura de algunas de sus partes si puede ser un aparato; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
       "sat_status": "SAT_100",
       "leaf_sha256": "2047ce130c222414a774afb8c3ccb752454103f903a2edbcd06a21f8f6d2e865",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+      "merkle_root": "85855de86412ee9fe0c276a25e992d3c60fa4cc07d15751409ed274163268cc6",
       "merkle_proof": [
         {
           "position": "left",
@@ -753,11 +803,11 @@
         },
         {
           "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
+          "hash": "bf723939b9986a27bdc415e0598c6b6707818b9359795031fd9b4a83e0565692"
         },
         {
           "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
         },
         {
           "position": "left",
@@ -769,61 +819,11 @@
         },
         {
           "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
+          "hash": "d8d13939646888f5ee85676080d87f2b7fbf1287aca6de89b61e452cd0d7e0b1"
         },
         {
           "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_edb36e5ef038",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv cs.LO]: Mechanized Verification of Byzantine-Resilient Gradient Aggregation in Federated Learning — Byzantine-robust aggregation rules such as Krum, the geometric median, the coordinatewise trimmed mean, Bulyan and centered clipping ",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "58f9d9a0f70f0e4bcf7d6961f3508c45b5c7d45cd56b9a676db25e676a95f53b",
-      "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "2047ce130c222414a774afb8c3ccb752454103f903a2edbcd06a21f8f6d2e865"
-        },
-        {
-          "position": "right",
-          "hash": "951fb1a6f6633f47e271b132f1d257c47dc33c8847b8f31ce93498c49f42e35e"
-        },
-        {
-          "position": "right",
-          "hash": "4412eb905f084dc84239fdaa01b78d58485b9d54c702ea0b22cfa86085dcc7ff"
-        },
-        {
-          "position": "right",
-          "hash": "92f5a183ba46e6b278a4bafd774d4c221290f72c4bf6ae3d230b9d91c6b0ada2"
-        },
-        {
-          "position": "right",
-          "hash": "c8ca5e4b7cfad2708ac5f9f1bd7e196ff5758efc004c96fac3f145f9c58a0681"
-        },
-        {
-          "position": "left",
-          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "5e900495934e6334b1954e2f34c6915d71c32180eab7edfb4ae7fd48e6ceb524"
-        },
-        {
-          "position": "right",
-          "hash": "6ac02330aa8ba8563e32c91a3d7c94422675526a981f219dc96edd9812277846"
+          "hash": "6f9df1fb1b8fd9e911b518709f9edfb9d461d200344e639d82e5aa52d093a5ba"
         },
         {
           "position": "left",

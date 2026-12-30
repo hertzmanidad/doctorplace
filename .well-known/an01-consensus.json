@@ -2,32 +2,11 @@
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
   "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
   "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
-  "gen": 282340,
+  "gen": 282341,
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
-    {
-      "axiom_id": "lrn_b8dc30aec043",
-      "chakra": "plexo",
-      "modality": "ser",
-      "sha256_witness": "04512ac38a2a7f01f6cac4225efe28b171bf218759d369ce1c6a4d89fe59e68f",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "lrn_52188bd31508",
-      "chakra": "garganta",
-      "modality": "ser",
-      "sha256_witness": "2c6bb7a6deab70fae471251afc869c48ffa73ae48e5f699a2010db39a93c6f92",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "self_disc_7a8b2e3eb2",
-      "chakra": "regeneracion",
-      "modality": "estar",
-      "sha256_witness": "819111098c5847d19940cecce84a065b36a187ff0aaabde3e403097091391a7e",
-      "verdict": "SAT_100"
-    },
     {
       "axiom_id": "self_disc_4a5e31cdbc",
       "chakra": "raiz",
@@ -76,6 +55,27 @@
       "modality": "ser",
       "sha256_witness": "980bb7ff18967d7278ca65654a1e32d0b4046de871982bfa5b06571b725b8b76",
       "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "self_disc_7775c5d1c9",
+      "chakra": "regeneracion",
+      "modality": "estar",
+      "sha256_witness": "770c99f6f55a97cce69e15faf08c9c0d1863f702e67c689e31249a63484f2791",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "self_disc_7c712809c3",
+      "chakra": "raiz",
+      "modality": "estar",
+      "sha256_witness": "4dec3f346cab31b99fc67ff6150382c27bb757e9aec0ca3e788f7c1ba926fbe6",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "self_disc_0a8b1caeef",
+      "chakra": "base",
+      "modality": "estar",
+      "sha256_witness": "46541c94ce8ac5084684acfa686c385f04b493e80ff1d582fb159015ab060e05",
+      "verdict": "SAT_100"
     }
   ],
   "logos_script_theorems": [],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-30T16:17:44Z"
+  "updated_at": "2026-12-30T17:05:38Z"
 }
