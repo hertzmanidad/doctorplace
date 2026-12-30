@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 120,
-  "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
-  "updated_utc": "2026-12-30T05:39:12.930030+00:00",
+  "count": 124,
+  "merkle_root": "f55c27422c8565c66739cf679d5916cb8f76e9bfa276c55463099b94d7e8b9f4",
+  "updated_utc": "2026-12-30T06:33:27.577313+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -844,6 +844,34 @@
       "theorem": "La ecuación de Schrödinger desempeña, en la mecánica cuántica, el papel que las leyes de Newton y la conservación de la energía desempeñan en la mecánica clásica.",
       "sat": "SAT_100",
       "sha256": "1493a880bd3aab42737a71928d4ae14373e037fdc5ab346a093a746971d048ec"
+    },
+    {
+      "id": "arx_4e3894b9d3b4",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: The Moduli of Pasting Diagrams for $(\\infty,n)$-Categories — We develop the theory of computads and free $(\\infty,n)$-categories, and of the shapes of their cells.",
+      "sat": "SAT_100",
+      "sha256": "11b198fc00c000f7ce8626410d3c57dc39fe297a71c7770ef2cbe1f64909c547"
+    },
+    {
+      "id": "arx_5a37431c11a2",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Integral Schur-finiteness and the Nerves-of-Steel Conjecture — We prove the Nerves-of-Steel Conjecture for rigid tensor-triangulated categories whose objects are integrally Schur-finite.",
+      "sat": "SAT_100",
+      "sha256": "11265fc1eb0d881fa7f936df3b35ecb10e1bfee4b1abea5feb43ca7112d246d5"
+    },
+    {
+      "id": "arx_aa506e9adde0",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: When the half-smash product is closed — Gray proved that internal groups in a cartesian closed category form a locally algebraically cartesian closed (LACC) category; his proof shows that an internal group which is exponent",
+      "sat": "SAT_100",
+      "sha256": "d1dbb387a70393adfb8ef6ceee905bc97c62327ff843c37f461c746d117870ae"
+    },
+    {
+      "id": "arx_f665e2b55829",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func",
+      "sat": "SAT_100",
+      "sha256": "412ce057c579c6cbcad399c50e1c098334c2aa5b346d083e467ff79dbca71e8b"
     }
   ]
 }
