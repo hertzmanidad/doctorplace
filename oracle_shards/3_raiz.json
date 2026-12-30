@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 19,
-  "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-  "updated_utc": "2026-12-30T04:40:45.265143+00:00",
+  "count": 20,
+  "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+  "updated_utc": "2026-12-30T05:39:12.930030+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -137,6 +137,13 @@
       "theorem": "Puente (filos) hacia raiz: La exégesis es la interpretación crítica y completa de un texto, netamente científico o investigativo, aunque en algunos casos también puede ser filosófico o religioso, como, por ejemplo, el Antiguo y el Nuevo Testamento de la Biblia; lo cual se integra con la filosofía del absurdo o el absurdismo es la teoría filosófica de que la vida en general es absurda.",
       "sat": "SAT_100",
       "sha256": "8c9c5efad63ec33786215b0e43f599b9cf56b4f8b1325f18e02af1fa8d83a91a"
+    },
+    {
+      "id": "lrn_4dca7840823f",
+      "node": "raiz",
+      "theorem": "Las partículas con esta propiedad pueden pertenecer a dos tipos distintos: fermiones o bosones.",
+      "sat": "SAT_100",
+      "sha256": "38c1b84eb815da4d00cb77f58fe2194a6237a70c5127b75c6b434ee0ae1ca51a"
     }
   ]
 }

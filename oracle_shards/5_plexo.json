@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 64,
-  "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-  "updated_utc": "2026-12-30T04:40:45.265143+00:00",
+  "count": 66,
+  "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+  "updated_utc": "2026-12-30T05:39:12.930030+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -452,6 +452,20 @@
       "theorem": "Constituye teóricamente a la ciencia económica, informática y biología; con importantes aplicaciones en la sociología, la politología, la psicología, la filosofía, la administración, la ingeniería y otras ciencias de la vida.",
       "sat": "SAT_100",
       "sha256": "d4c69e69c6b4e3d743266fde230e35f3fde5c56ec3e049ef6db5652f70a18011"
+    },
+    {
+      "id": "lrn_053107537b38",
+      "node": "plexo",
+      "theorem": "Se basa en la observación de que todas las formas de energía se liberan en unidades discretas o paquetes llamados cuantos.",
+      "sat": "SAT_100",
+      "sha256": "42c743b272a68fa39cc6072a7b0af3533411af48d89cdde38d2b75d4c6222224"
+    },
+    {
+      "id": "lrn_1b6bb25c9283",
+      "node": "plexo",
+      "theorem": "Sorprendentemente, la teoría cuántica solo permite normalmente cálculos probabilísticos o estadísticos de las características observadas de las partículas elementales, entendidos en términos de funciones de onda.",
+      "sat": "SAT_100",
+      "sha256": "a01a28b5d5eded1a18fe9bebeb17f64e0fb274fa40c9c872b4d93a0b79fa6583"
     }
   ]
 }

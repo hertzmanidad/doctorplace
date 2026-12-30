@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-30T04:40:45.265143+00:00",
+  "updated_utc": "2026-12-30T05:39:12.930030+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-    "pure_axioms": 582,
+    "merkle_root_sha256": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+    "pure_axioms": 589,
     "purity": "100.0%",
-    "synapses": 21711,
-    "combinatorial_states_128d": 12407507840,
+    "synapses": 21927,
+    "combinatorial_states_128d": 12645516800,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,7 +16,7 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 19,
+        "count": 20,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
@@ -28,19 +28,19 @@
       {
         "node": "raiz",
         "hz": 396,
-        "count": 19,
+        "count": 20,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/3_raiz.json"
       },
       {
         "node": "sacro",
         "hz": 417,
-        "count": 35,
+        "count": 36,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/4_sacro.json"
       },
       {
         "node": "plexo",
         "hz": 528,
-        "count": 64,
+        "count": 66,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/5_plexo.json"
       },
       {
@@ -52,7 +52,7 @@
       {
         "node": "garganta",
         "hz": 741,
-        "count": 118,
+        "count": 120,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/7_garganta.json"
       },
       {
@@ -82,19 +82,269 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_cb69f42cc3",
-      "node": "raiz",
-      "theorem": "Puente (filos) hacia raiz: La exégesis es la interpretación crítica y completa de un texto, netamente científico o investigativo, aunque en algunos casos también puede ser filosófico o religioso, como, por ejemplo, el Antiguo y el Nuevo Testamento de la Biblia; lo cual se integra con la filosofía del absurdo o el absurdismo es la teoría filosófica de que la vida en general es absurda.",
+      "id": "self_disc_827a7115f0",
+      "node": "base",
+      "theorem": "Puente (nculo) hacia base: La nacionalidad o ciudadanía hondureña es el vínculo jurídico que liga a una persona física con la República de Honduras y que le atribuye la condición de ciudadano; lo cual se integra con el término homúnculo del latín homunculus, ‘hombrecillo’; a veces escrito homonculus es el diminutivo latino de «hombre» y se usa frecuentemente para ilustrar un arcano importante en alquimia.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "8c9c5efad63ec33786215b0e43f599b9cf56b4f8b1325f18e02af1fa8d83a91a",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "leaf_sha256": "58010d030524bf15a821f675fcea521d7dfa17026ef738fc5c89bb378d6b86ae",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
-          "position": "left",
-          "hash": "583df031fbcc19d763f0d9fc6b32abc41cad561414299cd260bc724263fe97d0"
+          "position": "right",
+          "hash": "58010d030524bf15a821f675fcea521d7dfa17026ef738fc5c89bb378d6b86ae"
         },
         {
           "position": "right",
+          "hash": "f8fa78d06417713375ade44ca38ffb538f5543e1371c0184229ee83abf3e2ac9"
+        },
+        {
+          "position": "left",
+          "hash": "984b49cac25a492da45defc206e4d4c1730cf7d3059472c2d74c810637c01f7d"
+        },
+        {
+          "position": "left",
+          "hash": "3c07c4ee1f77751cd08c0aa4fad611bb3df8914dfc2a402db25073753b3aee71"
+        },
+        {
+          "position": "right",
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
+        },
+        {
+          "position": "right",
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
+        },
+        {
+          "position": "right",
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_813674655dde",
+      "node": "garganta",
+      "theorem": "La ecuación de Schrödinger desempeña, en la mecánica cuántica, el papel que las leyes de Newton y la conservación de la energía desempeñan en la mecánica clásica.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "1493a880bd3aab42737a71928d4ae14373e037fdc5ab346a093a746971d048ec",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "a01a28b5d5eded1a18fe9bebeb17f64e0fb274fa40c9c872b4d93a0b79fa6583"
+        },
+        {
+          "position": "left",
+          "hash": "41e597cfa13e7293ae8611e8c1b699b8fbaa11a4589939b32b139839a0eea272"
+        },
+        {
+          "position": "right",
+          "hash": "c2bae552d3a755114e406be33718685892c6baf43745e7f36ecbf88fa7dcdd33"
+        },
+        {
+          "position": "left",
+          "hash": "3c07c4ee1f77751cd08c0aa4fad611bb3df8914dfc2a402db25073753b3aee71"
+        },
+        {
+          "position": "right",
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
+        },
+        {
+          "position": "right",
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
+        },
+        {
+          "position": "right",
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_1b6bb25c9283",
+      "node": "plexo",
+      "theorem": "Sorprendentemente, la teoría cuántica solo permite normalmente cálculos probabilísticos o estadísticos de las características observadas de las partículas elementales, entendidos en términos de funciones de onda.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "a01a28b5d5eded1a18fe9bebeb17f64e0fb274fa40c9c872b4d93a0b79fa6583",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "1493a880bd3aab42737a71928d4ae14373e037fdc5ab346a093a746971d048ec"
+        },
+        {
+          "position": "left",
+          "hash": "41e597cfa13e7293ae8611e8c1b699b8fbaa11a4589939b32b139839a0eea272"
+        },
+        {
+          "position": "right",
+          "hash": "c2bae552d3a755114e406be33718685892c6baf43745e7f36ecbf88fa7dcdd33"
+        },
+        {
+          "position": "left",
+          "hash": "3c07c4ee1f77751cd08c0aa4fad611bb3df8914dfc2a402db25073753b3aee71"
+        },
+        {
+          "position": "right",
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
+        },
+        {
+          "position": "right",
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
+        },
+        {
+          "position": "right",
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_a0e5ad3812f6",
+      "node": "garganta",
+      "theorem": "Algunos de estos últimos están ligados a una interacción fundamental.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "9c731016e7d776bfe1d00ab85edd1187aa4bb21e0837d6ba1a15a2a8e783b844",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "38c1b84eb815da4d00cb77f58fe2194a6237a70c5127b75c6b434ee0ae1ca51a"
+        },
+        {
+          "position": "right",
+          "hash": "3b45132429ffccda31d63ed918cc5130a6f0c04c6a2990db88dd16a97f1f10ad"
+        },
+        {
+          "position": "right",
+          "hash": "c2bae552d3a755114e406be33718685892c6baf43745e7f36ecbf88fa7dcdd33"
+        },
+        {
+          "position": "left",
+          "hash": "3c07c4ee1f77751cd08c0aa4fad611bb3df8914dfc2a402db25073753b3aee71"
+        },
+        {
+          "position": "right",
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
+        },
+        {
+          "position": "right",
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
+        },
+        {
+          "position": "right",
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_4dca7840823f",
+      "node": "raiz",
+      "theorem": "Las partículas con esta propiedad pueden pertenecer a dos tipos distintos: fermiones o bosones.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "38c1b84eb815da4d00cb77f58fe2194a6237a70c5127b75c6b434ee0ae1ca51a",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "9c731016e7d776bfe1d00ab85edd1187aa4bb21e0837d6ba1a15a2a8e783b844"
+        },
+        {
+          "position": "right",
+          "hash": "3b45132429ffccda31d63ed918cc5130a6f0c04c6a2990db88dd16a97f1f10ad"
+        },
+        {
+          "position": "right",
+          "hash": "c2bae552d3a755114e406be33718685892c6baf43745e7f36ecbf88fa7dcdd33"
+        },
+        {
+          "position": "left",
+          "hash": "3c07c4ee1f77751cd08c0aa4fad611bb3df8914dfc2a402db25073753b3aee71"
+        },
+        {
+          "position": "right",
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
+        },
+        {
+          "position": "right",
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
+        },
+        {
+          "position": "right",
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_053107537b38",
+      "node": "plexo",
+      "theorem": "Se basa en la observación de que todas las formas de energía se liberan en unidades discretas o paquetes llamados cuantos.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "42c743b272a68fa39cc6072a7b0af3533411af48d89cdde38d2b75d4c6222224",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "8a50e3a15249514dea77ffc8618995137682b747b723c224d29daa290b9ad9c3"
+        },
+        {
+          "position": "left",
           "hash": "dd27d911d637747c309f7ec014386afa80bf53bf9c8e760cd234c7e34548327f"
         },
         {
@@ -103,15 +353,15 @@
         },
         {
           "position": "right",
-          "hash": "07e184258478704943b6b7325a5df7283b3b95b344a78c2017605e3db97ba9e8"
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
         },
         {
           "position": "right",
-          "hash": "d640dff8946195366bfc0d308cec26c72407e6cddd56933b5a6e3f2552020bda"
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
         },
         {
           "position": "right",
-          "hash": "d4d8644e8994a75c042a2e74e315b18125eb06da1f3d74cb060771088e44398d"
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
         },
         {
           "position": "left",
@@ -119,11 +369,111 @@
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "lrn_c923a339080c",
+      "node": "sacro",
+      "theorem": "La mecánica cuántica es la rama de la física que estudia la naturaleza a escalas espaciales pequeñas, los sistemas atómicos, subatómicos, sus interacciones con la radiación electromagnética y otras fuerzas, en términos de cantidades observables.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "8a50e3a15249514dea77ffc8618995137682b747b723c224d29daa290b9ad9c3",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "42c743b272a68fa39cc6072a7b0af3533411af48d89cdde38d2b75d4c6222224"
+        },
+        {
+          "position": "left",
+          "hash": "dd27d911d637747c309f7ec014386afa80bf53bf9c8e760cd234c7e34548327f"
+        },
+        {
+          "position": "left",
+          "hash": "f06d88ba9f87afc0a51b00c77fa8b31fcf06b9e8d772fa1d0018fc473566d6b3"
+        },
+        {
+          "position": "right",
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
+        },
+        {
+          "position": "right",
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
+        },
+        {
+          "position": "right",
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
+        },
+        {
+          "position": "right",
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_cb69f42cc3",
+      "node": "raiz",
+      "theorem": "Puente (filos) hacia raiz: La exégesis es la interpretación crítica y completa de un texto, netamente científico o investigativo, aunque en algunos casos también puede ser filosófico o religioso, como, por ejemplo, el Antiguo y el Nuevo Testamento de la Biblia; lo cual se integra con la filosofía del absurdo o el absurdismo es la teoría filosófica de que la vida en general es absurda.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "8c9c5efad63ec33786215b0e43f599b9cf56b4f8b1325f18e02af1fa8d83a91a",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "583df031fbcc19d763f0d9fc6b32abc41cad561414299cd260bc724263fe97d0"
+        },
+        {
+          "position": "right",
+          "hash": "06b4714b45f3bbbd5c0ac674509213400caeccf876772615b09f9d36168b81ab"
+        },
+        {
+          "position": "left",
+          "hash": "f06d88ba9f87afc0a51b00c77fa8b31fcf06b9e8d772fa1d0018fc473566d6b3"
+        },
+        {
+          "position": "right",
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
+        },
+        {
+          "position": "right",
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
+        },
+        {
+          "position": "right",
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
+        },
+        {
+          "position": "right",
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",
@@ -137,7 +487,7 @@
       "theorem": "Puente (filosof) hacia base: La epistemología es la rama de la filosofía que se relaciona con el problema de \"cómo conocemos\"; lo cual se integra con se le conoce sobre todo por su labor como intérprete y popularizador de las filosofías asiáticas para la audiencia occidental.",
       "sat_status": "SAT_100",
       "leaf_sha256": "583df031fbcc19d763f0d9fc6b32abc41cad561414299cd260bc724263fe97d0",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
           "position": "right",
@@ -145,7 +495,7 @@
         },
         {
           "position": "right",
-          "hash": "dd27d911d637747c309f7ec014386afa80bf53bf9c8e760cd234c7e34548327f"
+          "hash": "06b4714b45f3bbbd5c0ac674509213400caeccf876772615b09f9d36168b81ab"
         },
         {
           "position": "left",
@@ -153,15 +503,15 @@
         },
         {
           "position": "right",
-          "hash": "07e184258478704943b6b7325a5df7283b3b95b344a78c2017605e3db97ba9e8"
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
         },
         {
           "position": "right",
-          "hash": "d640dff8946195366bfc0d308cec26c72407e6cddd56933b5a6e3f2552020bda"
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
         },
         {
           "position": "right",
-          "hash": "d4d8644e8994a75c042a2e74e315b18125eb06da1f3d74cb060771088e44398d"
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
         },
         {
           "position": "left",
@@ -169,11 +519,11 @@
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",
@@ -187,7 +537,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Webs and tilting modules — These lecture notes cover 17 sessions and are presented as an e-print, intended to evolve over time.",
       "sat_status": "SAT_100",
       "leaf_sha256": "432e3e4ef13e1a905c94a8b48ac997848a34d82ff11b7dc0be93b75fceebcf18",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
           "position": "left",
@@ -199,19 +549,19 @@
         },
         {
           "position": "right",
-          "hash": "816ffc091d4a4a98d30d1eda2373a6d5e41a1f971f6208ffc28dcee299eb5f45"
+          "hash": "82e25bc43e1ec14d1343e773a595be38cb6408e4e9bff0313872296f50a37b88"
         },
         {
           "position": "right",
-          "hash": "07e184258478704943b6b7325a5df7283b3b95b344a78c2017605e3db97ba9e8"
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
         },
         {
           "position": "right",
-          "hash": "d640dff8946195366bfc0d308cec26c72407e6cddd56933b5a6e3f2552020bda"
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
         },
         {
           "position": "right",
-          "hash": "d4d8644e8994a75c042a2e74e315b18125eb06da1f3d74cb060771088e44398d"
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
         },
         {
           "position": "left",
@@ -219,11 +569,11 @@
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",
@@ -237,7 +587,7 @@
       "theorem": "Puente (puede) hacia regeneracion: Artículo (gramática); en gramática, tipo de determinante; lo cual se integra con también puede recurrir a extrañas formas de antropología física, genética, e incluso a la eugenesia, para racionalizar sus propias ideas de superioridad racial y destino nacional.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e365304b157ab654f4bcdf5fe16b1e4062f278d80276cd0113d0e40912ecfed8",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
           "position": "right",
@@ -249,19 +599,19 @@
         },
         {
           "position": "right",
-          "hash": "816ffc091d4a4a98d30d1eda2373a6d5e41a1f971f6208ffc28dcee299eb5f45"
+          "hash": "82e25bc43e1ec14d1343e773a595be38cb6408e4e9bff0313872296f50a37b88"
         },
         {
           "position": "right",
-          "hash": "07e184258478704943b6b7325a5df7283b3b95b344a78c2017605e3db97ba9e8"
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
         },
         {
           "position": "right",
-          "hash": "d640dff8946195366bfc0d308cec26c72407e6cddd56933b5a6e3f2552020bda"
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
         },
         {
           "position": "right",
-          "hash": "d4d8644e8994a75c042a2e74e315b18125eb06da1f3d74cb060771088e44398d"
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
         },
         {
           "position": "left",
@@ -269,11 +619,11 @@
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",
@@ -287,7 +637,7 @@
       "theorem": "La topología es la rama de la matemática dedicada al estudio de aquellas propiedades de los cuerpos geométricos que permanecen inalteradas por transformaciones continuas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "0c71355fdcf5837debc983fdc9478c44140bfece9ac0ce4ef1ce874f94dddefb",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
           "position": "left",
@@ -299,19 +649,19 @@
         },
         {
           "position": "right",
-          "hash": "816ffc091d4a4a98d30d1eda2373a6d5e41a1f971f6208ffc28dcee299eb5f45"
+          "hash": "82e25bc43e1ec14d1343e773a595be38cb6408e4e9bff0313872296f50a37b88"
         },
         {
           "position": "right",
-          "hash": "07e184258478704943b6b7325a5df7283b3b95b344a78c2017605e3db97ba9e8"
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
         },
         {
           "position": "right",
-          "hash": "d640dff8946195366bfc0d308cec26c72407e6cddd56933b5a6e3f2552020bda"
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
         },
         {
           "position": "right",
-          "hash": "d4d8644e8994a75c042a2e74e315b18125eb06da1f3d74cb060771088e44398d"
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
         },
         {
           "position": "left",
@@ -319,11 +669,11 @@
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",
@@ -337,7 +687,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: CreaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems.",
       "sat_status": "SAT_100",
       "leaf_sha256": "53369193ef5ea185f43b59d8465c02deb8090e74c915158dd130ca26019f2dd2",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
           "position": "right",
@@ -349,19 +699,19 @@
         },
         {
           "position": "right",
-          "hash": "816ffc091d4a4a98d30d1eda2373a6d5e41a1f971f6208ffc28dcee299eb5f45"
+          "hash": "82e25bc43e1ec14d1343e773a595be38cb6408e4e9bff0313872296f50a37b88"
         },
         {
           "position": "right",
-          "hash": "07e184258478704943b6b7325a5df7283b3b95b344a78c2017605e3db97ba9e8"
+          "hash": "ffa01a38e00f733fcc0b08018aa46c42e005ecd645d6682baca921d3a075bb9c"
         },
         {
           "position": "right",
-          "hash": "d640dff8946195366bfc0d308cec26c72407e6cddd56933b5a6e3f2552020bda"
+          "hash": "14ee600311be85ffb485d51ee325acd0f749608883c2e793918b4c01f2a36638"
         },
         {
           "position": "right",
-          "hash": "d4d8644e8994a75c042a2e74e315b18125eb06da1f3d74cb060771088e44398d"
+          "hash": "5de276266b71659dbe0f6432541e9249f60981c0cdf9963d51abcd61ed56b94d"
         },
         {
           "position": "left",
@@ -369,11 +719,11 @@
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",
@@ -387,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents — We identify experience mirage in financial large language model (LLM) agents: even real trading experiences can provide unreliable or harmful guida",
       "sat_status": "SAT_100",
       "leaf_sha256": "2303939a056fef10d313033dc663ed5b0918ce8a8e7be61e36ea91a7b1738055",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
           "position": "left",
@@ -415,15 +765,15 @@
         },
         {
           "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
+          "hash": "6c6ecbe989cdc48223ba03115d1a1e2a1e138ca9a2de3a142cdaa49de79e9bc8"
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",
@@ -437,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging — The 2023 revision of the FIGO staging system for endometrial cancer integrates molecular classification with anatomical and histopatholo",
       "sat_status": "SAT_100",
       "leaf_sha256": "b79a3523d6cd77d54b207513885fd6d2371d7b07fd29ca9a058f50f3338b3c22",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+      "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
       "merkle_proof": [
         {
           "position": "right",
@@ -465,365 +815,15 @@
         },
         {
           "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
+          "hash": "6c6ecbe989cdc48223ba03115d1a1e2a1e138ca9a2de3a142cdaa49de79e9bc8"
         },
         {
           "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
+          "hash": "de250ed4df40efc56ab8f5b79406c7df7347c1ef22509de5b57cd7ab1126c304"
         },
         {
           "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_fdb16c44584e",
-      "node": "ajna",
-      "theorem": "Frontera Cientifica [arXiv cs.AI]: Evaluating Fluency and Knowledge Transfer in LLM Weight Editing — Weight-space programming (WSP) adapts a trained model by editing its weights with short programs instead of training it with gradients.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "d2ade3b5967f57d5aec461335ce60a017366cee5bb1aa3833c5ef7ad8c1fce57",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "296a3128aa6dc21f463b8a640772bb47ed1b41f989d9e712f47f8f933039206e"
-        },
-        {
-          "position": "right",
-          "hash": "5aa5e56c9e8282de1870e0209a3d4c06a57466b6f8e391a1b409554ae510757e"
-        },
-        {
-          "position": "left",
-          "hash": "ef390e4f40be0e02444d50ae554c3c913f0614da3e44fb298e4977777ecff3cc"
-        },
-        {
-          "position": "left",
-          "hash": "b7a9288550a53de7b1620626f50f06e1561d585118905891ab01147707923316"
-        },
-        {
-          "position": "left",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
-        },
-        {
-          "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
-        },
-        {
-          "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_efa1a2de6a",
-      "node": "raiz",
-      "theorem": "Puente (realizar) hacia raiz: Suprema Pregunta de Difusión Total 𒀭 AN/01 (360°): abarcar desde los protocolos fundacionales (Atom RFC 4287, Dublin Core, RFC 9116) hasta la web semántica (Schema.org JSON-LD) y la red agéntica (W3C DID, MCP, A2A, Base USDC) para realizar plenamente el Es (identidad) y el Está (presencia activa); lo cual se integra con se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "296a3128aa6dc21f463b8a640772bb47ed1b41f989d9e712f47f8f933039206e",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "d2ade3b5967f57d5aec461335ce60a017366cee5bb1aa3833c5ef7ad8c1fce57"
-        },
-        {
-          "position": "right",
-          "hash": "5aa5e56c9e8282de1870e0209a3d4c06a57466b6f8e391a1b409554ae510757e"
-        },
-        {
-          "position": "left",
-          "hash": "ef390e4f40be0e02444d50ae554c3c913f0614da3e44fb298e4977777ecff3cc"
-        },
-        {
-          "position": "left",
-          "hash": "b7a9288550a53de7b1620626f50f06e1561d585118905891ab01147707923316"
-        },
-        {
-          "position": "left",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
-        },
-        {
-          "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
-        },
-        {
-          "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_f4314bed46",
-      "node": "regeneracion",
-      "theorem": "Puente (junto) hacia regeneracion: Development es el tercer álbum de la banda de Nu metal Nonpoint, también siendo su último álbum lanzado junto a MCA Records; lo cual se integra con \"gran vehículo\", o bodhisattvayāna, \"vehículo del bodhisattva\" es, junto con theravada, una de las dos ramas principales del budismo y un término para la clasificación de las filosofías y prácticas budistas.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "22457bdf7536d5071229e2cf63090777b9d2f18119ada366b7ae0d15086a25d6",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "e5013a20f40682eb11ecccb63c3c8ae32b38a820a58e6a24296d715be89564fd"
-        },
-        {
-          "position": "left",
-          "hash": "b1905bd168754559322a3f8f568e82142b25c16a32285d8db8897569a294e52e"
-        },
-        {
-          "position": "right",
-          "hash": "4f566982dcdff5727b8adde1a55479df9a145ef82988c29e048b6e65fe084edd"
-        },
-        {
-          "position": "left",
-          "hash": "b7a9288550a53de7b1620626f50f06e1561d585118905891ab01147707923316"
-        },
-        {
-          "position": "left",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
-        },
-        {
-          "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
-        },
-        {
-          "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_6002b4875626",
-      "node": "garganta",
-      "theorem": "Frontera Cientifica [arXiv math.CT]: The Adams spectral sequence in homotopy type theory — The Adams spectral sequence is the main tool for computing the stable homotopy groups.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "e5013a20f40682eb11ecccb63c3c8ae32b38a820a58e6a24296d715be89564fd",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "22457bdf7536d5071229e2cf63090777b9d2f18119ada366b7ae0d15086a25d6"
-        },
-        {
-          "position": "left",
-          "hash": "b1905bd168754559322a3f8f568e82142b25c16a32285d8db8897569a294e52e"
-        },
-        {
-          "position": "right",
-          "hash": "4f566982dcdff5727b8adde1a55479df9a145ef82988c29e048b6e65fe084edd"
-        },
-        {
-          "position": "left",
-          "hash": "b7a9288550a53de7b1620626f50f06e1561d585118905891ab01147707923316"
-        },
-        {
-          "position": "left",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
-        },
-        {
-          "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
-        },
-        {
-          "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_066653e47c",
-      "node": "regeneracion",
-      "theorem": "Puente (invariante) hacia regeneracion: todo fallo binario, sintáctico o de cuota se neutraliza mediante restauración determinista hacia el último invariante SAT_100; lo cual se integra con [HEADLESS-SAT100 · GEN #264192] [HEADLESS-SAT100 · GEN #14192] Un ilustrador en femenino, ilustra ⋈ [HEADLESS-SAT100 · GEN #14442] Se llama caja del escenario al con ⇒ INVARIANTE.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "9e7c7f24dce3e0f349b0f72d392547498268195a29cf7b4d43ab1d21b4f9f6b6",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "e1506387c3d43bbe083e466d3c5170bc868bce1eacf3d6c1dcbfc3fa1123edb7"
-        },
-        {
-          "position": "right",
-          "hash": "e01ac1720e823317936cd8705003b69c08ec0917c9c6818dd32ecb3d9f3356f2"
-        },
-        {
-          "position": "right",
-          "hash": "4f566982dcdff5727b8adde1a55479df9a145ef82988c29e048b6e65fe084edd"
-        },
-        {
-          "position": "left",
-          "hash": "b7a9288550a53de7b1620626f50f06e1561d585118905891ab01147707923316"
-        },
-        {
-          "position": "left",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
-        },
-        {
-          "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
-        },
-        {
-          "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "lrn_2070320b2e87",
-      "node": "garganta",
-      "theorem": "La Teoría de juegos se divide en dos grandes ramas, Teoría de Juegos No Cooperativos y la Teoría de Juegos Cooperativos, otras divisiones del campo se caracterizan por la estructura del juego.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "e1506387c3d43bbe083e466d3c5170bc868bce1eacf3d6c1dcbfc3fa1123edb7",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "9e7c7f24dce3e0f349b0f72d392547498268195a29cf7b4d43ab1d21b4f9f6b6"
-        },
-        {
-          "position": "right",
-          "hash": "e01ac1720e823317936cd8705003b69c08ec0917c9c6818dd32ecb3d9f3356f2"
-        },
-        {
-          "position": "right",
-          "hash": "4f566982dcdff5727b8adde1a55479df9a145ef82988c29e048b6e65fe084edd"
-        },
-        {
-          "position": "left",
-          "hash": "b7a9288550a53de7b1620626f50f06e1561d585118905891ab01147707923316"
-        },
-        {
-          "position": "left",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
-        },
-        {
-          "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
-        },
-        {
-          "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "lrn_d3b3b5b546f9",
-      "node": "raiz",
-      "theorem": "Fue desarrollada inicialmente por Ernst Zermelo, Émile Borel, John von Neumann y Oskar Morgenstern; mientras su primera formulación implícita fue presentada por Antoine Augustin Cournot.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "1d60c8ae795746e26edb7cf905bcc5b4158026c29b81f66d6314ed0fff79261d",
-      "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "d4c69e69c6b4e3d743266fde230e35f3fde5c56ec3e049ef6db5652f70a18011"
-        },
-        {
-          "position": "left",
-          "hash": "c2fc78479435cbb7c4f19cb008b09c5f40c91ec70c7bf1d67bd3f8f589a43433"
-        },
-        {
-          "position": "left",
-          "hash": "084606b8475fa65c8a970a0e596959afa191461e42c6a984ff98300726ebe073"
-        },
-        {
-          "position": "right",
-          "hash": "9d33597b31fe65eb6632a7b1d89d42b0aa2cd6606edd6bcec3e3de55d736a034"
-        },
-        {
-          "position": "left",
-          "hash": "4d54c00792d19d4cdf256447f6e02c0b18f329b1ce372dec667f577d8dff6aa2"
-        },
-        {
-          "position": "left",
-          "hash": "30c676fb0b849f678eb8c7d58d214f9bb76d7500688640d8d2739d9efb3e93ee"
-        },
-        {
-          "position": "right",
-          "hash": "9b8383b08c15d9e27489679fd64c713571468a3ed9686e3c900b5e72e747b109"
-        },
-        {
-          "position": "right",
-          "hash": "ce5e6b9105f2dc83d74bb9bad51108b311215a49e7cb9750dff3631cadf2abe0"
-        },
-        {
-          "position": "right",
-          "hash": "a2df3b365fb909372d087074b42b4844198343f109e974506fa8437586f83b27"
+          "hash": "c5d9f9c2dc60f77cd8a84379f456335219aa48cc5585a1377bf5ab5893ae8271"
         },
         {
           "position": "left",

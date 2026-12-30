@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282323,
+  "gen": 282325,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (filosof) hacia base: La epistemología es la rama de la filosofía que se relaciona con el problema de \"cómo conocemos\"; lo cual se integra con se le conoce sobre todo por su labor como intérprete y popularizador de las filosofías asiáticas para la audiencia occidental.",
-  "certificate_id": "CERT-AN01-DB3CD918F185",
+  "verified_proposition": "La ecuación de Schrödinger desempeña, en la mecánica cuántica, el papel que las leyes de Newton y la conservación de la energía desempeñan en la mecánica clásica.",
+  "certificate_id": "CERT-AN01-761C7D0BA171",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-30T04:40:41Z"
+  "updated_at": "2026-12-30T05:39:07Z"
 }

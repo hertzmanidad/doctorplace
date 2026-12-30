@@ -1,9 +1,9 @@
 {
   "shard": "4_sacro",
   "harmonic_hz": 417,
-  "count": 35,
-  "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
-  "updated_utc": "2026-12-30T04:40:45.265143+00:00",
+  "count": 36,
+  "merkle_root": "e6db6065cf0766d2696ca545c8dfaa046c2512068b82581306342a987421acef",
+  "updated_utc": "2026-12-30T05:39:12.930030+00:00",
   "axioms": [
     {
       "id": "1ba1a823aa152335",
@@ -249,6 +249,13 @@
       "theorem": "Epistemologia was a biannual peer-reviewed academic journal of philosophy.",
       "sat": "SAT_100",
       "sha256": "4aa003caa3918fa11525cb3e3b7b8bd6cb7b63e87c6dc3279c276211d0acdd86"
+    },
+    {
+      "id": "lrn_c923a339080c",
+      "node": "sacro",
+      "theorem": "La mecánica cuántica es la rama de la física que estudia la naturaleza a escalas espaciales pequeñas, los sistemas atómicos, subatómicos, sus interacciones con la radiación electromagnética y otras fuerzas, en términos de cantidades observables.",
+      "sat": "SAT_100",
+      "sha256": "8a50e3a15249514dea77ffc8618995137682b747b723c224d29daa290b9ad9c3"
     }
   ]
 }
