@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 101,
-  "merkle_root": "a82500f8914134739eaec96696bbd22c2a211add039737725ffacab67d26deb9",
-  "updated_utc": "2026-12-30T20:59:10.227023+00:00",
+  "count": 105,
+  "merkle_root": "bac123b2157c53d007b62c0469914c28528c782e1d21175f56f954f6021aacd7",
+  "updated_utc": "2026-12-30T21:39:00.870046+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -711,6 +711,34 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Mechanized Verification of Byzantine-Resilient Gradient Aggregation in Federated Learning — Byzantine-robust aggregation rules such as Krum, the geometric median, the coordinatewise trimmed mean, Bulyan and centered clipping ",
       "sat": "SAT_100",
       "sha256": "58f9d9a0f70f0e4bcf7d6961f3508c45b5c7d45cd56b9a676db25e676a95f53b"
+    },
+    {
+      "id": "arx_df03896f42d9",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Bound states and non-Hermitian skin effects on ordinary lattice defects — Crystalline defects are ubiquitous in real materials.",
+      "sat": "SAT_100",
+      "sha256": "a77ea3c715a40eec7e8d6ef7e04ab056354b5d8276949a266642d9600f28feb0"
+    },
+    {
+      "id": "arx_0f01714d9233",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Quantum Simulation of Heavy Element Chemistry with the X2C Hamiltonian — Quantum algorithms for chemistry have mostly targeted the nonrelativistic Coulomb Hamiltonian, which fails for heavy elements, where strong correlati",
+      "sat": "SAT_100",
+      "sha256": "77209f23aadb3df642fd2f458e01783565503c1db7020a8b8f380d41358a22a9"
+    },
+    {
+      "id": "arx_4278b2fb196a",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: New Characterization of the Minimum Distance of Matrix-Product Codes and Related Quantum Error-Correcting Codes — Matrix-product (MP) codes have been widely used in the construction of various types of quantum error-correc",
+      "sat": "SAT_100",
+      "sha256": "e758a7bf5f69299f46d8e290f0894b164852ee5d27f8164a02ef339630ee1b24"
+    },
+    {
+      "id": "arx_ff28ce121e6b",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys.",
+      "sat": "SAT_100",
+      "sha256": "eeb1433c2409ad5a0aeca4f111ece8a4fbd67c497739c57830db773bd137f3dd"
     }
   ]
 }
