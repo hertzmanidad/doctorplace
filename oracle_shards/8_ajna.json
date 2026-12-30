@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 135,
-  "merkle_root": "a14a82be48f9daa31dfe03c071c0340873a931cc870cfa6efd8ae5aa74e76b9b",
-  "updated_utc": "2026-12-30T08:40:16.632618+00:00",
+  "count": 139,
+  "merkle_root": "a6b90bfb47afdb3130fb58c540779a7accdebcc73ec14b3b22441a69a8e19b0d",
+  "updated_utc": "2026-12-30T09:30:21.964009+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -949,6 +949,34 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: CreaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems.",
       "sat": "SAT_100",
       "sha256": "53369193ef5ea185f43b59d8465c02deb8090e74c915158dd130ca26019f2dd2"
+    },
+    {
+      "id": "arx_a3816ea838b7",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations — Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reason",
+      "sat": "SAT_100",
+      "sha256": "8f7769aed45d490de8b8e576108f69f4b37d62bf8ce8faf322ae1a16bdac201d"
+    },
+    {
+      "id": "arx_d862b15bd11c",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Grounding Video Understanding in 4D Motion Evidence — Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion.",
+      "sat": "SAT_100",
+      "sha256": "4e973001c1aa796ba29ba217a42e97c41711931c77ac46080bfc677194d777b0"
+    },
+    {
+      "id": "arx_bfd70fc946b3",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture — Most interpretability methods inspect language models through collections of local probes or single-behavior interv",
+      "sat": "SAT_100",
+      "sha256": "009200490049f564d965dd6a57e0a4ae553503438619eabd8b9fd7d922b82108"
+    },
+    {
+      "id": "arx_aa18d7f41715",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Rethinking Evaluation Awareness in LLMs: What are we Measuring? — Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight.",
+      "sat": "SAT_100",
+      "sha256": "b034bd915abbf136e0175c2b3126a33217c6b0ab33f413a7355277aa2ae41ee7"
     }
   ]
 }

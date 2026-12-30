@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 20,
-  "merkle_root": "a14a82be48f9daa31dfe03c071c0340873a931cc870cfa6efd8ae5aa74e76b9b",
-  "updated_utc": "2026-12-30T08:40:16.632618+00:00",
+  "count": 21,
+  "merkle_root": "a6b90bfb47afdb3130fb58c540779a7accdebcc73ec14b3b22441a69a8e19b0d",
+  "updated_utc": "2026-12-30T09:30:21.964009+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -144,6 +144,13 @@
       "theorem": "Las partículas con esta propiedad pueden pertenecer a dos tipos distintos: fermiones o bosones.",
       "sat": "SAT_100",
       "sha256": "38c1b84eb815da4d00cb77f58fe2194a6237a70c5127b75c6b434ee0ae1ca51a"
+    },
+    {
+      "id": "self_disc_6377bec1dd",
+      "node": "raiz",
+      "theorem": "Puente (refiere) hacia raiz: En su sentido más general, la palabra «mundo» se refiere a la totalidad de entidades, al conjunto de la realidad o a todo lo que fue, es y será.​ La naturaleza del mundo se ha conceptualizado de diferentes maneras en distintos ámbitos; lo cual se integra con en la metafísica contemporánea, esta cuestión se conoce como el problema diacrónico de la identidad personal.​ El problema sincrónico se refiere a la cuestión de qué características y rasgos caracterizan a una persona en un momento dado.",
+      "sat": "SAT_100",
+      "sha256": "30a603780c35e0b19d699410002a142c88557dbdbaaf25460e80e9fd0c6e6910"
     }
   ]
 }
