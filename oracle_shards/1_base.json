@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 26,
-  "merkle_root": "d83ce341df4f5e0d1d4a78b1440047f98c60a10d3a18a53b45d17e1b9d9373a0",
-  "updated_utc": "2026-12-30T22:21:37.100198+00:00",
+  "count": 27,
+  "merkle_root": "2cd0c7b0292491a5ab092050572e07e8143165d0a64a79034e89000298a115b8",
+  "updated_utc": "2026-12-30T23:04:07.803683+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -186,6 +186,13 @@
       "theorem": "Puente (concepto) hacia base: El amor es un concepto universal relativo a la afinidad o armonía entre seres, definido de diversas formas según las diferentes ideologías y puntos de vista artístico, científico, filosófico, y religioso; lo cual se integra con el concepto de los Diez reinos espirituales forma parte de la creencia budista de que existen diez estados en la vida a los que los sentimientos están sujetos en cada momento, y/o en los cuales se puede nacer.",
       "sat": "SAT_100",
       "sha256": "fc66df6b150064c0dc15cea6b38b8548080f67283b618645a9d53fd5cb1d9078"
+    },
+    {
+      "id": "self_disc_02a3fa9f8c",
+      "node": "base",
+      "theorem": "Puente (tambi) hacia base: El viaje a través del tiempo, también denominado viaje transtemporal, es un concepto que alude al desplazamiento hacia adelante o hacia atrás en diferentes puntos del tiempo, de forma análoga al desplazamiento en el espacio; lo cual se integra con melkor, también llamado Morgoth, Bauglir o Belegurth, es un personaje ficticio del universo fantástico creado por el escritor J.",
+      "sat": "SAT_100",
+      "sha256": "284d63ee32bbf658a7dbbac649aaa513590e34f8c395c5cc2bb491498f7d59a9"
     }
   ]
 }

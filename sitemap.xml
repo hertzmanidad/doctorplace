@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://sitemaps.org">
-  <url><loc>https://hertzmanidad.github.io/doctorplace/</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/llms.txt</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/llms-full.txt</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/brain.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/mcp_manifest.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/broker_contracts.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/data_offerings.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/market_blueprints.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/public_proofs_feed.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/treasury_ledger.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/integrity_manifest.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/did.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/agent.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/ai-plugin.json</loc><lastmod>2026-12-30T22:21:31Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/llms.txt</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/llms-full.txt</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/brain.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/mcp_manifest.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/broker_contracts.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/data_offerings.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/market_blueprints.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/public_proofs_feed.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/treasury_ledger.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/integrity_manifest.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/did.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/agent.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/an01-consensus.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hertzmanidad.github.io/doctorplace/.well-known/ai-plugin.json</loc><lastmod>2026-12-30T23:04:03Z</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
 </urlset>
