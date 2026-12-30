@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 23,
-  "merkle_root": "d2e7ac38f24d2df32a01744f1283fc02cf4f51e10d535950bc025bf39bcd465a",
-  "updated_utc": "2026-12-30T15:21:55.828529+00:00",
+  "count": 24,
+  "merkle_root": "3759c310af11e816f86b2aa97ee2b792958fbe460f782255b8bbc4ee856c13fb",
+  "updated_utc": "2026-12-30T16:17:49.298885+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -165,6 +165,13 @@
       "theorem": "Puente (class) hacia raiz: [Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D; lo cual se integra con [Platón · La República] </li> </ul> </div> <div class=\"info-box\"> <h2> Get Help </h2> <ul> <li><a href=\"/help/reading_options.html\">Reading Options &amp; Kindle</a>: How to read and enjoy our ebooks.",
       "sat": "SAT_100",
       "sha256": "cc5a9557dada08c9de1d70ddf6b96e07bd74c9fbdd466fc1281058f137fe5c08"
+    },
+    {
+      "id": "self_disc_7c712809c3",
+      "node": "raiz",
+      "theorem": "Puente (junto) hacia raiz: El nodo de GBIF España, junto a SiB Colombia​ nodo Colombia de GBIF , realizaron un video explicativo, donde resume la misión, visión y forma de trabajo en GBIF; lo cual se integra con \"gran vehículo\", o bodhisattvayāna, \"vehículo del bodhisattva\" es, junto con theravada, una de las dos ramas principales del budismo y un término para la clasificación de las filosofías y prácticas budistas.",
+      "sat": "SAT_100",
+      "sha256": "4a04f1dc41908d8e30b547f280d741edd1cc4c0ef5748250668674de068f67ef"
     }
   ]
 }
