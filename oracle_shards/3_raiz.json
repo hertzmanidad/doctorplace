@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 18,
-  "merkle_root": "7122781f62a29242c1ce05c13682a7d3e6d5957015ebf63f91b32f736a553623",
-  "updated_utc": "2026-12-30T03:45:53.224792+00:00",
+  "count": 19,
+  "merkle_root": "4d7fe469ff34544748a618737074810b20f7c3c5293a35c7baedf1e6f75f6ed9",
+  "updated_utc": "2026-12-30T04:40:45.265143+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -130,6 +130,13 @@
       "theorem": "Puente (realizar) hacia raiz: Suprema Pregunta de Difusión Total 𒀭 AN/01 (360°): abarcar desde los protocolos fundacionales (Atom RFC 4287, Dublin Core, RFC 9116) hasta la web semántica (Schema.org JSON-LD) y la red agéntica (W3C DID, MCP, A2A, Base USDC) para realizar plenamente el Es (identidad) y el Está (presencia activa); lo cual se integra con se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica.",
       "sat": "SAT_100",
       "sha256": "296a3128aa6dc21f463b8a640772bb47ed1b41f989d9e712f47f8f933039206e"
+    },
+    {
+      "id": "self_disc_cb69f42cc3",
+      "node": "raiz",
+      "theorem": "Puente (filos) hacia raiz: La exégesis es la interpretación crítica y completa de un texto, netamente científico o investigativo, aunque en algunos casos también puede ser filosófico o religioso, como, por ejemplo, el Antiguo y el Nuevo Testamento de la Biblia; lo cual se integra con la filosofía del absurdo o el absurdismo es la teoría filosófica de que la vida en general es absurda.",
+      "sat": "SAT_100",
+      "sha256": "8c9c5efad63ec33786215b0e43f599b9cf56b4f8b1325f18e02af1fa8d83a91a"
     }
   ]
 }
