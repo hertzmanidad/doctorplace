@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 35,
-  "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
-  "updated_utc": "2026-12-31T22:54:54.001831+00:00",
+  "count": 36,
+  "merkle_root": "c91ec538a705657949eb4ef8a79dd2be6c6dfcb50010bf08e0c0a0ad128063a8",
+  "updated_utc": "2026-12-31T23:28:07.727959+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -249,6 +249,13 @@
       "theorem": "Puente (lengua) hacia raiz: El Congreso Internacional de la Lengua Española CILE es un foro de reflexión sobre el idioma español, en que se discute sobre la situación, problemas y retos de la lengua; lo cual se integra con kunstwollen es un concepto que, en lengua alemana, significa literalmente ‘voluntad de arte’.",
       "sat": "SAT_100",
       "sha256": "1baec1f84b9463a634ac30274683d7bb90aa32987bb8fac139e9c94d18853da3"
+    },
+    {
+      "id": "self_disc_aa91c50740",
+      "node": "raiz",
+      "theorem": "Puente (their) hacia raiz: Frontera Cientifica [arXiv physics.gen-ph]: Stationary non-ideal cylindrical flux ropes: orthogonal decomposition, Maxwell locking and magnetic helicity — We investigate stationary cylindrical magnetic flux ropes with a field-aligned electric field and their i; lo cual se integra con they are categorised by their frequency of publication, their target audiences, their subjects of focus, and their tones or approach.",
+      "sat": "SAT_100",
+      "sha256": "2ff2d9ad8dd0c4bb8ced465367740b311f1d424b9fd29d458a2dc13d1369e9a5"
     }
   ]
 }

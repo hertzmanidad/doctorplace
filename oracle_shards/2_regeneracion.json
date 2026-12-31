@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 35,
-  "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
-  "updated_utc": "2026-12-31T22:54:54.001831+00:00",
+  "count": 36,
+  "merkle_root": "c91ec538a705657949eb4ef8a79dd2be6c6dfcb50010bf08e0c0a0ad128063a8",
+  "updated_utc": "2026-12-31T23:28:07.727959+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -249,6 +249,13 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Simple Message Passing for Bottleneck Assignment: Synchronous and Asynchronous Guarantees via a Boolean Reduction — In the bottleneck assignment problem (BAP), the goal is to find a perfect matching of a weighted bipartite gr; lo cual se integra con boolean compactness — We say that a space $X$ in a cartesian closed category of topological spaces is boolean compact if the universal quantifier $2^X \\to 2$ is continuous, where $2$ is the two-point discrete space, $2^X$ i.",
       "sat": "SAT_100",
       "sha256": "79b89e96925a652ee89e7faed7aef0a30ebec6a6ff2ccdaea52ae48de60caa3d"
+    },
+    {
+      "id": "self_disc_1c05208e15",
+      "node": "regeneracion",
+      "theorem": "Puente (aquella) hacia regeneracion: La técnica literaria es aquella que permite realizar diferentes modalizaciones dentro de un texto narrativo; lo cual se integra con el término inventor se refiere a aquella persona que inventa, aporta el desarrollo intelectual de un invento.",
+      "sat": "SAT_100",
+      "sha256": "01a218ce60a0271c788f2966ad6df2efce6f589d1c64779522ad4f5b647c8200"
     }
   ]
 }
