@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 29,
-  "merkle_root": "faba4c7b2e1308d6beb6a1551c7daf8fe7afeaab8ce73cd2f79160c1fa534f23",
-  "updated_utc": "2026-12-31T05:26:10.461611+00:00",
+  "count": 30,
+  "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+  "updated_utc": "2026-12-31T06:21:19.608685+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -207,6 +207,13 @@
       "theorem": "Puente (arxiv) hacia base: Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
       "sat": "SAT_100",
       "sha256": "cc2200ec092243717a96197ab0aa479ecc8ec36889e3490c841f16bdf90183ec"
+    },
+    {
+      "id": "self_disc_245fa5f10a",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry; lo cual se integra con constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
+      "sat": "SAT_100",
+      "sha256": "3ab656d555c7270d9407bd136eaabc71943900d323a04523f721bddb5d491e53"
     }
   ]
 }

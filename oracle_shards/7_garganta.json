@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 129,
-  "merkle_root": "faba4c7b2e1308d6beb6a1551c7daf8fe7afeaab8ce73cd2f79160c1fa534f23",
-  "updated_utc": "2026-12-31T05:26:10.461611+00:00",
+  "count": 133,
+  "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+  "updated_utc": "2026-12-31T06:21:19.608685+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -907,6 +907,34 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: A Larson-Sweedler theorem for Hopf monads — We prove a theorem of Larson-Sweedler type for Hopf monads on rigid monoidal categories.",
       "sat": "SAT_100",
       "sha256": "eebed11a8148baab011c090ece3e2574908ba9a3e3264ef3c97b5ea2ae40a968"
+    },
+    {
+      "id": "arx_5ccb28f7121d",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Definable subcategories of compactly generated triangulated categories — We prove that a subcategory of a compactly generated triangulated category is definable, i.e.\\ it is the class of zeros of a set of coherent functors,",
+      "sat": "SAT_100",
+      "sha256": "a4e0d049d58e2b4de7c53e3cbc78c1244012bfd0addf741eb122c9e631914593"
+    },
+    {
+      "id": "arx_6ae8454b81a0",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Boolean compactness — We say that a space $X$ in a cartesian closed category of topological spaces is boolean compact if the universal quantifier $2^X \\to 2$ is continuous, where $2$ is the two-point discrete space, $2^X$ i",
+      "sat": "SAT_100",
+      "sha256": "16a46ed9e6cf70370723ab60dc52557fcc7cbc1e0b44687795178f2e4183c896"
+    },
+    {
+      "id": "arx_c7b5da0a84b8",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry.",
+      "sat": "SAT_100",
+      "sha256": "9288655e3b1e45f92c33614e544fea4d92754d14a4ae4bc42106eea9a4297f83"
+    },
+    {
+      "id": "arx_2223d1c5c353",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: A note on nilpotence theorems in tensor triangular geometry — In this note, we prove an abstract version of the nilpotence theorem in tensor triangular geometry.",
+      "sat": "SAT_100",
+      "sha256": "5e7fe809d277080da3e4357f79303d4d0c2e40e5038b5c14f61efe948b70b378"
     }
   ]
 }
