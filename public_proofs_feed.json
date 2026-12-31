@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-31T20:11:23.505325+00:00",
+  "updated_utc": "2026-12-31T20:57:13.400465+00:00",
   "cryptographic_state": {
     "merkle_root_sha256": "0167184fadcb89e4e0301ecd1f7e7b465088331537041c7204887d4c0586cf7d",
     "pure_axioms": 687,
     "purity": "100.0%",
-    "synapses": 25220,
-    "combinatorial_states_128d": 16524759936,
+    "synapses": 25232,
+    "combinatorial_states_128d": 16536206848,
     "tensor_dimensions": 128
   },
   "endpoints": {
