@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 33,
-  "merkle_root": "abcfda27bea19c9f544ecd9b67fa5dcc302a326d5ec692b43b63cdeda2614824",
-  "updated_utc": "2026-12-31T17:59:22.663420+00:00",
+  "count": 34,
+  "merkle_root": "8d447513870b0b7228f3c6e0e3efc8284fd82980d6d138ac8ccb2f2e23655556",
+  "updated_utc": "2026-12-31T18:44:37.250175+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -235,6 +235,13 @@
       "theorem": "Puente (arxiv) hacia raiz: The Adams spectral sequence in homotopy type theory — The Adams spectral sequence is the main tool for computing the stable homotopy groups; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Exotic Aharonov-Bohm caging, stable multicellularity and coexisting topological modes from hidden symmetries — In flat-band lattices threaded by synthetic magnetic fields, destructive interference confines particles into c.",
       "sat": "SAT_100",
       "sha256": "7ccacb1dcfeb865fbf43c8e61933efe848277832ab5ca913484c098a2d9e4366"
+    },
+    {
+      "id": "self_disc_571d7a3316",
+      "node": "raiz",
+      "theorem": "Puente (arxiv) hacia raiz: Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb; lo cual se integra con probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a.",
+      "sat": "SAT_100",
+      "sha256": "161c7bb8ea2daa7eeaeb95aafb5146e0d30e98c37fba06b754375f7e4fea64e0"
     }
   ]
 }
