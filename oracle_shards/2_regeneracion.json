@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 29,
-  "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
-  "updated_utc": "2026-12-31T06:21:19.608685+00:00",
+  "count": 30,
+  "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
+  "updated_utc": "2026-12-31T07:44:01.546278+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -207,6 +207,13 @@
       "theorem": "Puente (filos) hacia regeneracion: No obstante lo anterior, poco a poco el problema de la intuición ha ido derivando desde el campo de la especulación filosófica al campo de la ciencia positiva, siendo considerado más bien un tema de investigación psicológica y neurológica; lo cual se integra con la antropología filosófica antropología: del griego, ánthropos, 'hombre', y logos, 'razón' o 'discurso'; filosófica: derivado del griego φιλεῖν fileîn , «amar», y σοφία sofía , «sabiduría» se puede entender de varias maneras.",
       "sat": "SAT_100",
       "sha256": "dc87ea1fecf4a74228eb37dcb9dd621fd4877a87cd9621301eb3274340a2b0b0"
+    },
+    {
+      "id": "self_disc_5f03f9d7d9",
+      "node": "regeneracion",
+      "theorem": "Puente (rmino) hacia regeneracion: En política, reacción es un término referido a ideologías que aspiran a instaurar un estado de cosas anterior al presente; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
+      "sat": "SAT_100",
+      "sha256": "6fa69bc9631a148085fbfc4968acd2883f3381c54aee06c70eedc735e29ef969"
     }
   ]
 }

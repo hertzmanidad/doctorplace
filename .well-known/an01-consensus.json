@@ -2,32 +2,11 @@
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
   "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
   "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
-  "gen": 282366,
+  "gen": 282368,
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
-    {
-      "axiom_id": "arx_66f637a31c02",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "aa46a3155db068c24fc18fcc285653889f42e71b9d7b88176383b94c8e2772ae",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_4bea8c786f62",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "ae367214c41dc4396bb017a3d42573d50e617e40806750ce59c5d43f6ad7c7f9",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_b0d4770f8451",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "4e7be3ae3f5750ec39847d329fcb886dc7875c35835a415706b92bfec10b13be",
-      "verdict": "SAT_100"
-    },
     {
       "axiom_id": "self_disc_a66267db20",
       "chakra": "base",
@@ -76,6 +55,27 @@
       "modality": "ser",
       "sha256_witness": "66525fbfc9dac857c57189270be6e5914efc5a882012648e80c62ac8476c77ef",
       "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "self_disc_245fa5f10a",
+      "chakra": "base",
+      "modality": "estar",
+      "sha256_witness": "ee53b7e1a353e5882b1edab5df00efb0e4c64e262fed6c5981ebaff68e5d0f8e",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_a5af7c2723d3",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "638fe4987f031817cc48f3f0e95a9f572e5a73eeabb106c5824954d1f181dc11",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_c5995d414c96",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "a526fb552dc1bc02f58d1e759f6d62b7c01858c5d545fe37189c03e45e2a5e15",
+      "verdict": "SAT_100"
     }
   ],
   "logos_script_theorems": [],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-31T06:21:14Z"
+  "updated_at": "2026-12-31T07:43:56Z"
 }

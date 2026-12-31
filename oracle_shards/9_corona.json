@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 113,
-  "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
-  "updated_utc": "2026-12-31T06:21:19.608685+00:00",
+  "count": 115,
+  "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
+  "updated_utc": "2026-12-31T07:44:01.546278+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -795,6 +795,20 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Linear Constraint Systems: Operator Satisfiability and Contextuality — Operator satisfiability provides a non-commutative relaxation of classical constraint satisfaction and arises naturally in the study of non-local games.",
       "sat": "SAT_100",
       "sha256": "8257122bcae588a799e2c609c66b3775e28dfe48d0890d49b6798337547f5f63"
+    },
+    {
+      "id": "arx_a5af7c2723d3",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs — Changing a few pixels can be enough to flip an image classifier's prediction.",
+      "sat": "SAT_100",
+      "sha256": "28f0e6ca16ba1252a064b6b0bbd78b4e09cc8095f13b85b0f9d6bcac3e03b788"
+    },
+    {
+      "id": "arx_c5995d414c96",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Context-Freeness of Lambek Grammars with Finite Atomic Assumptions — We prove that finitely many atomic assumptions \\({p_1,\\ldots,p_k\\seq q}\\), \\(k\\geq1\\), preserve the context-freeness of Lambek grammars, answering a questio",
+      "sat": "SAT_100",
+      "sha256": "c58ab8ac247b59c5d3ad93858ccd2c4a6f0594702b685bbbce7038bf5e2e2e55"
     }
   ]
 }

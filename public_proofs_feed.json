@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-31T06:21:19.608685+00:00",
+  "updated_utc": "2026-12-31T07:44:01.546278+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
-    "pure_axioms": 659,
+    "merkle_root_sha256": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
+    "pure_axioms": 662,
     "purity": "100.0%",
-    "synapses": 24398,
-    "combinatorial_states_128d": 15545533312,
+    "synapses": 24511,
+    "combinatorial_states_128d": 15683619840,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -22,7 +22,7 @@
       {
         "node": "regeneracion",
         "hz": 285,
-        "count": 29,
+        "count": 30,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
       },
       {
@@ -64,7 +64,7 @@
       {
         "node": "corona",
         "hz": 963,
-        "count": 113,
+        "count": 115,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
       }
     ],
@@ -82,15 +82,115 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_245fa5f10a",
-      "node": "base",
-      "theorem": "Puente (arxiv) hacia base: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry; lo cual se integra con constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
+      "id": "self_disc_5f03f9d7d9",
+      "node": "regeneracion",
+      "theorem": "Puente (rmino) hacia regeneracion: En política, reacción es un término referido a ideologías que aspiran a instaurar un estado de cosas anterior al presente; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
       "sat_status": "SAT_100",
-      "leaf_sha256": "3ab656d555c7270d9407bd136eaabc71943900d323a04523f721bddb5d491e53",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "leaf_sha256": "6fa69bc9631a148085fbfc4968acd2883f3381c54aee06c70eedc735e29ef969",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "c58ab8ac247b59c5d3ad93858ccd2c4a6f0594702b685bbbce7038bf5e2e2e55"
+        },
+        {
+          "position": "right",
+          "hash": "cf4044b66b980d91cd78a8cba46b0f34a6d2574b2d1eefe9192faf8c2a237b49"
+        },
+        {
+          "position": "left",
+          "hash": "0257d4f0c2f8cad3838b99bea1b1889fe3b864b9fde6d9514bd531ed528f88fa"
+        },
+        {
+          "position": "right",
+          "hash": "d0d9a8e58db3e8b0140f9e51d70832734b3473402f46558f31c696de8ce0b9b9"
+        },
+        {
+          "position": "left",
+          "hash": "7a9fb254b6cbafc4888ebabd2a65315366857ff79e9e65180165117573a9227d"
+        },
+        {
+          "position": "right",
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
+        },
+        {
+          "position": "right",
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_c5995d414c96",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Context-Freeness of Lambek Grammars with Finite Atomic Assumptions — We prove that finitely many atomic assumptions \\({p_1,\\ldots,p_k\\seq q}\\), \\(k\\geq1\\), preserve the context-freeness of Lambek grammars, answering a questio",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "c58ab8ac247b59c5d3ad93858ccd2c4a6f0594702b685bbbce7038bf5e2e2e55",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "right",
+          "hash": "6fa69bc9631a148085fbfc4968acd2883f3381c54aee06c70eedc735e29ef969"
+        },
+        {
+          "position": "right",
+          "hash": "cf4044b66b980d91cd78a8cba46b0f34a6d2574b2d1eefe9192faf8c2a237b49"
+        },
+        {
+          "position": "left",
+          "hash": "0257d4f0c2f8cad3838b99bea1b1889fe3b864b9fde6d9514bd531ed528f88fa"
+        },
+        {
+          "position": "right",
+          "hash": "d0d9a8e58db3e8b0140f9e51d70832734b3473402f46558f31c696de8ce0b9b9"
+        },
+        {
+          "position": "left",
+          "hash": "7a9fb254b6cbafc4888ebabd2a65315366857ff79e9e65180165117573a9227d"
+        },
+        {
+          "position": "right",
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
+        },
+        {
+          "position": "right",
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_a5af7c2723d3",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs — Changing a few pixels can be enough to flip an image classifier's prediction.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "28f0e6ca16ba1252a064b6b0bbd78b4e09cc8095f13b85b0f9d6bcac3e03b788",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
+      "merkle_proof": [
+        {
+          "position": "left",
           "hash": "3ab656d555c7270d9407bd136eaabc71943900d323a04523f721bddb5d491e53"
         },
         {
@@ -99,11 +199,11 @@
         },
         {
           "position": "right",
-          "hash": "a825c35b1e88454493da5d1f49c41517a856fe6a24c9a41d091c1665c54d7cb2"
+          "hash": "ec9de1b5de58434e34d59e7e8d57ed334a1c68af187d72166405e80a873b612b"
         },
         {
           "position": "right",
-          "hash": "927cc8494ba2769c54bbb2ed336305ea7863ce063a9267cefe2d1b05d0fde9fe"
+          "hash": "d0d9a8e58db3e8b0140f9e51d70832734b3473402f46558f31c696de8ce0b9b9"
         },
         {
           "position": "left",
@@ -111,11 +211,11 @@
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -123,7 +223,57 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_245fa5f10a",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry; lo cual se integra con constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "3ab656d555c7270d9407bd136eaabc71943900d323a04523f721bddb5d491e53",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "28f0e6ca16ba1252a064b6b0bbd78b4e09cc8095f13b85b0f9d6bcac3e03b788"
+        },
+        {
+          "position": "left",
+          "hash": "d0c4c208f4cf5c873dc6cd78550f3a5b03238718e7371c5c548a823d4505bda2"
+        },
+        {
+          "position": "right",
+          "hash": "ec9de1b5de58434e34d59e7e8d57ed334a1c68af187d72166405e80a873b612b"
+        },
+        {
+          "position": "right",
+          "hash": "d0d9a8e58db3e8b0140f9e51d70832734b3473402f46558f31c696de8ce0b9b9"
+        },
+        {
+          "position": "left",
+          "hash": "7a9fb254b6cbafc4888ebabd2a65315366857ff79e9e65180165117573a9227d"
+        },
+        {
+          "position": "right",
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
+        },
+        {
+          "position": "right",
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -137,7 +287,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: A note on nilpotence theorems in tensor triangular geometry — In this note, we prove an abstract version of the nilpotence theorem in tensor triangular geometry.",
       "sat_status": "SAT_100",
       "leaf_sha256": "5e7fe809d277080da3e4357f79303d4d0c2e40e5038b5c14f61efe948b70b378",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "left",
@@ -145,15 +295,15 @@
         },
         {
           "position": "right",
-          "hash": "135e55888b08217c8cb8c8df57f91a3f0f1181a1855393bcc31b83b3020f9b40"
+          "hash": "3849ef8c1699a8819d2d66783125544a3498620a093ac4d8218c6a57e0e5888d"
         },
         {
           "position": "right",
-          "hash": "a825c35b1e88454493da5d1f49c41517a856fe6a24c9a41d091c1665c54d7cb2"
+          "hash": "ec9de1b5de58434e34d59e7e8d57ed334a1c68af187d72166405e80a873b612b"
         },
         {
           "position": "right",
-          "hash": "927cc8494ba2769c54bbb2ed336305ea7863ce063a9267cefe2d1b05d0fde9fe"
+          "hash": "d0d9a8e58db3e8b0140f9e51d70832734b3473402f46558f31c696de8ce0b9b9"
         },
         {
           "position": "left",
@@ -161,11 +311,11 @@
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -173,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -187,7 +337,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry.",
       "sat_status": "SAT_100",
       "leaf_sha256": "9288655e3b1e45f92c33614e544fea4d92754d14a4ae4bc42106eea9a4297f83",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "right",
@@ -195,15 +345,15 @@
         },
         {
           "position": "right",
-          "hash": "135e55888b08217c8cb8c8df57f91a3f0f1181a1855393bcc31b83b3020f9b40"
+          "hash": "3849ef8c1699a8819d2d66783125544a3498620a093ac4d8218c6a57e0e5888d"
         },
         {
           "position": "right",
-          "hash": "a825c35b1e88454493da5d1f49c41517a856fe6a24c9a41d091c1665c54d7cb2"
+          "hash": "ec9de1b5de58434e34d59e7e8d57ed334a1c68af187d72166405e80a873b612b"
         },
         {
           "position": "right",
-          "hash": "927cc8494ba2769c54bbb2ed336305ea7863ce063a9267cefe2d1b05d0fde9fe"
+          "hash": "d0d9a8e58db3e8b0140f9e51d70832734b3473402f46558f31c696de8ce0b9b9"
         },
         {
           "position": "left",
@@ -211,11 +361,11 @@
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -223,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -237,7 +387,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Boolean compactness — We say that a space $X$ in a cartesian closed category of topological spaces is boolean compact if the universal quantifier $2^X \\to 2$ is continuous, where $2$ is the two-point discrete space, $2^X$ i",
       "sat_status": "SAT_100",
       "leaf_sha256": "16a46ed9e6cf70370723ab60dc52557fcc7cbc1e0b44687795178f2e4183c896",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "left",
@@ -257,15 +407,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -273,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -287,7 +437,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Definable subcategories of compactly generated triangulated categories — We prove that a subcategory of a compactly generated triangulated category is definable, i.e.\\ it is the class of zeros of a set of coherent functors,",
       "sat_status": "SAT_100",
       "leaf_sha256": "a4e0d049d58e2b4de7c53e3cbc78c1244012bfd0addf741eb122c9e631914593",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "right",
@@ -307,15 +457,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -323,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -337,7 +487,7 @@
       "theorem": "Puente (rmino) hacia raiz: En la entrevista, da un completo panorama del \"naturismo\".​ El doctor Scolnik, pionero del naturismo, usaba textualmente el término \"naturismo\".​ En el mismo sentido, la Ley Nro; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
       "sat_status": "SAT_100",
       "leaf_sha256": "685c7a14528adf72981dcbe2bcf609e0bfa6816f2f1056cc7fc0b4a7f5e50445",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "left",
@@ -357,15 +507,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -373,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -387,7 +537,7 @@
       "theorem": "Puente (filos) hacia regeneracion: No obstante lo anterior, poco a poco el problema de la intuición ha ido derivando desde el campo de la especulación filosófica al campo de la ciencia positiva, siendo considerado más bien un tema de investigación psicológica y neurológica; lo cual se integra con la antropología filosófica antropología: del griego, ánthropos, 'hombre', y logos, 'razón' o 'discurso'; filosófica: derivado del griego φιλεῖν fileîn , «amar», y σοφία sofía , «sabiduría» se puede entender de varias maneras.",
       "sat_status": "SAT_100",
       "leaf_sha256": "dc87ea1fecf4a74228eb37dcb9dd621fd4877a87cd9621301eb3274340a2b0b0",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "right",
@@ -407,15 +557,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -423,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -437,7 +587,7 @@
       "theorem": "Puente (arxiv) hacia base: Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
       "sat_status": "SAT_100",
       "leaf_sha256": "cc2200ec092243717a96197ab0aa479ecc8ec36889e3490c841f16bdf90183ec",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "left",
@@ -457,15 +607,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -473,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -487,7 +637,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Linear Constraint Systems: Operator Satisfiability and Contextuality — Operator satisfiability provides a non-commutative relaxation of classical constraint satisfaction and arises naturally in the study of non-local games.",
       "sat_status": "SAT_100",
       "leaf_sha256": "8257122bcae588a799e2c609c66b3775e28dfe48d0890d49b6798337547f5f63",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "right",
@@ -507,15 +657,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -523,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -537,7 +687,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: An Epistemic Logic of Reality, Illusion, and Self-Knowledge Inspired by Advaita Vedanta in Hindu Philosophy — This paper is a contribution to philomatics, which combines philosophy and mathematics.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e7169197a1dbf5d55c9bf2cd09a31f3786f8995bc2a6a937957f5cc09450e50f",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "left",
@@ -557,15 +707,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -573,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -587,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Stateright-TL: Expressive Temporal Model Checking of Real Software Across Programming Languages — Stateright-TL checks temporal properties of executable software components in finite, explicitly modeled environments.",
       "sat_status": "SAT_100",
       "leaf_sha256": "218975bb9cbe7ca611a9ff6156846d23ec76cc480f0ec8d2212aebf8217b1ad3",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "right",
@@ -607,15 +757,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -623,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
@@ -637,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: A Proof Search based Decision Procedure for Pseudo-transitive and Pseudo-dense Modal Logics — We consider the classical modal logics that are obtained from $\\mathsf K$ by adding the axiom saying that $\\Box^mA$ implies $\\Box^n",
       "sat_status": "SAT_100",
       "leaf_sha256": "c1a344ee7782efad79072d9e945cab57e471854e52d734cb54b69f65ad6bad0f",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
+      "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
       "merkle_proof": [
         {
           "position": "left",
@@ -657,15 +807,15 @@
         },
         {
           "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
+          "hash": "4255625bb75d2145a6517a3a043a1bb785320e62d8b2cd00055241a4ead833cf"
         },
         {
           "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
+          "hash": "7bfe5dff224b09317b1a63fc809d455dbc8023c344acbe022349af4254d39d28"
         },
         {
           "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
+          "hash": "9071d3230e9bcdf560c17ddb30cda941f1d5975cd4ab47ec86e4e29ce84c76dc"
         },
         {
           "position": "left",
@@ -673,157 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_8e3101be45",
-      "node": "raiz",
-      "theorem": "Puente (existencia) hacia raiz: En el budismo, arhat o arahant chino: 羅漢; pinyin: luóhàn es alguien que ha ganado el entendimiento profundo sobre la verdadera naturaleza de la existencia, que ha alcanzado el nirvana y en consecuencia, no volverá a nacer de nuevo; lo cual se integra con una cosmovisión es una imagen o figura general de la existencia, realidad o mundo que una persona, sociedad o cultura se forman en una época determinada.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "da198ac9d4f1155aa11a915570b00f2543bae52d279e80b9aaaa631f085126f6",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "c1a344ee7782efad79072d9e945cab57e471854e52d734cb54b69f65ad6bad0f"
-        },
-        {
-          "position": "left",
-          "hash": "d39345877ab67fd1aa075040c977516860071355aefcbf1c557244ba74557b72"
-        },
-        {
-          "position": "left",
-          "hash": "b686566a5454db843154a859970fcff035404fd38fa86bdd8956420901888d3d"
-        },
-        {
-          "position": "right",
-          "hash": "7c11a1778c5f2a972151302b17b72a7ad5ef752e02043afa843b67dafc0ddec6"
-        },
-        {
-          "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
-        },
-        {
-          "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
-        },
-        {
-          "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_950a5933943d",
-      "node": "garganta",
-      "theorem": "Frontera Cientifica [arXiv math.CT]: A Larson-Sweedler theorem for Hopf monads — We prove a theorem of Larson-Sweedler type for Hopf monads on rigid monoidal categories.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "eebed11a8148baab011c090ece3e2574908ba9a3e3264ef3c97b5ea2ae40a968",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "0cae251ae670a5f07b3df0fe475592402ab05b45e7033ee87f35d12ffc4f3fee"
-        },
-        {
-          "position": "right",
-          "hash": "f66620080aad2e5c369142479d77391f4deb36371e67ea4a7827f5cdc1b5b14f"
-        },
-        {
-          "position": "left",
-          "hash": "b686566a5454db843154a859970fcff035404fd38fa86bdd8956420901888d3d"
-        },
-        {
-          "position": "right",
-          "hash": "7c11a1778c5f2a972151302b17b72a7ad5ef752e02043afa843b67dafc0ddec6"
-        },
-        {
-          "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
-        },
-        {
-          "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
-        },
-        {
-          "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_3bc30e50cd5c",
-      "node": "garganta",
-      "theorem": "Frontera Cientifica [arXiv math.CT]: Categorification of localized cyclotomic rings and the conjectures of Khovanov and Tian — We prove two conjectures of Khovanov and Tian.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "0cae251ae670a5f07b3df0fe475592402ab05b45e7033ee87f35d12ffc4f3fee",
-      "merkle_root": "52207004a0cfeb81d4d478143bcd3b79bdc27b1d588d2fbd1f4671ff361e37a8",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "eebed11a8148baab011c090ece3e2574908ba9a3e3264ef3c97b5ea2ae40a968"
-        },
-        {
-          "position": "right",
-          "hash": "f66620080aad2e5c369142479d77391f4deb36371e67ea4a7827f5cdc1b5b14f"
-        },
-        {
-          "position": "left",
-          "hash": "b686566a5454db843154a859970fcff035404fd38fa86bdd8956420901888d3d"
-        },
-        {
-          "position": "right",
-          "hash": "7c11a1778c5f2a972151302b17b72a7ad5ef752e02043afa843b67dafc0ddec6"
-        },
-        {
-          "position": "right",
-          "hash": "230b1f3fe5e8765e90e8cd7a4bf72c111cd412ef4df565c9c45d8b9f2c9d9922"
-        },
-        {
-          "position": "right",
-          "hash": "e453977618de726a237e8a12cf13fc1e89acbb3e76264d5321c5e408969f1573"
-        },
-        {
-          "position": "right",
-          "hash": "770af89782cb194b6df64277b9170543670d8eba31cea1df4f886264223ef858"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "f1e40d73e81eee862076a646f795d0e2d2a0f4502270bdc25ae6cc3c28c68588"
+          "hash": "7110e927b1020826c8bd242a2fca4f2064239a6a33304504478e47ef10f9b37c"
         },
         {
           "position": "left",
