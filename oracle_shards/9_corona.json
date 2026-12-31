@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 115,
-  "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
-  "updated_utc": "2026-12-31T07:44:01.546278+00:00",
+  "count": 120,
+  "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+  "updated_utc": "2026-12-31T08:38:18.797020+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -809,6 +809,41 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Context-Freeness of Lambek Grammars with Finite Atomic Assumptions — We prove that finitely many atomic assumptions \\({p_1,\\ldots,p_k\\seq q}\\), \\(k\\geq1\\), preserve the context-freeness of Lambek grammars, answering a questio",
       "sat": "SAT_100",
       "sha256": "c58ab8ac247b59c5d3ad93858ccd2c4a6f0594702b685bbbce7038bf5e2e2e55"
+    },
+    {
+      "id": "arx_f6577838e611",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Azimuthal Hanbury Brown--Twiss effect — We provide a comprehensive description of the founding effect of quantum optics---the Hanbury Brown--Twiss (HBT) effect of photon bunching from thermal light---in terms of a coalitio",
+      "sat": "SAT_100",
+      "sha256": "3eb5d1a500a0cc04bf76e20696f669d075e1d851f8d1749b0097f5fd0a6c6f1d"
+    },
+    {
+      "id": "arx_b9cd21f1cee5",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: The Full Diagonal Clifford Hierarchy for Any Prime-Dimensional Qudit from Cyclotomic Quantum Double Codes — We realize the full diagonal Clifford hierarchy of a single logical qudit of arbitrary prime dimension $p$ using a",
+      "sat": "SAT_100",
+      "sha256": "7cea6c65405f65969152b4943bdfe45a90abac4b533f7707a377d7f0c8a91a6a"
+    },
+    {
+      "id": "arx_a123e04cf563",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Agentic exploration of topological quantum matter — Topological quantum matter exhibits anyons with fractional statistics, which has potential applications in topological quantum computation.",
+      "sat": "SAT_100",
+      "sha256": "dc2806a8768497b42ab64cc22249801ea2f2fa1c803180aaed452adfc0ceaf0b"
+    },
+    {
+      "id": "arx_2770c417b6a3",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Spacetime states, temporal entanglement and the Unruh effect — We study the Unruh effect through spacetime states, operators encoding quantum correlations across space and time.",
+      "sat": "SAT_100",
+      "sha256": "67a4e78ef81736640269dc0abd17c73b5b54fd790dcbe4a8f008b630371dc44b"
+    },
+    {
+      "id": "lrn_07fe06646b21",
+      "node": "corona",
+      "theorem": "Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.",
+      "sat": "SAT_100",
+      "sha256": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad"
     }
   ]
 }

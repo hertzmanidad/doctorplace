@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 30,
-  "merkle_root": "63b3135f17023f197cda2d3638e978f7a3dd2a30e42bcd14347e8754d7385094",
-  "updated_utc": "2026-12-31T07:44:01.546278+00:00",
+  "count": 31,
+  "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+  "updated_utc": "2026-12-31T08:38:18.797020+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -214,6 +214,13 @@
       "theorem": "Puente (rmino) hacia regeneracion: En política, reacción es un término referido a ideologías que aspiran a instaurar un estado de cosas anterior al presente; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
       "sat": "SAT_100",
       "sha256": "6fa69bc9631a148085fbfc4968acd2883f3381c54aee06c70eedc735e29ef969"
+    },
+    {
+      "id": "lrn_448c003e68a7",
+      "node": "regeneracion",
+      "theorem": "En matemáticas, la geometría diferencial es el estudio de la geometría usando las herramientas del análisis matemático y del álgebra multilineal.",
+      "sat": "SAT_100",
+      "sha256": "642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94"
     }
   ]
 }
