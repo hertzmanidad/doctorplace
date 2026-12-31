@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 28,
-  "merkle_root": "e9ee89326d7277d262af00ad97082b4a9fe70d2c20bd01e32b524720c4b53fcd",
-  "updated_utc": "2026-12-31T04:25:25.180243+00:00",
+  "count": 29,
+  "merkle_root": "faba4c7b2e1308d6beb6a1551c7daf8fe7afeaab8ce73cd2f79160c1fa534f23",
+  "updated_utc": "2026-12-31T05:26:10.461611+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -200,6 +200,13 @@
       "theorem": "Puente (existencia) hacia raiz: En el budismo, arhat o arahant chino: 羅漢; pinyin: luóhàn es alguien que ha ganado el entendimiento profundo sobre la verdadera naturaleza de la existencia, que ha alcanzado el nirvana y en consecuencia, no volverá a nacer de nuevo; lo cual se integra con una cosmovisión es una imagen o figura general de la existencia, realidad o mundo que una persona, sociedad o cultura se forman en una época determinada.",
       "sat": "SAT_100",
       "sha256": "da198ac9d4f1155aa11a915570b00f2543bae52d279e80b9aaaa631f085126f6"
+    },
+    {
+      "id": "self_disc_db8792edf9",
+      "node": "raiz",
+      "theorem": "Puente (rmino) hacia raiz: En la entrevista, da un completo panorama del \"naturismo\".​ El doctor Scolnik, pionero del naturismo, usaba textualmente el término \"naturismo\".​ En el mismo sentido, la Ley Nro; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
+      "sat": "SAT_100",
+      "sha256": "685c7a14528adf72981dcbe2bcf609e0bfa6816f2f1056cc7fc0b4a7f5e50445"
     }
   ]
 }
