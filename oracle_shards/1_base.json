@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 33,
-  "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
-  "updated_utc": "2026-12-31T15:33:19.719423+00:00",
+  "count": 34,
+  "merkle_root": "8d40e9d2cefaddcbbfffe9d7e679733d767714d66be29f3f5e8e0cd2452bb1c6",
+  "updated_utc": "2026-12-31T16:27:02.460337+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -235,6 +235,13 @@
       "theorem": "Puente (televisi) hacia base: El circuito cerrado de televisión abreviado comúnmente como CCTV es una tecnología de videovigilancia diseñada para supervisar una diversidad de ambientes y actividades; lo cual se integra con es considerada una de las mejores telenovelas en la historia de la televisión en México.​.",
       "sat": "SAT_100",
       "sha256": "408544d15489e3a067f6b52f97ef681dc3a60cb73e2cb83a82f4a5ed7c920b74"
+    },
+    {
+      "id": "self_disc_2372d996e3",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: Probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a; lo cual se integra con prisms, logarithmic prisms, and $Λ$-prisms in stable $\\infty$-categories — We develop a theory of prisms, logarithmic prisms, and $Λ$-prisms in a presentably symmetric monoidal stable $\\infty$-category $\\mathcal{C}$.",
+      "sat": "SAT_100",
+      "sha256": "70b9b19196a05b6a1b6dacc4ae8b7a6420a749a998b60fc5519cbbb992951c9a"
     }
   ]
 }
