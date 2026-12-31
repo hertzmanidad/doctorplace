@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 109,
-  "merkle_root": "e6badfe1111d01eacb03df67989b3454660b837caf8f207a1d0a23020d35dd8e",
-  "updated_utc": "2026-12-31T03:22:02.634245+00:00",
+  "count": 113,
+  "merkle_root": "e9ee89326d7277d262af00ad97082b4a9fe70d2c20bd01e32b524720c4b53fcd",
+  "updated_utc": "2026-12-31T04:25:25.180243+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -767,6 +767,34 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
       "sat": "SAT_100",
       "sha256": "22079cab99465dc2ca6c1331d05fa2d3e1046915d17cd1af040beeaec0610cf3"
+    },
+    {
+      "id": "arx_90ccd48a8dff",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: A Proof Search based Decision Procedure for Pseudo-transitive and Pseudo-dense Modal Logics — We consider the classical modal logics that are obtained from $\\mathsf K$ by adding the axiom saying that $\\Box^mA$ implies $\\Box^n",
+      "sat": "SAT_100",
+      "sha256": "c1a344ee7782efad79072d9e945cab57e471854e52d734cb54b69f65ad6bad0f"
+    },
+    {
+      "id": "arx_66f637a31c02",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Stateright-TL: Expressive Temporal Model Checking of Real Software Across Programming Languages — Stateright-TL checks temporal properties of executable software components in finite, explicitly modeled environments.",
+      "sat": "SAT_100",
+      "sha256": "218975bb9cbe7ca611a9ff6156846d23ec76cc480f0ec8d2212aebf8217b1ad3"
+    },
+    {
+      "id": "arx_4bea8c786f62",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: An Epistemic Logic of Reality, Illusion, and Self-Knowledge Inspired by Advaita Vedanta in Hindu Philosophy — This paper is a contribution to philomatics, which combines philosophy and mathematics.",
+      "sat": "SAT_100",
+      "sha256": "e7169197a1dbf5d55c9bf2cd09a31f3786f8995bc2a6a937957f5cc09450e50f"
+    },
+    {
+      "id": "arx_b0d4770f8451",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Linear Constraint Systems: Operator Satisfiability and Contextuality — Operator satisfiability provides a non-commutative relaxation of classical constraint satisfaction and arises naturally in the study of non-local games.",
+      "sat": "SAT_100",
+      "sha256": "8257122bcae588a799e2c609c66b3775e28dfe48d0890d49b6798337547f5f63"
     }
   ]
 }

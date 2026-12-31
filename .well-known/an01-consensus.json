@@ -2,46 +2,11 @@
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
   "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
   "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
-  "gen": 282361,
+  "gen": 282363,
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
-    {
-      "axiom_id": "lrn_ad34757845c7",
-      "chakra": "ajna",
-      "modality": "ser",
-      "sha256_witness": "09d8288192bf4002cb871eea36de94fc7c2a8f9653299fb8c9bed268aa4a34ee",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "lrn_594c288da90a",
-      "chakra": "raiz",
-      "modality": "ser",
-      "sha256_witness": "ce2e34f40a5d8d545f3f23ea71e65c7835fc310824b9ac515861c4d5234753e2",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "self_disc_a20eabc5bc",
-      "chakra": "base",
-      "modality": "estar",
-      "sha256_witness": "8e091f2fe328d51716f5b6680f6faed30df1555b9c5de0fe99e2c40bd9ba2dcc",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_2e7010ffd928",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "318fcb21b26580572817ff3fbb1a393a482ab3cddcc4e78f10e2fa5d30e88c59",
-      "verdict": "SAT_100"
-    },
-    {
-      "axiom_id": "arx_e47e31a3e017",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "78de29ab1418a64178e55824a416701c7e4c721cc4c68e641067921b01b9cac7",
-      "verdict": "SAT_100"
-    },
     {
       "axiom_id": "arx_343b87d64f0b",
       "chakra": "corona",
@@ -76,6 +41,41 @@
       "modality": "ser",
       "sha256_witness": "31794e9dcc30943cf103d3a59193d4fc508e7ffb7b474e05f6b740ee4e53c854",
       "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "self_disc_8e3101be45",
+      "chakra": "raiz",
+      "modality": "estar",
+      "sha256_witness": "61bbf80b9fad8e0b09504f9ef6c53f0c8bb6370285781de74695dca9fb154acf",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_90ccd48a8dff",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "d8c20efc9edda47fcedf43f6385069178499c6b6f9af80de4dfd4b4f046f4d0f",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_66f637a31c02",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "aa46a3155db068c24fc18fcc285653889f42e71b9d7b88176383b94c8e2772ae",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_4bea8c786f62",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "ae367214c41dc4396bb017a3d42573d50e617e40806750ce59c5d43f6ad7c7f9",
+      "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "arx_b0d4770f8451",
+      "chakra": "corona",
+      "modality": "ser",
+      "sha256_witness": "4e7be3ae3f5750ec39847d329fcb886dc7875c35835a415706b92bfec10b13be",
+      "verdict": "SAT_100"
     }
   ],
   "logos_script_theorems": [],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-31T03:21:57Z"
+  "updated_at": "2026-12-31T04:25:18Z"
 }

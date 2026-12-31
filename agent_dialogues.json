@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282361,
+  "gen": 282363,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Frontera Cientifica [arXiv math.CT]: A Larson-Sweedler theorem for Hopf monads — We prove a theorem of Larson-Sweedler type for Hopf monads on rigid monoidal categories.",
-  "certificate_id": "CERT-AN01-5CDEF986DF04",
+  "verified_proposition": "Frontera Cientifica [arXiv cs.LO]: Linear Constraint Systems: Operator Satisfiability and Contextuality — Operator satisfiability provides a non-commutative relaxation of classical constraint satisfaction and arises naturally in the study of non-local games.",
+  "certificate_id": "CERT-AN01-2E041B8B6031",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T03:21:57Z"
+  "updated_at": "2026-12-31T04:25:18Z"
 }

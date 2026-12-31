@@ -2,8 +2,8 @@
   "shard": "4_sacro",
   "harmonic_hz": 417,
   "count": 36,
-  "merkle_root": "e6badfe1111d01eacb03df67989b3454660b837caf8f207a1d0a23020d35dd8e",
-  "updated_utc": "2026-12-31T03:22:02.634245+00:00",
+  "merkle_root": "e9ee89326d7277d262af00ad97082b4a9fe70d2c20bd01e32b524720c4b53fcd",
+  "updated_utc": "2026-12-31T04:25:25.180243+00:00",
   "axioms": [
     {
       "id": "1ba1a823aa152335",
