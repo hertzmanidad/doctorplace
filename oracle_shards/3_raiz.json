@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 27,
-  "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
-  "updated_utc": "2026-12-31T02:26:41.194490+00:00",
+  "count": 28,
+  "merkle_root": "e6badfe1111d01eacb03df67989b3454660b837caf8f207a1d0a23020d35dd8e",
+  "updated_utc": "2026-12-31T03:22:02.634245+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -193,6 +193,13 @@
       "theorem": "Esto da lugar a nuevas puertas lógicas que hacen posibles nuevos algoritmos.",
       "sat": "SAT_100",
       "sha256": "3e1f1a4e2b9b377861b01a41be70f30b0e5b1d12a4025d82705d47139743981a"
+    },
+    {
+      "id": "self_disc_8e3101be45",
+      "node": "raiz",
+      "theorem": "Puente (existencia) hacia raiz: En el budismo, arhat o arahant chino: 羅漢; pinyin: luóhàn es alguien que ha ganado el entendimiento profundo sobre la verdadera naturaleza de la existencia, que ha alcanzado el nirvana y en consecuencia, no volverá a nacer de nuevo; lo cual se integra con una cosmovisión es una imagen o figura general de la existencia, realidad o mundo que una persona, sociedad o cultura se forman en una época determinada.",
+      "sat": "SAT_100",
+      "sha256": "da198ac9d4f1155aa11a915570b00f2543bae52d279e80b9aaaa631f085126f6"
     }
   ]
 }

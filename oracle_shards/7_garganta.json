@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 127,
-  "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
-  "updated_utc": "2026-12-31T02:26:41.194490+00:00",
+  "count": 129,
+  "merkle_root": "e6badfe1111d01eacb03df67989b3454660b837caf8f207a1d0a23020d35dd8e",
+  "updated_utc": "2026-12-31T03:22:02.634245+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -893,6 +893,20 @@
       "theorem": "La computación cuántica o informática cuántica es un paradigma de computación distinto al de la informática clásica.",
       "sat": "SAT_100",
       "sha256": "3d7efa8f3f97d4dedbe24ba3114a1a5fc176ea2f727557a23016ca791d99160d"
+    },
+    {
+      "id": "arx_3bc30e50cd5c",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Categorification of localized cyclotomic rings and the conjectures of Khovanov and Tian — We prove two conjectures of Khovanov and Tian.",
+      "sat": "SAT_100",
+      "sha256": "0cae251ae670a5f07b3df0fe475592402ab05b45e7033ee87f35d12ffc4f3fee"
+    },
+    {
+      "id": "arx_950a5933943d",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: A Larson-Sweedler theorem for Hopf monads — We prove a theorem of Larson-Sweedler type for Hopf monads on rigid monoidal categories.",
+      "sat": "SAT_100",
+      "sha256": "eebed11a8148baab011c090ece3e2574908ba9a3e3264ef3c97b5ea2ae40a968"
     }
   ]
 }
