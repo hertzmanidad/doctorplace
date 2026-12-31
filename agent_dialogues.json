@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282385,
+  "gen": 282387,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (arxiv) hacia base: Probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a; lo cual se integra con prisms, logarithmic prisms, and $Λ$-prisms in stable $\\infty$-categories — We develop a theory of prisms, logarithmic prisms, and $Λ$-prisms in a presentably symmetric monoidal stable $\\infty$-category $\\mathcal{C}$.",
-  "certificate_id": "CERT-AN01-4A3C36ECF05F",
+  "verified_proposition": "Puente (filosof) hacia regeneracion: Los siete rayos es un concepto que han utilizado varias religiones y filosofías esotéricas tanto en la cultura occidental como en la India desde al menos el siglo VI a; lo cual se integra con en filosofía, el conceptualismo es una doctrina que se encuentra a medio camino entre el nominalismo y el realismo.",
+  "certificate_id": "CERT-AN01-9D26EDBF216C",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T17:17:07Z"
+  "updated_at": "2026-12-31T17:59:16Z"
 }
