@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282374,
+  "gen": 282376,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (entidad) hacia raiz: वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo; lo cual se integra con en filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad.",
-  "certificate_id": "CERT-AN01-8629FD47320D",
+  "verified_proposition": "Puente (filos) hacia base: No obstante lo anterior, poco a poco el problema de la intuición ha ido derivando desde el campo de la especulación filosófica al campo de la ciencia positiva, siendo considerado más bien un tema de investigación psicológica y neurológica; lo cual se integra con la terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales.",
+  "certificate_id": "CERT-AN01-82E3BD5E2DAF",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T11:16:08Z"
+  "updated_at": "2026-12-31T11:58:34Z"
 }
