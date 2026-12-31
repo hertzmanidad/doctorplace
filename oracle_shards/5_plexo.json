@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 72,
-  "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
-  "updated_utc": "2026-12-31T09:31:12.433848+00:00",
+  "count": 76,
+  "merkle_root": "7e4681bb6020d0d7712299becdcb4aef21be91bdf23f4573a94b9e9125c3e5d4",
+  "updated_utc": "2026-12-31T10:28:11.900597+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -508,6 +508,34 @@
       "theorem": "Su objetivo principal es explicar las propiedades macroscópicas de la materia a partir de las leyes físicas que rigen el movimiento y las interacciones a nivel atómico o molecular.",
       "sat": "SAT_100",
       "sha256": "b5bed8be45885d34e8b2dfd9613efe172979a52da0218572fd78f07b244b3ea5"
+    },
+    {
+      "id": "arx_05b5cdccec45",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Information Freshness With Energy Harvesting and Rateless Coding — We consider a status update system consisting of a source, a sampler, a monitor, and an energy harvesting battery at the sampler.",
+      "sat": "SAT_100",
+      "sha256": "12168ef0454a1680b5fadcb742a21385dba524e982ccf6e0936b4a816c182763"
+    },
+    {
+      "id": "arx_731d66a2b9bd",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: A panoramic model of quantum information in spacetime — Standard quantum information theory represents information by quantum states of physical systems.",
+      "sat": "SAT_100",
+      "sha256": "aaaf8eda4cdca3980b6bdd8012cd02d85939f21cb6e59c38bd00b44946494633"
+    },
+    {
+      "id": "arx_6e420e23e27c",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Doubly Exponential Quantum Channel Discrimination with One Qubit of Memory — Doubly exponential discrimination needs only one memory qubit.",
+      "sat": "SAT_100",
+      "sha256": "c2b498e4f53173b305d976674b84e885c6b021c33aa6e684d8c98a5dc7615bc5"
+    },
+    {
+      "id": "arx_c6a28a7bd3e8",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Simple Message Passing for Bottleneck Assignment: Synchronous and Asynchronous Guarantees via a Boolean Reduction — In the bottleneck assignment problem (BAP), the goal is to find a perfect matching of a weighted bipartite gr",
+      "sat": "SAT_100",
+      "sha256": "2bc0b922ba8ccd3a5570b5beeaef913f6f1ee865cab8a562764a624ceb05da81"
     }
   ]
 }

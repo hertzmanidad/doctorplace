@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 30,
-  "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
-  "updated_utc": "2026-12-31T09:31:12.433848+00:00",
+  "count": 31,
+  "merkle_root": "7e4681bb6020d0d7712299becdcb4aef21be91bdf23f4573a94b9e9125c3e5d4",
+  "updated_utc": "2026-12-31T10:28:11.900597+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -214,6 +214,13 @@
       "theorem": "Puente (states) hacia raiz: Although the given name has historically been given to males, females have increasingly been given the name as well in the United States; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys.",
       "sat": "SAT_100",
       "sha256": "7b32a53084a9f1c72c647378b5a925ace75a9ccf2c8a77e227e5f8792f9ba56b"
+    },
+    {
+      "id": "self_disc_fd563eec48",
+      "node": "raiz",
+      "theorem": "Puente (entidad) hacia raiz: वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo; lo cual se integra con en filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad.",
+      "sat": "SAT_100",
+      "sha256": "5fa9a65c9d0018520dc2b2d08d4c37ec3205a404bcea12f70df83e30bd37de4c"
     }
   ]
 }
