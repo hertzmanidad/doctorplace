@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282378,
+  "gen": 282379,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (filos) hacia base: No obstante lo anterior, poco a poco el problema de la intuición ha ido derivando desde el campo de la especulación filosófica al campo de la ciencia positiva, siendo considerado más bien un tema de investigación psicológica y neurológica; lo cual se integra con la terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales.",
-  "certificate_id": "CERT-AN01-49C7A31A24E4",
+  "verified_proposition": "Puente (arxiv) hacia regeneracion: Frontera Cientifica [arXiv quant-ph]: Bound states and non-Hermitian skin effects on ordinary lattice defects — Crystalline defects are ubiquitous in real materials; lo cual se integra con lattice-Theoretic Bonds: Functional Normalization and Image Factorization — We construct the category of lattice-theoretic formal contexts with bonds as morphisms and give an explicit image factorization for every bond.",
+  "certificate_id": "CERT-AN01-35EA02E161BF",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T12:50:58Z"
+  "updated_at": "2026-12-31T13:53:28Z"
 }
