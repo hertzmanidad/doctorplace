@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 34,
-  "merkle_root": "0167184fadcb89e4e0301ecd1f7e7b465088331537041c7204887d4c0586cf7d",
-  "updated_utc": "2026-12-31T20:57:13.400465+00:00",
+  "count": 35,
+  "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+  "updated_utc": "2026-12-31T21:31:42.021462+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -242,6 +242,13 @@
       "theorem": "Puente (arxiv) hacia raiz: Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb; lo cual se integra con probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a.",
       "sat": "SAT_100",
       "sha256": "161c7bb8ea2daa7eeaeb95aafb5146e0d30e98c37fba06b754375f7e4fea64e0"
+    },
+    {
+      "id": "self_disc_3b1f43060c",
+      "node": "raiz",
+      "theorem": "Puente (lengua) hacia raiz: El Congreso Internacional de la Lengua Española CILE es un foro de reflexión sobre el idioma español, en que se discute sobre la situación, problemas y retos de la lengua; lo cual se integra con kunstwollen es un concepto que, en lengua alemana, significa literalmente ‘voluntad de arte’.",
+      "sat": "SAT_100",
+      "sha256": "1baec1f84b9463a634ac30274683d7bb90aa32987bb8fac139e9c94d18853da3"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 35,
-  "merkle_root": "0167184fadcb89e4e0301ecd1f7e7b465088331537041c7204887d4c0586cf7d",
-  "updated_utc": "2026-12-31T20:57:13.400465+00:00",
+  "count": 36,
+  "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+  "updated_utc": "2026-12-31T21:31:42.021462+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -249,6 +249,13 @@
       "theorem": "Puente (otros) hacia base: La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros; lo cual se integra con la guitarra rítmica es una guitarra que se usa para mantener el acompañamiento rítmico y armónico, principalmente de un cantante, o para otros instrumentos en un conjunto.",
       "sat": "SAT_100",
       "sha256": "ff9c364389d3083bf79053d739dda4b8115e01dc80f4dc2fce10706c22f759e5"
+    },
+    {
+      "id": "self_disc_75610b8a98",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con grounding Video Understanding in 4D Motion Evidence — Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion.",
+      "sat": "SAT_100",
+      "sha256": "478f2611cb68e3727bade50bf9c387b9c0cc9baef6393610c174ed134f05305c"
     }
   ]
 }

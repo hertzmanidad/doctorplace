@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282394,
+  "gen": 282395,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
   "verified_proposition": "Puente (arxiv) hacia regeneracion: Simple Message Passing for Bottleneck Assignment: Synchronous and Asynchronous Guarantees via a Boolean Reduction — In the bottleneck assignment problem (BAP), the goal is to find a perfect matching of a weighted bipartite gr; lo cual se integra con boolean compactness — We say that a space $X$ in a cartesian closed category of topological spaces is boolean compact if the universal quantifier $2^X \\to 2$ is continuous, where $2$ is the two-point discrete space, $2^X$ i.",
-  "certificate_id": "CERT-AN01-7BF75322C735",
+  "certificate_id": "CERT-AN01-18C9E1DFEE81",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T20:57:06Z"
+  "updated_at": "2026-12-31T21:31:35Z"
 }
