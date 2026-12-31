@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 27,
-  "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-  "updated_utc": "2026-12-31T01:32:43.547779+00:00",
+  "count": 28,
+  "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+  "updated_utc": "2026-12-31T02:26:41.194490+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -193,6 +193,13 @@
       "theorem": "Puente (arxiv) hacia regeneracion: CreaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems; lo cual se integra con large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}.",
       "sat": "SAT_100",
       "sha256": "24d7b2573c7ab88a79d86428ceac1e3e62971cb31170e0c9655a6b27cc155e54"
+    },
+    {
+      "id": "self_disc_2b3a6be0df",
+      "node": "regeneracion",
+      "theorem": "Puente (puede) hacia regeneracion: Estándar (del inglés standard, «estandarte») puede hacer referencia a:TecnologíaNorma (tecnología) Estandarización Estándares web, especificaciones de la World Wide Web; lo cual se integra con la especulación se basa en la previsión y en la pre-percepción, de forma que el especulador también puede equivocarse si no prevé correctamente la evolución de los precios futuros, de forma que tendrá que vender barato algo que compró caro.",
+      "sat": "SAT_100",
+      "sha256": "f9632261887f3f16994976918aa50ee57b973fb62feeea6573a52f8dbba59fc6"
     }
   ]
 }

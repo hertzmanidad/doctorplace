@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282358,
+  "gen": 282359,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Esto da lugar a nuevas puertas lógicas que hacen posibles nuevos algoritmos.",
-  "certificate_id": "CERT-AN01-4F7796F6A30B",
+  "verified_proposition": "Frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
+  "certificate_id": "CERT-AN01-1902837BA29E",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T01:32:38Z"
+  "updated_at": "2026-12-31T02:26:36Z"
 }

@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-31T01:32:43.547779+00:00",
+  "updated_utc": "2026-12-31T02:26:41.194490+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-    "pure_axioms": 639,
+    "merkle_root_sha256": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+    "pure_axioms": 644,
     "purity": "100.0%",
-    "synapses": 23594,
-    "combinatorial_states_128d": 14558491648,
+    "synapses": 23828,
+    "combinatorial_states_128d": 14848080896,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -22,7 +22,7 @@
       {
         "node": "regeneracion",
         "hz": 285,
-        "count": 27,
+        "count": 28,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
       },
       {
@@ -64,7 +64,7 @@
       {
         "node": "corona",
         "hz": 963,
-        "count": 105,
+        "count": 109,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/9_corona.json"
       }
     ],
@@ -82,15 +82,215 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_a20eabc5bc",
-      "node": "base",
-      "theorem": "Puente (fuerzas) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con esto sucede al explicar las revoluciones políticas y sociales por la contradicción entre las fuerzas productivas y las relaciones de producción y por la lucha de clases.",
+      "id": "self_disc_2b3a6be0df",
+      "node": "regeneracion",
+      "theorem": "Puente (puede) hacia regeneracion: Estándar (del inglés standard, «estandarte») puede hacer referencia a:TecnologíaNorma (tecnología) Estandarización Estándares web, especificaciones de la World Wide Web; lo cual se integra con la especulación se basa en la previsión y en la pre-percepción, de forma que el especulador también puede equivocarse si no prevé correctamente la evolución de los precios futuros, de forma que tendrá que vender barato algo que compró caro.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "3d8d5e98919b77583c49674b4981bcc86097f51b470543feee56d3de9f56c61b",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "leaf_sha256": "f9632261887f3f16994976918aa50ee57b973fb62feeea6573a52f8dbba59fc6",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "22079cab99465dc2ca6c1331d05fa2d3e1046915d17cd1af040beeaec0610cf3"
+        },
+        {
+          "position": "left",
+          "hash": "1a23d9d3c03c65f9e2dc71593216288bf1d5dffa054b70e79ed38373648d656d"
+        },
+        {
+          "position": "right",
+          "hash": "b686566a5454db843154a859970fcff035404fd38fa86bdd8956420901888d3d"
+        },
+        {
+          "position": "right",
+          "hash": "d6ac4fa5912e69fb80d107722937313d37f2429f92c4314566ee3ee59a4beee4"
+        },
+        {
+          "position": "right",
+          "hash": "a6a17d5e457edafe337954ea98a24b5a5e98c8082f35ef14818c60f8bdbdb94f"
+        },
+        {
+          "position": "right",
+          "hash": "28e463a9b52f1cf9a318239726f11aaa9423c485dc186aa8ca20ff4c02f3c216"
+        },
+        {
+          "position": "right",
+          "hash": "b028a16cdc58c6258e3bd912e5d16750a4ca5a7158e8ecd1d08c277128830e9b"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_b348701105f3",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "22079cab99465dc2ca6c1331d05fa2d3e1046915d17cd1af040beeaec0610cf3",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "right",
+          "hash": "f9632261887f3f16994976918aa50ee57b973fb62feeea6573a52f8dbba59fc6"
+        },
+        {
+          "position": "left",
+          "hash": "1a23d9d3c03c65f9e2dc71593216288bf1d5dffa054b70e79ed38373648d656d"
+        },
+        {
+          "position": "right",
+          "hash": "b686566a5454db843154a859970fcff035404fd38fa86bdd8956420901888d3d"
+        },
+        {
+          "position": "right",
+          "hash": "d6ac4fa5912e69fb80d107722937313d37f2429f92c4314566ee3ee59a4beee4"
+        },
+        {
+          "position": "right",
+          "hash": "a6a17d5e457edafe337954ea98a24b5a5e98c8082f35ef14818c60f8bdbdb94f"
+        },
+        {
+          "position": "right",
+          "hash": "28e463a9b52f1cf9a318239726f11aaa9423c485dc186aa8ca20ff4c02f3c216"
+        },
+        {
+          "position": "right",
+          "hash": "b028a16cdc58c6258e3bd912e5d16750a4ca5a7158e8ecd1d08c277128830e9b"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_343b87d64f0b",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Exotic Aharonov-Bohm caging, stable multicellularity and coexisting topological modes from hidden symmetries — In flat-band lattices threaded by synthetic magnetic fields, destructive interference confines particles into c",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "542e7900daceb9131bcb4c65129df5af20e6f6f7fba499c6b55b894823a33872",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "d9fb8ea039476c7ba968c1a05f1a7d00d7e4e57805a1b2ce6af1ee60d3fcec72"
+        },
+        {
+          "position": "right",
+          "hash": "ded983b3a3355804504410d562c6fe6fdfb785730acc4f9ec32ad38580a1ceb5"
+        },
+        {
+          "position": "right",
+          "hash": "b686566a5454db843154a859970fcff035404fd38fa86bdd8956420901888d3d"
+        },
+        {
+          "position": "right",
+          "hash": "d6ac4fa5912e69fb80d107722937313d37f2429f92c4314566ee3ee59a4beee4"
+        },
+        {
+          "position": "right",
+          "hash": "a6a17d5e457edafe337954ea98a24b5a5e98c8082f35ef14818c60f8bdbdb94f"
+        },
+        {
+          "position": "right",
+          "hash": "28e463a9b52f1cf9a318239726f11aaa9423c485dc186aa8ca20ff4c02f3c216"
+        },
+        {
+          "position": "right",
+          "hash": "b028a16cdc58c6258e3bd912e5d16750a4ca5a7158e8ecd1d08c277128830e9b"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_e47e31a3e017",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Neural Calibration of Priors for Circuit-Level Quantum LDPC Decoding — We propose a syndrome-conditioned framework for the calibration of priors used in the decoding of error syndromes for quantum low-density parity-check ",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "d9fb8ea039476c7ba968c1a05f1a7d00d7e4e57805a1b2ce6af1ee60d3fcec72",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "542e7900daceb9131bcb4c65129df5af20e6f6f7fba499c6b55b894823a33872"
+        },
+        {
+          "position": "right",
+          "hash": "ded983b3a3355804504410d562c6fe6fdfb785730acc4f9ec32ad38580a1ceb5"
+        },
+        {
+          "position": "right",
+          "hash": "b686566a5454db843154a859970fcff035404fd38fa86bdd8956420901888d3d"
+        },
+        {
+          "position": "right",
+          "hash": "d6ac4fa5912e69fb80d107722937313d37f2429f92c4314566ee3ee59a4beee4"
+        },
+        {
+          "position": "right",
+          "hash": "a6a17d5e457edafe337954ea98a24b5a5e98c8082f35ef14818c60f8bdbdb94f"
+        },
+        {
+          "position": "right",
+          "hash": "28e463a9b52f1cf9a318239726f11aaa9423c485dc186aa8ca20ff4c02f3c216"
+        },
+        {
+          "position": "right",
+          "hash": "b028a16cdc58c6258e3bd912e5d16750a4ca5a7158e8ecd1d08c277128830e9b"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_2e7010ffd928",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb ",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "996ca7241a2fc881bf6166f300fc1e8e0a79aa3d7fae07929a27e1e1b6c8ba1f",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+      "merkle_proof": [
+        {
+          "position": "left",
           "hash": "3d8d5e98919b77583c49674b4981bcc86097f51b470543feee56d3de9f56c61b"
         },
         {
@@ -119,11 +319,61 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_a20eabc5bc",
+      "node": "base",
+      "theorem": "Puente (fuerzas) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con esto sucede al explicar las revoluciones políticas y sociales por la contradicción entre las fuerzas productivas y las relaciones de producción y por la lucha de clases.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "3d8d5e98919b77583c49674b4981bcc86097f51b470543feee56d3de9f56c61b",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "996ca7241a2fc881bf6166f300fc1e8e0a79aa3d7fae07929a27e1e1b6c8ba1f"
+        },
+        {
+          "position": "left",
+          "hash": "f4764dc0a09c1a33191654a3cd194b6cef39f4c48730d98963e9d77c4485eb85"
+        },
+        {
+          "position": "left",
+          "hash": "8639dfc18b5ef033c9faa0311d0571b11ec539e85fe505dc913b2ec5a9b16d07"
+        },
+        {
+          "position": "left",
+          "hash": "db0fd9581643f76eea2984ddb8c29ed1b8e76477bf26ce3e71083aa92242c62b"
+        },
+        {
+          "position": "left",
+          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
+        },
+        {
+          "position": "left",
+          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
+        },
+        {
+          "position": "left",
+          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
+        },
+        {
+          "position": "right",
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
+        },
+        {
+          "position": "right",
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -137,7 +387,7 @@
       "theorem": "Esto da lugar a nuevas puertas lógicas que hacen posibles nuevos algoritmos.",
       "sat_status": "SAT_100",
       "leaf_sha256": "3e1f1a4e2b9b377861b01a41be70f30b0e5b1d12a4025d82705d47139743981a",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "left",
@@ -145,7 +395,7 @@
         },
         {
           "position": "right",
-          "hash": "984da35e44da180513ec300271007fbc66ab9bd6d79ce1ade3f52baf67371edd"
+          "hash": "f9d4f0ae3fe3c5fdc7a5e13da6207c2a5b98dbd9f3ce0c8f9ab2f34da2b751a8"
         },
         {
           "position": "left",
@@ -169,11 +419,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -187,7 +437,7 @@
       "theorem": "Los bits de la computación clásica pueden estar en 1 o en 0, pero solo un estado a la vez, en tanto que el cúbit puede tener los dos estados simultáneamente.",
       "sat_status": "SAT_100",
       "leaf_sha256": "4b1d20d38c47bdcd2419ee3a197a3e76e16b79ebdd327821c88b875023ec3439",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "right",
@@ -195,7 +445,7 @@
         },
         {
           "position": "right",
-          "hash": "984da35e44da180513ec300271007fbc66ab9bd6d79ce1ade3f52baf67371edd"
+          "hash": "f9d4f0ae3fe3c5fdc7a5e13da6207c2a5b98dbd9f3ce0c8f9ab2f34da2b751a8"
         },
         {
           "position": "left",
@@ -219,11 +469,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -237,7 +487,7 @@
       "theorem": "Se basa en el uso de bits cuánticos (cúbits), una combinación especial de unos y ceros.",
       "sat_status": "SAT_100",
       "leaf_sha256": "17899fdfeb877af4dc05118ee2a5075ff08da5a31bf4761c932a5a6916562baa",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "left",
@@ -249,7 +499,7 @@
         },
         {
           "position": "right",
-          "hash": "daa8ab97f91fb5a26271bcca1e81f3e8d16acd71df3a34a2cac19379f6fe17be"
+          "hash": "5a8bc0ee6ab70bafd2c84058914abb5068d6b3d0b66e93068827740b7c1b6d22"
         },
         {
           "position": "left",
@@ -269,11 +519,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -287,7 +537,7 @@
       "theorem": "La computación cuántica o informática cuántica es un paradigma de computación distinto al de la informática clásica.",
       "sat_status": "SAT_100",
       "leaf_sha256": "3d7efa8f3f97d4dedbe24ba3114a1a5fc176ea2f727557a23016ca791d99160d",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "right",
@@ -299,7 +549,7 @@
         },
         {
           "position": "right",
-          "hash": "daa8ab97f91fb5a26271bcca1e81f3e8d16acd71df3a34a2cac19379f6fe17be"
+          "hash": "5a8bc0ee6ab70bafd2c84058914abb5068d6b3d0b66e93068827740b7c1b6d22"
         },
         {
           "position": "left",
@@ -319,11 +569,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -337,7 +587,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: CreaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems; lo cual se integra con large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}.",
       "sat_status": "SAT_100",
       "leaf_sha256": "24d7b2573c7ab88a79d86428ceac1e3e62971cb31170e0c9655a6b27cc155e54",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "left",
@@ -349,7 +599,7 @@
         },
         {
           "position": "right",
-          "hash": "daa8ab97f91fb5a26271bcca1e81f3e8d16acd71df3a34a2cac19379f6fe17be"
+          "hash": "5a8bc0ee6ab70bafd2c84058914abb5068d6b3d0b66e93068827740b7c1b6d22"
         },
         {
           "position": "left",
@@ -369,11 +619,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -387,7 +637,7 @@
       "theorem": "Puente (tambi) hacia base: El viaje a través del tiempo, también denominado viaje transtemporal, es un concepto que alude al desplazamiento hacia adelante o hacia atrás en diferentes puntos del tiempo, de forma análoga al desplazamiento en el espacio; lo cual se integra con melkor, también llamado Morgoth, Bauglir o Belegurth, es un personaje ficticio del universo fantástico creado por el escritor J.",
       "sat_status": "SAT_100",
       "leaf_sha256": "284d63ee32bbf658a7dbbac649aaa513590e34f8c395c5cc2bb491498f7d59a9",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "right",
@@ -399,7 +649,7 @@
         },
         {
           "position": "right",
-          "hash": "daa8ab97f91fb5a26271bcca1e81f3e8d16acd71df3a34a2cac19379f6fe17be"
+          "hash": "5a8bc0ee6ab70bafd2c84058914abb5068d6b3d0b66e93068827740b7c1b6d22"
         },
         {
           "position": "left",
@@ -419,11 +669,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -437,7 +687,7 @@
       "theorem": "Puente (entidad) hacia raiz: El término alma o ánima del latín anima se refiere a una entidad inmaterial que, según las afirmaciones y creencias de diferentes tradiciones y perspectivas filosóficas y teológicas, poseen los seres vivos; lo cual se integra con वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo.",
       "sat_status": "SAT_100",
       "leaf_sha256": "b89b809b19ffbde6fd53479b034a57dac43c7c6f8386cd272b4c8ef076ae7238",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "left",
@@ -453,7 +703,7 @@
         },
         {
           "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
+          "hash": "fd7d2fa14b071dae9153277a9f03c5c14a0466b18e2fe7936cff5bc113a510db"
         },
         {
           "position": "left",
@@ -469,11 +719,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -487,7 +737,7 @@
       "theorem": "Puente (actividad) hacia regeneracion: La actividad del latín activitas, activas = actuar es una faceta de la psicología; lo cual se integra con la castidad es una virtud relacionada con la templanza.​ Alguien que es casto se abstiene de la actividad sexual considerada inmoral o cualquier actividad sexual,​​ según su estado de vida.",
       "sat_status": "SAT_100",
       "leaf_sha256": "77b5fbc11ded936792c03b66464bc5fde395a7261158dacb59184354723f9764",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "right",
@@ -503,7 +753,7 @@
         },
         {
           "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
+          "hash": "fd7d2fa14b071dae9153277a9f03c5c14a0466b18e2fe7936cff5bc113a510db"
         },
         {
           "position": "left",
@@ -519,11 +769,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",
@@ -537,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys.",
       "sat_status": "SAT_100",
       "leaf_sha256": "eeb1433c2409ad5a0aeca4f111ece8a4fbd67c497739c57830db773bd137f3dd",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+      "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
       "merkle_proof": [
         {
           "position": "left",
@@ -553,7 +803,7 @@
         },
         {
           "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
+          "hash": "fd7d2fa14b071dae9153277a9f03c5c14a0466b18e2fe7936cff5bc113a510db"
         },
         {
           "position": "left",
@@ -569,261 +819,11 @@
         },
         {
           "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
+          "hash": "93140d39101c020f1397dd9812f28f4c925d3116a4c2a6a9b72bc3ffc36a646c"
         },
         {
           "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_4278b2fb196a",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv quant-ph]: New Characterization of the Minimum Distance of Matrix-Product Codes and Related Quantum Error-Correcting Codes — Matrix-product (MP) codes have been widely used in the construction of various types of quantum error-correc",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "e758a7bf5f69299f46d8e290f0894b164852ee5d27f8164a02ef339630ee1b24",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "eeb1433c2409ad5a0aeca4f111ece8a4fbd67c497739c57830db773bd137f3dd"
-        },
-        {
-          "position": "right",
-          "hash": "7d6d01ca81a71c080cbd540c1bdbd0e41eef34eeba928d94a13cdc9e43ec282e"
-        },
-        {
-          "position": "left",
-          "hash": "1281b6801f79b30b1eb5d404ceeaa005f6f67caea50b5e3477b2d4be446c32df"
-        },
-        {
-          "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
-        },
-        {
-          "position": "left",
-          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
-        },
-        {
-          "position": "left",
-          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
-        },
-        {
-          "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_0f01714d9233",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv quant-ph]: Quantum Simulation of Heavy Element Chemistry with the X2C Hamiltonian — Quantum algorithms for chemistry have mostly targeted the nonrelativistic Coulomb Hamiltonian, which fails for heavy elements, where strong correlati",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "77209f23aadb3df642fd2f458e01783565503c1db7020a8b8f380d41358a22a9",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "a77ea3c715a40eec7e8d6ef7e04ab056354b5d8276949a266642d9600f28feb0"
-        },
-        {
-          "position": "left",
-          "hash": "8b28e8b2ecfde833ddaffb2a26f159d226fbb3d4050fc3ac539888e67ce06c0d"
-        },
-        {
-          "position": "right",
-          "hash": "343cc320753e8d5b6214f7f78304752f369743d0873d1be2f93d26bbdef3e479"
-        },
-        {
-          "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
-        },
-        {
-          "position": "left",
-          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
-        },
-        {
-          "position": "left",
-          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
-        },
-        {
-          "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_df03896f42d9",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv quant-ph]: Bound states and non-Hermitian skin effects on ordinary lattice defects — Crystalline defects are ubiquitous in real materials.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "a77ea3c715a40eec7e8d6ef7e04ab056354b5d8276949a266642d9600f28feb0",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "77209f23aadb3df642fd2f458e01783565503c1db7020a8b8f380d41358a22a9"
-        },
-        {
-          "position": "left",
-          "hash": "8b28e8b2ecfde833ddaffb2a26f159d226fbb3d4050fc3ac539888e67ce06c0d"
-        },
-        {
-          "position": "right",
-          "hash": "343cc320753e8d5b6214f7f78304752f369743d0873d1be2f93d26bbdef3e479"
-        },
-        {
-          "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
-        },
-        {
-          "position": "left",
-          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
-        },
-        {
-          "position": "left",
-          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
-        },
-        {
-          "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_2a79360ea9",
-      "node": "base",
-      "theorem": "Puente (concepto) hacia base: El amor es un concepto universal relativo a la afinidad o armonía entre seres, definido de diversas formas según las diferentes ideologías y puntos de vista artístico, científico, filosófico, y religioso; lo cual se integra con el concepto de los Diez reinos espirituales forma parte de la creencia budista de que existen diez estados en la vida a los que los sentimientos están sujetos en cada momento, y/o en los cuales se puede nacer.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "fc66df6b150064c0dc15cea6b38b8548080f67283b618645a9d53fd5cb1d9078",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "e83ac7e5c1d3c2b5776e9ff1a4e0a2f8b1d086ee05a291a3a20af96cc2d3c5c1"
-        },
-        {
-          "position": "right",
-          "hash": "d30d71ba68587a31273e664200c12cfdd99c340505be0423e2484579ee386cfa"
-        },
-        {
-          "position": "right",
-          "hash": "343cc320753e8d5b6214f7f78304752f369743d0873d1be2f93d26bbdef3e479"
-        },
-        {
-          "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
-        },
-        {
-          "position": "left",
-          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
-        },
-        {
-          "position": "left",
-          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
-        },
-        {
-          "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_5c59b764df",
-      "node": "raiz",
-      "theorem": "Puente (filos) hacia raiz: La naturaleza humana o humanidad es el concepto filosófico según el cual los seres humanos tienden a compartir una serie de características distintivas inherentes, que incluyen formas de pensar, sentir y actuar; lo cual se integra con el materialismo dialéctico es uno de los tres componentes —la base filosófica— del comunismo marxista-leninista.​ Denominado Diamat, el materialismo dialéctico fue también la filosofía oficial de la antigua Unión Soviética.​.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "e83ac7e5c1d3c2b5776e9ff1a4e0a2f8b1d086ee05a291a3a20af96cc2d3c5c1",
-      "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "fc66df6b150064c0dc15cea6b38b8548080f67283b618645a9d53fd5cb1d9078"
-        },
-        {
-          "position": "right",
-          "hash": "d30d71ba68587a31273e664200c12cfdd99c340505be0423e2484579ee386cfa"
-        },
-        {
-          "position": "right",
-          "hash": "343cc320753e8d5b6214f7f78304752f369743d0873d1be2f93d26bbdef3e479"
-        },
-        {
-          "position": "right",
-          "hash": "8002929e94ea8cc1042792186ec7b1741d7997b34178c5cf5ef9c046ccc47bd2"
-        },
-        {
-          "position": "left",
-          "hash": "fd0370c6cf66008ce3f92dcf650e3bc57668fa48990d8e42432e2aade8c1d368"
-        },
-        {
-          "position": "left",
-          "hash": "7998b1ac138ba973cabbc6263e60c77b49b682cfcddcbb406c6314e1a1a66958"
-        },
-        {
-          "position": "left",
-          "hash": "a96a9f71f9ccda12eef8cac28e326bb5122f74eb6fe89d2e05a52368af150aa5"
-        },
-        {
-          "position": "right",
-          "hash": "63a336d53895fbafc4805ecbbe767f1152eb7e74ce2a78d3ee4edf8040f5cbb8"
-        },
-        {
-          "position": "right",
-          "hash": "afd2e9c662a7cf3f6cff298ab8af4e8c3a0aa82087c267ce06cd05127cdbec33"
+          "hash": "72c4dc2b2d5b5ee4a7ac87bb6d4ef86cb01f72e5beb3b23b624e197711cd91b2"
         },
         {
           "position": "left",

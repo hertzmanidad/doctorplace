@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 105,
-  "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
-  "updated_utc": "2026-12-31T01:32:43.547779+00:00",
+  "count": 109,
+  "merkle_root": "0a146d7e9f5474d9173c4ee9787b03dec06dcae1d46f85b9286e5e3dc3fda7dd",
+  "updated_utc": "2026-12-31T02:26:41.194490+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -739,6 +739,34 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys.",
       "sat": "SAT_100",
       "sha256": "eeb1433c2409ad5a0aeca4f111ece8a4fbd67c497739c57830db773bd137f3dd"
+    },
+    {
+      "id": "arx_2e7010ffd928",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb ",
+      "sat": "SAT_100",
+      "sha256": "996ca7241a2fc881bf6166f300fc1e8e0a79aa3d7fae07929a27e1e1b6c8ba1f"
+    },
+    {
+      "id": "arx_e47e31a3e017",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Neural Calibration of Priors for Circuit-Level Quantum LDPC Decoding — We propose a syndrome-conditioned framework for the calibration of priors used in the decoding of error syndromes for quantum low-density parity-check ",
+      "sat": "SAT_100",
+      "sha256": "d9fb8ea039476c7ba968c1a05f1a7d00d7e4e57805a1b2ce6af1ee60d3fcec72"
+    },
+    {
+      "id": "arx_343b87d64f0b",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Exotic Aharonov-Bohm caging, stable multicellularity and coexisting topological modes from hidden symmetries — In flat-band lattices threaded by synthetic magnetic fields, destructive interference confines particles into c",
+      "sat": "SAT_100",
+      "sha256": "542e7900daceb9131bcb4c65129df5af20e6f6f7fba499c6b55b894823a33872"
+    },
+    {
+      "id": "arx_b348701105f3",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
+      "sat": "SAT_100",
+      "sha256": "22079cab99465dc2ca6c1331d05fa2d3e1046915d17cd1af040beeaec0610cf3"
     }
   ]
 }
