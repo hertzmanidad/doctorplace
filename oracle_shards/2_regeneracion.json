@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 26,
-  "merkle_root": "2cd0c7b0292491a5ab092050572e07e8143165d0a64a79034e89000298a115b8",
-  "updated_utc": "2026-12-30T23:41:09.531146+00:00",
+  "count": 27,
+  "merkle_root": "0077b7c0dc04d9869a8401823f743edf0131de4640782b2eb6cbd094efeeb778",
+  "updated_utc": "2026-12-31T00:20:47.424512+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -186,6 +186,13 @@
       "theorem": "Puente (actividad) hacia regeneracion: La actividad del latín activitas, activas = actuar es una faceta de la psicología; lo cual se integra con la castidad es una virtud relacionada con la templanza.​ Alguien que es casto se abstiene de la actividad sexual considerada inmoral o cualquier actividad sexual,​​ según su estado de vida.",
       "sat": "SAT_100",
       "sha256": "77b5fbc11ded936792c03b66464bc5fde395a7261158dacb59184354723f9764"
+    },
+    {
+      "id": "self_disc_3cdc356044",
+      "node": "regeneracion",
+      "theorem": "Puente (arxiv) hacia regeneracion: CreaThink: Teaching LLMs How to Think Creatively for Scientific Ideation — Scientific ideation sets the direction of a research project and is the starting point of automated research systems; lo cual se integra con large deviation principles for neighborhood empirical measures of stochastic block models with Polish marks — Given a sequence of stochastic block model graphs on $n$ vertices with independent connection probabilities $κ_{ij}.",
+      "sat": "SAT_100",
+      "sha256": "24d7b2573c7ab88a79d86428ceac1e3e62971cb31170e0c9655a6b27cc155e54"
     }
   ]
 }
