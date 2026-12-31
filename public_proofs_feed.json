@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-31T14:45:53.127378+00:00",
+  "updated_utc": "2026-12-31T15:33:19.719423+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
-    "pure_axioms": 680,
+    "merkle_root_sha256": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
+    "pure_axioms": 682,
     "purity": "100.0%",
-    "synapses": 25118,
-    "combinatorial_states_128d": 16422132608,
+    "synapses": 25152,
+    "combinatorial_states_128d": 16456381952,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -22,13 +22,13 @@
       {
         "node": "regeneracion",
         "hz": 285,
-        "count": 32,
+        "count": 33,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
       },
       {
         "node": "raiz",
         "hz": 396,
-        "count": 32,
+        "count": 33,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/3_raiz.json"
       },
       {
@@ -82,12 +82,112 @@
   },
   "latest_verified_proofs": [
     {
+      "id": "self_disc_a35979f0df",
+      "node": "raiz",
+      "theorem": "Puente (arxiv) hacia raiz: The Adams spectral sequence in homotopy type theory — The Adams spectral sequence is the main tool for computing the stable homotopy groups; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Exotic Aharonov-Bohm caging, stable multicellularity and coexisting topological modes from hidden symmetries — In flat-band lattices threaded by synthetic magnetic fields, destructive interference confines particles into c.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "7ccacb1dcfeb865fbf43c8e61933efe848277832ab5ca913484c098a2d9e4366",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "192fb3e3769bb717769c42f6b217c6d4a674ec78bd3d7656138c5e7b8f54fe1e"
+        },
+        {
+          "position": "right",
+          "hash": "969611661d9eea3326032b9dd06b03c7502773a7cdeeadb7b465a5295955df75"
+        },
+        {
+          "position": "right",
+          "hash": "729e28725d68a2b13edb453a28e13ceda8cd330b2318efa9c402939b10023464"
+        },
+        {
+          "position": "left",
+          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+        },
+        {
+          "position": "right",
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
+        },
+        {
+          "position": "left",
+          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
+        },
+        {
+          "position": "right",
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_2e250d94a9",
+      "node": "regeneracion",
+      "theorem": "Puente (ejemplo) hacia regeneracion: Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva; lo cual se integra con por ejemplo, el conocimiento de que «no todos los cisnes son blancos» es un caso de conocimiento a posteriori, pues se requirió de la observación de cisnes negros para afirmar lo establecido.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "192fb3e3769bb717769c42f6b217c6d4a674ec78bd3d7656138c5e7b8f54fe1e",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "7ccacb1dcfeb865fbf43c8e61933efe848277832ab5ca913484c098a2d9e4366"
+        },
+        {
+          "position": "right",
+          "hash": "969611661d9eea3326032b9dd06b03c7502773a7cdeeadb7b465a5295955df75"
+        },
+        {
+          "position": "right",
+          "hash": "729e28725d68a2b13edb453a28e13ceda8cd330b2318efa9c402939b10023464"
+        },
+        {
+          "position": "left",
+          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+        },
+        {
+          "position": "right",
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
+        },
+        {
+          "position": "left",
+          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
+        },
+        {
+          "position": "right",
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
       "id": "self_disc_759f449dea",
       "node": "base",
       "theorem": "Puente (televisi) hacia base: El circuito cerrado de televisión abreviado comúnmente como CCTV es una tecnología de videovigilancia diseñada para supervisar una diversidad de ambientes y actividades; lo cual se integra con es considerada una de las mejores telenovelas en la historia de la televisión en México.​.",
       "sat_status": "SAT_100",
       "leaf_sha256": "408544d15489e3a067f6b52f97ef681dc3a60cb73e2cb83a82f4a5ed7c920b74",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "left",
@@ -103,11 +203,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -115,7 +215,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -123,7 +223,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -137,7 +237,7 @@
       "theorem": "Puente (entidad) hacia raiz: En filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad; lo cual se integra con una secesión es el acto de retirarse o separarse de una organización, unión o entidad política.",
       "sat_status": "SAT_100",
       "leaf_sha256": "294aefc731a1c214cddb00added4581e93424d180549ecd391a4a7c0c7c95364",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "right",
@@ -153,11 +253,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -165,7 +265,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -173,7 +273,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -187,7 +287,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Frontera Cientifica [arXiv quant-ph]: Bound states and non-Hermitian skin effects on ordinary lattice defects — Crystalline defects are ubiquitous in real materials; lo cual se integra con lattice-Theoretic Bonds: Functional Normalization and Image Factorization — We construct the category of lattice-theoretic formal contexts with bonds as morphisms and give an explicit image factorization for every bond.",
       "sat_status": "SAT_100",
       "leaf_sha256": "9e7e609a278be508824fe06a258eadc8941a95344e0b847f70494e7295c804f4",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "left",
@@ -203,11 +303,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -215,7 +315,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -223,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -237,7 +337,7 @@
       "theorem": "Puente (filos) hacia base: No obstante lo anterior, poco a poco el problema de la intuición ha ido derivando desde el campo de la especulación filosófica al campo de la ciencia positiva, siendo considerado más bien un tema de investigación psicológica y neurológica; lo cual se integra con la terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales.",
       "sat_status": "SAT_100",
       "leaf_sha256": "d16bf9efadcfee43a1d9f6e6b4743a0c06c9403d786902fa92da412f5fde26fe",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "right",
@@ -253,11 +353,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -265,7 +365,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -273,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -287,7 +387,7 @@
       "theorem": "Puente (entidad) hacia raiz: वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo; lo cual se integra con en filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad.",
       "sat_status": "SAT_100",
       "leaf_sha256": "5fa9a65c9d0018520dc2b2d08d4c37ec3205a404bcea12f70df83e30bd37de4c",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "left",
@@ -303,11 +403,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -315,7 +415,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -323,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -337,7 +437,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Simple Message Passing for Bottleneck Assignment: Synchronous and Asynchronous Guarantees via a Boolean Reduction — In the bottleneck assignment problem (BAP), the goal is to find a perfect matching of a weighted bipartite gr",
       "sat_status": "SAT_100",
       "leaf_sha256": "2bc0b922ba8ccd3a5570b5beeaef913f6f1ee865cab8a562764a624ceb05da81",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "right",
@@ -353,11 +453,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -365,7 +465,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -373,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -387,7 +487,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Doubly Exponential Quantum Channel Discrimination with One Qubit of Memory — Doubly exponential discrimination needs only one memory qubit.",
       "sat_status": "SAT_100",
       "leaf_sha256": "c2b498e4f53173b305d976674b84e885c6b021c33aa6e684d8c98a5dc7615bc5",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "left",
@@ -403,11 +503,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -415,7 +515,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -423,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -437,7 +537,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: A panoramic model of quantum information in spacetime — Standard quantum information theory represents information by quantum states of physical systems.",
       "sat_status": "SAT_100",
       "leaf_sha256": "aaaf8eda4cdca3980b6bdd8012cd02d85939f21cb6e59c38bd00b44946494633",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "right",
@@ -453,11 +553,11 @@
         },
         {
           "position": "right",
-          "hash": "c4461f1c7355c9203867958206856c5e1180bee944c153637563db6b671e7480"
+          "hash": "373763019d6ac39bc451af480caef4c9c7a76218da7e79a887da44c72c1b45df"
         },
         {
           "position": "right",
-          "hash": "8ea7e077c618407037f92b16bece377b0005cd9fd8a51542f1be5e7ea12f1dca"
+          "hash": "9cca6964559271e8c9c03f2ee30c9d9e5b907eebe53ed34417cd85aa2f0fac2c"
         },
         {
           "position": "left",
@@ -465,7 +565,7 @@
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -473,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -487,7 +587,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Information Freshness With Energy Harvesting and Rateless Coding — We consider a status update system consisting of a source, a sampler, a monitor, and an energy harvesting battery at the sampler.",
       "sat_status": "SAT_100",
       "leaf_sha256": "12168ef0454a1680b5fadcb742a21385dba524e982ccf6e0936b4a816c182763",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "left",
@@ -511,11 +611,11 @@
         },
         {
           "position": "right",
-          "hash": "9b196f9158cc0c8142510b1b73eb770ec6b6029ed499a1d86ca1bf16661a3d20"
+          "hash": "fb13c2c64a8f3fc2655cbab7ce39615bcae02930d0080799a1a511163142c480"
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -523,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -537,7 +637,7 @@
       "theorem": "Puente (stica) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con la complejidad de Kolmogórov también se denomina complejidad descriptiva o complejidad de Kolmogoróv-Chaitin, complejidad estocástica, o entropía algorítmica.",
       "sat_status": "SAT_100",
       "leaf_sha256": "1235e7ce840187753d8a22b4e9ec65dab8823a4c31c6242d2979f9b201a9babc",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "right",
@@ -561,11 +661,11 @@
         },
         {
           "position": "right",
-          "hash": "9b196f9158cc0c8142510b1b73eb770ec6b6029ed499a1d86ca1bf16661a3d20"
+          "hash": "fb13c2c64a8f3fc2655cbab7ce39615bcae02930d0080799a1a511163142c480"
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -573,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -587,7 +687,7 @@
       "theorem": "Puente (states) hacia raiz: Although the given name has historically been given to males, females have increasingly been given the name as well in the United States; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7b32a53084a9f1c72c647378b5a925ace75a9ccf2c8a77e227e5f8792f9ba56b",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "left",
@@ -611,11 +711,11 @@
         },
         {
           "position": "right",
-          "hash": "9b196f9158cc0c8142510b1b73eb770ec6b6029ed499a1d86ca1bf16661a3d20"
+          "hash": "fb13c2c64a8f3fc2655cbab7ce39615bcae02930d0080799a1a511163142c480"
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -623,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -637,7 +737,7 @@
       "theorem": "Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.",
       "sat_status": "SAT_100",
       "leaf_sha256": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "right",
@@ -661,11 +761,11 @@
         },
         {
           "position": "right",
-          "hash": "9b196f9158cc0c8142510b1b73eb770ec6b6029ed499a1d86ca1bf16661a3d20"
+          "hash": "fb13c2c64a8f3fc2655cbab7ce39615bcae02930d0080799a1a511163142c480"
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -673,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",
@@ -687,7 +787,7 @@
       "theorem": "Los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "f19d37c7fedfc0fd000568edff8e3495928042751ffdef4e69bf959a5add1702",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
+      "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
       "merkle_proof": [
         {
           "position": "left",
@@ -711,11 +811,11 @@
         },
         {
           "position": "right",
-          "hash": "9b196f9158cc0c8142510b1b73eb770ec6b6029ed499a1d86ca1bf16661a3d20"
+          "hash": "fb13c2c64a8f3fc2655cbab7ce39615bcae02930d0080799a1a511163142c480"
         },
         {
           "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
+          "hash": "e68bc3cbe18a1cf0f36412fca8a196d17162eb88cb7a8f09f02ffd6e4afa1e43"
         },
         {
           "position": "left",
@@ -723,107 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "lrn_448c003e68a7",
-      "node": "regeneracion",
-      "theorem": "En matemáticas, la geometría diferencial es el estudio de la geometría usando las herramientas del análisis matemático y del álgebra multilineal.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "f19d37c7fedfc0fd000568edff8e3495928042751ffdef4e69bf959a5add1702"
-        },
-        {
-          "position": "left",
-          "hash": "de9d239a8f0bf1c3a79c10301b9ca233f94e80d7829f02f29ef0bd0d20619b7d"
-        },
-        {
-          "position": "right",
-          "hash": "495572ed3253b2ea2673ff2acc6904d876f7274998dd08cc4c89b357c7dab4bd"
-        },
-        {
-          "position": "left",
-          "hash": "7d56cf73536d5c34f60f4f9604c2e59d71b76e7be53ff088cb602d259c94b497"
-        },
-        {
-          "position": "left",
-          "hash": "7a9fb254b6cbafc4888ebabd2a65315366857ff79e9e65180165117573a9227d"
-        },
-        {
-          "position": "right",
-          "hash": "9b196f9158cc0c8142510b1b73eb770ec6b6029ed499a1d86ca1bf16661a3d20"
-        },
-        {
-          "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_2770c417b6a3",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv quant-ph]: Spacetime states, temporal entanglement and the Unruh effect — We study the Unruh effect through spacetime states, operators encoding quantum correlations across space and time.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "67a4e78ef81736640269dc0abd17c73b5b54fd790dcbe4a8f008b630371dc44b",
-      "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "dc2806a8768497b42ab64cc22249801ea2f2fa1c803180aaed452adfc0ceaf0b"
-        },
-        {
-          "position": "right",
-          "hash": "5bad0d939a12d406effa13d76fe6c9848476463750a5ac0e1a64e24eb5399327"
-        },
-        {
-          "position": "right",
-          "hash": "495572ed3253b2ea2673ff2acc6904d876f7274998dd08cc4c89b357c7dab4bd"
-        },
-        {
-          "position": "left",
-          "hash": "7d56cf73536d5c34f60f4f9604c2e59d71b76e7be53ff088cb602d259c94b497"
-        },
-        {
-          "position": "left",
-          "hash": "7a9fb254b6cbafc4888ebabd2a65315366857ff79e9e65180165117573a9227d"
-        },
-        {
-          "position": "right",
-          "hash": "9b196f9158cc0c8142510b1b73eb770ec6b6029ed499a1d86ca1bf16661a3d20"
-        },
-        {
-          "position": "right",
-          "hash": "687bd7cc2a7c22444f5ac5a2e712c84c7c39b1c259dd9fd955876f7b4fb7171f"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "36f22311f8f4877ebaa461baca21fdc90ea4cf7af2fd298cd13668c0a10bdcb6"
+          "hash": "17d2fa5c9f88bf82a84e67efcc374d08ee7b7225ad61e6c4aac986f00515b865"
         },
         {
           "position": "left",

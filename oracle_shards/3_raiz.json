@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 32,
-  "merkle_root": "4904c6b75ebba6af02d2ddcbbaa4b5a9419063f78cac59fe65cdd21dd0beaa32",
-  "updated_utc": "2026-12-31T14:45:53.127378+00:00",
+  "count": 33,
+  "merkle_root": "01136065b0d91beedb0d7f66fd457037137237f2cfe461bf4cfbaa666decfd35",
+  "updated_utc": "2026-12-31T15:33:19.719423+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -228,6 +228,13 @@
       "theorem": "Puente (entidad) hacia raiz: En filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad; lo cual se integra con una secesión es el acto de retirarse o separarse de una organización, unión o entidad política.",
       "sat": "SAT_100",
       "sha256": "294aefc731a1c214cddb00added4581e93424d180549ecd391a4a7c0c7c95364"
+    },
+    {
+      "id": "self_disc_a35979f0df",
+      "node": "raiz",
+      "theorem": "Puente (arxiv) hacia raiz: The Adams spectral sequence in homotopy type theory — The Adams spectral sequence is the main tool for computing the stable homotopy groups; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Exotic Aharonov-Bohm caging, stable multicellularity and coexisting topological modes from hidden symmetries — In flat-band lattices threaded by synthetic magnetic fields, destructive interference confines particles into c.",
+      "sat": "SAT_100",
+      "sha256": "7ccacb1dcfeb865fbf43c8e61933efe848277832ab5ca913484c098a2d9e4366"
     }
   ]
 }
