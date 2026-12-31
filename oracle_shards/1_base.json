@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 31,
-  "merkle_root": "7e4681bb6020d0d7712299becdcb4aef21be91bdf23f4573a94b9e9125c3e5d4",
-  "updated_utc": "2026-12-31T10:28:11.900597+00:00",
+  "count": 32,
+  "merkle_root": "4231ef48367806e304e825cfc987372ba87c259ca04c6df6efdd8858bd6f69c7",
+  "updated_utc": "2026-12-31T11:16:14.903217+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -221,6 +221,13 @@
       "theorem": "Puente (stica) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con la complejidad de Kolmogórov también se denomina complejidad descriptiva o complejidad de Kolmogoróv-Chaitin, complejidad estocástica, o entropía algorítmica.",
       "sat": "SAT_100",
       "sha256": "1235e7ce840187753d8a22b4e9ec65dab8823a4c31c6242d2979f9b201a9babc"
+    },
+    {
+      "id": "self_disc_3fa856586c",
+      "node": "base",
+      "theorem": "Puente (filos) hacia base: No obstante lo anterior, poco a poco el problema de la intuición ha ido derivando desde el campo de la especulación filosófica al campo de la ciencia positiva, siendo considerado más bien un tema de investigación psicológica y neurológica; lo cual se integra con la terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales.",
+      "sat": "SAT_100",
+      "sha256": "d16bf9efadcfee43a1d9f6e6b4743a0c06c9403d786902fa92da412f5fde26fe"
     }
   ]
 }
