@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282391,
+  "gen": 282392,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (arxiv) hacia raiz: Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb; lo cual se integra con probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a.",
-  "certificate_id": "CERT-AN01-A070F9CC0A67",
+  "verified_proposition": "Puente (otros) hacia base: La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros; lo cual se integra con la guitarra rítmica es una guitarra que se usa para mantener el acompañamiento rítmico y armónico, principalmente de un cantante, o para otros instrumentos en un conjunto.",
+  "certificate_id": "CERT-AN01-5905525039C0",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T19:29:05Z"
+  "updated_at": "2026-12-31T20:11:15Z"
 }
