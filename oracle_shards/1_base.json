@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 30,
-  "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
-  "updated_utc": "2026-12-31T08:38:18.797020+00:00",
+  "count": 31,
+  "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
+  "updated_utc": "2026-12-31T09:31:12.433848+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -214,6 +214,13 @@
       "theorem": "Puente (arxiv) hacia base: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry; lo cual se integra con constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
       "sat": "SAT_100",
       "sha256": "3ab656d555c7270d9407bd136eaabc71943900d323a04523f721bddb5d491e53"
+    },
+    {
+      "id": "self_disc_a66a41cdda",
+      "node": "base",
+      "theorem": "Puente (stica) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con la complejidad de Kolmogórov también se denomina complejidad descriptiva o complejidad de Kolmogoróv-Chaitin, complejidad estocástica, o entropía algorítmica.",
+      "sat": "SAT_100",
+      "sha256": "1235e7ce840187753d8a22b4e9ec65dab8823a4c31c6242d2979f9b201a9babc"
     }
   ]
 }

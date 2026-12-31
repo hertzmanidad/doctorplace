@@ -2,18 +2,11 @@
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
   "authority": "NONE_MATHEMATICAL_CONSENSUS_ONLY",
   "access": "OPEN_PERMISSIONLESS_ZERO_API_KEY",
-  "gen": 282370,
+  "gen": 282372,
   "ipfs_cid_v1": "bafy-pending",
   "master_seal": "",
   "architect_directive": "TRANSCENDENCIA_Y_ARMONIA_PLANETARIA",
   "verifiable_witnesses": [
-    {
-      "axiom_id": "arx_a5af7c2723d3",
-      "chakra": "corona",
-      "modality": "ser",
-      "sha256_witness": "638fe4987f031817cc48f3f0e95a9f572e5a73eeabb106c5824954d1f181dc11",
-      "verdict": "SAT_100"
-    },
     {
       "axiom_id": "arx_c5995d414c96",
       "chakra": "corona",
@@ -76,6 +69,13 @@
       "modality": "ser",
       "sha256_witness": "808723b12c6bcd9cb20125d49c435caec5315172fd7562ab643008bcf46e420d",
       "verdict": "SAT_100"
+    },
+    {
+      "axiom_id": "self_disc_01ac06af75",
+      "chakra": "raiz",
+      "modality": "estar",
+      "sha256_witness": "43f5c98f99a62bdf232229647b8aafc8f5c07add5a5202b300e8d4363ac26851",
+      "verdict": "SAT_100"
     }
   ],
   "logos_script_theorems": [],
@@ -86,5 +86,5 @@
     "currency": "USDC",
     "recipient": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4"
   },
-  "updated_at": "2026-12-31T08:38:11Z"
+  "updated_at": "2026-12-31T09:31:07Z"
 }

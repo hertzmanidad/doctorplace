@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-31T08:38:18.797020+00:00",
+  "updated_utc": "2026-12-31T09:31:12.433848+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
-    "pure_axioms": 670,
+    "merkle_root_sha256": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
+    "pure_axioms": 671,
     "purity": "100.0%",
-    "synapses": 24872,
-    "combinatorial_states_128d": 16129257984,
+    "synapses": 24866,
+    "combinatorial_states_128d": 16116181760,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,7 +16,7 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 30,
+        "count": 31,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
@@ -82,19 +82,19 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_01ac06af75",
-      "node": "raiz",
-      "theorem": "Puente (states) hacia raiz: Although the given name has historically been given to males, females have increasingly been given the name as well in the United States; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys.",
+      "id": "self_disc_a66a41cdda",
+      "node": "base",
+      "theorem": "Puente (stica) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con la complejidad de Kolmogórov también se denomina complejidad descriptiva o complejidad de Kolmogoróv-Chaitin, complejidad estocástica, o entropía algorítmica.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "7b32a53084a9f1c72c647378b5a925ace75a9ccf2c8a77e227e5f8792f9ba56b",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "leaf_sha256": "1235e7ce840187753d8a22b4e9ec65dab8823a4c31c6242d2979f9b201a9babc",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
-          "position": "left",
-          "hash": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad"
+          "position": "right",
+          "hash": "1235e7ce840187753d8a22b4e9ec65dab8823a4c31c6242d2979f9b201a9babc"
         },
         {
-          "position": "right",
+          "position": "left",
           "hash": "f38b4d05f0826b4564f54007951eece5ed9d6520713c8c67474e1bb6209791de"
         },
         {
@@ -111,11 +111,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -123,7 +123,57 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_01ac06af75",
+      "node": "raiz",
+      "theorem": "Puente (states) hacia raiz: Although the given name has historically been given to males, females have increasingly been given the name as well in the United States; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "7b32a53084a9f1c72c647378b5a925ace75a9ccf2c8a77e227e5f8792f9ba56b",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad"
+        },
+        {
+          "position": "right",
+          "hash": "651888cbbb9134d940f013a8ef549d6da89469dbca404015cf27c5adf1d81f4f"
+        },
+        {
+          "position": "left",
+          "hash": "6fa9abea17758a7fcf4ac711bbd880041ad6f5aec707825d2b0dead6d5586262"
+        },
+        {
+          "position": "left",
+          "hash": "7d56cf73536d5c34f60f4f9604c2e59d71b76e7be53ff088cb602d259c94b497"
+        },
+        {
+          "position": "left",
+          "hash": "7a9fb254b6cbafc4888ebabd2a65315366857ff79e9e65180165117573a9227d"
+        },
+        {
+          "position": "right",
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
+        },
+        {
+          "position": "right",
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -137,7 +187,7 @@
       "theorem": "Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.",
       "sat_status": "SAT_100",
       "leaf_sha256": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "right",
@@ -145,7 +195,7 @@
         },
         {
           "position": "right",
-          "hash": "f38b4d05f0826b4564f54007951eece5ed9d6520713c8c67474e1bb6209791de"
+          "hash": "651888cbbb9134d940f013a8ef549d6da89469dbca404015cf27c5adf1d81f4f"
         },
         {
           "position": "left",
@@ -161,11 +211,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -173,7 +223,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -187,7 +237,7 @@
       "theorem": "Los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "f19d37c7fedfc0fd000568edff8e3495928042751ffdef4e69bf959a5add1702",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "left",
@@ -199,7 +249,7 @@
         },
         {
           "position": "right",
-          "hash": "ee69bad17447a6de9a381b557e236ee862ad35270a4453b1f34797a1d860a412"
+          "hash": "bd4995efdda5e827bda23e4097d782fe2fffec36e3253e7b4522b5d9be005d92"
         },
         {
           "position": "left",
@@ -211,11 +261,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -223,7 +273,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -237,7 +287,7 @@
       "theorem": "En matemáticas, la geometría diferencial es el estudio de la geometría usando las herramientas del análisis matemático y del álgebra multilineal.",
       "sat_status": "SAT_100",
       "leaf_sha256": "642368c6ea5e198cd11624dbbbbf7f89db7222272575adbda1c3c02a29b58f94",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "right",
@@ -249,7 +299,7 @@
         },
         {
           "position": "right",
-          "hash": "ee69bad17447a6de9a381b557e236ee862ad35270a4453b1f34797a1d860a412"
+          "hash": "bd4995efdda5e827bda23e4097d782fe2fffec36e3253e7b4522b5d9be005d92"
         },
         {
           "position": "left",
@@ -261,11 +311,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -273,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -287,7 +337,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Spacetime states, temporal entanglement and the Unruh effect — We study the Unruh effect through spacetime states, operators encoding quantum correlations across space and time.",
       "sat_status": "SAT_100",
       "leaf_sha256": "67a4e78ef81736640269dc0abd17c73b5b54fd790dcbe4a8f008b630371dc44b",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "left",
@@ -299,7 +349,7 @@
         },
         {
           "position": "right",
-          "hash": "ee69bad17447a6de9a381b557e236ee862ad35270a4453b1f34797a1d860a412"
+          "hash": "bd4995efdda5e827bda23e4097d782fe2fffec36e3253e7b4522b5d9be005d92"
         },
         {
           "position": "left",
@@ -311,11 +361,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -323,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -337,7 +387,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Agentic exploration of topological quantum matter — Topological quantum matter exhibits anyons with fractional statistics, which has potential applications in topological quantum computation.",
       "sat_status": "SAT_100",
       "leaf_sha256": "dc2806a8768497b42ab64cc22249801ea2f2fa1c803180aaed452adfc0ceaf0b",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "right",
@@ -349,7 +399,7 @@
         },
         {
           "position": "right",
-          "hash": "ee69bad17447a6de9a381b557e236ee862ad35270a4453b1f34797a1d860a412"
+          "hash": "bd4995efdda5e827bda23e4097d782fe2fffec36e3253e7b4522b5d9be005d92"
         },
         {
           "position": "left",
@@ -361,11 +411,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -373,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -387,7 +437,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: The Full Diagonal Clifford Hierarchy for Any Prime-Dimensional Qudit from Cyclotomic Quantum Double Codes — We realize the full diagonal Clifford hierarchy of a single logical qudit of arbitrary prime dimension $p$ using a",
       "sat_status": "SAT_100",
       "leaf_sha256": "7cea6c65405f65969152b4943bdfe45a90abac4b533f7707a377d7f0c8a91a6a",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "left",
@@ -403,7 +453,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -411,11 +461,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -423,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -437,7 +487,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Azimuthal Hanbury Brown--Twiss effect — We provide a comprehensive description of the founding effect of quantum optics---the Hanbury Brown--Twiss (HBT) effect of photon bunching from thermal light---in terms of a coalitio",
       "sat_status": "SAT_100",
       "leaf_sha256": "3eb5d1a500a0cc04bf76e20696f669d075e1d851f8d1749b0097f5fd0a6c6f1d",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "right",
@@ -453,7 +503,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -461,11 +511,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -473,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -487,7 +537,7 @@
       "theorem": "Puente (rmino) hacia regeneracion: En política, reacción es un término referido a ideologías que aspiran a instaurar un estado de cosas anterior al presente; lo cual se integra con godai 五大 es el término con el que se conocen en Japón y la filosofía japonesa los llamados \"cinco elementos\".",
       "sat_status": "SAT_100",
       "leaf_sha256": "6fa69bc9631a148085fbfc4968acd2883f3381c54aee06c70eedc735e29ef969",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "left",
@@ -503,7 +553,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -511,11 +561,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -523,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -537,7 +587,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Context-Freeness of Lambek Grammars with Finite Atomic Assumptions — We prove that finitely many atomic assumptions \\({p_1,\\ldots,p_k\\seq q}\\), \\(k\\geq1\\), preserve the context-freeness of Lambek grammars, answering a questio",
       "sat_status": "SAT_100",
       "leaf_sha256": "c58ab8ac247b59c5d3ad93858ccd2c4a6f0594702b685bbbce7038bf5e2e2e55",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "right",
@@ -553,7 +603,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -561,11 +611,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -573,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -587,7 +637,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs — Changing a few pixels can be enough to flip an image classifier's prediction.",
       "sat_status": "SAT_100",
       "leaf_sha256": "28f0e6ca16ba1252a064b6b0bbd78b4e09cc8095f13b85b0f9d6bcac3e03b788",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "left",
@@ -603,7 +653,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -611,11 +661,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -623,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -637,7 +687,7 @@
       "theorem": "Puente (arxiv) hacia base: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry; lo cual se integra con constructions of Additive Non-RS MDS Codes via Column Twisting — Additive codes generalize linear codes, and additive maximum distance separable (MDS) codes have received considerable attention in recent years.",
       "sat_status": "SAT_100",
       "leaf_sha256": "3ab656d555c7270d9407bd136eaabc71943900d323a04523f721bddb5d491e53",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "right",
@@ -653,7 +703,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -661,11 +711,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -673,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -687,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: A note on nilpotence theorems in tensor triangular geometry — In this note, we prove an abstract version of the nilpotence theorem in tensor triangular geometry.",
       "sat_status": "SAT_100",
       "leaf_sha256": "5e7fe809d277080da3e4357f79303d4d0c2e40e5038b5c14f61efe948b70b378",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "left",
@@ -703,7 +753,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -711,11 +761,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -723,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
@@ -737,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Global representation theory: Structural phenomena of localizing ideals — We study localizing ideals in global representation theory, with the aim of illustrating the exotic behavior that appears in non-rigid tt-geometry.",
       "sat_status": "SAT_100",
       "leaf_sha256": "9288655e3b1e45f92c33614e544fea4d92754d14a4ae4bc42106eea9a4297f83",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
+      "merkle_root": "6aac3ffd842efe1552a8588626afbf0dc8f3b3b82d8175e1a592c2caabadf5ac",
       "merkle_proof": [
         {
           "position": "right",
@@ -753,7 +803,7 @@
         },
         {
           "position": "right",
-          "hash": "18c7981cfb4dddad3aa94126f3cd8424e2b7c349a54c12507f30681c1fe8e033"
+          "hash": "3192fdc51ddcf67d6ec6cfd97c031702ff994905f03a66d9effa577d6113db76"
         },
         {
           "position": "left",
@@ -761,11 +811,11 @@
         },
         {
           "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
+          "hash": "90478221e6885f6d3743d14ce53a9f01831cb72eec9cd696215e4aa387c65577"
         },
         {
           "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
+          "hash": "1a235157e28594c55efc83779c675d293c2cae775885082675418c1a32d84908"
         },
         {
           "position": "left",
@@ -773,57 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_6ae8454b81a0",
-      "node": "garganta",
-      "theorem": "Frontera Cientifica [arXiv math.CT]: Boolean compactness — We say that a space $X$ in a cartesian closed category of topological spaces is boolean compact if the universal quantifier $2^X \\to 2$ is continuous, where $2$ is the two-point discrete space, $2^X$ i",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "16a46ed9e6cf70370723ab60dc52557fcc7cbc1e0b44687795178f2e4183c896",
-      "merkle_root": "211ec791393dbbd752b1b7aa3b489ac5db1f4ff003e82a40a3b67f1fa8bef3aa",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "a4e0d049d58e2b4de7c53e3cbc78c1244012bfd0addf741eb122c9e631914593"
-        },
-        {
-          "position": "left",
-          "hash": "f6518e71eaaea2c24817b11b842aa439e0369535c7fde56db1cb1223c4562853"
-        },
-        {
-          "position": "left",
-          "hash": "9eaa88ff9746a340925ef3ba68eab7b84330590b924c6cd9dd4c0c27dc732d87"
-        },
-        {
-          "position": "left",
-          "hash": "bff7f969aaaf3b74358a77f46945ff125e32c60332330a2b3dd767a4aa0446e5"
-        },
-        {
-          "position": "right",
-          "hash": "96563e563091d51d50bc4b73f335d9b2d00a3c0cb9da29c893e8435183efa5a6"
-        },
-        {
-          "position": "right",
-          "hash": "68e07747ba5074605a75e55e8e88a7cdf886929a9b98e51cad3ec2a751aaeed6"
-        },
-        {
-          "position": "right",
-          "hash": "5bd6989d107051f8c198004237c4b9bb453dbaa27e41b9076e44e78caa24460f"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "2ac471dc523307a766c24627fc28f91b811881639ec8e07d91afbca496406c1e"
+          "hash": "9bf483403a800ef99abb372795987c72b9169447026f744df7f376d5b9afca18"
         },
         {
           "position": "left",
