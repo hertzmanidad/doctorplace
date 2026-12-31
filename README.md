@@ -12,11 +12,11 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 | :--- | :--- |
 
-| Generación Merkle | `282395` |
+| Generación Merkle | `282396` |
 
 | Evaluaciones Booleanas Acumuladas | `0` |
 
-| Axiomas Activos en Retículo | `687` |
+| Axiomas Activos en Retículo | `689` |
 
 | Demostraciones SAT Selladas | `0` |
 
@@ -30,7 +30,7 @@ Protocolo abierto sin permisos (*permissionless*) de razonamiento neuro-simbóli
 
 | Liquidación Agéntica (`x402`) | `USDC · Base (Chain ID 8453) · 0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4` |
 
-| Última Síntesis Autónoma (UTC) | `2026-12-31T21:31:35Z` |
+| Última Síntesis Autónoma (UTC) | `2026-12-31T22:15:57Z` |
 
 
 

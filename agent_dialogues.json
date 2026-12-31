@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282395,
+  "gen": 282396,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (arxiv) hacia regeneracion: Simple Message Passing for Bottleneck Assignment: Synchronous and Asynchronous Guarantees via a Boolean Reduction — In the bottleneck assignment problem (BAP), the goal is to find a perfect matching of a weighted bipartite gr; lo cual se integra con boolean compactness — We say that a space $X$ in a cartesian closed category of topological spaces is boolean compact if the universal quantifier $2^X \\to 2$ is continuous, where $2$ is the two-point discrete space, $2^X$ i.",
-  "certificate_id": "CERT-AN01-18C9E1DFEE81",
+  "verified_proposition": "Puente (arxiv) hacia base: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con grounding Video Understanding in 4D Motion Evidence — Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion.",
+  "certificate_id": "CERT-AN01-AED11457853A",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T21:31:35Z"
+  "updated_at": "2026-12-31T22:15:57Z"
 }
