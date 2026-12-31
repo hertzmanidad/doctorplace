@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 141,
-  "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
-  "updated_utc": "2026-12-31T22:16:02.106014+00:00",
+  "count": 145,
+  "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
+  "updated_utc": "2026-12-31T22:54:54.001831+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -991,6 +991,34 @@
       "theorem": "Los bits de la computación clásica pueden estar en 1 o en 0, pero solo un estado a la vez, en tanto que el cúbit puede tener los dos estados simultáneamente.",
       "sat": "SAT_100",
       "sha256": "4b1d20d38c47bdcd2419ee3a197a3e76e16b79ebdd327821c88b875023ec3439"
+    },
+    {
+      "id": "arx_9871385d345b",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Threat Protection Configuration for AI-Assisted Programming — AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise ex",
+      "sat": "SAT_100",
+      "sha256": "2a5beb25183168d5e8c107c7bb87a0cae6239778b717f6d4651699fe687ed623"
+    },
+    {
+      "id": "arx_d6e3a93ab888",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Doubt Where Doubt Is Due: Metacognitive AI and the Use of Peer Information in Collective Decisions — Organizations often make their consequential decisions collectively.",
+      "sat": "SAT_100",
+      "sha256": "6fad3a2d4d2e52a4e59a2425414b835b026907650660040acbdcc4d46dad17bc"
+    },
+    {
+      "id": "arx_67049c66e41d",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: What Must an Agent Remember to Undo Its Work? — An agent can execute every edit correctly and still lack the information to undo one.",
+      "sat": "SAT_100",
+      "sha256": "2c769a146ab4344bcc2cb43f6dccd46751b6114b2fd4bb774994e6b44b167bc6"
+    },
+    {
+      "id": "arx_834b59bae785",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: A Collaborative Platform for AI-Based Tourism Intelligence — In this paper we present Review-based Understanding & Mining of Online Reputation (RUMOR), a collaborative platform for tourism intelligence based on generative and",
+      "sat": "SAT_100",
+      "sha256": "dd698fb490d8a7a4131c1a37a1e589cd3425cc9382796a31a51fc38a4e9ccf96"
     }
   ]
 }

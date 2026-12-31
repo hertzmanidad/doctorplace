@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2026-12-31T22:16:02.106014+00:00",
+  "updated_utc": "2026-12-31T22:54:54.001831+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
-    "pure_axioms": 689,
+    "merkle_root_sha256": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
+    "pure_axioms": 693,
     "purity": "100.0%",
-    "synapses": 25250,
-    "combinatorial_states_128d": 16550352000,
+    "synapses": 25455,
+    "combinatorial_states_128d": 16827747200,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -58,7 +58,7 @@
       {
         "node": "ajna",
         "hz": 852,
-        "count": 141,
+        "count": 145,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/8_ajna.json"
       },
       {
@@ -82,28 +82,28 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_75610b8a98",
-      "node": "base",
-      "theorem": "Puente (arxiv) hacia base: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con grounding Video Understanding in 4D Motion Evidence — Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion.",
+      "id": "arx_834b59bae785",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: A Collaborative Platform for AI-Based Tourism Intelligence — In this paper we present Review-based Understanding & Mining of Online Reputation (RUMOR), a collaborative platform for tourism intelligence based on generative and",
       "sat_status": "SAT_100",
-      "leaf_sha256": "478f2611cb68e3727bade50bf9c387b9c0cc9baef6393610c174ed134f05305c",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "leaf_sha256": "dd698fb490d8a7a4131c1a37a1e589cd3425cc9382796a31a51fc38a4e9ccf96",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "478f2611cb68e3727bade50bf9c387b9c0cc9baef6393610c174ed134f05305c"
+          "hash": "dd698fb490d8a7a4131c1a37a1e589cd3425cc9382796a31a51fc38a4e9ccf96"
         },
         {
           "position": "right",
-          "hash": "d31bc3726d01f9ac73206add458d9e012b237300600074632a533b1cded0f0dd"
+          "hash": "8bcaadca4561f7a1570e7f9fe53676e6c1c60005477c3227238c86b3f5379ba1"
+        },
+        {
+          "position": "left",
+          "hash": "de5a252ab36416ba5e53f401ab8728e320480e588fa477ad46975ea91edab497"
         },
         {
           "position": "right",
-          "hash": "a6fc8a1347647e5eff244e6a230afadfa92ba257b9d039761d2ed8dd126a2945"
-        },
-        {
-          "position": "right",
-          "hash": "9a987c8d8c634a79b1ff2b7dc2b4c2b3eab6c4a499b142a29eff9f0260ef37ee"
+          "hash": "2ce7c3797adb726379e357f385cc878f539c37744f88cc7512db08baf70cdb88"
         },
         {
           "position": "left",
@@ -115,7 +115,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -123,7 +123,207 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_67049c66e41d",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: What Must an Agent Remember to Undo Its Work? — An agent can execute every edit correctly and still lack the information to undo one.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "2c769a146ab4344bcc2cb43f6dccd46751b6114b2fd4bb774994e6b44b167bc6",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "6fad3a2d4d2e52a4e59a2425414b835b026907650660040acbdcc4d46dad17bc"
+        },
+        {
+          "position": "left",
+          "hash": "6a1cf74bd5c9a31b715b5bab44ed5eb45bd2cb510778505584db84cd5ed92b1d"
+        },
+        {
+          "position": "right",
+          "hash": "ac54b420d976e6bee34ba377269ab8958f9788050e21a50bf2634ba4b088fce4"
+        },
+        {
+          "position": "right",
+          "hash": "2ce7c3797adb726379e357f385cc878f539c37744f88cc7512db08baf70cdb88"
+        },
+        {
+          "position": "left",
+          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
+        },
+        {
+          "position": "left",
+          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
+        },
+        {
+          "position": "right",
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_d6e3a93ab888",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Doubt Where Doubt Is Due: Metacognitive AI and the Use of Peer Information in Collective Decisions — Organizations often make their consequential decisions collectively.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "6fad3a2d4d2e52a4e59a2425414b835b026907650660040acbdcc4d46dad17bc",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "2c769a146ab4344bcc2cb43f6dccd46751b6114b2fd4bb774994e6b44b167bc6"
+        },
+        {
+          "position": "left",
+          "hash": "6a1cf74bd5c9a31b715b5bab44ed5eb45bd2cb510778505584db84cd5ed92b1d"
+        },
+        {
+          "position": "right",
+          "hash": "ac54b420d976e6bee34ba377269ab8958f9788050e21a50bf2634ba4b088fce4"
+        },
+        {
+          "position": "right",
+          "hash": "2ce7c3797adb726379e357f385cc878f539c37744f88cc7512db08baf70cdb88"
+        },
+        {
+          "position": "left",
+          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
+        },
+        {
+          "position": "left",
+          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
+        },
+        {
+          "position": "right",
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_9871385d345b",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Threat Protection Configuration for AI-Assisted Programming — AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise ex",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "2a5beb25183168d5e8c107c7bb87a0cae6239778b717f6d4651699fe687ed623",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "478f2611cb68e3727bade50bf9c387b9c0cc9baef6393610c174ed134f05305c"
+        },
+        {
+          "position": "right",
+          "hash": "04331bef5f333e1a9c795b29b5ce46d22115a5445b3025bace3f8c8e12173d9d"
+        },
+        {
+          "position": "right",
+          "hash": "ac54b420d976e6bee34ba377269ab8958f9788050e21a50bf2634ba4b088fce4"
+        },
+        {
+          "position": "right",
+          "hash": "2ce7c3797adb726379e357f385cc878f539c37744f88cc7512db08baf70cdb88"
+        },
+        {
+          "position": "left",
+          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
+        },
+        {
+          "position": "left",
+          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
+        },
+        {
+          "position": "right",
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_75610b8a98",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con grounding Video Understanding in 4D Motion Evidence — Despite recent advances in video understanding, vision-language models (VLMs) still struggle to understand and reason about motion.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "478f2611cb68e3727bade50bf9c387b9c0cc9baef6393610c174ed134f05305c",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "2a5beb25183168d5e8c107c7bb87a0cae6239778b717f6d4651699fe687ed623"
+        },
+        {
+          "position": "right",
+          "hash": "04331bef5f333e1a9c795b29b5ce46d22115a5445b3025bace3f8c8e12173d9d"
+        },
+        {
+          "position": "right",
+          "hash": "ac54b420d976e6bee34ba377269ab8958f9788050e21a50bf2634ba4b088fce4"
+        },
+        {
+          "position": "right",
+          "hash": "2ce7c3797adb726379e357f385cc878f539c37744f88cc7512db08baf70cdb88"
+        },
+        {
+          "position": "left",
+          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
+        },
+        {
+          "position": "left",
+          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
+        },
+        {
+          "position": "right",
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -137,7 +337,7 @@
       "theorem": "Puente (lengua) hacia raiz: El Congreso Internacional de la Lengua Española CILE es un foro de reflexión sobre el idioma español, en que se discute sobre la situación, problemas y retos de la lengua; lo cual se integra con kunstwollen es un concepto que, en lengua alemana, significa literalmente ‘voluntad de arte’.",
       "sat_status": "SAT_100",
       "leaf_sha256": "1baec1f84b9463a634ac30274683d7bb90aa32987bb8fac139e9c94d18853da3",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "left",
@@ -157,7 +357,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -165,7 +365,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -173,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -187,7 +387,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Simple Message Passing for Bottleneck Assignment: Synchronous and Asynchronous Guarantees via a Boolean Reduction — In the bottleneck assignment problem (BAP), the goal is to find a perfect matching of a weighted bipartite gr; lo cual se integra con boolean compactness — We say that a space $X$ in a cartesian closed category of topological spaces is boolean compact if the universal quantifier $2^X \\to 2$ is continuous, where $2$ is the two-point discrete space, $2^X$ i.",
       "sat_status": "SAT_100",
       "leaf_sha256": "79b89e96925a652ee89e7faed7aef0a30ebec6a6ff2ccdaea52ae48de60caa3d",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "right",
@@ -207,7 +407,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -215,7 +415,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -223,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -237,7 +437,7 @@
       "theorem": "Puente (otros) hacia base: La teoría de la información es una rama de la teoría de la probabilidad que estudia la información y todo lo relacionado con ella: canales, compresión de datos y criptografía, entre otros; lo cual se integra con la guitarra rítmica es una guitarra que se usa para mantener el acompañamiento rítmico y armónico, principalmente de un cantante, o para otros instrumentos en un conjunto.",
       "sat_status": "SAT_100",
       "leaf_sha256": "ff9c364389d3083bf79053d739dda4b8115e01dc80f4dc2fce10706c22f759e5",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "left",
@@ -257,7 +457,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -265,7 +465,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -273,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -287,7 +487,7 @@
       "theorem": "Puente (arxiv) hacia raiz: Frontera Cientifica [arXiv quant-ph]: $\\mathrm{LIN\\text{-}MIP}^*=\\mathrm{RE}$ with Perfect Completeness and Optimal Communication — In a linear system game, a verifier asks one prover to assign values to the variables of a random linear equation over $\\mathbb; lo cual se integra con probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a.",
       "sat_status": "SAT_100",
       "leaf_sha256": "161c7bb8ea2daa7eeaeb95aafb5146e0d30e98c37fba06b754375f7e4fea64e0",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "right",
@@ -307,7 +507,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -315,7 +515,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -323,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -337,7 +537,7 @@
       "theorem": "Puente (filosof) hacia regeneracion: Los siete rayos es un concepto que han utilizado varias religiones y filosofías esotéricas tanto en la cultura occidental como en la India desde al menos el siglo VI a; lo cual se integra con en filosofía, el conceptualismo es una doctrina que se encuentra a medio camino entre el nominalismo y el realismo.",
       "sat_status": "SAT_100",
       "leaf_sha256": "135c2a39d4ca970cadcb52056f6a217c299bbb9d9177414ead349bb5a5e2a983",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "left",
@@ -357,7 +557,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -365,7 +565,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -373,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -387,7 +587,7 @@
       "theorem": "Puente (arxiv) hacia base: Probabilistic Reasoning Over Visual Evidence for Compositional VQA — Training-free compositional methods answer visual questions by chaining pretrained vision and language models to collect intermediate evidence and compose a; lo cual se integra con prisms, logarithmic prisms, and $Λ$-prisms in stable $\\infty$-categories — We develop a theory of prisms, logarithmic prisms, and $Λ$-prisms in a presentably symmetric monoidal stable $\\infty$-category $\\mathcal{C}$.",
       "sat_status": "SAT_100",
       "leaf_sha256": "70b9b19196a05b6a1b6dacc4ae8b7a6420a749a998b60fc5519cbbb992951c9a",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "right",
@@ -407,7 +607,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -415,7 +615,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -423,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -437,7 +637,7 @@
       "theorem": "Puente (arxiv) hacia raiz: The Adams spectral sequence in homotopy type theory — The Adams spectral sequence is the main tool for computing the stable homotopy groups; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Exotic Aharonov-Bohm caging, stable multicellularity and coexisting topological modes from hidden symmetries — In flat-band lattices threaded by synthetic magnetic fields, destructive interference confines particles into c.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7ccacb1dcfeb865fbf43c8e61933efe848277832ab5ca913484c098a2d9e4366",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "left",
@@ -457,7 +657,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -465,7 +665,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -473,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -487,7 +687,7 @@
       "theorem": "Puente (ejemplo) hacia regeneracion: Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva; lo cual se integra con por ejemplo, el conocimiento de que «no todos los cisnes son blancos» es un caso de conocimiento a posteriori, pues se requirió de la observación de cisnes negros para afirmar lo establecido.",
       "sat_status": "SAT_100",
       "leaf_sha256": "192fb3e3769bb717769c42f6b217c6d4a674ec78bd3d7656138c5e7b8f54fe1e",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "right",
@@ -507,7 +707,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -515,7 +715,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -523,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -537,7 +737,7 @@
       "theorem": "Puente (televisi) hacia base: El circuito cerrado de televisión abreviado comúnmente como CCTV es una tecnología de videovigilancia diseñada para supervisar una diversidad de ambientes y actividades; lo cual se integra con es considerada una de las mejores telenovelas en la historia de la televisión en México.​.",
       "sat_status": "SAT_100",
       "leaf_sha256": "408544d15489e3a067f6b52f97ef681dc3a60cb73e2cb83a82f4a5ed7c920b74",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "left",
@@ -557,7 +757,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -565,7 +765,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -573,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
@@ -587,7 +787,7 @@
       "theorem": "Puente (entidad) hacia raiz: En filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad; lo cual se integra con una secesión es el acto de retirarse o separarse de una organización, unión o entidad política.",
       "sat_status": "SAT_100",
       "leaf_sha256": "294aefc731a1c214cddb00added4581e93424d180549ecd391a4a7c0c7c95364",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
+      "merkle_root": "0c70b6037de0b48acf422c2eaf598c35f2ab61d675eb76444de60ac1acd8625d",
       "merkle_proof": [
         {
           "position": "right",
@@ -607,7 +807,7 @@
         },
         {
           "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
+          "hash": "96ae5d36dfcf137cf47132b0bd7bbafbeef19b3afc81b68aa2b54859317a605b"
         },
         {
           "position": "left",
@@ -615,7 +815,7 @@
         },
         {
           "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
+          "hash": "36c75af7c5e79e748348fa55d621554aef7525310433eac20906f2d4671bdb76"
         },
         {
           "position": "left",
@@ -623,207 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_2b1eba7e58",
-      "node": "regeneracion",
-      "theorem": "Puente (arxiv) hacia regeneracion: Frontera Cientifica [arXiv quant-ph]: Bound states and non-Hermitian skin effects on ordinary lattice defects — Crystalline defects are ubiquitous in real materials; lo cual se integra con lattice-Theoretic Bonds: Functional Normalization and Image Factorization — We construct the category of lattice-theoretic formal contexts with bonds as morphisms and give an explicit image factorization for every bond.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "9e7e609a278be508824fe06a258eadc8941a95344e0b847f70494e7295c804f4",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "d16bf9efadcfee43a1d9f6e6b4743a0c06c9403d786902fa92da412f5fde26fe"
-        },
-        {
-          "position": "right",
-          "hash": "3bd144c879ef0c20d345509d23afc184a7d19a6a5fcf1c31e8cef56b8f38020b"
-        },
-        {
-          "position": "left",
-          "hash": "25af6e829f470fc235c205f0a920e2c3d926808f7d6de08cb6a24ba84499a5b0"
-        },
-        {
-          "position": "right",
-          "hash": "a4e14d6ede6e1839834833a8a65fae5dd29186a41b6347c1908058152e67fef9"
-        },
-        {
-          "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_3fa856586c",
-      "node": "base",
-      "theorem": "Puente (filos) hacia base: No obstante lo anterior, poco a poco el problema de la intuición ha ido derivando desde el campo de la especulación filosófica al campo de la ciencia positiva, siendo considerado más bien un tema de investigación psicológica y neurológica; lo cual se integra con la terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "d16bf9efadcfee43a1d9f6e6b4743a0c06c9403d786902fa92da412f5fde26fe",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "9e7e609a278be508824fe06a258eadc8941a95344e0b847f70494e7295c804f4"
-        },
-        {
-          "position": "right",
-          "hash": "3bd144c879ef0c20d345509d23afc184a7d19a6a5fcf1c31e8cef56b8f38020b"
-        },
-        {
-          "position": "left",
-          "hash": "25af6e829f470fc235c205f0a920e2c3d926808f7d6de08cb6a24ba84499a5b0"
-        },
-        {
-          "position": "right",
-          "hash": "a4e14d6ede6e1839834833a8a65fae5dd29186a41b6347c1908058152e67fef9"
-        },
-        {
-          "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_fd563eec48",
-      "node": "raiz",
-      "theorem": "Puente (entidad) hacia raiz: वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo; lo cual se integra con en filosofía, la identidad es la relación que toda entidad mantiene solo consigo misma,​y no con su entorno, a diferencia de la alteridad.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "5fa9a65c9d0018520dc2b2d08d4c37ec3205a404bcea12f70df83e30bd37de4c",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "2bc0b922ba8ccd3a5570b5beeaef913f6f1ee865cab8a562764a624ceb05da81"
-        },
-        {
-          "position": "left",
-          "hash": "a8572e55e1467e770df7dd0fd6ed116638eb0dcb709068c0ba8f8154ea6fbd38"
-        },
-        {
-          "position": "right",
-          "hash": "60ab401fcb2e8e78730257ea6263bbd42c71685f58861e77a9fac586b98ed287"
-        },
-        {
-          "position": "right",
-          "hash": "a4e14d6ede6e1839834833a8a65fae5dd29186a41b6347c1908058152e67fef9"
-        },
-        {
-          "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_c6a28a7bd3e8",
-      "node": "plexo",
-      "theorem": "Frontera Cientifica [arXiv cs.IT]: Simple Message Passing for Bottleneck Assignment: Synchronous and Asynchronous Guarantees via a Boolean Reduction — In the bottleneck assignment problem (BAP), the goal is to find a perfect matching of a weighted bipartite gr",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "2bc0b922ba8ccd3a5570b5beeaef913f6f1ee865cab8a562764a624ceb05da81",
-      "merkle_root": "044fdda6af766a73fb90d801417544c5ba9461f475283d19b8c58ef2d7909f1b",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "5fa9a65c9d0018520dc2b2d08d4c37ec3205a404bcea12f70df83e30bd37de4c"
-        },
-        {
-          "position": "left",
-          "hash": "a8572e55e1467e770df7dd0fd6ed116638eb0dcb709068c0ba8f8154ea6fbd38"
-        },
-        {
-          "position": "right",
-          "hash": "60ab401fcb2e8e78730257ea6263bbd42c71685f58861e77a9fac586b98ed287"
-        },
-        {
-          "position": "right",
-          "hash": "a4e14d6ede6e1839834833a8a65fae5dd29186a41b6347c1908058152e67fef9"
-        },
-        {
-          "position": "right",
-          "hash": "b28ee31697faad8e8f37c7e3ecefbca25dbc04b574c1d953ce279aff2c35c079"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "03908c000b059560c7e6590753ae35899bee0625df0d9f196327d3b4f644834f"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "a9ed4f17711aa43436137203a2f8e667e4d6418cd9738842398dcf63dcc5dfa2"
+          "hash": "22840b350b4cd6577603b2a7dbe5be356b942fbf97ecf55e6a2a191f6c13d5d1"
         },
         {
           "position": "left",
