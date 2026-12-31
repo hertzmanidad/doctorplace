@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 139,
-  "merkle_root": "0077b7c0dc04d9869a8401823f743edf0131de4640782b2eb6cbd094efeeb778",
-  "updated_utc": "2026-12-31T00:20:47.424512+00:00",
+  "count": 141,
+  "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+  "updated_utc": "2026-12-31T01:32:43.547779+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -977,6 +977,20 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Rethinking Evaluation Awareness in LLMs: What are we Measuring? — Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight.",
       "sat": "SAT_100",
       "sha256": "b034bd915abbf136e0175c2b3126a33217c6b0ab33f413a7355277aa2ae41ee7"
+    },
+    {
+      "id": "lrn_05bc0532a01b",
+      "node": "ajna",
+      "theorem": "Se basa en el uso de bits cuánticos (cúbits), una combinación especial de unos y ceros.",
+      "sat": "SAT_100",
+      "sha256": "17899fdfeb877af4dc05118ee2a5075ff08da5a31bf4761c932a5a6916562baa"
+    },
+    {
+      "id": "lrn_ad34757845c7",
+      "node": "ajna",
+      "theorem": "Los bits de la computación clásica pueden estar en 1 o en 0, pero solo un estado a la vez, en tanto que el cúbit puede tener los dos estados simultáneamente.",
+      "sat": "SAT_100",
+      "sha256": "4b1d20d38c47bdcd2419ee3a197a3e76e16b79ebdd327821c88b875023ec3439"
     }
   ]
 }

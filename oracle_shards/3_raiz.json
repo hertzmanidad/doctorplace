@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 26,
-  "merkle_root": "0077b7c0dc04d9869a8401823f743edf0131de4640782b2eb6cbd094efeeb778",
-  "updated_utc": "2026-12-31T00:20:47.424512+00:00",
+  "count": 27,
+  "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+  "updated_utc": "2026-12-31T01:32:43.547779+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -186,6 +186,13 @@
       "theorem": "Puente (entidad) hacia raiz: El término alma o ánima del latín anima se refiere a una entidad inmaterial que, según las afirmaciones y creencias de diferentes tradiciones y perspectivas filosóficas y teológicas, poseen los seres vivos; lo cual se integra con वाहन vāhana, ‘lo que lleva’ denota el ser, típicamente un animal o una entidad mítica, que se dice que una deidad hindú en particular usa como vehículo.",
       "sat": "SAT_100",
       "sha256": "b89b809b19ffbde6fd53479b034a57dac43c7c6f8386cd272b4c8ef076ae7238"
+    },
+    {
+      "id": "lrn_594c288da90a",
+      "node": "raiz",
+      "theorem": "Esto da lugar a nuevas puertas lógicas que hacen posibles nuevos algoritmos.",
+      "sat": "SAT_100",
+      "sha256": "3e1f1a4e2b9b377861b01a41be70f30b0e5b1d12a4025d82705d47139743981a"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 126,
-  "merkle_root": "0077b7c0dc04d9869a8401823f743edf0131de4640782b2eb6cbd094efeeb778",
-  "updated_utc": "2026-12-31T00:20:47.424512+00:00",
+  "count": 127,
+  "merkle_root": "ad3e51b38bbd4af779d60db3ebf0e724422d7c75b995bd3ee2c65b1bca2705c7",
+  "updated_utc": "2026-12-31T01:32:43.547779+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -886,6 +886,13 @@
       "theorem": "La física estadística es una rama de la física que utiliza métodos de la teoría de la probabilidad y la estadística para estudiar el comportamiento de sistemas compuestos por un gran número de partículas.",
       "sat": "SAT_100",
       "sha256": "108944ac69e4037e3f787c8c082eb10085998cce938175c7adc68ac53ae49441"
+    },
+    {
+      "id": "lrn_f1bd56573897",
+      "node": "garganta",
+      "theorem": "La computación cuántica o informática cuántica es un paradigma de computación distinto al de la informática clásica.",
+      "sat": "SAT_100",
+      "sha256": "3d7efa8f3f97d4dedbe24ba3114a1a5fc176ea2f727557a23016ca791d99160d"
     }
   ]
 }
