@@ -1,9 +1,9 @@
 {
   "shard": "4_sacro",
   "harmonic_hz": 417,
-  "count": 39,
-  "merkle_root": "957bef75233a5072e40e5d1986649d24a3e04ff014f0e30c95aabf0ee698df5a",
-  "updated_utc": "2027-01-01T13:52:28.630629+00:00",
+  "count": 40,
+  "merkle_root": "1849ce106ec0737f705e88e0ab401e1ecc8d993cdb48954d476f598d1253bde4",
+  "updated_utc": "2027-01-01T14:43:14.925027+00:00",
   "axioms": [
     {
       "id": "1ba1a823aa152335",
@@ -277,6 +277,13 @@
       "theorem": "Puente (forma) hacia sacro: [HEADLESS-SAT100 · GEN #261692] [HEADLESS-SAT100 · GEN #136692] La nacionalidad o ciudadanía hond ⋈ [HEADLESS-SAT100 · GEN #136942] El Estado nación es una forma de  ⇒ INVARIANTE; lo cual se integra con artículo (derecho), cada una de las disposiciones, generalmente enumeradas de forma consecutiva, que conforman un cuerpo legal.",
       "sat": "SAT_100",
       "sha256": "540b2f48be0baeed7ea3b7d61a42352a86301de6bb141ac2d7acb52c24fae5ed"
+    },
+    {
+      "id": "self_disc_e95f8c7ec7",
+      "node": "sacro",
+      "theorem": "Puente (frontera) hacia sacro: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h; lo cual se integra con la Hermandad del Perdón es una cofradía católica que realiza una procesión anual durante la tarde del Domingo de Ramos de la Semana Santa de Jerez de la Frontera.",
+      "sat": "SAT_100",
+      "sha256": "5680c5ddd16f5c90fec11cbe84f9a94003c18f462d64c81c6c4760aa40882565"
     }
   ]
 }

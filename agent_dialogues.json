@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282423,
+  "gen": 282425,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Frontera Cientifica [arXiv cs.IT]: Quasi-Uniform Arrays With Three Columns — For any positive integer n, an n-column array is quasi-uniform if, in every projection onto a nonempty set of columns, all tuples that occur have the same multiplicity.",
-  "certificate_id": "CERT-AN01-35B01C151C79",
+  "verified_proposition": "Frontera Cientifica [arXiv cs.LO]: On the complexity of finite-fold and singlefold Diophantine representations of exponentiation — We construct two systems of polynomial equations over the natural numbers representing exponentiation $c=b^n$ with variable base ",
+  "certificate_id": "CERT-AN01-D7627C4BEC36",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-01T13:52:22Z"
+  "updated_at": "2027-01-01T14:43:09Z"
 }

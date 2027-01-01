@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 128,
-  "merkle_root": "957bef75233a5072e40e5d1986649d24a3e04ff014f0e30c95aabf0ee698df5a",
-  "updated_utc": "2027-01-01T13:52:28.630629+00:00",
+  "count": 131,
+  "merkle_root": "1849ce106ec0737f705e88e0ab401e1ecc8d993cdb48954d476f598d1253bde4",
+  "updated_utc": "2027-01-01T14:43:14.925027+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -900,6 +900,27 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Nonclassicality and noise-induced coherences in coordinate-resolved vibronic motion — Noise-induced coherences (NICs) represent departures from classical kinetics between energy eigenstates, but it remains unclear when the",
       "sat": "SAT_100",
       "sha256": "5d0aa0cbbba97797b8fc4119eb67d50eaeacb8ed0e872e27778d61efe7b854b8"
+    },
+    {
+      "id": "arx_8d5249f0746e",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Goéland: A Concurrent, Certifying, and Complete Tableau-Based First-Order Theorem Prover — Free-variable tableaux provide a natural framework for automated reasoning on first-order formulas, but eager branch closure raises a ",
+      "sat": "SAT_100",
+      "sha256": "ff06036bcb1e802b8609da544fc8fa01bcac8355d7d18bc47045ac3e55396937"
+    },
+    {
+      "id": "arx_91a5ae643cce",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: Enumerating the Maximal Reasons of Tree Ensembles: Complexity and an Anytime Tableau — Why does a tree ensemble give this class to this input? Logic answers with a condition that the input satisfies and that suffices for the ",
+      "sat": "SAT_100",
+      "sha256": "7cab5f7ab1457d5da1b909fb5a8c3c6c087ba94f32861861ff477ae5caf2d5a4"
+    },
+    {
+      "id": "arx_8ec7ea4a9de6",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv cs.LO]: On the complexity of finite-fold and singlefold Diophantine representations of exponentiation — We construct two systems of polynomial equations over the natural numbers representing exponentiation $c=b^n$ with variable base ",
+      "sat": "SAT_100",
+      "sha256": "bafa878bc136f9f95398054511d6641032946fd9b45add010656d0435ae8db80"
     }
   ]
 }
