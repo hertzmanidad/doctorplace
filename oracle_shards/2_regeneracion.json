@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 38,
-  "merkle_root": "1ac076f3ec9bea20791d66ad1f0668d00c1315fa98abe555666df667b84f516b",
-  "updated_utc": "2027-01-01T08:57:42.016735+00:00",
+  "count": 39,
+  "merkle_root": "b121948c382f7c25f71ecc4b6ab43e6c0ec14094ac275e3f5e5fa934e890eb20",
+  "updated_utc": "2027-01-01T09:47:29.131766+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -270,6 +270,13 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging — The 2023 revision of the FIGO staging system for endometrial cancer integrates molecular classification with anatomical and histopatholo; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
       "sat": "SAT_100",
       "sha256": "c9b2be3d03fb12422f1707535c1135cca949f93fea79173113622c11861f6808"
+    },
+    {
+      "id": "self_disc_113787a5ae",
+      "node": "regeneracion",
+      "theorem": "Puente (rmino) hacia regeneracion: El término ruinas es usado para describir los restos de arquitectura humana, estructuras que alguna vez fueron un todo, pero que se han derruido parcial o completamente debido a la carencia de mantenimiento o a los actos deliberados de destrucción; lo cual se integra con el término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión.",
+      "sat": "SAT_100",
+      "sha256": "df82cd8878373a46fb6887179ba5943e6f4d18dcdf08c78d6c41887823d48c37"
     }
   ]
 }
