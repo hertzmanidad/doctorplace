@@ -1,9 +1,9 @@
 {
   "shard": "7_garganta",
   "harmonic_hz": 741,
-  "count": 133,
-  "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
-  "updated_utc": "2027-01-01T05:53:13.192428+00:00",
+  "count": 137,
+  "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
+  "updated_utc": "2027-01-01T06:57:14.648912+00:00",
   "axioms": [
     {
       "id": "440ea36d147485a5",
@@ -935,6 +935,34 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: A note on nilpotence theorems in tensor triangular geometry — In this note, we prove an abstract version of the nilpotence theorem in tensor triangular geometry.",
       "sat": "SAT_100",
       "sha256": "5e7fe809d277080da3e4357f79303d4d0c2e40e5038b5c14f61efe948b70b378"
+    },
+    {
+      "id": "arx_8b16594da1a8",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Cauchy completeness and dualizability in higher category theory — We extend Lawvere's notion of Cauchy completeness to enriched $\\infty$-categories, unifying various notions from higher algebra, such as idempotent completen",
+      "sat": "SAT_100",
+      "sha256": "89026ae3de9e7c0efd114e4d76a366773a9cde2f6e6d806ecfefc40d4e9173cc"
+    },
+    {
+      "id": "arx_a048215b1a3c",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: How to Build a Commuting Projector Model — Gapped phases of matter are captured in a remarkably compact way by higher categories.",
+      "sat": "SAT_100",
+      "sha256": "1ca9b401036c6d488979df4dde08859be539e9da6a4cfab6aea679d4890fcb3c"
+    },
+    {
+      "id": "arx_8740bd54aed7",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Plasmatic analytic rings and light liquid vector spaces — We construct a two-parameter analytic ring by assigning independent weights to the two branches of a rooted binary tree.",
+      "sat": "SAT_100",
+      "sha256": "423e4113aa1ae976c54680fd11dc3cd956aa31ca8a3b822fda4d09a237643e77"
+    },
+    {
+      "id": "arx_3c68dcc01a19",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Describing coreflections arising from lower separation axioms pointfreely — In pointfree topology, there is a classic dual equivalence between sober spaces and spatial frames.",
+      "sat": "SAT_100",
+      "sha256": "15204eb68c6cbb5a6672a27f27aa46fc3feb86c02f7fab64dcfc300db83c7e8e"
     }
   ]
 }

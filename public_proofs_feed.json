@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2027-01-01T05:53:13.192428+00:00",
+  "updated_utc": "2027-01-01T06:57:14.648912+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
-    "pure_axioms": 710,
+    "merkle_root_sha256": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
+    "pure_axioms": 715,
     "purity": "100.0%",
-    "synapses": 26057,
-    "combinatorial_states_128d": 17621578496,
+    "synapses": 26236,
+    "combinatorial_states_128d": 17872748544,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -34,7 +34,7 @@
       {
         "node": "sacro",
         "hz": 417,
-        "count": 37,
+        "count": 38,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/4_sacro.json"
       },
       {
@@ -52,7 +52,7 @@
       {
         "node": "garganta",
         "hz": 741,
-        "count": 133,
+        "count": 137,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/7_garganta.json"
       },
       {
@@ -82,36 +82,36 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_470551a238",
-      "node": "raiz",
-      "theorem": "Puente (filos) hacia raiz: La terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales; lo cual se integra con voluntarismo es un término que describe las doctrinas filosóficas que sitúan la voluntad como la primera de las potencias espirituales del hombre frente a la razón.",
+      "id": "self_disc_fe57ea1ab2",
+      "node": "sacro",
+      "theorem": "Puente (arxiv) hacia sacro: Frontera Cientifica [arXiv quant-ph]: The Full Diagonal Clifford Hierarchy for Any Prime-Dimensional Qudit from Cyclotomic Quantum Double Codes — We realize the full diagonal Clifford hierarchy of a single logical qudit of arbitrary prime dimension $p$ using a; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "7323122b92c2232d42340103842178b809e75bcd3083c42f46ec08eee8d390c3",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "leaf_sha256": "ad456169c2dd4f5ed816150464bdbe0d9382247fcdc72f2795bd69bdf25bfa99",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
-          "position": "left",
-          "hash": "c9b2be3d03fb12422f1707535c1135cca949f93fea79173113622c11861f6808"
-        },
-        {
           "position": "right",
-          "hash": "768a3d83c0fc4cecf86493103e2ee3c3dc1c94aab9a67e42dda1243181596904"
+          "hash": "ad456169c2dd4f5ed816150464bdbe0d9382247fcdc72f2795bd69bdf25bfa99"
         },
         {
           "position": "left",
-          "hash": "4b8f1a6b25a83dd47338dc3edfb930fe48275b26400d41ff0cc65552efb97609"
+          "hash": "81691ab05df83d698a226c71fd9df002aa88dede793a67d4d276b5a365753dc1"
         },
         {
           "position": "right",
-          "hash": "8aa5b63e89b323120c2f1a3271e1291ebf43a24fa20c81cdcbce0725632d13bc"
+          "hash": "0150303540850920d9901aceed8194b5b3a522af38c15d2464348719b8002600"
+        },
+        {
+          "position": "left",
+          "hash": "21c6b61bde65fa84cad01e27c01549638a3404de1a95821e11686b8030eb3c29"
         },
         {
           "position": "right",
-          "hash": "a4c15e1e000652489f15a3077b94d0e6664b13a77d255496875cd4b88058ce99"
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
         },
         {
           "position": "right",
-          "hash": "91b82faf3ebe33e7e74a0c999b42696ba389b8040508d2611cca9de8a2d960b9"
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
         },
         {
           "position": "left",
@@ -123,7 +123,257 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_3c68dcc01a19",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Describing coreflections arising from lower separation axioms pointfreely — In pointfree topology, there is a classic dual equivalence between sober spaces and spatial frames.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "15204eb68c6cbb5a6672a27f27aa46fc3feb86c02f7fab64dcfc300db83c7e8e",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "423e4113aa1ae976c54680fd11dc3cd956aa31ca8a3b822fda4d09a237643e77"
+        },
+        {
+          "position": "right",
+          "hash": "46e1ae2eac60b29e87424358c7718e227a9f30fc5e97bb7fb38928a27982c4ea"
+        },
+        {
+          "position": "right",
+          "hash": "0150303540850920d9901aceed8194b5b3a522af38c15d2464348719b8002600"
+        },
+        {
+          "position": "left",
+          "hash": "21c6b61bde65fa84cad01e27c01549638a3404de1a95821e11686b8030eb3c29"
+        },
+        {
+          "position": "right",
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
+        },
+        {
+          "position": "right",
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_8740bd54aed7",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Plasmatic analytic rings and light liquid vector spaces — We construct a two-parameter analytic ring by assigning independent weights to the two branches of a rooted binary tree.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "423e4113aa1ae976c54680fd11dc3cd956aa31ca8a3b822fda4d09a237643e77",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "15204eb68c6cbb5a6672a27f27aa46fc3feb86c02f7fab64dcfc300db83c7e8e"
+        },
+        {
+          "position": "right",
+          "hash": "46e1ae2eac60b29e87424358c7718e227a9f30fc5e97bb7fb38928a27982c4ea"
+        },
+        {
+          "position": "right",
+          "hash": "0150303540850920d9901aceed8194b5b3a522af38c15d2464348719b8002600"
+        },
+        {
+          "position": "left",
+          "hash": "21c6b61bde65fa84cad01e27c01549638a3404de1a95821e11686b8030eb3c29"
+        },
+        {
+          "position": "right",
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
+        },
+        {
+          "position": "right",
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_a048215b1a3c",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: How to Build a Commuting Projector Model — Gapped phases of matter are captured in a remarkably compact way by higher categories.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "1ca9b401036c6d488979df4dde08859be539e9da6a4cfab6aea679d4890fcb3c",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "89026ae3de9e7c0efd114e4d76a366773a9cde2f6e6d806ecfefc40d4e9173cc"
+        },
+        {
+          "position": "left",
+          "hash": "768a3d83c0fc4cecf86493103e2ee3c3dc1c94aab9a67e42dda1243181596904"
+        },
+        {
+          "position": "left",
+          "hash": "4b8f1a6b25a83dd47338dc3edfb930fe48275b26400d41ff0cc65552efb97609"
+        },
+        {
+          "position": "right",
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
+        },
+        {
+          "position": "right",
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
+        },
+        {
+          "position": "right",
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "arx_8b16594da1a8",
+      "node": "garganta",
+      "theorem": "Frontera Cientifica [arXiv math.CT]: Cauchy completeness and dualizability in higher category theory — We extend Lawvere's notion of Cauchy completeness to enriched $\\infty$-categories, unifying various notions from higher algebra, such as idempotent completen",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "89026ae3de9e7c0efd114e4d76a366773a9cde2f6e6d806ecfefc40d4e9173cc",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "1ca9b401036c6d488979df4dde08859be539e9da6a4cfab6aea679d4890fcb3c"
+        },
+        {
+          "position": "left",
+          "hash": "768a3d83c0fc4cecf86493103e2ee3c3dc1c94aab9a67e42dda1243181596904"
+        },
+        {
+          "position": "left",
+          "hash": "4b8f1a6b25a83dd47338dc3edfb930fe48275b26400d41ff0cc65552efb97609"
+        },
+        {
+          "position": "right",
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
+        },
+        {
+          "position": "right",
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
+        },
+        {
+          "position": "right",
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_470551a238",
+      "node": "raiz",
+      "theorem": "Puente (filos) hacia raiz: La terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales; lo cual se integra con voluntarismo es un término que describe las doctrinas filosóficas que sitúan la voluntad como la primera de las potencias espirituales del hombre frente a la razón.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "7323122b92c2232d42340103842178b809e75bcd3083c42f46ec08eee8d390c3",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "c9b2be3d03fb12422f1707535c1135cca949f93fea79173113622c11861f6808"
+        },
+        {
+          "position": "right",
+          "hash": "d5c439967c4ce1c44d51219a0b8aa1eb8d974130e3c8945e5ff071be80ead64a"
+        },
+        {
+          "position": "left",
+          "hash": "4b8f1a6b25a83dd47338dc3edfb930fe48275b26400d41ff0cc65552efb97609"
+        },
+        {
+          "position": "right",
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
+        },
+        {
+          "position": "right",
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
+        },
+        {
+          "position": "right",
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -137,7 +387,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging — The 2023 revision of the FIGO staging system for endometrial cancer integrates molecular classification with anatomical and histopatholo; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
       "sat_status": "SAT_100",
       "leaf_sha256": "c9b2be3d03fb12422f1707535c1135cca949f93fea79173113622c11861f6808",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "right",
@@ -145,7 +395,7 @@
         },
         {
           "position": "right",
-          "hash": "768a3d83c0fc4cecf86493103e2ee3c3dc1c94aab9a67e42dda1243181596904"
+          "hash": "d5c439967c4ce1c44d51219a0b8aa1eb8d974130e3c8945e5ff071be80ead64a"
         },
         {
           "position": "left",
@@ -153,15 +403,15 @@
         },
         {
           "position": "right",
-          "hash": "8aa5b63e89b323120c2f1a3271e1291ebf43a24fa20c81cdcbce0725632d13bc"
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
         },
         {
           "position": "right",
-          "hash": "a4c15e1e000652489f15a3077b94d0e6664b13a77d255496875cd4b88058ce99"
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
         },
         {
           "position": "right",
-          "hash": "91b82faf3ebe33e7e74a0c999b42696ba389b8040508d2611cca9de8a2d960b9"
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
         },
         {
           "position": "left",
@@ -173,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -187,7 +437,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Quantum Memory for Learning to Decode a Qubit — How much quantum memory is needed to learn a qubit decoder? We allow joint training on $n$ pairs and unlimited classical storage.",
       "sat_status": "SAT_100",
       "leaf_sha256": "41cd6d6c792fcfac62db6f6e3df74331ba7e2e8bb057c367b7363fafff672d7a",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "left",
@@ -199,19 +449,19 @@
         },
         {
           "position": "right",
-          "hash": "6944e51b6f7c62a498c9659478b546232bcfd8e6fcda6892eba9fd40046e32a2"
+          "hash": "9d232ab91cc338499a1fe757d197838c8660216a257cfb756969fe341c9a390d"
         },
         {
           "position": "right",
-          "hash": "8aa5b63e89b323120c2f1a3271e1291ebf43a24fa20c81cdcbce0725632d13bc"
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
         },
         {
           "position": "right",
-          "hash": "a4c15e1e000652489f15a3077b94d0e6664b13a77d255496875cd4b88058ce99"
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
         },
         {
           "position": "right",
-          "hash": "91b82faf3ebe33e7e74a0c999b42696ba389b8040508d2611cca9de8a2d960b9"
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
         },
         {
           "position": "left",
@@ -223,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -237,7 +487,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Quantum codes from noncommuting product checks — We investigate how large a quantum code can be if it is the common fixed space of a group of products of single-qubit unitaries that need not commute.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a5e938de42e39740b19a53c71c36f1c088a14fbed00d448d95597a59d97c8280",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "right",
@@ -249,19 +499,19 @@
         },
         {
           "position": "right",
-          "hash": "6944e51b6f7c62a498c9659478b546232bcfd8e6fcda6892eba9fd40046e32a2"
+          "hash": "9d232ab91cc338499a1fe757d197838c8660216a257cfb756969fe341c9a390d"
         },
         {
           "position": "right",
-          "hash": "8aa5b63e89b323120c2f1a3271e1291ebf43a24fa20c81cdcbce0725632d13bc"
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
         },
         {
           "position": "right",
-          "hash": "a4c15e1e000652489f15a3077b94d0e6664b13a77d255496875cd4b88058ce99"
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
         },
         {
           "position": "right",
-          "hash": "91b82faf3ebe33e7e74a0c999b42696ba389b8040508d2611cca9de8a2d960b9"
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
         },
         {
           "position": "left",
@@ -273,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -287,7 +537,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: From holonomy to electric flux: Analytical construction and tensor networks for periodic SU(2) lattice gauge theory — In one spatial dimension, solving Gauss's law on a periodic lattice leaves a global gauge degree of free",
       "sat_status": "SAT_100",
       "leaf_sha256": "016fd0b5b905ae56a53e42685f9085c8fb9bb9566cafa8bfd29b99686bd0d69f",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "left",
@@ -299,19 +549,19 @@
         },
         {
           "position": "right",
-          "hash": "6944e51b6f7c62a498c9659478b546232bcfd8e6fcda6892eba9fd40046e32a2"
+          "hash": "9d232ab91cc338499a1fe757d197838c8660216a257cfb756969fe341c9a390d"
         },
         {
           "position": "right",
-          "hash": "8aa5b63e89b323120c2f1a3271e1291ebf43a24fa20c81cdcbce0725632d13bc"
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
         },
         {
           "position": "right",
-          "hash": "a4c15e1e000652489f15a3077b94d0e6664b13a77d255496875cd4b88058ce99"
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
         },
         {
           "position": "right",
-          "hash": "91b82faf3ebe33e7e74a0c999b42696ba389b8040508d2611cca9de8a2d960b9"
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
         },
         {
           "position": "left",
@@ -323,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -337,7 +587,7 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Comparing Hybrid KEM Combiners Across Component Pairs — A post-quantum/traditional hybrid KEM $Γ[Π_{\\mathrm{PQ}},Π_{\\mathrm{T}}]$ applies a combiner $Γ$ to a pair of component KEMs, and combiners are compared by what they ",
       "sat_status": "SAT_100",
       "leaf_sha256": "447b304755cd32cad3c17323d403604e89de6da65c49b36f48a365231dc9ea01",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "right",
@@ -349,19 +599,19 @@
         },
         {
           "position": "right",
-          "hash": "6944e51b6f7c62a498c9659478b546232bcfd8e6fcda6892eba9fd40046e32a2"
+          "hash": "9d232ab91cc338499a1fe757d197838c8660216a257cfb756969fe341c9a390d"
         },
         {
           "position": "right",
-          "hash": "8aa5b63e89b323120c2f1a3271e1291ebf43a24fa20c81cdcbce0725632d13bc"
+          "hash": "5b7075c194b9916d5f07fdc6f022c32c7fb49766ff58d2bd2f1c1ca9004531dd"
         },
         {
           "position": "right",
-          "hash": "a4c15e1e000652489f15a3077b94d0e6664b13a77d255496875cd4b88058ce99"
+          "hash": "f4d89ddc22d5b485fc68cc0fc283658aff265b2dfdc905f21d27d62e47147c99"
         },
         {
           "position": "right",
-          "hash": "91b82faf3ebe33e7e74a0c999b42696ba389b8040508d2611cca9de8a2d960b9"
+          "hash": "63e84d2b04c50434320832739adce7dd1bb17de8b8dab7a8d757335a87d15541"
         },
         {
           "position": "left",
@@ -373,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -387,7 +637,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Decision-Feedback-Based Differential Space-Time Line Coding for Non-Constant Modulus Constellations — Differential space-time line coding (DSTLC) is a full spatial diversity technique for noncoherent communication with a sing",
       "sat_status": "SAT_100",
       "leaf_sha256": "eaddc38ae323e80de0b1c0dae8352c9bc54b0c972087e1894a17408bef195b48",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "left",
@@ -415,7 +665,7 @@
         },
         {
           "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
+          "hash": "62d538d5bad8f584fe1e2591202dfe148927c7c35814faddd45a44a39d674db1"
         },
         {
           "position": "left",
@@ -423,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -437,7 +687,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic — Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$.",
       "sat_status": "SAT_100",
       "leaf_sha256": "74d437ad99d60d632a01e2e43bf2b52c579920aebdde77c880cb2771829845fc",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "right",
@@ -465,7 +715,7 @@
         },
         {
           "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
+          "hash": "62d538d5bad8f584fe1e2591202dfe148927c7c35814faddd45a44a39d674db1"
         },
         {
           "position": "left",
@@ -473,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -487,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Extremal Type II $\\mathbb{Z}_{2k}$-codes of length $72$ — It is shown that the extremal even unimodular lattice in dimension $72$ found by Nebe contains a $2k$-frame for every integer $k\\geq 4$.",
       "sat_status": "SAT_100",
       "leaf_sha256": "6fab2886c80af41467e4e9198cbf57839269f19bead1e210f9a03ef6bedc5b6b",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "left",
@@ -515,7 +765,7 @@
         },
         {
           "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
+          "hash": "62d538d5bad8f584fe1e2591202dfe148927c7c35814faddd45a44a39d674db1"
         },
         {
           "position": "left",
@@ -523,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
@@ -537,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Information Required to Preserve Past Learning — In continual learning and post-training, a learner must preserve performance on old tasks while learning new ones, yet the future task is often unknown when history is compress",
       "sat_status": "SAT_100",
       "leaf_sha256": "62a0e8d0dfd49d20a7de5e23214a3a79be11341cfcc982a7b00a7682f1315ae6",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
+      "merkle_root": "7157c750824f30152ddbdb7eac92985dc2692c95b08450e471593c1f57d97354",
       "merkle_proof": [
         {
           "position": "right",
@@ -565,7 +815,7 @@
         },
         {
           "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
+          "hash": "62d538d5bad8f584fe1e2591202dfe148927c7c35814faddd45a44a39d674db1"
         },
         {
           "position": "left",
@@ -573,257 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_93e1939767",
-      "node": "base",
-      "theorem": "Puente (espacio) hacia base: En matemáticas, un tensor es un objeto algebraico que describe una relación multilineal entre conjuntos de objetos algebraicos relacionados con un espacio vectorial; lo cual se integra con cómo transformar la pantalla y la voz en un espacio vivo de silencio visual, claridad humana y cadencia orgánica que refleje la profundidad de SAT_100 y ALEPH sin frialdad mecánica.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "2cf6408c0380c7571d57db0264fc2b32b3a2761e9e324317bfb08c71b011082b",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "656b75499be47ead1108256d7dfa57d378955380f8fc0bdc217f2f5d655f611d"
-        },
-        {
-          "position": "left",
-          "hash": "b056b869e84faa464657da22fd6b52e3fa35944691ef51164000954422da2cad"
-        },
-        {
-          "position": "right",
-          "hash": "3fdb1de345366454692e322e24850d264c51c414f96c7ca0a92b778d0fa51b96"
-        },
-        {
-          "position": "left",
-          "hash": "1b270a4b6e2d56ebb55c01d23b815c0e7357b167a4650565505d443384578923"
-        },
-        {
-          "position": "left",
-          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_f961c48278",
-      "node": "sacro",
-      "theorem": "Puente (forma) hacia sacro: Un sistema complejo está compuesto por redes multicapa que coevolucionan, es decir, las interacciones y los estados de los elementos de estas redes cambian de forma interdependiente a lo largo del tiempo; lo cual se integra con la expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "656b75499be47ead1108256d7dfa57d378955380f8fc0bdc217f2f5d655f611d",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "2cf6408c0380c7571d57db0264fc2b32b3a2761e9e324317bfb08c71b011082b"
-        },
-        {
-          "position": "left",
-          "hash": "b056b869e84faa464657da22fd6b52e3fa35944691ef51164000954422da2cad"
-        },
-        {
-          "position": "right",
-          "hash": "3fdb1de345366454692e322e24850d264c51c414f96c7ca0a92b778d0fa51b96"
-        },
-        {
-          "position": "left",
-          "hash": "1b270a4b6e2d56ebb55c01d23b815c0e7357b167a4650565505d443384578923"
-        },
-        {
-          "position": "left",
-          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_fda8f39b7a",
-      "node": "raiz",
-      "theorem": "Puente (johnson) hacia raiz: [Euclides · Elementos] Hull</span> </div> </div> </a> <a href=\"/ebooks/80007\" title=\"The works of Samuel Johnson, LL.D; lo cual se integra con [Platón · La República] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "3cca7989118f3e548a2db90bbe3d15be9d5264999159517f9144848fe797baeb",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "71cc9b2526dbb14695a72c32abdd9169dd1102b0516003162cf0a9a051c078ba"
-        },
-        {
-          "position": "right",
-          "hash": "dfeb501171650811eeca90b9108e705b041547b1557485b94b974f938a7e5ddf"
-        },
-        {
-          "position": "right",
-          "hash": "3fdb1de345366454692e322e24850d264c51c414f96c7ca0a92b778d0fa51b96"
-        },
-        {
-          "position": "left",
-          "hash": "1b270a4b6e2d56ebb55c01d23b815c0e7357b167a4650565505d443384578923"
-        },
-        {
-          "position": "left",
-          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_aa872cf0b7",
-      "node": "regeneracion",
-      "theorem": "Puente (forma) hacia regeneracion: ISKCON enseña una forma de hinduismo panenteísta arraigado en el Bhagavad Gita, el Bhagavata Purana y otras escrituras sagradas, interpretado a través de los comentarios de su fundador; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "71cc9b2526dbb14695a72c32abdd9169dd1102b0516003162cf0a9a051c078ba",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "3cca7989118f3e548a2db90bbe3d15be9d5264999159517f9144848fe797baeb"
-        },
-        {
-          "position": "right",
-          "hash": "dfeb501171650811eeca90b9108e705b041547b1557485b94b974f938a7e5ddf"
-        },
-        {
-          "position": "right",
-          "hash": "3fdb1de345366454692e322e24850d264c51c414f96c7ca0a92b778d0fa51b96"
-        },
-        {
-          "position": "left",
-          "hash": "1b270a4b6e2d56ebb55c01d23b815c0e7357b167a4650565505d443384578923"
-        },
-        {
-          "position": "left",
-          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_3b81d47617",
-      "node": "base",
-      "theorem": "Puente (arxiv) hacia base: The Moduli of Pasting Diagrams for $(\\infty,n)$-Categories — We develop the theory of computads and free $(\\infty,n)$-categories, and of the shapes of their cells; lo cual se integra con context-Freeness of Lambek Grammars with Finite Atomic Assumptions — We prove that finitely many atomic assumptions \\({p_1,\\ldots,p_k\\seq q}\\), \\(k\\geq1\\), preserve the context-freeness of Lambek grammars, answering a questio.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "bc71ca02d91f84838b77d4271fea3eca644dd8df061804b0521ca6685f427842",
-      "merkle_root": "bf6db340680e6c2672e32723399233f5dca7dda04343360e05beb615a4cb6fe7",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "2ff2d9ad8dd0c4bb8ced465367740b311f1d424b9fd29d458a2dc13d1369e9a5"
-        },
-        {
-          "position": "left",
-          "hash": "d479d69cd1bf34a5dd14a87a758e7cf7027dbd22f5d35351f5689d2d83fff2ed"
-        },
-        {
-          "position": "left",
-          "hash": "de5a252ab36416ba5e53f401ab8728e320480e588fa477ad46975ea91edab497"
-        },
-        {
-          "position": "right",
-          "hash": "5eb8f2fffc5bd1ce59ef9ecad5c74a13ff9fb1e799494c2f45c750c7113dd765"
-        },
-        {
-          "position": "left",
-          "hash": "f30efd11ae931a540069fa0d8d67b25dc64ccc9550026806b6f6f647bf8297f6"
-        },
-        {
-          "position": "left",
-          "hash": "cbcc664fc941c5a00e71f4d00ccb4f67f4c5719683bf1e070232f29a95c9be95"
-        },
-        {
-          "position": "right",
-          "hash": "eec43b5074501f044b7a8f660c420e67c791016845fcb3d273d491b44b7f53f1"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "1cd741c6c4cb2434ba68e7dc0126a17edaa08302257cc3e1a82a799404b4bcc0"
+          "hash": "24d31ce2c3bd427f7bd5d6233c2ac52c615ba124f177c94e7f0e89bbff289dc8"
         },
         {
           "position": "left",
