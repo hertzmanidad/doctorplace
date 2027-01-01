@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 124,
-  "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
-  "updated_utc": "2027-01-01T12:05:51.247396+00:00",
+  "count": 128,
+  "merkle_root": "26d502165b3b5f0f44533f865f205b460e4e4936c2416c5bf35969af48ec2ae0",
+  "updated_utc": "2027-01-01T12:56:28.860120+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -872,6 +872,34 @@
       "theorem": "Frontera Cientifica [arXiv quant-ph]: Quantum Memory for Learning to Decode a Qubit — How much quantum memory is needed to learn a qubit decoder? We allow joint training on $n$ pairs and unlimited classical storage.",
       "sat": "SAT_100",
       "sha256": "41cd6d6c792fcfac62db6f6e3df74331ba7e2e8bb057c367b7363fafff672d7a"
+    },
+    {
+      "id": "arx_981e7d635281",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Asymptotically optimal sequential unitary transposition — How many forward queries to an unknown $d$-dimensional unitary are needed to implement its transpose? We prove that exact deterministic transposition requires $(1/4",
+      "sat": "SAT_100",
+      "sha256": "dce8cfbb6f2cca1c21075b03f786841408f8f079d6b712e3b8d49fa2bad9e9e4"
+    },
+    {
+      "id": "arx_e33affe66404",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Data analytics via quantum optimization algorithms — In time-resolved measurements, standard practices involve collecting data sequentially over a specified period of time.",
+      "sat": "SAT_100",
+      "sha256": "5793160561d9a1a1c56ac7f9a5d3158355677926de5a0348d6c520852dbf6f85"
+    },
+    {
+      "id": "arx_1d01437d22b1",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Activation of Network Steering for Two Qubits — Quantum steering is a nonlocal effect that has recently been studied in networks with multiple entanglement sources.",
+      "sat": "SAT_100",
+      "sha256": "93df68b0b4bbfc72e788e5482cf0b40bdd81c8c6b49805299025275adf4794c1"
+    },
+    {
+      "id": "arx_efc528f9d68a",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Nonclassicality and noise-induced coherences in coordinate-resolved vibronic motion — Noise-induced coherences (NICs) represent departures from classical kinetics between energy eigenstates, but it remains unclear when the",
+      "sat": "SAT_100",
+      "sha256": "5d0aa0cbbba97797b8fc4119eb67d50eaeacb8ed0e872e27778d61efe7b854b8"
     }
   ]
 }
