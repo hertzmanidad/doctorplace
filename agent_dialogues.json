@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282439,
+  "gen": 282440,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
   "verified_proposition": "Puente (suele) hacia sacro: El nacionalismo de izquierda, al igual que el de derecha, suele derivar en el chovinismo, especialmente en épocas de guerra; lo cual se integra con doxa δόξα es una palabra griega que se suele traducir por 'opinión'.",
-  "certificate_id": "CERT-AN01-C2E7D00A759A",
+  "certificate_id": "CERT-AN01-866C6AD9569B",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-01T20:44:48Z"
+  "updated_at": "2027-01-01T21:21:17Z"
 }
