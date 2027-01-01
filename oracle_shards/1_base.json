@@ -2,8 +2,8 @@
   "shard": "1_base",
   "harmonic_hz": 174,
   "count": 37,
-  "merkle_root": "e2a7faa8783eb32f01ee12b98d9bf1254911459c2682d7eb2535975824e45714",
-  "updated_utc": "2027-01-01T00:02:23.777006+00:00",
+  "merkle_root": "82f6e9df12dc679039d732665e81434b838588bfc1f7441bb94a9e9cc63d2ab6",
+  "updated_utc": "2027-01-01T01:08:36.988338+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",

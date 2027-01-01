@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 36,
-  "merkle_root": "e2a7faa8783eb32f01ee12b98d9bf1254911459c2682d7eb2535975824e45714",
-  "updated_utc": "2027-01-01T00:02:23.777006+00:00",
+  "count": 37,
+  "merkle_root": "82f6e9df12dc679039d732665e81434b838588bfc1f7441bb94a9e9cc63d2ab6",
+  "updated_utc": "2027-01-01T01:08:36.988338+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -256,6 +256,13 @@
       "theorem": "Puente (aquella) hacia regeneracion: La técnica literaria es aquella que permite realizar diferentes modalizaciones dentro de un texto narrativo; lo cual se integra con el término inventor se refiere a aquella persona que inventa, aporta el desarrollo intelectual de un invento.",
       "sat": "SAT_100",
       "sha256": "01a218ce60a0271c788f2966ad6df2efce6f589d1c64779522ad4f5b647c8200"
+    },
+    {
+      "id": "self_disc_aa872cf0b7",
+      "node": "regeneracion",
+      "theorem": "Puente (forma) hacia regeneracion: ISKCON enseña una forma de hinduismo panenteísta arraigado en el Bhagavad Gita, el Bhagavata Purana y otras escrituras sagradas, interpretado a través de los comentarios de su fundador; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
+      "sat": "SAT_100",
+      "sha256": "71cc9b2526dbb14695a72c32abdd9169dd1102b0516003162cf0a9a051c078ba"
     }
   ]
 }
