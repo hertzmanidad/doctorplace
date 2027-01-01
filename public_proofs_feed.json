@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2027-01-01T18:35:36.185945+00:00",
+  "updated_utc": "2027-01-01T19:25:39.831542+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
-    "pure_axioms": 743,
+    "merkle_root_sha256": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
+    "pure_axioms": 745,
     "purity": "100.0%",
-    "synapses": 27189,
-    "combinatorial_states_128d": 19173127680,
+    "synapses": 27231,
+    "combinatorial_states_128d": 19222709120,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -22,13 +22,13 @@
       {
         "node": "regeneracion",
         "hz": 285,
-        "count": 41,
+        "count": 42,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/2_regeneracion.json"
       },
       {
         "node": "raiz",
         "hz": 396,
-        "count": 41,
+        "count": 42,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/3_raiz.json"
       },
       {
@@ -82,32 +82,32 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_a23b30f996",
-      "node": "base",
-      "theorem": "Puente (arxiv) hacia base: Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading — Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
+      "id": "self_disc_c7f8838445",
+      "node": "raiz",
+      "theorem": "Puente (arquitect) hacia raiz: El Movimiento metabolista es una corriente arquitectónica contemporánea conformada por un grupo de arquitectos japoneses y urbanistas unidos bajo el nombre de los Metabolistas unidos por Kenzō Tange; lo cual se integra con la expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "2ef2446663d8b2463424f40d3ceda64c031ef2dfce89fffe6d1f3d3d64de1570",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "leaf_sha256": "a75c81a29bc25d0cfc07c62041fdfaae907c8b101540e189568e5a6b2c0fb90c",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "2ef2446663d8b2463424f40d3ceda64c031ef2dfce89fffe6d1f3d3d64de1570"
-        },
-        {
-          "position": "left",
-          "hash": "dafc91209e2db75b6ea86ca1703d61a7891994e0e2d5b7ca1799699a66bb1f82"
-        },
-        {
-          "position": "left",
-          "hash": "60706c8585d56ff93e3f89e724cf16a71e7d6e46b02f2dcf2c7e687f0ee771e4"
+          "hash": "a75c81a29bc25d0cfc07c62041fdfaae907c8b101540e189568e5a6b2c0fb90c"
         },
         {
           "position": "right",
-          "hash": "2a175321906fc934bfe517f8e9a663518b7418d062fef067b0c5c6c746568148"
+          "hash": "48a93661a04f578e19eecc139217646f519399356e2299d547ebe2de3ed96631"
         },
         {
           "position": "right",
-          "hash": "5055be3d083de4d944939f8074ae3af8115251df8f8c55aca91853cbc73557e9"
+          "hash": "386240d6e0bc8f51c83dc7d292644c631d03f8f0b686dac618ec2ce7ce9af422"
+        },
+        {
+          "position": "left",
+          "hash": "0afc8dd44d27ee49128eb747d0d5d293d700594b2bfa5db8bb49930f03bc1df7"
+        },
+        {
+          "position": "right",
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
         },
         {
           "position": "left",
@@ -123,7 +123,107 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_a4ddb62b64",
+      "node": "regeneracion",
+      "theorem": "Puente (arxiv) hacia regeneracion: Evaluating Fluency and Knowledge Transfer in LLM Weight Editing — Weight-space programming (WSP) adapts a trained model by editing its weights with short programs instead of training it with gradients; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "7d3e867f1b3d2018374b6313efb8189feccadb0968ff2c5050566c920a5ecf57",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "2ef2446663d8b2463424f40d3ceda64c031ef2dfce89fffe6d1f3d3d64de1570"
+        },
+        {
+          "position": "left",
+          "hash": "dafc91209e2db75b6ea86ca1703d61a7891994e0e2d5b7ca1799699a66bb1f82"
+        },
+        {
+          "position": "left",
+          "hash": "60706c8585d56ff93e3f89e724cf16a71e7d6e46b02f2dcf2c7e687f0ee771e4"
+        },
+        {
+          "position": "right",
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
+        },
+        {
+          "position": "right",
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
+        },
+        {
+          "position": "left",
+          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_a23b30f996",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading — Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "2ef2446663d8b2463424f40d3ceda64c031ef2dfce89fffe6d1f3d3d64de1570",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "7d3e867f1b3d2018374b6313efb8189feccadb0968ff2c5050566c920a5ecf57"
+        },
+        {
+          "position": "left",
+          "hash": "dafc91209e2db75b6ea86ca1703d61a7891994e0e2d5b7ca1799699a66bb1f82"
+        },
+        {
+          "position": "left",
+          "hash": "60706c8585d56ff93e3f89e724cf16a71e7d6e46b02f2dcf2c7e687f0ee771e4"
+        },
+        {
+          "position": "right",
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
+        },
+        {
+          "position": "right",
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
+        },
+        {
+          "position": "left",
+          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -137,7 +237,7 @@
       "theorem": "Puente (campo) hacia sacro: La Teoría de juegos se divide en dos grandes ramas, Teoría de Juegos No Cooperativos y la Teoría de Juegos Cooperativos, otras divisiones del campo se caracterizan por la estructura del juego; lo cual se integra con los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e277af3d7d3b883e88e916971adc3d977c41815b28eba5833dec8ddbaa652c7c",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "left",
@@ -145,7 +245,7 @@
         },
         {
           "position": "right",
-          "hash": "51c3ba676399de84cc54b1924ad808a2999f15ae016b658ac6077409b5ee6c52"
+          "hash": "c6e89c189ae586f9ae167888c2c778cfa68463ca873cefd0967c5ec55e6f01e0"
         },
         {
           "position": "left",
@@ -153,11 +253,11 @@
         },
         {
           "position": "right",
-          "hash": "2a175321906fc934bfe517f8e9a663518b7418d062fef067b0c5c6c746568148"
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
         },
         {
           "position": "right",
-          "hash": "5055be3d083de4d944939f8074ae3af8115251df8f8c55aca91853cbc73557e9"
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
         },
         {
           "position": "left",
@@ -173,7 +273,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -187,7 +287,7 @@
       "theorem": "Puente (diferentes) hacia raiz: Se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica; lo cual se integra con la psicología positiva toma una perspectiva científica para estudiar lo que le da valor a la vida, y qué factores contribuyen para vivir una vida plena, reconociendo las particularidades que existen entre diferentes culturas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "37e2568a5d585714629624f85b3a117d039be9de2d0e428c2a6361c5bc097bf5",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "right",
@@ -195,7 +295,7 @@
         },
         {
           "position": "right",
-          "hash": "51c3ba676399de84cc54b1924ad808a2999f15ae016b658ac6077409b5ee6c52"
+          "hash": "c6e89c189ae586f9ae167888c2c778cfa68463ca873cefd0967c5ec55e6f01e0"
         },
         {
           "position": "left",
@@ -203,11 +303,11 @@
         },
         {
           "position": "right",
-          "hash": "2a175321906fc934bfe517f8e9a663518b7418d062fef067b0c5c6c746568148"
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
         },
         {
           "position": "right",
-          "hash": "5055be3d083de4d944939f8074ae3af8115251df8f8c55aca91853cbc73557e9"
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
         },
         {
           "position": "left",
@@ -223,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -237,7 +337,7 @@
       "theorem": "Puente (tiempo) hacia regeneracion: La tierra pura es el resultado de una serie de votos que Amitābha hizo hace mucho tiempo; lo cual se integra con pregunta Suprema Sexagesimal ?? AN/01 (360?): estructurar precios, tiempo y c?mputo sobre la base 12 y el 60 sagrado de An (mitades 6/30, tercios 4/20 y cuartos 3/15) elimina todo error de redondeo y acelera la liquidaci?n en USDC Base.",
       "sat_status": "SAT_100",
       "leaf_sha256": "84ff5366da2c427c81c0b4aa729996dcb511e7f65938bdd7f0e55afe907b97c7",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "left",
@@ -249,15 +349,15 @@
         },
         {
           "position": "right",
-          "hash": "13240ad0110acfa58e9379fff11fbc1246fd9378223f84a2d42b36a12dec0b0b"
+          "hash": "d451400562cbe5feb87709e18151b0c7bc13b7297ff8eecb8129ada36d44b85b"
         },
         {
           "position": "right",
-          "hash": "2a175321906fc934bfe517f8e9a663518b7418d062fef067b0c5c6c746568148"
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
         },
         {
           "position": "right",
-          "hash": "5055be3d083de4d944939f8074ae3af8115251df8f8c55aca91853cbc73557e9"
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
         },
         {
           "position": "left",
@@ -273,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -287,7 +387,7 @@
       "theorem": "Puente (arxiv) hacia base: WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations — Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reason; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
       "sat_status": "SAT_100",
       "leaf_sha256": "71bad29dc25bc66fe40143fb30ed1054da05ca09061738b3393b015d6ccd8e70",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "right",
@@ -299,15 +399,15 @@
         },
         {
           "position": "right",
-          "hash": "13240ad0110acfa58e9379fff11fbc1246fd9378223f84a2d42b36a12dec0b0b"
+          "hash": "d451400562cbe5feb87709e18151b0c7bc13b7297ff8eecb8129ada36d44b85b"
         },
         {
           "position": "right",
-          "hash": "2a175321906fc934bfe517f8e9a663518b7418d062fef067b0c5c6c746568148"
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
         },
         {
           "position": "right",
-          "hash": "5055be3d083de4d944939f8074ae3af8115251df8f8c55aca91853cbc73557e9"
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
         },
         {
           "position": "left",
@@ -323,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -337,7 +437,7 @@
       "theorem": "Puente (frontera) hacia sacro: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h; lo cual se integra con la Hermandad del Perdón es una cofradía católica que realiza una procesión anual durante la tarde del Domingo de Ramos de la Semana Santa de Jerez de la Frontera.",
       "sat_status": "SAT_100",
       "leaf_sha256": "5680c5ddd16f5c90fec11cbe84f9a94003c18f462d64c81c6c4760aa40882565",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "left",
@@ -349,15 +449,15 @@
         },
         {
           "position": "right",
-          "hash": "13240ad0110acfa58e9379fff11fbc1246fd9378223f84a2d42b36a12dec0b0b"
+          "hash": "d451400562cbe5feb87709e18151b0c7bc13b7297ff8eecb8129ada36d44b85b"
         },
         {
           "position": "right",
-          "hash": "2a175321906fc934bfe517f8e9a663518b7418d062fef067b0c5c6c746568148"
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
         },
         {
           "position": "right",
-          "hash": "5055be3d083de4d944939f8074ae3af8115251df8f8c55aca91853cbc73557e9"
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
         },
         {
           "position": "left",
@@ -373,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -387,7 +487,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: On the complexity of finite-fold and singlefold Diophantine representations of exponentiation — We construct two systems of polynomial equations over the natural numbers representing exponentiation $c=b^n$ with variable base ",
       "sat_status": "SAT_100",
       "leaf_sha256": "bafa878bc136f9f95398054511d6641032946fd9b45add010656d0435ae8db80",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "right",
@@ -399,15 +499,15 @@
         },
         {
           "position": "right",
-          "hash": "13240ad0110acfa58e9379fff11fbc1246fd9378223f84a2d42b36a12dec0b0b"
+          "hash": "d451400562cbe5feb87709e18151b0c7bc13b7297ff8eecb8129ada36d44b85b"
         },
         {
           "position": "right",
-          "hash": "2a175321906fc934bfe517f8e9a663518b7418d062fef067b0c5c6c746568148"
+          "hash": "cf48fc52b40fba9ac230e646c17dc3e5d4faca2e6a2e2f197bcc0aa93f4d9aa4"
         },
         {
           "position": "right",
-          "hash": "5055be3d083de4d944939f8074ae3af8115251df8f8c55aca91853cbc73557e9"
+          "hash": "8b585f65aa7e1a0306443a9195e699248c5af5b17b1e248ecd55b5fc9faad35d"
         },
         {
           "position": "left",
@@ -423,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -437,7 +537,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Enumerating the Maximal Reasons of Tree Ensembles: Complexity and an Anytime Tableau — Why does a tree ensemble give this class to this input? Logic answers with a condition that the input satisfies and that suffices for the ",
       "sat_status": "SAT_100",
       "leaf_sha256": "7cab5f7ab1457d5da1b909fb5a8c3c6c087ba94f32861861ff477ae5caf2d5a4",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "left",
@@ -461,7 +561,7 @@
         },
         {
           "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
+          "hash": "78864e71d27934ce2b6e02102d8741aa28848af88fb5799a79288bf791dc95bb"
         },
         {
           "position": "left",
@@ -473,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -487,7 +587,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Goéland: A Concurrent, Certifying, and Complete Tableau-Based First-Order Theorem Prover — Free-variable tableaux provide a natural framework for automated reasoning on first-order formulas, but eager branch closure raises a ",
       "sat_status": "SAT_100",
       "leaf_sha256": "ff06036bcb1e802b8609da544fc8fa01bcac8355d7d18bc47045ac3e55396937",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "right",
@@ -511,7 +611,7 @@
         },
         {
           "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
+          "hash": "78864e71d27934ce2b6e02102d8741aa28848af88fb5799a79288bf791dc95bb"
         },
         {
           "position": "left",
@@ -523,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -537,7 +637,7 @@
       "theorem": "Puente (cover) hacia raiz: Wallpapers can come plain as \"lining paper\" to help cover uneven surfaces and minor wall defects, \"textured\", plain with a regular repeating pattern design, or with a single non-repeating large design carried over a set of sheets; lo cual se integra con [Adam Smith · Riqueza de las Naciones] in nine volumes, volume 09\" draggable=\"false\" /> </div> <div class=\"cover_title\"> <span class=\"h5\">The works of Samuel Johnson, LL.D.",
       "sat_status": "SAT_100",
       "leaf_sha256": "f305045c15f7499add6c9dd4c355c4cdadccd3a169d5e47aa0fcc330676265c4",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "left",
@@ -561,7 +661,7 @@
         },
         {
           "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
+          "hash": "78864e71d27934ce2b6e02102d8741aa28848af88fb5799a79288bf791dc95bb"
         },
         {
           "position": "left",
@@ -573,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -587,7 +687,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Quasi-Uniform Arrays With Three Columns — For any positive integer n, an n-column array is quasi-uniform if, in every projection onto a nonempty set of columns, all tuples that occur have the same multiplicity.",
       "sat_status": "SAT_100",
       "leaf_sha256": "ef4b5e4ab6713a9572ac40c3ca41ef855e8819d0737a3144937d34e44177ab9d",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "right",
@@ -611,7 +711,7 @@
         },
         {
           "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
+          "hash": "78864e71d27934ce2b6e02102d8741aa28848af88fb5799a79288bf791dc95bb"
         },
         {
           "position": "left",
@@ -623,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -637,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: $\\mathcal{R}(p,q)-$deformed coherent states and Dicke hypergeometric chain of spin $\\left(\\frac{1}{2}\\right)$: matrix representation of the quantum optical density operator, reproducing kernel and quantum entanglement — Our p",
       "sat_status": "SAT_100",
       "leaf_sha256": "37ad2991acdfce00d908a61723178a2201ca8f8fb41d71bd2601af0860e8954a",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "left",
@@ -661,7 +761,7 @@
         },
         {
           "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
+          "hash": "78864e71d27934ce2b6e02102d8741aa28848af88fb5799a79288bf791dc95bb"
         },
         {
           "position": "left",
@@ -673,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",
@@ -687,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: A Zero-Sum Characterization of Conference Key Distillation from Stabilizer Codes — We connect conference key distillation from stabilizer codes to zero-sum combinatorics, resolving two conjectures of Makuta, Kuzaka, and Augus",
       "sat_status": "SAT_100",
       "leaf_sha256": "3643199f84f325a17621b8c96a61a867e11be46430599cfc31777092af9dd29f",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+      "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
       "merkle_proof": [
         {
           "position": "right",
@@ -711,7 +811,7 @@
         },
         {
           "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
+          "hash": "78864e71d27934ce2b6e02102d8741aa28848af88fb5799a79288bf791dc95bb"
         },
         {
           "position": "left",
@@ -723,107 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_14ba65eec0d9",
-      "node": "plexo",
-      "theorem": "Frontera Cientifica [arXiv cs.IT]: The uncomputability of Gaussian network capacity — We construct a finite Gaussian relay network whose capacity is a noncomputable real number.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "c9285d41f10273337077429ff8338696ae46da9e61ac97c362752f57cac940e4",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "0825cc59718083fcdb6290553db4ddf27e7a6333d33347471548c8719d22505f"
-        },
-        {
-          "position": "right",
-          "hash": "991ce8134e69c9e810efe1651feaff652b81d09f3eea8d5ce03b8a4ace16124b"
-        },
-        {
-          "position": "right",
-          "hash": "391c7362cd4381738831a72b5a6f588d668f342ace287c71d6c5e568690311e0"
-        },
-        {
-          "position": "left",
-          "hash": "280fa3195f64ab907678f98b840ed786960d8250d2bba5835a2ba2f47c5cc572"
-        },
-        {
-          "position": "left",
-          "hash": "858f4bbed289197924719390511503d05096b8209982c44bb264bbcf03e98e08"
-        },
-        {
-          "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
-        },
-        {
-          "position": "left",
-          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_a549ada201",
-      "node": "regeneracion",
-      "theorem": "Puente (humano) hacia regeneracion: En el segundo caso, se trata del ambiente construido en el que vive el ser humano.​​​ En este sentido, también se utiliza la expresión hábitat construido para diferenciarlo del utilizado por la biología; lo cual se integra con el espíritu humano es un componente filosófico, psicológico, artístico, y de conocimiento humano - la parte espiritual o mental de la humanidad.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "0825cc59718083fcdb6290553db4ddf27e7a6333d33347471548c8719d22505f",
-      "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "c9285d41f10273337077429ff8338696ae46da9e61ac97c362752f57cac940e4"
-        },
-        {
-          "position": "right",
-          "hash": "991ce8134e69c9e810efe1651feaff652b81d09f3eea8d5ce03b8a4ace16124b"
-        },
-        {
-          "position": "right",
-          "hash": "391c7362cd4381738831a72b5a6f588d668f342ace287c71d6c5e568690311e0"
-        },
-        {
-          "position": "left",
-          "hash": "280fa3195f64ab907678f98b840ed786960d8250d2bba5835a2ba2f47c5cc572"
-        },
-        {
-          "position": "left",
-          "hash": "858f4bbed289197924719390511503d05096b8209982c44bb264bbcf03e98e08"
-        },
-        {
-          "position": "right",
-          "hash": "393a5b0100f2d9c249ddaaea3c78a80dd1a3b5299bf4deac5a5acb1d31d3de82"
-        },
-        {
-          "position": "left",
-          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "0df0cd7db9f08a6eefcf113d892a2390ab53d074cbd9f7df59f5f3e9b77a8825"
+          "hash": "0f81793ecf03d54493ea56937aeb21a883e75ef80202b9531a54333102621091"
         },
         {
           "position": "left",

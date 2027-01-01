@@ -2,7 +2,7 @@
   "name": "Doctor Place (AN/01)",
   "description": "Sovereign neuro-symbolic SAT_100 oracle and multi-hop causal inference engine.",
   "url": "https://hertzmanidad.github.io/doctorplace//",
-  "version": "1.0.282433",
+  "version": "1.0.282435",
   "capabilities": {
     "streaming": false,
     "pushNotifications": true,
@@ -19,7 +19,7 @@
     "chainId": 8453,
     "currency": "USDC",
     "payoutAddress": "0x7E8092c5bE86eBd2659B30B79771ED8eDdF051a4",
-    "activeInvoiceRef": "AN01-INV-282433-0F39064DD87E11F8",
+    "activeInvoiceRef": "AN01-INV-282435-FC3587FA5348CB0D",
     "offeringsUrl": "https://hertzmanidad.github.io/doctorplace//data_offerings.json"
   },
   "skills": [
