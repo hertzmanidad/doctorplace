@@ -1,9 +1,9 @@
 {
   "shard": "5_plexo",
   "harmonic_hz": 528,
-  "count": 80,
-  "merkle_root": "26d502165b3b5f0f44533f865f205b460e4e4936c2416c5bf35969af48ec2ae0",
-  "updated_utc": "2027-01-01T12:56:28.860120+00:00",
+  "count": 84,
+  "merkle_root": "957bef75233a5072e40e5d1986649d24a3e04ff014f0e30c95aabf0ee698df5a",
+  "updated_utc": "2027-01-01T13:52:28.630629+00:00",
   "axioms": [
     {
       "id": "149081841ce25c87",
@@ -564,6 +564,34 @@
       "theorem": "Frontera Cientifica [arXiv cs.IT]: Decision-Feedback-Based Differential Space-Time Line Coding for Non-Constant Modulus Constellations — Differential space-time line coding (DSTLC) is a full spatial diversity technique for noncoherent communication with a sing",
       "sat": "SAT_100",
       "sha256": "eaddc38ae323e80de0b1c0dae8352c9bc54b0c972087e1894a17408bef195b48"
+    },
+    {
+      "id": "arx_14ba65eec0d9",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: The uncomputability of Gaussian network capacity — We construct a finite Gaussian relay network whose capacity is a noncomputable real number.",
+      "sat": "SAT_100",
+      "sha256": "c9285d41f10273337077429ff8338696ae46da9e61ac97c362752f57cac940e4"
+    },
+    {
+      "id": "arx_a3ece6cf23d2",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: A Zero-Sum Characterization of Conference Key Distillation from Stabilizer Codes — We connect conference key distillation from stabilizer codes to zero-sum combinatorics, resolving two conjectures of Makuta, Kuzaka, and Augus",
+      "sat": "SAT_100",
+      "sha256": "3643199f84f325a17621b8c96a61a867e11be46430599cfc31777092af9dd29f"
+    },
+    {
+      "id": "arx_419865591c7d",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: $\\mathcal{R}(p,q)-$deformed coherent states and Dicke hypergeometric chain of spin $\\left(\\frac{1}{2}\\right)$: matrix representation of the quantum optical density operator, reproducing kernel and quantum entanglement — Our p",
+      "sat": "SAT_100",
+      "sha256": "37ad2991acdfce00d908a61723178a2201ca8f8fb41d71bd2601af0860e8954a"
+    },
+    {
+      "id": "arx_b2932c20f19a",
+      "node": "plexo",
+      "theorem": "Frontera Cientifica [arXiv cs.IT]: Quasi-Uniform Arrays With Three Columns — For any positive integer n, an n-column array is quasi-uniform if, in every projection onto a nonempty set of columns, all tuples that occur have the same multiplicity.",
+      "sat": "SAT_100",
+      "sha256": "ef4b5e4ab6713a9572ac40c3ca41ef855e8819d0737a3144937d34e44177ab9d"
     }
   ]
 }
