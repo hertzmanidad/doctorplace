@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282442,
+  "gen": 282444,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
   "verified_proposition": "Puente (arxiv) hacia regeneracion: Integral Schur-finiteness and the Nerves-of-Steel Conjecture — We prove the Nerves-of-Steel Conjecture for rigid tensor-triangulated categories whose objects are integrally Schur-finite; lo cual se integra con differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic — Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$.",
-  "certificate_id": "CERT-AN01-E617BFBE0C6D",
+  "certificate_id": "CERT-AN01-2761D4A59174",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-01T22:40:40Z"
+  "updated_at": "2027-01-01T23:17:06Z"
 }

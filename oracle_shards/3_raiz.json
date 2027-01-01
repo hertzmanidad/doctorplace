@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 42,
-  "merkle_root": "5167002ec8403c565e1700e7ebc8bbfdd2c7b27b100f5e9db57ad1cbf6f8a847",
-  "updated_utc": "2027-01-01T22:40:47.182425+00:00",
+  "count": 43,
+  "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+  "updated_utc": "2027-01-01T23:17:13.610857+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -298,6 +298,13 @@
       "theorem": "Puente (arquitect) hacia raiz: El Movimiento metabolista es una corriente arquitectónica contemporánea conformada por un grupo de arquitectos japoneses y urbanistas unidos bajo el nombre de los Metabolistas unidos por Kenzō Tange; lo cual se integra con la expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo.",
       "sat": "SAT_100",
       "sha256": "a75c81a29bc25d0cfc07c62041fdfaae907c8b101540e189568e5a6b2c0fb90c"
+    },
+    {
+      "id": "self_disc_6a3fbbf2d2",
+      "node": "raiz",
+      "theorem": "Puente (conjunto) hacia raiz: Una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
+      "sat": "SAT_100",
+      "sha256": "8d5b08261ac2ce898d7f797ba616b13dc1a3a3aff1ed91c8a97c8f46b9d100b2"
     }
   ]
 }
