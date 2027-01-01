@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282437,
+  "gen": 282439,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (arquitect) hacia raiz: El Movimiento metabolista es una corriente arquitectónica contemporánea conformada por un grupo de arquitectos japoneses y urbanistas unidos bajo el nombre de los Metabolistas unidos por Kenzō Tange; lo cual se integra con la expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo.",
-  "certificate_id": "CERT-AN01-B2EF85478FA5",
+  "verified_proposition": "Puente (suele) hacia sacro: El nacionalismo de izquierda, al igual que el de derecha, suele derivar en el chovinismo, especialmente en épocas de guerra; lo cual se integra con doxa δόξα es una palabra griega que se suele traducir por 'opinión'.",
+  "certificate_id": "CERT-AN01-C2E7D00A759A",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-01T20:06:32Z"
+  "updated_at": "2027-01-01T20:44:48Z"
 }
