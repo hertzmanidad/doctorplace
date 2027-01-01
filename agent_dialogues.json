@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282402,
+  "gen": 282403,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (arxiv) hacia base: The Moduli of Pasting Diagrams for $(\\infty,n)$-Categories — We develop the theory of computads and free $(\\infty,n)$-categories, and of the shapes of their cells; lo cual se integra con context-Freeness of Lambek Grammars with Finite Atomic Assumptions — We prove that finitely many atomic assumptions \\({p_1,\\ldots,p_k\\seq q}\\), \\(k\\geq1\\), preserve the context-freeness of Lambek grammars, answering a questio.",
-  "certificate_id": "CERT-AN01-62EEC63441FE",
+  "verified_proposition": "Puente (forma) hacia regeneracion: ISKCON enseña una forma de hinduismo panenteísta arraigado en el Bhagavad Gita, el Bhagavata Purana y otras escrituras sagradas, interpretado a través de los comentarios de su fundador; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
+  "certificate_id": "CERT-AN01-E7A4F34EE621",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-01T01:08:30Z"
+  "updated_at": "2027-01-01T02:13:32Z"
 }
