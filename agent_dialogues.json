@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282411,
+  "gen": 282413,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Frontera Cientifica [arXiv math.CT]: Describing coreflections arising from lower separation axioms pointfreely — In pointfree topology, there is a classic dual equivalence between sober spaces and spatial frames.",
-  "certificate_id": "CERT-AN01-2ED751161406",
+  "verified_proposition": "Puente (arxiv) hacia sacro: Frontera Cientifica [arXiv quant-ph]: The Full Diagonal Clifford Hierarchy for Any Prime-Dimensional Qudit from Cyclotomic Quantum Double Codes — We realize the full diagonal Clifford hierarchy of a single logical qudit of arbitrary prime dimension $p$ using a; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
+  "certificate_id": "CERT-AN01-704C75EC8C0F",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-01T06:57:07Z"
+  "updated_at": "2027-01-01T08:09:14Z"
 }
