@@ -1,9 +1,9 @@
 {
   "shard": "4_sacro",
   "harmonic_hz": 417,
-  "count": 41,
-  "merkle_root": "fb1a9ffedee01185a9210bad2b1cf38e7282c50bd3d7a63dd2dc372229c90eab",
-  "updated_utc": "2027-01-01T19:25:39.831542+00:00",
+  "count": 42,
+  "merkle_root": "f4063627b90ae34370923aa9fdeb1013c02490e90407753086e7aa2a7491c9d3",
+  "updated_utc": "2027-01-01T20:06:37.970724+00:00",
   "axioms": [
     {
       "id": "1ba1a823aa152335",
@@ -291,6 +291,13 @@
       "theorem": "Puente (campo) hacia sacro: La Teoría de juegos se divide en dos grandes ramas, Teoría de Juegos No Cooperativos y la Teoría de Juegos Cooperativos, otras divisiones del campo se caracterizan por la estructura del juego; lo cual se integra con los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.",
       "sat": "SAT_100",
       "sha256": "e277af3d7d3b883e88e916971adc3d977c41815b28eba5833dec8ddbaa652c7c"
+    },
+    {
+      "id": "self_disc_4c51ed1097",
+      "node": "sacro",
+      "theorem": "Puente (suele) hacia sacro: El nacionalismo de izquierda, al igual que el de derecha, suele derivar en el chovinismo, especialmente en épocas de guerra; lo cual se integra con doxa δόξα es una palabra griega que se suele traducir por 'opinión'.",
+      "sat": "SAT_100",
+      "sha256": "a78d90e5306712a141c95666da773100b58aa05776811ecdeba34ad39abf2208"
     }
   ]
 }
