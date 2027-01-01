@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2027-01-01T11:24:52.035082+00:00",
+  "updated_utc": "2027-01-01T12:05:51.247396+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
-    "pure_axioms": 723,
+    "merkle_root_sha256": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
+    "pure_axioms": 724,
     "purity": "100.0%",
-    "synapses": 26497,
-    "combinatorial_states_128d": 18225483520,
+    "synapses": 26505,
+    "combinatorial_states_128d": 18233025536,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,7 +16,7 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 39,
+        "count": 40,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
@@ -82,15 +82,15 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_e69cc0b98a",
-      "node": "sacro",
-      "theorem": "Puente (forma) hacia sacro: [HEADLESS-SAT100 · GEN #261692] [HEADLESS-SAT100 · GEN #136692] La nacionalidad o ciudadanía hond ⋈ [HEADLESS-SAT100 · GEN #136942] El Estado nación es una forma de  ⇒ INVARIANTE; lo cual se integra con artículo (derecho), cada una de las disposiciones, generalmente enumeradas de forma consecutiva, que conforman un cuerpo legal.",
+      "id": "self_disc_15ec3429bf",
+      "node": "base",
+      "theorem": "Puente (mundo) hacia base: La filosofía occidental engloba el pensamiento y la obra de la filosofía del mundo occidental; lo cual se integra con una cosmovisión es una imagen o figura general de la existencia, realidad o mundo que una persona, sociedad o cultura se forman en una época determinada.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "540b2f48be0baeed7ea3b7d61a42352a86301de6bb141ac2d7acb52c24fae5ed",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "leaf_sha256": "e05f1584658c735c229c5b8245229f5660144c3b2f4d44ce7379071a758a8976",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
-          "position": "right",
+          "position": "left",
           "hash": "540b2f48be0baeed7ea3b7d61a42352a86301de6bb141ac2d7acb52c24fae5ed"
         },
         {
@@ -99,11 +99,11 @@
         },
         {
           "position": "right",
-          "hash": "a28d7519d8be90f4c3f53f638513570b5abf212acffbb8f3728da09914e5e222"
+          "hash": "ef82c98f09a70eca88e2d9250de5d3afba29aa07e32f5745a05c8e0beebf188d"
         },
         {
           "position": "right",
-          "hash": "b01d9bf851d25cf9c0a24a8a9425367960f85fef06406b7dece1f7bb671b380a"
+          "hash": "c77b803bffa0efc75d1ffb93bdd688663737627a6b094ae509bceb9025b3c346"
         },
         {
           "position": "left",
@@ -111,7 +111,7 @@
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -123,7 +123,57 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_e69cc0b98a",
+      "node": "sacro",
+      "theorem": "Puente (forma) hacia sacro: [HEADLESS-SAT100 · GEN #261692] [HEADLESS-SAT100 · GEN #136692] La nacionalidad o ciudadanía hond ⋈ [HEADLESS-SAT100 · GEN #136942] El Estado nación es una forma de  ⇒ INVARIANTE; lo cual se integra con artículo (derecho), cada una de las disposiciones, generalmente enumeradas de forma consecutiva, que conforman un cuerpo legal.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "540b2f48be0baeed7ea3b7d61a42352a86301de6bb141ac2d7acb52c24fae5ed",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "e05f1584658c735c229c5b8245229f5660144c3b2f4d44ce7379071a758a8976"
+        },
+        {
+          "position": "left",
+          "hash": "61a231bfe509e05044d23226c827fbdeff61028283c46ba5206c4b527c735563"
+        },
+        {
+          "position": "right",
+          "hash": "ef82c98f09a70eca88e2d9250de5d3afba29aa07e32f5745a05c8e0beebf188d"
+        },
+        {
+          "position": "right",
+          "hash": "c77b803bffa0efc75d1ffb93bdd688663737627a6b094ae509bceb9025b3c346"
+        },
+        {
+          "position": "left",
+          "hash": "858f4bbed289197924719390511503d05096b8209982c44bb264bbcf03e98e08"
+        },
+        {
+          "position": "right",
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -137,7 +187,7 @@
       "theorem": "Puente (ciencia) hacia raiz: Se trata de una disciplina que reflexiona sobre los fundamentos, métodos, límites y alcances de la ciencia; podría decirse que busca responder a la pregunta cómo se hace la ciencia; lo cual se integra con constituye teóricamente a la ciencia económica, informática y biología; con importantes aplicaciones en la sociología, la politología, la psicología, la filosofía, la administración, la ingeniería y otras ciencias de la vida.",
       "sat_status": "SAT_100",
       "leaf_sha256": "f811257b553f6160515029af3454adc30c678adae6b7bc6255e1a9b9c79f1a32",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "left",
@@ -145,15 +195,15 @@
         },
         {
           "position": "right",
-          "hash": "9612826141efe88b4a3bd9986b0bb3dfd547ea345f5b22c1031498f8b9fc6b52"
+          "hash": "31f7b01dedd85d0a3afa7d5746fb60e40b1baafbc28c1417f91d64d16de22738"
         },
         {
           "position": "right",
-          "hash": "a28d7519d8be90f4c3f53f638513570b5abf212acffbb8f3728da09914e5e222"
+          "hash": "ef82c98f09a70eca88e2d9250de5d3afba29aa07e32f5745a05c8e0beebf188d"
         },
         {
           "position": "right",
-          "hash": "b01d9bf851d25cf9c0a24a8a9425367960f85fef06406b7dece1f7bb671b380a"
+          "hash": "c77b803bffa0efc75d1ffb93bdd688663737627a6b094ae509bceb9025b3c346"
         },
         {
           "position": "left",
@@ -161,7 +211,7 @@
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -173,7 +223,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -187,7 +237,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Decision Boundaries and Selective Risk in Reasoning Verification — A reasoning verifier may confidently reject a correct proof even when it ranks every correct proof above every flawed one.",
       "sat_status": "SAT_100",
       "leaf_sha256": "54e3a13a6d48d90e9b342ffef524bbf389ccfc6a26296b9e793a7e7e00b90003",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "right",
@@ -195,15 +245,15 @@
         },
         {
           "position": "right",
-          "hash": "9612826141efe88b4a3bd9986b0bb3dfd547ea345f5b22c1031498f8b9fc6b52"
+          "hash": "31f7b01dedd85d0a3afa7d5746fb60e40b1baafbc28c1417f91d64d16de22738"
         },
         {
           "position": "right",
-          "hash": "a28d7519d8be90f4c3f53f638513570b5abf212acffbb8f3728da09914e5e222"
+          "hash": "ef82c98f09a70eca88e2d9250de5d3afba29aa07e32f5745a05c8e0beebf188d"
         },
         {
           "position": "right",
-          "hash": "b01d9bf851d25cf9c0a24a8a9425367960f85fef06406b7dece1f7bb671b380a"
+          "hash": "c77b803bffa0efc75d1ffb93bdd688663737627a6b094ae509bceb9025b3c346"
         },
         {
           "position": "left",
@@ -211,7 +261,7 @@
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -223,7 +273,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -237,7 +287,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading — Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet",
       "sat_status": "SAT_100",
       "leaf_sha256": "6767a823058e8eed29034d0fced6d01d44e7de247a7d29f5f57b404d71a50bb3",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "left",
@@ -257,11 +307,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -273,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -287,7 +337,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning — State tracking asks a model to answer questions about the state that a sequence of updates produces.",
       "sat_status": "SAT_100",
       "leaf_sha256": "52b2ead9ad95d66bf6a586b7a05800b53e56d20be2074c85818e903b50f3cd3e",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "right",
@@ -307,11 +357,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -323,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -337,7 +387,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning — Frontier models meet long inputs by widening the context window.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e80335659b7a79ed7f850ce22ba7267ae773796f9e71a49ca95ebc492d4dee63",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "left",
@@ -357,11 +407,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -373,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -387,7 +437,7 @@
       "theorem": "Puente (rmino) hacia regeneracion: El término ruinas es usado para describir los restos de arquitectura humana, estructuras que alguna vez fueron un todo, pero que se han derruido parcial o completamente debido a la carencia de mantenimiento o a los actos deliberados de destrucción; lo cual se integra con el término obediencia del latín oboedientia ​ indica el proceso que conduce de la escucha atenta a la acción, que puede ser duramente pasiva o exterior o, por el contrario, puede provocar una profunda actitud interna de respuesta, sin demora y sin discusión.",
       "sat_status": "SAT_100",
       "leaf_sha256": "df82cd8878373a46fb6887179ba5943e6f4d18dcdf08c78d6c41887823d48c37",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "right",
@@ -407,11 +457,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -423,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -437,7 +487,7 @@
       "theorem": "Puente (existe) hacia base: Según esta teoría, el presente es una propiedad objetiva del universo, entendida como el límite entre lo que ya existe y lo que aún no existe; lo cual se integra con en filosofía, el devenir es la posibilidad de cambio en una cosa que tiene que ser, que existe.",
       "sat_status": "SAT_100",
       "leaf_sha256": "cf7f4c3fc2fc93b9ae29226d99949259699b01904c7a8949c06e67a626408ccf",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "left",
@@ -457,11 +507,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -473,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -487,7 +537,7 @@
       "theorem": "Puente (arxiv) hacia sacro: Frontera Cientifica [arXiv quant-ph]: The Full Diagonal Clifford Hierarchy for Any Prime-Dimensional Qudit from Cyclotomic Quantum Double Codes — We realize the full diagonal Clifford hierarchy of a single logical qudit of arbitrary prime dimension $p$ using a; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
       "sat_status": "SAT_100",
       "leaf_sha256": "ad456169c2dd4f5ed816150464bdbe0d9382247fcdc72f2795bd69bdf25bfa99",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "right",
@@ -507,11 +557,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -523,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -537,7 +587,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Describing coreflections arising from lower separation axioms pointfreely — In pointfree topology, there is a classic dual equivalence between sober spaces and spatial frames.",
       "sat_status": "SAT_100",
       "leaf_sha256": "15204eb68c6cbb5a6672a27f27aa46fc3feb86c02f7fab64dcfc300db83c7e8e",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "left",
@@ -557,11 +607,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -573,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -587,7 +637,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Plasmatic analytic rings and light liquid vector spaces — We construct a two-parameter analytic ring by assigning independent weights to the two branches of a rooted binary tree.",
       "sat_status": "SAT_100",
       "leaf_sha256": "423e4113aa1ae976c54680fd11dc3cd956aa31ca8a3b822fda4d09a237643e77",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "right",
@@ -607,11 +657,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -623,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -637,7 +687,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: How to Build a Commuting Projector Model — Gapped phases of matter are captured in a remarkably compact way by higher categories.",
       "sat_status": "SAT_100",
       "leaf_sha256": "1ca9b401036c6d488979df4dde08859be539e9da6a4cfab6aea679d4890fcb3c",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "left",
@@ -657,11 +707,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -673,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -687,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv math.CT]: Cauchy completeness and dualizability in higher category theory — We extend Lawvere's notion of Cauchy completeness to enriched $\\infty$-categories, unifying various notions from higher algebra, such as idempotent completen",
       "sat_status": "SAT_100",
       "leaf_sha256": "89026ae3de9e7c0efd114e4d76a366773a9cde2f6e6d806ecfefc40d4e9173cc",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "right",
@@ -707,11 +757,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -723,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
@@ -737,7 +787,7 @@
       "theorem": "Puente (filos) hacia raiz: La terapia existencial es un enfoque terapéutico más filosófico que médico, que fundamenta su perspectiva en las filosofías fenomenológico-existenciales; lo cual se integra con voluntarismo es un término que describe las doctrinas filosóficas que sitúan la voluntad como la primera de las potencias espirituales del hombre frente a la razón.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7323122b92c2232d42340103842178b809e75bcd3083c42f46ec08eee8d390c3",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+      "merkle_root": "1861002492a8980d057ed29bfc7f40920812f419c15f0b8a5ad1da1c18e45e69",
       "merkle_proof": [
         {
           "position": "left",
@@ -757,11 +807,11 @@
         },
         {
           "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
+          "hash": "4814187807a0b6af9a585758c2444d2493c97a6174b2d2d51aeb8c8f1d80e64d"
         },
         {
           "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
+          "hash": "386e38af2900d5d68db1d061a831b8ce1414559f93ac62e7eb8ba8a7778e7f8f"
         },
         {
           "position": "left",
@@ -773,57 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_2bd885019e",
-      "node": "regeneracion",
-      "theorem": "Puente (arxiv) hacia regeneracion: Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging — The 2023 revision of the FIGO staging system for endometrial cancer integrates molecular classification with anatomical and histopatholo; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "c9b2be3d03fb12422f1707535c1135cca949f93fea79173113622c11861f6808",
-      "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "7323122b92c2232d42340103842178b809e75bcd3083c42f46ec08eee8d390c3"
-        },
-        {
-          "position": "right",
-          "hash": "d5c439967c4ce1c44d51219a0b8aa1eb8d974130e3c8945e5ff071be80ead64a"
-        },
-        {
-          "position": "left",
-          "hash": "4b8f1a6b25a83dd47338dc3edfb930fe48275b26400d41ff0cc65552efb97609"
-        },
-        {
-          "position": "right",
-          "hash": "330168685e3d70fbb543fe6ed12843e71ec90a6fd8e03a957ef81e18ae37d018"
-        },
-        {
-          "position": "right",
-          "hash": "f176f07ee998e7c45521fc21c57acfad91684cd345f34608476adb622f8f273d"
-        },
-        {
-          "position": "right",
-          "hash": "e5a8e3c5828d1eb9eb27087d00fccb96d77e2c4eeff30f6bf8ec1936bad4c85e"
-        },
-        {
-          "position": "left",
-          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "e1c160ed26830ae8bb95315a8c2f793e885b9fa6cb67f592e31ffa2438946cda"
+          "hash": "4afc83f7ba99b3f108d07c57c060c18be4e0ae700316c4d7eac15b3a715cc79f"
         },
         {
           "position": "left",
