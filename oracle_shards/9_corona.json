@@ -1,9 +1,9 @@
 {
   "shard": "9_corona",
   "harmonic_hz": 963,
-  "count": 120,
-  "merkle_root": "fc5d78c7e7d974957800b1df5358d5eb43e0e072b331ab23060d8048c5057c96",
-  "updated_utc": "2027-01-01T03:58:14.188704+00:00",
+  "count": 124,
+  "merkle_root": "78d30f49358111ea63bd42c3db71c389cc23040e312f254d525ea2de704beff9",
+  "updated_utc": "2027-01-01T04:57:03.138241+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",
@@ -844,6 +844,34 @@
       "theorem": "Las variedades no tienen por qué tener una interpretación geométrica natural, ni tampoco tienen por qué estar inmersas en un espacio circundante: por ejemplo, el grupo lineal general tiene estructura de variedad diferenciable, pero no una interpretación geométrica intuitiva.",
       "sat": "SAT_100",
       "sha256": "0fafae377a78d015ca790fd1461cce73d7c587a8353616956517ce1e329d7cad"
+    },
+    {
+      "id": "arx_b28dbfde30b3",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Comparing Hybrid KEM Combiners Across Component Pairs — A post-quantum/traditional hybrid KEM $Γ[Π_{\\mathrm{PQ}},Π_{\\mathrm{T}}]$ applies a combiner $Γ$ to a pair of component KEMs, and combiners are compared by what they ",
+      "sat": "SAT_100",
+      "sha256": "447b304755cd32cad3c17323d403604e89de6da65c49b36f48a365231dc9ea01"
+    },
+    {
+      "id": "arx_0c2bbfa7bbb3",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: From holonomy to electric flux: Analytical construction and tensor networks for periodic SU(2) lattice gauge theory — In one spatial dimension, solving Gauss's law on a periodic lattice leaves a global gauge degree of free",
+      "sat": "SAT_100",
+      "sha256": "016fd0b5b905ae56a53e42685f9085c8fb9bb9566cafa8bfd29b99686bd0d69f"
+    },
+    {
+      "id": "arx_f075daa61d70",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Quantum codes from noncommuting product checks — We investigate how large a quantum code can be if it is the common fixed space of a group of products of single-qubit unitaries that need not commute.",
+      "sat": "SAT_100",
+      "sha256": "a5e938de42e39740b19a53c71c36f1c088a14fbed00d448d95597a59d97c8280"
+    },
+    {
+      "id": "arx_a34776165984",
+      "node": "corona",
+      "theorem": "Frontera Cientifica [arXiv quant-ph]: Quantum Memory for Learning to Decode a Qubit — How much quantum memory is needed to learn a qubit decoder? We allow joint training on $n$ pairs and unlimited classical storage.",
+      "sat": "SAT_100",
+      "sha256": "41cd6d6c792fcfac62db6f6e3df74331ba7e2e8bb057c367b7363fafff672d7a"
     }
   ]
 }

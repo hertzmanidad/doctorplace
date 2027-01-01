@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 37,
-  "merkle_root": "fc5d78c7e7d974957800b1df5358d5eb43e0e072b331ab23060d8048c5057c96",
-  "updated_utc": "2027-01-01T03:58:14.188704+00:00",
+  "count": 38,
+  "merkle_root": "78d30f49358111ea63bd42c3db71c389cc23040e312f254d525ea2de704beff9",
+  "updated_utc": "2027-01-01T04:57:03.138241+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -263,6 +263,13 @@
       "theorem": "Puente (forma) hacia regeneracion: ISKCON enseña una forma de hinduismo panenteísta arraigado en el Bhagavad Gita, el Bhagavata Purana y otras escrituras sagradas, interpretado a través de los comentarios de su fundador; lo cual se integra con la Cámara de Diputados de la Provincia de Buenos Aires es una de las dos cámaras que forma la Legislatura Bonaerense el Poder Legislativo provincial.",
       "sat": "SAT_100",
       "sha256": "71cc9b2526dbb14695a72c32abdd9169dd1102b0516003162cf0a9a051c078ba"
+    },
+    {
+      "id": "self_disc_2bd885019e",
+      "node": "regeneracion",
+      "theorem": "Puente (arxiv) hacia regeneracion: Guideline-Grounded Neuro-Symbolic Inference for Explainable Endometrial Cancer Staging — The 2023 revision of the FIGO staging system for endometrial cancer integrates molecular classification with anatomical and histopatholo; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
+      "sat": "SAT_100",
+      "sha256": "c9b2be3d03fb12422f1707535c1135cca949f93fea79173113622c11861f6808"
     }
   ]
 }
