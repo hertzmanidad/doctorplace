@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282428,
+  "gen": 282429,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (arxiv) hacia base: WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations — Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reason; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
-  "certificate_id": "CERT-AN01-4D196C36C636",
+  "verified_proposition": "Puente (diferentes) hacia raiz: Se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica; lo cual se integra con la psicología positiva toma una perspectiva científica para estudiar lo que le da valor a la vida, y qué factores contribuyen para vivir una vida plena, reconociendo las particularidades que existen entre diferentes culturas.",
+  "certificate_id": "CERT-AN01-975081D5CC11",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-01T16:26:44Z"
+  "updated_at": "2027-01-01T17:13:06Z"
 }
