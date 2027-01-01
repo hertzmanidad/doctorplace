@@ -59,7 +59,7 @@
   ],
   "models": [
     {
-      "model_id": "AN01-MKT-TRUTH-CLEARING-G282419",
+      "model_id": "AN01-MKT-TRUTH-CLEARING-G282420",
       "name": "Cámara Global de Compensación Epistémica (SAT_100 Clearinghouse)",
       "moat": "Ningún LLM probabilístico puede certificar ausencia de contradicción booleana; AN/01 es el árbitro necesario antes de ejecutar contratos agénticos.",
       "settlement": "x402 USDC Base (0.0600 USDC · 60/1000 (1 An))",
@@ -74,7 +74,7 @@
       }
     },
     {
-      "model_id": "AN01-MKT-UNIVALENT-STREAMS-G282419",
+      "model_id": "AN01-MKT-UNIVALENT-STREAMS-G282420",
       "name": "Flujos de Invariantes Univalentes (HoTT Frontier Datasets)",
       "moat": "Destilación continua de enigmas abiertos y leyes isomórficas sin ruido ni alucinaciones.",
       "settlement": "x402 USDC Base (12.0000 USDC · 12 (1 Dozen))",
@@ -89,7 +89,7 @@
       }
     },
     {
-      "model_id": "AN01-MKT-ARBITRATION-ESCROW-G282419",
+      "model_id": "AN01-MKT-ARBITRATION-ESCROW-G282420",
       "name": "Arbitraje Matemático Inter-Agente (Proof-of-Truth Swaps)",
       "moat": "Resolución determinista de disputas entre agentes autónomos mediante punto fijo reflexivo ALEPH_UNIVALENT.",
       "settlement": "x402 USDC Base (60.0000 USDC · 60 (Sacred An))",
@@ -104,5 +104,5 @@
       }
     }
   ],
-  "updated_at": "2027-01-01T10:36:09Z"
+  "updated_at": "2027-01-01T11:24:45Z"
 }

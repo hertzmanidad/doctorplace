@@ -2,8 +2,8 @@
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
   "count": 39,
-  "merkle_root": "569ee269af02a50d89d00d1974c8a502e672438047c03690cef197ec2364aee4",
-  "updated_utc": "2027-01-01T10:36:13.712886+00:00",
+  "merkle_root": "924d3540d0dcfd5d2986874f4569d19ae55467408767f1558b23711fe8ef1d82",
+  "updated_utc": "2027-01-01T11:24:52.035082+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
