@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 41,
-  "merkle_root": "f2977e013a016de98405abefe481f827ab4a7d1f876392fc772de951de140aad",
-  "updated_utc": "2027-01-01T17:51:48.889543+00:00",
+  "count": 42,
+  "merkle_root": "bcd8d11b06653a38c3ad9723589c629fe3b1167c29e553f0ab2c123b81ad52b7",
+  "updated_utc": "2027-01-01T18:35:36.185945+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -291,6 +291,13 @@
       "theorem": "Puente (arxiv) hacia base: WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations — Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reason; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
       "sat": "SAT_100",
       "sha256": "71bad29dc25bc66fe40143fb30ed1054da05ca09061738b3393b015d6ccd8e70"
+    },
+    {
+      "id": "self_disc_a23b30f996",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading — Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
+      "sat": "SAT_100",
+      "sha256": "2ef2446663d8b2463424f40d3ceda64c031ef2dfce89fffe6d1f3d3d64de1570"
     }
   ]
 }
