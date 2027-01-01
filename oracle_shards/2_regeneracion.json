@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 42,
-  "merkle_root": "5cfee56b68996fa73e7e2948477c42f77305973e1d967effe2215c743dfb3edf",
-  "updated_utc": "2027-01-01T21:21:25.181310+00:00",
+  "count": 43,
+  "merkle_root": "5167002ec8403c565e1700e7ebc8bbfdd2c7b27b100f5e9db57ad1cbf6f8a847",
+  "updated_utc": "2027-01-01T22:02:02.149245+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -298,6 +298,13 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Evaluating Fluency and Knowledge Transfer in LLM Weight Editing — Weight-space programming (WSP) adapts a trained model by editing its weights with short programs instead of training it with gradients; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu.",
       "sat": "SAT_100",
       "sha256": "7d3e867f1b3d2018374b6313efb8189feccadb0968ff2c5050566c920a5ecf57"
+    },
+    {
+      "id": "self_disc_8bee0c1347",
+      "node": "regeneracion",
+      "theorem": "Puente (arxiv) hacia regeneracion: Integral Schur-finiteness and the Nerves-of-Steel Conjecture — We prove the Nerves-of-Steel Conjecture for rigid tensor-triangulated categories whose objects are integrally Schur-finite; lo cual se integra con differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic — Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$.",
+      "sat": "SAT_100",
+      "sha256": "5047a0f9a34fde00b9c2849aff527b829b86234c37040dd7d6031aeb14d72b9e"
     }
   ]
 }
