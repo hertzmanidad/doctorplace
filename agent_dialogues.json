@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282399,
+  "gen": 282401,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Frontera Cientifica [arXiv cs.AI]: A Collaborative Platform for AI-Based Tourism Intelligence — In this paper we present Review-based Understanding & Mining of Online Reputation (RUMOR), a collaborative platform for tourism intelligence based on generative and",
-  "certificate_id": "CERT-AN01-58143700E3D1",
+  "verified_proposition": "Puente (their) hacia raiz: Frontera Cientifica [arXiv physics.gen-ph]: Stationary non-ideal cylindrical flux ropes: orthogonal decomposition, Maxwell locking and magnetic helicity — We investigate stationary cylindrical magnetic flux ropes with a field-aligned electric field and their i; lo cual se integra con they are categorised by their frequency of publication, their target audiences, their subjects of focus, and their tones or approach.",
+  "certificate_id": "CERT-AN01-23D033B13A5D",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2026-12-31T23:28:03Z"
+  "updated_at": "2027-01-01T00:02:17Z"
 }
