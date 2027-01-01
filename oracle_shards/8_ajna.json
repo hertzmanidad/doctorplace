@@ -1,9 +1,9 @@
 {
   "shard": "8_ajna",
   "harmonic_hz": 852,
-  "count": 145,
-  "merkle_root": "b121948c382f7c25f71ecc4b6ab43e6c0ec14094ac275e3f5e5fa934e890eb20",
-  "updated_utc": "2027-01-01T09:47:29.131766+00:00",
+  "count": 149,
+  "merkle_root": "569ee269af02a50d89d00d1974c8a502e672438047c03690cef197ec2364aee4",
+  "updated_utc": "2027-01-01T10:36:13.712886+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
@@ -1019,6 +1019,34 @@
       "theorem": "Frontera Cientifica [arXiv cs.AI]: A Collaborative Platform for AI-Based Tourism Intelligence — In this paper we present Review-based Understanding & Mining of Online Reputation (RUMOR), a collaborative platform for tourism intelligence based on generative and",
       "sat": "SAT_100",
       "sha256": "dd698fb490d8a7a4131c1a37a1e589cd3425cc9382796a31a51fc38a4e9ccf96"
+    },
+    {
+      "id": "arx_8d55c632c852",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning — Frontier models meet long inputs by widening the context window.",
+      "sat": "SAT_100",
+      "sha256": "e80335659b7a79ed7f850ce22ba7267ae773796f9e71a49ca95ebc492d4dee63"
+    },
+    {
+      "id": "arx_7bd9eb20d989",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning — State tracking asks a model to answer questions about the state that a sequence of updates produces.",
+      "sat": "SAT_100",
+      "sha256": "52b2ead9ad95d66bf6a586b7a05800b53e56d20be2074c85818e903b50f3cd3e"
+    },
+    {
+      "id": "arx_85bda4e4d544",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading — Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet",
+      "sat": "SAT_100",
+      "sha256": "6767a823058e8eed29034d0fced6d01d44e7de247a7d29f5f57b404d71a50bb3"
+    },
+    {
+      "id": "arx_4059edd3dfaf",
+      "node": "ajna",
+      "theorem": "Frontera Cientifica [arXiv cs.AI]: Decision Boundaries and Selective Risk in Reasoning Verification — A reasoning verifier may confidently reject a correct proof even when it ranks every correct proof above every flawed one.",
+      "sat": "SAT_100",
+      "sha256": "54e3a13a6d48d90e9b342ffef524bbf389ccfc6a26296b9e793a7e7e00b90003"
     }
   ]
 }
