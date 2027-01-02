@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282480,
+  "gen": 282482,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (arxiv) hacia base: A note on nilpotence theorems in tensor triangular geometry — In this note, we prove an abstract version of the nilpotence theorem in tensor triangular geometry; lo cual se integra con what Must an Agent Remember to Undo Its Work? — An agent can execute every edit correctly and still lack the information to undo one.",
-  "certificate_id": "CERT-AN01-35677CD40A2C",
+  "verified_proposition": "Puente (percepci) hacia regeneracion: La especulación se basa en la previsión y en la pre-percepción, de forma que el especulador también puede equivocarse si no prevé correctamente la evolución de los precios futuros, de forma que tendrá que vender barato algo que compró caro; lo cual se integra con más intensa que la empatía, la compasión es la percepción y la compenetración en el sufrimiento del otro, y el deseo y la acción de aliviar, reducir o eliminar por completo tal situación dolorosa.",
+  "certificate_id": "CERT-AN01-F3D1E8A6B659",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-02T15:26:56Z"
+  "updated_at": "2027-01-02T15:59:54Z"
 }
