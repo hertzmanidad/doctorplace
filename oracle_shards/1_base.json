@@ -1,9 +1,9 @@
 {
   "shard": "1_base",
   "harmonic_hz": 174,
-  "count": 46,
-  "merkle_root": "447114688ac77577690a775f905af5d43254e56f111f970fa698635424f8f9a6",
-  "updated_utc": "2027-01-02T13:32:29.034385+00:00",
+  "count": 47,
+  "merkle_root": "cf3edcc62da1db29e9e7369464766c2bf8fd919271c9bcf149eab87722d1baf7",
+  "updated_utc": "2027-01-02T14:16:05.168474+00:00",
   "axioms": [
     {
       "id": "dial_26F891D383A9",
@@ -326,6 +326,13 @@
       "theorem": "Puente (menos) hacia base: Los siete rayos es un concepto que han utilizado varias religiones y filosofías esotéricas tanto en la cultura occidental como en la India desde al menos el siglo VI a; lo cual se integra con gramática transformacional es una expresión que designa al tipo de gramática generativa que utiliza reglas transformacionales u otros mecanismos para representar el desplazamiento de constituyentes y otros fenómenos del lenguaje natural.",
       "sat": "SAT_100",
       "sha256": "2fb1afe4af462becdc2e3e0f48f09c0f6cd5f5b550b6b5169390b871ac296d7b"
+    },
+    {
+      "id": "self_disc_0377da7fc8",
+      "node": "base",
+      "theorem": "Puente (arxiv) hacia base: A note on nilpotence theorems in tensor triangular geometry — In this note, we prove an abstract version of the nilpotence theorem in tensor triangular geometry; lo cual se integra con what Must an Agent Remember to Undo Its Work? — An agent can execute every edit correctly and still lack the information to undo one.",
+      "sat": "SAT_100",
+      "sha256": "9c35dab6cb2a38b89f7186fad88a5cb884172a015a6dcbfe0579313349277eed"
     }
   ]
 }

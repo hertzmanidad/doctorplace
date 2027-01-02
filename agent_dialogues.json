@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282476,
+  "gen": 282478,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
-  "verified_proposition": "Puente (espec) hacia raiz: Compasión Radical es un tipo específico de la compasión general, que incluye el interior imprescindible para cambiar la realidad a fin de aliviar el dolor de los demás; lo cual se integra con el Organismo Internacional de Juventud para Iberoamérica OIJ , en portugués: «Organismo Internacional de Juventude para a Ibero-América es el único organismo internacional público orientado específicamente a las juventudes iberoamericanas.",
-  "certificate_id": "CERT-AN01-7D78C98A2DC5",
+  "verified_proposition": "Puente (rmino) hacia sacro: Chicano es un término que se refiere a un estadounidense de origen mexicano, empleado coloquialmente en los Estados Unidos para referirse a los mexicanoestadounidenses; lo cual se integra con la condición humana es un término que abarca la totalidad de la experiencia de los seres humanos y de vivir vidas humanas.",
+  "certificate_id": "CERT-AN01-3A7D3306D596",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-02T13:32:20Z"
+  "updated_at": "2027-01-02T14:15:59Z"
 }
