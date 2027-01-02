@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2027-01-02T09:43:13.346692+00:00",
+  "updated_utc": "2027-01-02T10:19:10.624019+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
-    "pure_axioms": 758,
+    "merkle_root_sha256": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
+    "pure_axioms": 759,
     "purity": "100.0%",
-    "synapses": 27357,
-    "combinatorial_states_128d": 19350189056,
+    "synapses": 27367,
+    "combinatorial_states_128d": 19362572032,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,7 +16,7 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 45,
+        "count": 46,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
@@ -82,19 +82,19 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_73cc2f3848",
-      "node": "sacro",
-      "theorem": "Puente (puede) hacia sacro: Buda Gautama, su fundador, siguió una línea nastika heterodoxa que puede ser vista como una reacción o negación de los pensamientos existentes en las religiones dhármicas de la India de aquel entonces; lo cual se integra con la especulación se basa en la previsión y en la pre-percepción, de forma que el especulador también puede equivocarse si no prevé correctamente la evolución de los precios futuros, de forma que tendrá que vender barato algo que compró caro.",
+      "id": "self_disc_5cc18241d3",
+      "node": "base",
+      "theorem": "Puente (menos) hacia base: Los siete rayos es un concepto que han utilizado varias religiones y filosofías esotéricas tanto en la cultura occidental como en la India desde al menos el siglo VI a; lo cual se integra con gramática transformacional es una expresión que designa al tipo de gramática generativa que utiliza reglas transformacionales u otros mecanismos para representar el desplazamiento de constituyentes y otros fenómenos del lenguaje natural.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "3864c2c2b3c82f399c41a40a2d46a9dea97a747b94acd349dc1425140912a02c",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "leaf_sha256": "2fb1afe4af462becdc2e3e0f48f09c0f6cd5f5b550b6b5169390b871ac296d7b",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
-          "position": "left",
-          "hash": "6ec687f44f2ad61ab425073157f2bea5c7cd626b162e22670a136dca125f2362"
+          "position": "right",
+          "hash": "2fb1afe4af462becdc2e3e0f48f09c0f6cd5f5b550b6b5169390b871ac296d7b"
         },
         {
-          "position": "right",
+          "position": "left",
           "hash": "d350da9a5347734895420bda5018a8d53e5832901aab904bdca5111ba2ec3ebb"
         },
         {
@@ -103,7 +103,7 @@
         },
         {
           "position": "right",
-          "hash": "0786ed75b0449e833ce0578bb61a235dfb4494eb0ce26b8c18b2eea1394f14ef"
+          "hash": "b81dc28e08c946ad4c1e9fd44dfc5de44492a098b2e3b9946bc8f100135df675"
         },
         {
           "position": "left",
@@ -123,7 +123,57 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_73cc2f3848",
+      "node": "sacro",
+      "theorem": "Puente (puede) hacia sacro: Buda Gautama, su fundador, siguió una línea nastika heterodoxa que puede ser vista como una reacción o negación de los pensamientos existentes en las religiones dhármicas de la India de aquel entonces; lo cual se integra con la especulación se basa en la previsión y en la pre-percepción, de forma que el especulador también puede equivocarse si no prevé correctamente la evolución de los precios futuros, de forma que tendrá que vender barato algo que compró caro.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "3864c2c2b3c82f399c41a40a2d46a9dea97a747b94acd349dc1425140912a02c",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "6ec687f44f2ad61ab425073157f2bea5c7cd626b162e22670a136dca125f2362"
+        },
+        {
+          "position": "right",
+          "hash": "60a81c7c185e29bdab5bbd159a0cce7233f86ac730d9b58953675f1562d177e5"
+        },
+        {
+          "position": "left",
+          "hash": "1a8a789a651fcbc8a8b30994a6d88b14d62edd98d2be4440fefb2d9c16edb46c"
+        },
+        {
+          "position": "right",
+          "hash": "b81dc28e08c946ad4c1e9fd44dfc5de44492a098b2e3b9946bc8f100135df675"
+        },
+        {
+          "position": "left",
+          "hash": "cc3110650986e59707fb1df2b860b28fdf248edc8422cdc1a69939d0547d81c6"
+        },
+        {
+          "position": "left",
+          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -137,7 +187,7 @@
       "theorem": "Puente (rmino) hacia raiz: Voluntarismo es un término que describe las doctrinas filosóficas que sitúan la voluntad como la primera de las potencias espirituales del hombre frente a la razón; lo cual se integra con el término Múltiple puede referirse a:Múltiples de un motor de combustión interna.",
       "sat_status": "SAT_100",
       "leaf_sha256": "6ec687f44f2ad61ab425073157f2bea5c7cd626b162e22670a136dca125f2362",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "right",
@@ -145,7 +195,7 @@
         },
         {
           "position": "right",
-          "hash": "d350da9a5347734895420bda5018a8d53e5832901aab904bdca5111ba2ec3ebb"
+          "hash": "60a81c7c185e29bdab5bbd159a0cce7233f86ac730d9b58953675f1562d177e5"
         },
         {
           "position": "left",
@@ -153,7 +203,7 @@
         },
         {
           "position": "right",
-          "hash": "0786ed75b0449e833ce0578bb61a235dfb4494eb0ce26b8c18b2eea1394f14ef"
+          "hash": "b81dc28e08c946ad4c1e9fd44dfc5de44492a098b2e3b9946bc8f100135df675"
         },
         {
           "position": "left",
@@ -173,7 +223,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -187,7 +237,7 @@
       "theorem": "Puente (blica) hacia regeneracion: Un ministerio, secretaría de Estado o departamento ejecutivo es cada uno de los órganos administrativos de primer nivel que integran la administración pública del gobierno en un Estado; lo cual se integra con para la mayoría de los cristianos, el Espíritu Santo es una expresión bíblica que se refiere a la tercera Persona de la Santísima Trinidad.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7434c363f3a8f5feaa76d0c4790c0ac811cb53670ba7bcdebb81ac49c3a3b0f4",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "left",
@@ -199,11 +249,11 @@
         },
         {
           "position": "right",
-          "hash": "7c777d1c9b148ca197a820a3ecf74bec9ca25d0bb505075889cd14d4252511d3"
+          "hash": "ac011d2ca6d04caba7ad4b1e01d4b6841d944a9ba9580fbf72729188ae53141c"
         },
         {
           "position": "right",
-          "hash": "0786ed75b0449e833ce0578bb61a235dfb4494eb0ce26b8c18b2eea1394f14ef"
+          "hash": "b81dc28e08c946ad4c1e9fd44dfc5de44492a098b2e3b9946bc8f100135df675"
         },
         {
           "position": "left",
@@ -223,7 +273,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -237,7 +287,7 @@
       "theorem": "Puente (arxiv) hacia base: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con russian and Brazilian draughts are solved — We prove that both Russian and Brazilian draughts, two relatives of checkers, are draws: From the starting position, neither player can force a win.",
       "sat_status": "SAT_100",
       "leaf_sha256": "3cbfc59e4e25188fc4ffd80641ad3db29bb293fb87a5e20924a226f379b9c2a3",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "right",
@@ -249,11 +299,11 @@
         },
         {
           "position": "right",
-          "hash": "7c777d1c9b148ca197a820a3ecf74bec9ca25d0bb505075889cd14d4252511d3"
+          "hash": "ac011d2ca6d04caba7ad4b1e01d4b6841d944a9ba9580fbf72729188ae53141c"
         },
         {
           "position": "right",
-          "hash": "0786ed75b0449e833ce0578bb61a235dfb4494eb0ce26b8c18b2eea1394f14ef"
+          "hash": "b81dc28e08c946ad4c1e9fd44dfc5de44492a098b2e3b9946bc8f100135df675"
         },
         {
           "position": "left",
@@ -273,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -287,7 +337,7 @@
       "theorem": "Puente (arxiv) hacia sacro: Frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys; lo cual se integra con decision Boundaries and Selective Risk in Reasoning Verification — A reasoning verifier may confidently reject a correct proof even when it ranks every correct proof above every flawed one.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a2eae5fef02647808b6f9eb2cde0acfa66544bab3a2ce5acabb9574f97b4d567",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "left",
@@ -299,11 +349,11 @@
         },
         {
           "position": "right",
-          "hash": "7c777d1c9b148ca197a820a3ecf74bec9ca25d0bb505075889cd14d4252511d3"
+          "hash": "ac011d2ca6d04caba7ad4b1e01d4b6841d944a9ba9580fbf72729188ae53141c"
         },
         {
           "position": "right",
-          "hash": "0786ed75b0449e833ce0578bb61a235dfb4494eb0ce26b8c18b2eea1394f14ef"
+          "hash": "b81dc28e08c946ad4c1e9fd44dfc5de44492a098b2e3b9946bc8f100135df675"
         },
         {
           "position": "left",
@@ -323,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -337,7 +387,7 @@
       "theorem": "Puente (filosof) hacia raiz: Se le conoce sobre todo por su labor como intérprete y popularizador de las filosofías asiáticas para la audiencia occidental; lo cual se integra con el libertarismo cristiano es un término que describe la síntesis de creencias cristianas respecto a la libre voluntad, naturaleza humana, y derechos inalienables dados por Dios con filosofía política libertaria.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e7c5a4ba51a555f61ac0d5b79f45b3411531a5caa5b1670a4a0d269c4195b164",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "right",
@@ -349,11 +399,11 @@
         },
         {
           "position": "right",
-          "hash": "7c777d1c9b148ca197a820a3ecf74bec9ca25d0bb505075889cd14d4252511d3"
+          "hash": "ac011d2ca6d04caba7ad4b1e01d4b6841d944a9ba9580fbf72729188ae53141c"
         },
         {
           "position": "right",
-          "hash": "0786ed75b0449e833ce0578bb61a235dfb4494eb0ce26b8c18b2eea1394f14ef"
+          "hash": "b81dc28e08c946ad4c1e9fd44dfc5de44492a098b2e3b9946bc8f100135df675"
         },
         {
           "position": "left",
@@ -373,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -387,7 +437,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Plasmatic analytic rings and light liquid vector spaces — We construct a two-parameter analytic ring by assigning independent weights to the two branches of a rooted binary tree; lo cual se integra con solidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m.",
       "sat_status": "SAT_100",
       "leaf_sha256": "41c9aa14fe929031b1b3a237a71ded1675682afbb53303ca2760b4317251fe7b",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "left",
@@ -407,7 +457,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -423,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -437,7 +487,7 @@
       "theorem": "Puente (stica) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con εὑρίσκειν, romanizado: heurískein ,​ que significa «hallar, inventar» el pretérito perfecto de este verbo es eureka ,​ aparece en más de una categoría gramatical.",
       "sat_status": "SAT_100",
       "leaf_sha256": "984f582cb4dcdc1db331d9f8ff29da0c136377dcc7df91f49efe9359f5e1b340",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "right",
@@ -457,7 +507,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -473,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -487,7 +537,7 @@
       "theorem": "Puente (innovaci) hacia sacro: Allí se establece una analogía entre la cultura y la naturaleza: “Fuente de intercambios, de innovación y de creatividad, la diversidad cultural es tan necesaria para el género humano como la diversidad biológica para los organismos vivos; lo cual se integra con innovación es un proceso que introduce novedades y que se refiere a modificar elementos ya existentes con el fin de mejorarlos, aunque también es posible en la implementación de elementos totalmente nuevos.",
       "sat_status": "SAT_100",
       "leaf_sha256": "6392613b373578e3c6db02b8620f62d490193997f77e0900e305a5feb66918e1",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "left",
@@ -507,7 +557,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -523,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -537,7 +587,7 @@
       "theorem": "Puente (conjunto) hacia raiz: Una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
       "sat_status": "SAT_100",
       "leaf_sha256": "8d5b08261ac2ce898d7f797ba616b13dc1a3a3aff1ed91c8a97c8f46b9d100b2",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "right",
@@ -557,7 +607,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -573,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -587,7 +637,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Integral Schur-finiteness and the Nerves-of-Steel Conjecture — We prove the Nerves-of-Steel Conjecture for rigid tensor-triangulated categories whose objects are integrally Schur-finite; lo cual se integra con differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic — Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$.",
       "sat_status": "SAT_100",
       "leaf_sha256": "5047a0f9a34fde00b9c2849aff527b829b86234c37040dd7d6031aeb14d72b9e",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "left",
@@ -607,7 +657,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -623,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -637,7 +687,7 @@
       "theorem": "Puente (arxiv) hacia base: The Moduli of Pasting Diagrams for $(\\infty,n)$-Categories — We develop the theory of computads and free $(\\infty,n)$-categories, and of the shapes of their cells; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Comparing Hybrid KEM Combiners Across Component Pairs — A post-quantum/traditional hybrid KEM $Γ[Π_{\\mathrm{PQ}},Π_{\\mathrm{T}}]$ applies a combiner $Γ$ to a pair of component KEMs, and combiners are compared by what they.",
       "sat_status": "SAT_100",
       "leaf_sha256": "b398921c5e2653049179924114042e7d54710c260744e82cedd809385d1e162f",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "right",
@@ -657,7 +707,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -673,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -687,7 +737,7 @@
       "theorem": "Puente (suele) hacia sacro: El nacionalismo de izquierda, al igual que el de derecha, suele derivar en el chovinismo, especialmente en épocas de guerra; lo cual se integra con doxa δόξα es una palabra griega que se suele traducir por 'opinión'.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a78d90e5306712a141c95666da773100b58aa05776811ecdeba34ad39abf2208",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "left",
@@ -707,7 +757,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -723,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
@@ -737,7 +787,7 @@
       "theorem": "Puente (arquitect) hacia raiz: El Movimiento metabolista es una corriente arquitectónica contemporánea conformada por un grupo de arquitectos japoneses y urbanistas unidos bajo el nombre de los Metabolistas unidos por Kenzō Tange; lo cual se integra con la expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a75c81a29bc25d0cfc07c62041fdfaae907c8b101540e189568e5a6b2c0fb90c",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
+      "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
       "merkle_proof": [
         {
           "position": "right",
@@ -757,7 +807,7 @@
         },
         {
           "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
+          "hash": "c0112eefc96618a96db5994e8cd452ee647710ffd891e252b88e913879712d9d"
         },
         {
           "position": "left",
@@ -773,57 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_a4ddb62b64",
-      "node": "regeneracion",
-      "theorem": "Puente (arxiv) hacia regeneracion: Evaluating Fluency and Knowledge Transfer in LLM Weight Editing — Weight-space programming (WSP) adapts a trained model by editing its weights with short programs instead of training it with gradients; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "7d3e867f1b3d2018374b6313efb8189feccadb0968ff2c5050566c920a5ecf57",
-      "merkle_root": "49c922f9670f53f3fb701b164ca452446d5f2f4c28154906a46c4b808171e9d8",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "2ef2446663d8b2463424f40d3ceda64c031ef2dfce89fffe6d1f3d3d64de1570"
-        },
-        {
-          "position": "left",
-          "hash": "dafc91209e2db75b6ea86ca1703d61a7891994e0e2d5b7ca1799699a66bb1f82"
-        },
-        {
-          "position": "left",
-          "hash": "60706c8585d56ff93e3f89e724cf16a71e7d6e46b02f2dcf2c7e687f0ee771e4"
-        },
-        {
-          "position": "right",
-          "hash": "e0321ff5583d1815bca0a5a2740edede31ac792b6cb625e9a704ca72d81055fa"
-        },
-        {
-          "position": "right",
-          "hash": "f2b0f974402ab1df05c9e79356f047655ee76723204d604485cbadc289bc013f"
-        },
-        {
-          "position": "left",
-          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
-        },
-        {
-          "position": "left",
-          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "72f80b2463a69d158f76faf157e0f95e36df7257dc529b8a842733bf9be3aa57"
+          "hash": "86d4c2e008a38330ddf480839137bbde7ee38961b2b79d50c5567beb4ae05e25"
         },
         {
           "position": "left",
