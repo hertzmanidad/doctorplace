@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 45,
-  "merkle_root": "026b3e38ba2b0a10f4636aeff5969662bd439ec3a3efea49b4e2cf7d14227ec7",
-  "updated_utc": "2027-01-02T10:54:41.541422+00:00",
+  "count": 46,
+  "merkle_root": "36d0280920f11c54f4f51150b91db7353213e9486d4d9715b325ee4e21d256eb",
+  "updated_utc": "2027-01-02T11:25:47.877123+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -319,6 +319,13 @@
       "theorem": "Puente (blica) hacia regeneracion: Un ministerio, secretaría de Estado o departamento ejecutivo es cada uno de los órganos administrativos de primer nivel que integran la administración pública del gobierno en un Estado; lo cual se integra con para la mayoría de los cristianos, el Espíritu Santo es una expresión bíblica que se refiere a la tercera Persona de la Santísima Trinidad.",
       "sat": "SAT_100",
       "sha256": "7434c363f3a8f5feaa76d0c4790c0ac811cb53670ba7bcdebb81ac49c3a3b0f4"
+    },
+    {
+      "id": "self_disc_40c60173d1",
+      "node": "regeneracion",
+      "theorem": "Puente (cualquier) hacia regeneracion: La geomancia en griego, γεωμαντεία, geomanteia, ‘adivinación por tierra’ es un método de adivinación que interpreta marcas en el suelo o cualquier patrón que se forme al arrojar un puñado de piedras, arena o tierra; lo cual se integra con la castidad es una virtud relacionada con la templanza.​ Alguien que es casto se abstiene de la actividad sexual considerada inmoral o cualquier actividad sexual,​​ según su estado de vida.",
+      "sat": "SAT_100",
+      "sha256": "dce8cba8f07fddac4b395d57ff04c6f9595be05c82f1031dce33b92ff4d86683"
     }
   ]
 }
