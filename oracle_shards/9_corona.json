@@ -2,8 +2,8 @@
   "shard": "9_corona",
   "harmonic_hz": 963,
   "count": 131,
-  "merkle_root": "98b9f5bc2e908580855e17fde210d36a0edeaa45636f84a47b3a78016096bfee",
-  "updated_utc": "2027-01-02T16:00:01.401811+00:00",
+  "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+  "updated_utc": "2027-01-02T16:36:48.054427+00:00",
   "axioms": [
     {
       "id": "e6227072766a1adc",

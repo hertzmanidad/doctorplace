@@ -9,7 +9,7 @@
     "Base USDC"
   ],
   "dc:description": "Zero-dependency symbolic engine operating in Python 3.11+ stdlib with permissionless verification and sexagesimal Base-12/60 accounting.",
-  "dc:date": "2027-01-02T15:59:53Z",
+  "dc:date": "2027-01-02T16:36:42Z",
   "dc:type": "Software / Dataset",
   "dc:format": "application/json",
   "dc:identifier": "https://hertzmanidad.github.io/doctorplace/",

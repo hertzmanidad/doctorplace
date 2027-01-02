@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 46,
-  "merkle_root": "98b9f5bc2e908580855e17fde210d36a0edeaa45636f84a47b3a78016096bfee",
-  "updated_utc": "2027-01-02T16:00:01.401811+00:00",
+  "count": 47,
+  "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+  "updated_utc": "2027-01-02T16:36:48.054427+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -326,6 +326,13 @@
       "theorem": "Puente (espec) hacia raiz: Compasión Radical es un tipo específico de la compasión general, que incluye el interior imprescindible para cambiar la realidad a fin de aliviar el dolor de los demás; lo cual se integra con el Organismo Internacional de Juventud para Iberoamérica OIJ , en portugués: «Organismo Internacional de Juventude para a Ibero-América es el único organismo internacional público orientado específicamente a las juventudes iberoamericanas.",
       "sat": "SAT_100",
       "sha256": "fca82db4f2addd181bfe240c9abf8675f2706f5753f36baeef6c4b8ea580e52f"
+    },
+    {
+      "id": "self_disc_ce87b52693",
+      "node": "raiz",
+      "theorem": "Puente (universo) hacia raiz: Gollum es un personaje de la Tierra Media en el universo de historias de J; lo cual se integra con en esta novela, Llamazares vuelve a hacer uso de un léxico vivo, preciso y genuino para crear un clima poético y un universo muy personal.",
+      "sat": "SAT_100",
+      "sha256": "a36e52a8cd905843dde1a217450ae8286603f5e6169116594f9982588310bb53"
     }
   ]
 }
