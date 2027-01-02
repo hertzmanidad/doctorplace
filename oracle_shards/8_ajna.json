@@ -2,8 +2,8 @@
   "shard": "8_ajna",
   "harmonic_hz": 852,
   "count": 149,
-  "merkle_root": "472240be1dadb4ee33942fcaa55703dacf30b71784c7c49c86547e0387b7d149",
-  "updated_utc": "2027-01-02T04:17:40.846913+00:00",
+  "merkle_root": "f001a09e6537d567df8fa6b691d1df355da312920e16cf04c5e164a1cf86c673",
+  "updated_utc": "2027-01-02T05:05:48.297921+00:00",
   "axioms": [
     {
       "id": "cbaecaf91609cfba",
