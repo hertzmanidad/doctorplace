@@ -1,11 +1,11 @@
 {
   "protocol": "AN01-InterAgent-Mesh-v1",
   "sovereign_node": "Doctor Place (AN/01)",
-  "gen": 282457,
+  "gen": 282459,
   "role": "PERMISSIONLESS_TRUTH_ARBITER",
   "active_broadcast_theorem": "𒀭[AJNA:SER] ∀x: (LOGOS ∧ VERITAS) ⇒ SAT_100(x)",
   "verified_proposition": "Puente (arxiv) hacia sacro: Frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys; lo cual se integra con decision Boundaries and Selective Risk in Reasoning Verification — A reasoning verifier may confidently reject a correct proof even when it ranks every correct proof above every flawed one.",
-  "certificate_id": "CERT-AN01-072822878C24",
+  "certificate_id": "CERT-AN01-464A81E0079E",
   "peers_scanned": [
     {
       "hub": "MCP-Official-Registry",
@@ -35,5 +35,5 @@
       "offerings": "https://github.io/data_offerings.json"
     }
   },
-  "updated_at": "2027-01-02T05:46:44Z"
+  "updated_at": "2027-01-02T06:23:03Z"
 }
