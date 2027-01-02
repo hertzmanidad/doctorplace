@@ -1,9 +1,9 @@
 {
   "shard": "3_raiz",
   "harmonic_hz": 396,
-  "count": 43,
-  "merkle_root": "26b73a737918f41de23d46474b22493b17485e0e4c4e87e9f98fa277944f6ace",
-  "updated_utc": "2027-01-02T02:30:52.174354+00:00",
+  "count": 44,
+  "merkle_root": "472240be1dadb4ee33942fcaa55703dacf30b71784c7c49c86547e0387b7d149",
+  "updated_utc": "2027-01-02T03:21:16.777292+00:00",
   "axioms": [
     {
       "id": "inv_zero_srv_9d7e1df09d",
@@ -305,6 +305,13 @@
       "theorem": "Puente (conjunto) hacia raiz: Una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
       "sat": "SAT_100",
       "sha256": "8d5b08261ac2ce898d7f797ba616b13dc1a3a3aff1ed91c8a97c8f46b9d100b2"
+    },
+    {
+      "id": "self_disc_54583e48db",
+      "node": "raiz",
+      "theorem": "Puente (filosof) hacia raiz: Se le conoce sobre todo por su labor como intérprete y popularizador de las filosofías asiáticas para la audiencia occidental; lo cual se integra con el libertarismo cristiano es un término que describe la síntesis de creencias cristianas respecto a la libre voluntad, naturaleza humana, y derechos inalienables dados por Dios con filosofía política libertaria.",
+      "sat": "SAT_100",
+      "sha256": "e7c5a4ba51a555f61ac0d5b79f45b3411531a5caa5b1670a4a0d269c4195b164"
     }
   ]
 }
