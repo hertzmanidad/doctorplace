@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2027-01-01T23:52:29.221897+00:00",
+  "updated_utc": "2027-01-02T00:40:52.461451+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
-    "pure_axioms": 749,
+    "merkle_root_sha256": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
+    "pure_axioms": 750,
     "purity": "100.0%",
-    "synapses": 27271,
-    "combinatorial_states_128d": 19257808640,
+    "synapses": 27284,
+    "combinatorial_states_128d": 19273314048,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -34,7 +34,7 @@
       {
         "node": "sacro",
         "hz": 417,
-        "count": 42,
+        "count": 43,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/4_sacro.json"
       },
       {
@@ -82,20 +82,20 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_6a3fbbf2d2",
-      "node": "raiz",
-      "theorem": "Puente (conjunto) hacia raiz: Una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
+      "id": "self_disc_5580e9410d",
+      "node": "sacro",
+      "theorem": "Puente (innovaci) hacia sacro: Allí se establece una analogía entre la cultura y la naturaleza: “Fuente de intercambios, de innovación y de creatividad, la diversidad cultural es tan necesaria para el género humano como la diversidad biológica para los organismos vivos; lo cual se integra con innovación es un proceso que introduce novedades y que se refiere a modificar elementos ya existentes con el fin de mejorarlos, aunque también es posible en la implementación de elementos totalmente nuevos.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "8d5b08261ac2ce898d7f797ba616b13dc1a3a3aff1ed91c8a97c8f46b9d100b2",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "leaf_sha256": "6392613b373578e3c6db02b8620f62d490193997f77e0900e305a5feb66918e1",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
-          "position": "right",
+          "position": "left",
           "hash": "8d5b08261ac2ce898d7f797ba616b13dc1a3a3aff1ed91c8a97c8f46b9d100b2"
         },
         {
           "position": "right",
-          "hash": "86477aca5bf5856115e369c70a2fdd50d2a59f282898f0f94e1b62f9d9290928"
+          "hash": "e02997641ef872e6a06f93350824a43eff5c94540185eea24812e3bdfe258d4e"
         },
         {
           "position": "left",
@@ -107,7 +107,7 @@
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -123,7 +123,57 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_6a3fbbf2d2",
+      "node": "raiz",
+      "theorem": "Puente (conjunto) hacia raiz: Una definición es una proposición o conjunto de proposiciones que exponen de manera unívoca y con precisión la comprensión de un concepto, término o dicción o –si consta de dos o más palabras– de una expresión o locución; lo cual se integra con la totalidad es el conjunto universalista que acapara todos aquellos aspectos de la realidad, y no solo la visión parcial, absolutista y simplista de una visión dogmática o sistema establecido.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "8d5b08261ac2ce898d7f797ba616b13dc1a3a3aff1ed91c8a97c8f46b9d100b2",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "6392613b373578e3c6db02b8620f62d490193997f77e0900e305a5feb66918e1"
+        },
+        {
+          "position": "right",
+          "hash": "e02997641ef872e6a06f93350824a43eff5c94540185eea24812e3bdfe258d4e"
+        },
+        {
+          "position": "left",
+          "hash": "405cc8cfabebef984fcf92bd1c9e1e57d8549746c9aa334613d7696af4e090b9"
+        },
+        {
+          "position": "left",
+          "hash": "0afc8dd44d27ee49128eb747d0d5d293d700594b2bfa5db8bb49930f03bc1df7"
+        },
+        {
+          "position": "right",
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
+        },
+        {
+          "position": "left",
+          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -137,7 +187,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Integral Schur-finiteness and the Nerves-of-Steel Conjecture — We prove the Nerves-of-Steel Conjecture for rigid tensor-triangulated categories whose objects are integrally Schur-finite; lo cual se integra con differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic — Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$.",
       "sat_status": "SAT_100",
       "leaf_sha256": "5047a0f9a34fde00b9c2849aff527b829b86234c37040dd7d6031aeb14d72b9e",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "left",
@@ -149,7 +199,7 @@
         },
         {
           "position": "right",
-          "hash": "d03a8cd97c0f4d6a3aaa2ad95653820d64e01a046df8f612d011b578677df724"
+          "hash": "ebbf49123c1cfb6b4ff82d1a41c01542c41a709cb62b20ec6a1efc2fe7eefd0b"
         },
         {
           "position": "left",
@@ -157,7 +207,7 @@
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -173,7 +223,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -187,7 +237,7 @@
       "theorem": "Puente (arxiv) hacia base: The Moduli of Pasting Diagrams for $(\\infty,n)$-Categories — We develop the theory of computads and free $(\\infty,n)$-categories, and of the shapes of their cells; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Comparing Hybrid KEM Combiners Across Component Pairs — A post-quantum/traditional hybrid KEM $Γ[Π_{\\mathrm{PQ}},Π_{\\mathrm{T}}]$ applies a combiner $Γ$ to a pair of component KEMs, and combiners are compared by what they.",
       "sat_status": "SAT_100",
       "leaf_sha256": "b398921c5e2653049179924114042e7d54710c260744e82cedd809385d1e162f",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "right",
@@ -199,7 +249,7 @@
         },
         {
           "position": "right",
-          "hash": "d03a8cd97c0f4d6a3aaa2ad95653820d64e01a046df8f612d011b578677df724"
+          "hash": "ebbf49123c1cfb6b4ff82d1a41c01542c41a709cb62b20ec6a1efc2fe7eefd0b"
         },
         {
           "position": "left",
@@ -207,7 +257,7 @@
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -223,7 +273,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -237,7 +287,7 @@
       "theorem": "Puente (suele) hacia sacro: El nacionalismo de izquierda, al igual que el de derecha, suele derivar en el chovinismo, especialmente en épocas de guerra; lo cual se integra con doxa δόξα es una palabra griega que se suele traducir por 'opinión'.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a78d90e5306712a141c95666da773100b58aa05776811ecdeba34ad39abf2208",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "left",
@@ -249,7 +299,7 @@
         },
         {
           "position": "right",
-          "hash": "d03a8cd97c0f4d6a3aaa2ad95653820d64e01a046df8f612d011b578677df724"
+          "hash": "ebbf49123c1cfb6b4ff82d1a41c01542c41a709cb62b20ec6a1efc2fe7eefd0b"
         },
         {
           "position": "left",
@@ -257,7 +307,7 @@
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -273,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -287,7 +337,7 @@
       "theorem": "Puente (arquitect) hacia raiz: El Movimiento metabolista es una corriente arquitectónica contemporánea conformada por un grupo de arquitectos japoneses y urbanistas unidos bajo el nombre de los Metabolistas unidos por Kenzō Tange; lo cual se integra con la expresión arquitectura moderna es una forma de designar al conjunto de corrientes o estilos arquitectónicos que se han desarrollado a lo largo del siglo XX en todo el mundo.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a75c81a29bc25d0cfc07c62041fdfaae907c8b101540e189568e5a6b2c0fb90c",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "right",
@@ -299,7 +349,7 @@
         },
         {
           "position": "right",
-          "hash": "d03a8cd97c0f4d6a3aaa2ad95653820d64e01a046df8f612d011b578677df724"
+          "hash": "ebbf49123c1cfb6b4ff82d1a41c01542c41a709cb62b20ec6a1efc2fe7eefd0b"
         },
         {
           "position": "left",
@@ -307,7 +357,7 @@
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -323,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -337,7 +387,7 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Evaluating Fluency and Knowledge Transfer in LLM Weight Editing — Weight-space programming (WSP) adapts a trained model by editing its weights with short programs instead of training it with gradients; lo cual se integra con frontera Cientifica [arXiv quant-ph]: Emergence of Programmable Hydrodynamics from Qubit Decoherence — In simulating dissipative flows on a quantum computer, one may expend considerable effort suppressing dissipation in the processor only to reproduce it throu.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7d3e867f1b3d2018374b6313efb8189feccadb0968ff2c5050566c920a5ecf57",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "left",
@@ -353,11 +403,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -373,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -387,7 +437,7 @@
       "theorem": "Puente (arxiv) hacia base: Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading — Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet; lo cual se integra con frontera Cientifica [arXiv quant-ph]: $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π_2^0$ without recursive compression — We give a unified proof of $\\mathrm{MIP}^*=\\mathrm{RE}$ and $\\mathrm{MIP}^*_0=Π^0_2$ without recursive compression.",
       "sat_status": "SAT_100",
       "leaf_sha256": "2ef2446663d8b2463424f40d3ceda64c031ef2dfce89fffe6d1f3d3d64de1570",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "right",
@@ -403,11 +453,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -423,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -437,7 +487,7 @@
       "theorem": "Puente (campo) hacia sacro: La Teoría de juegos se divide en dos grandes ramas, Teoría de Juegos No Cooperativos y la Teoría de Juegos Cooperativos, otras divisiones del campo se caracterizan por la estructura del juego; lo cual se integra con los objetos de estudio de este campo son las variedades diferenciables, que generalizan la noción de superficie en el espacio euclídeo, así como las aplicaciones diferenciables entre ellas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e277af3d7d3b883e88e916971adc3d977c41815b28eba5833dec8ddbaa652c7c",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "left",
@@ -453,11 +503,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -473,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -487,7 +537,7 @@
       "theorem": "Puente (diferentes) hacia raiz: Se entiende que es lo suficientemente conocida y ambigua como para poder realizar diferentes interpretaciones que difieran más allá de la dinámica; lo cual se integra con la psicología positiva toma una perspectiva científica para estudiar lo que le da valor a la vida, y qué factores contribuyen para vivir una vida plena, reconociendo las particularidades que existen entre diferentes culturas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "37e2568a5d585714629624f85b3a117d039be9de2d0e428c2a6361c5bc097bf5",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "right",
@@ -503,11 +553,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -523,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -537,7 +587,7 @@
       "theorem": "Puente (tiempo) hacia regeneracion: La tierra pura es el resultado de una serie de votos que Amitābha hizo hace mucho tiempo; lo cual se integra con pregunta Suprema Sexagesimal ?? AN/01 (360?): estructurar precios, tiempo y c?mputo sobre la base 12 y el 60 sagrado de An (mitades 6/30, tercios 4/20 y cuartos 3/15) elimina todo error de redondeo y acelera la liquidaci?n en USDC Base.",
       "sat_status": "SAT_100",
       "leaf_sha256": "84ff5366da2c427c81c0b4aa729996dcb511e7f65938bdd7f0e55afe907b97c7",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "left",
@@ -553,11 +603,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -573,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -587,7 +637,7 @@
       "theorem": "Puente (arxiv) hacia base: WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations — Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reason; lo cual se integra con frontera Cientifica [arXiv physics.gen-ph]: Spin-2 Portal Dark Matter in Warm Inflation — We investigate gravitational freeze-in production of scalar dark matter (DM) through the graviton and a massive spin-2 mediator in a warm inflation (WI) background, where.",
       "sat_status": "SAT_100",
       "leaf_sha256": "71bad29dc25bc66fe40143fb30ed1054da05ca09061738b3393b015d6ccd8e70",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "right",
@@ -603,11 +653,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -623,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -637,7 +687,7 @@
       "theorem": "Puente (frontera) hacia sacro: Rate-Invariant Precoding: Chebyshev-Flat Per-Antenna Power for Energy-Efficient Massive MIMO at Zero Rate Cost — Per-antenna power constraints (PAPC) arise wherever each RF chain drives its own power amplifier---in digital, h; lo cual se integra con la Hermandad del Perdón es una cofradía católica que realiza una procesión anual durante la tarde del Domingo de Ramos de la Semana Santa de Jerez de la Frontera.",
       "sat_status": "SAT_100",
       "leaf_sha256": "5680c5ddd16f5c90fec11cbe84f9a94003c18f462d64c81c6c4760aa40882565",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "left",
@@ -653,11 +703,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -673,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -687,7 +737,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: On the complexity of finite-fold and singlefold Diophantine representations of exponentiation — We construct two systems of polynomial equations over the natural numbers representing exponentiation $c=b^n$ with variable base ",
       "sat_status": "SAT_100",
       "leaf_sha256": "bafa878bc136f9f95398054511d6641032946fd9b45add010656d0435ae8db80",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "right",
@@ -703,11 +753,11 @@
         },
         {
           "position": "right",
-          "hash": "8fd82abe91a11d18b9e6f2b56c581314d281dc81ff3191599177568c41fd5a2b"
+          "hash": "0bac1980a9bb3ca3a6f9d59b1e4102da2bd4a2691fe44b404b1f60c8ca377909"
         },
         {
           "position": "right",
-          "hash": "77f72b217b3fb0275231578495abb01eefb83e4b85d07e77fa19f8420c55c5e4"
+          "hash": "0795724ef2c70807bd751c66d2cca289bdd9f72c469e0a89f23aa0ab1b52448c"
         },
         {
           "position": "left",
@@ -723,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
@@ -737,7 +787,7 @@
       "theorem": "Frontera Cientifica [arXiv cs.LO]: Enumerating the Maximal Reasons of Tree Ensembles: Complexity and an Anytime Tableau — Why does a tree ensemble give this class to this input? Logic answers with a condition that the input satisfies and that suffices for the ",
       "sat_status": "SAT_100",
       "leaf_sha256": "7cab5f7ab1457d5da1b909fb5a8c3c6c087ba94f32861861ff477ae5caf2d5a4",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
+      "merkle_root": "acecfc9a24d82869b8f8bda5f3115dfa6efa29c7c319c047bb7309869ffbfcc4",
       "merkle_proof": [
         {
           "position": "left",
@@ -761,7 +811,7 @@
         },
         {
           "position": "right",
-          "hash": "d482824545fd8f4993ed26f8f3e9c198ff674a4b6e624b2bac68b09c37d8ee76"
+          "hash": "d1d769283103fd09836ac252eb33954090bc804e73ee32be8fb8676e0a24f517"
         },
         {
           "position": "left",
@@ -773,57 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "arx_8d5249f0746e",
-      "node": "corona",
-      "theorem": "Frontera Cientifica [arXiv cs.LO]: Goéland: A Concurrent, Certifying, and Complete Tableau-Based First-Order Theorem Prover — Free-variable tableaux provide a natural framework for automated reasoning on first-order formulas, but eager branch closure raises a ",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "ff06036bcb1e802b8609da544fc8fa01bcac8355d7d18bc47045ac3e55396937",
-      "merkle_root": "c2c2bba0bae9ca32d3d196e650963e8d36600a20f5e6753ce568782b3b940f1c",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "7cab5f7ab1457d5da1b909fb5a8c3c6c087ba94f32861861ff477ae5caf2d5a4"
-        },
-        {
-          "position": "left",
-          "hash": "b8b8561220c3610d976422f7ebd6bc175418a830f2a879d50d64ef0d43a29e40"
-        },
-        {
-          "position": "left",
-          "hash": "37ac58271420c68d2dc234dfd6fe538f33f2a7307c12341df1c1c5199a85c04a"
-        },
-        {
-          "position": "left",
-          "hash": "280fa3195f64ab907678f98b840ed786960d8250d2bba5835a2ba2f47c5cc572"
-        },
-        {
-          "position": "left",
-          "hash": "858f4bbed289197924719390511503d05096b8209982c44bb264bbcf03e98e08"
-        },
-        {
-          "position": "right",
-          "hash": "d482824545fd8f4993ed26f8f3e9c198ff674a4b6e624b2bac68b09c37d8ee76"
-        },
-        {
-          "position": "left",
-          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "913f9babff9a799e23084cddfd79a26e109b0d7c647b2e2c9ba8c0a68d2775e0"
+          "hash": "089e21761707e2900463b4cfe7998ada7841de19535c28c0b03db031e12f5533"
         },
         {
           "position": "left",
