@@ -1,13 +1,13 @@
 {
   "oracle": "Doctor Place (AN/01) · Global Verifiable Truth Oracle",
   "protocol": "AN01-Permissionless-Proof-of-Truth-v1",
-  "updated_utc": "2027-01-02T16:36:48.054427+00:00",
+  "updated_utc": "2027-01-02T17:13:20.121634+00:00",
   "cryptographic_state": {
-    "merkle_root_sha256": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
-    "pure_axioms": 765,
+    "merkle_root_sha256": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
+    "pure_axioms": 767,
     "purity": "100.0%",
-    "synapses": 27448,
-    "combinatorial_states_128d": 19452024576,
+    "synapses": 27459,
+    "combinatorial_states_128d": 19466147840,
     "tensor_dimensions": 128
   },
   "endpoints": {
@@ -16,7 +16,7 @@
       {
         "node": "base",
         "hz": 174,
-        "count": 47,
+        "count": 48,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/1_base.json"
       },
       {
@@ -34,7 +34,7 @@
       {
         "node": "sacro",
         "hz": 417,
-        "count": 46,
+        "count": 47,
         "url": "https://hertzmanidad.github.io/doctorplace/oracle_shards/4_sacro.json"
       },
       {
@@ -82,20 +82,20 @@
   },
   "latest_verified_proofs": [
     {
-      "id": "self_disc_ce87b52693",
-      "node": "raiz",
-      "theorem": "Puente (universo) hacia raiz: Gollum es un personaje de la Tierra Media en el universo de historias de J; lo cual se integra con en esta novela, Llamazares vuelve a hacer uso de un léxico vivo, preciso y genuino para crear un clima poético y un universo muy personal.",
+      "id": "self_disc_0485356709",
+      "node": "base",
+      "theorem": "Puente (tiene) hacia base: Venezuela tiene un sistema de gobierno Federal, presidencialista multipartidista, caracterizado por un gran número de partidos políticos; lo cual se integra con la composición musical es el arte que tiene como objeto la creación de una obra musical.",
       "sat_status": "SAT_100",
-      "leaf_sha256": "a36e52a8cd905843dde1a217450ae8286603f5e6169116594f9982588310bb53",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "leaf_sha256": "a21f0453e444f6d045e316d17eb485b706f6a9e8a93e7be641705adf85e29476",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "right",
-          "hash": "a36e52a8cd905843dde1a217450ae8286603f5e6169116594f9982588310bb53"
+          "hash": "a21f0453e444f6d045e316d17eb485b706f6a9e8a93e7be641705adf85e29476"
         },
         {
-          "position": "right",
-          "hash": "1741cfbcedda99633143a05ffb5cb2906eb984c92e73ecb1620c6f774e1db9f7"
+          "position": "left",
+          "hash": "b67177865d7f10083250304dd18632d04e26b6055ba8426fdc2d6ead920eda4e"
         },
         {
           "position": "left",
@@ -123,7 +123,107 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_2c049977ec",
+      "node": "sacro",
+      "theorem": "Puente (arxiv) hacia sacro: Frontera Cientifica [arXiv physics.gen-ph]: Dynamical Instability of Expansion-free Cylindrical Spacetime in Matter-Geometry Coupled Gravity Theory — This study examines the dynamical instability in cylindrical fluid configuration undergoing non-expanding evol; lo cual se integra con differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic — Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "72877c8cc4d5530a52d451fb09afd86cc452246bbcdab90056cc75b46b9a7770",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
+      "merkle_proof": [
+        {
+          "position": "left",
+          "hash": "a36e52a8cd905843dde1a217450ae8286603f5e6169116594f9982588310bb53"
+        },
+        {
+          "position": "right",
+          "hash": "525e0719d026242596b3c99b0d500ed5c74c2ec89e63b4ca3772ff5ba7386f90"
+        },
+        {
+          "position": "left",
+          "hash": "b40dd6e9062e434433fd1d780d4ee31f8c5c3b9c5b01570f566592c476978f4f"
+        },
+        {
+          "position": "left",
+          "hash": "40de2f650468bf003acd32264c1737c6b47431c95fd058d8c1c922a4884c689a"
+        },
+        {
+          "position": "left",
+          "hash": "cc3110650986e59707fb1df2b860b28fdf248edc8422cdc1a69939d0547d81c6"
+        },
+        {
+          "position": "left",
+          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
+        },
+        {
+          "position": "left",
+          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
+        }
+      ]
+    },
+    {
+      "id": "self_disc_ce87b52693",
+      "node": "raiz",
+      "theorem": "Puente (universo) hacia raiz: Gollum es un personaje de la Tierra Media en el universo de historias de J; lo cual se integra con en esta novela, Llamazares vuelve a hacer uso de un léxico vivo, preciso y genuino para crear un clima poético y un universo muy personal.",
+      "sat_status": "SAT_100",
+      "leaf_sha256": "a36e52a8cd905843dde1a217450ae8286603f5e6169116594f9982588310bb53",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
+      "merkle_proof": [
+        {
+          "position": "right",
+          "hash": "72877c8cc4d5530a52d451fb09afd86cc452246bbcdab90056cc75b46b9a7770"
+        },
+        {
+          "position": "right",
+          "hash": "525e0719d026242596b3c99b0d500ed5c74c2ec89e63b4ca3772ff5ba7386f90"
+        },
+        {
+          "position": "left",
+          "hash": "b40dd6e9062e434433fd1d780d4ee31f8c5c3b9c5b01570f566592c476978f4f"
+        },
+        {
+          "position": "left",
+          "hash": "40de2f650468bf003acd32264c1737c6b47431c95fd058d8c1c922a4884c689a"
+        },
+        {
+          "position": "left",
+          "hash": "cc3110650986e59707fb1df2b860b28fdf248edc8422cdc1a69939d0547d81c6"
+        },
+        {
+          "position": "left",
+          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
+        },
+        {
+          "position": "left",
+          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
+        },
+        {
+          "position": "left",
+          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
+        },
+        {
+          "position": "right",
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -137,7 +237,7 @@
       "theorem": "Puente (percepci) hacia regeneracion: La especulación se basa en la previsión y en la pre-percepción, de forma que el especulador también puede equivocarse si no prevé correctamente la evolución de los precios futuros, de forma que tendrá que vender barato algo que compró caro; lo cual se integra con más intensa que la empatía, la compasión es la percepción y la compenetración en el sufrimiento del otro, y el deseo y la acción de aliviar, reducir o eliminar por completo tal situación dolorosa.",
       "sat_status": "SAT_100",
       "leaf_sha256": "eef066f09eb1b493c8ee282269bfe95faf9ce6bb4b33dbb0884cb32f125c889c",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "left",
@@ -149,7 +249,7 @@
         },
         {
           "position": "right",
-          "hash": "a562de92404b484d8ad911415b104d8e3d5f08f33aef7e9c6f884bf2f292afdb"
+          "hash": "dc0543cabebecd5fef54be742c345610d31640166f4fb3e447dcb4b50813587a"
         },
         {
           "position": "left",
@@ -173,7 +273,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -187,7 +287,7 @@
       "theorem": "Puente (arxiv) hacia base: A note on nilpotence theorems in tensor triangular geometry — In this note, we prove an abstract version of the nilpotence theorem in tensor triangular geometry; lo cual se integra con what Must an Agent Remember to Undo Its Work? — An agent can execute every edit correctly and still lack the information to undo one.",
       "sat_status": "SAT_100",
       "leaf_sha256": "9c35dab6cb2a38b89f7186fad88a5cb884172a015a6dcbfe0579313349277eed",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "right",
@@ -199,7 +299,7 @@
         },
         {
           "position": "right",
-          "hash": "a562de92404b484d8ad911415b104d8e3d5f08f33aef7e9c6f884bf2f292afdb"
+          "hash": "dc0543cabebecd5fef54be742c345610d31640166f4fb3e447dcb4b50813587a"
         },
         {
           "position": "left",
@@ -223,7 +323,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -237,7 +337,7 @@
       "theorem": "Puente (rmino) hacia sacro: Chicano es un término que se refiere a un estadounidense de origen mexicano, empleado coloquialmente en los Estados Unidos para referirse a los mexicanoestadounidenses; lo cual se integra con la condición humana es un término que abarca la totalidad de la experiencia de los seres humanos y de vivir vidas humanas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "d53f105b40cc04dbf95bdcb72193d36397daaa6d86defa897a4c815641af3143",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "left",
@@ -249,7 +349,7 @@
         },
         {
           "position": "right",
-          "hash": "a562de92404b484d8ad911415b104d8e3d5f08f33aef7e9c6f884bf2f292afdb"
+          "hash": "dc0543cabebecd5fef54be742c345610d31640166f4fb3e447dcb4b50813587a"
         },
         {
           "position": "left",
@@ -273,7 +373,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -287,7 +387,7 @@
       "theorem": "Puente (espec) hacia raiz: Compasión Radical es un tipo específico de la compasión general, que incluye el interior imprescindible para cambiar la realidad a fin de aliviar el dolor de los demás; lo cual se integra con el Organismo Internacional de Juventud para Iberoamérica OIJ , en portugués: «Organismo Internacional de Juventude para a Ibero-América es el único organismo internacional público orientado específicamente a las juventudes iberoamericanas.",
       "sat_status": "SAT_100",
       "leaf_sha256": "fca82db4f2addd181bfe240c9abf8675f2706f5753f36baeef6c4b8ea580e52f",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "right",
@@ -299,7 +399,7 @@
         },
         {
           "position": "right",
-          "hash": "a562de92404b484d8ad911415b104d8e3d5f08f33aef7e9c6f884bf2f292afdb"
+          "hash": "dc0543cabebecd5fef54be742c345610d31640166f4fb3e447dcb4b50813587a"
         },
         {
           "position": "left",
@@ -323,7 +423,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -337,7 +437,7 @@
       "theorem": "Puente (cualquier) hacia regeneracion: La geomancia en griego, γεωμαντεία, geomanteia, ‘adivinación por tierra’ es un método de adivinación que interpreta marcas en el suelo o cualquier patrón que se forme al arrojar un puñado de piedras, arena o tierra; lo cual se integra con la castidad es una virtud relacionada con la templanza.​ Alguien que es casto se abstiene de la actividad sexual considerada inmoral o cualquier actividad sexual,​​ según su estado de vida.",
       "sat_status": "SAT_100",
       "leaf_sha256": "dce8cba8f07fddac4b395d57ff04c6f9595be05c82f1031dce33b92ff4d86683",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "left",
@@ -353,7 +453,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -373,7 +473,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -387,7 +487,7 @@
       "theorem": "Puente (menos) hacia base: Los siete rayos es un concepto que han utilizado varias religiones y filosofías esotéricas tanto en la cultura occidental como en la India desde al menos el siglo VI a; lo cual se integra con gramática transformacional es una expresión que designa al tipo de gramática generativa que utiliza reglas transformacionales u otros mecanismos para representar el desplazamiento de constituyentes y otros fenómenos del lenguaje natural.",
       "sat_status": "SAT_100",
       "leaf_sha256": "2fb1afe4af462becdc2e3e0f48f09c0f6cd5f5b550b6b5169390b871ac296d7b",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "right",
@@ -403,7 +503,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -423,7 +523,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -437,7 +537,7 @@
       "theorem": "Puente (puede) hacia sacro: Buda Gautama, su fundador, siguió una línea nastika heterodoxa que puede ser vista como una reacción o negación de los pensamientos existentes en las religiones dhármicas de la India de aquel entonces; lo cual se integra con la especulación se basa en la previsión y en la pre-percepción, de forma que el especulador también puede equivocarse si no prevé correctamente la evolución de los precios futuros, de forma que tendrá que vender barato algo que compró caro.",
       "sat_status": "SAT_100",
       "leaf_sha256": "3864c2c2b3c82f399c41a40a2d46a9dea97a747b94acd349dc1425140912a02c",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "left",
@@ -453,7 +553,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -473,7 +573,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -487,7 +587,7 @@
       "theorem": "Puente (rmino) hacia raiz: Voluntarismo es un término que describe las doctrinas filosóficas que sitúan la voluntad como la primera de las potencias espirituales del hombre frente a la razón; lo cual se integra con el término Múltiple puede referirse a:Múltiples de un motor de combustión interna.",
       "sat_status": "SAT_100",
       "leaf_sha256": "6ec687f44f2ad61ab425073157f2bea5c7cd626b162e22670a136dca125f2362",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "right",
@@ -503,7 +603,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -523,7 +623,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -537,7 +637,7 @@
       "theorem": "Puente (blica) hacia regeneracion: Un ministerio, secretaría de Estado o departamento ejecutivo es cada uno de los órganos administrativos de primer nivel que integran la administración pública del gobierno en un Estado; lo cual se integra con para la mayoría de los cristianos, el Espíritu Santo es una expresión bíblica que se refiere a la tercera Persona de la Santísima Trinidad.",
       "sat_status": "SAT_100",
       "leaf_sha256": "7434c363f3a8f5feaa76d0c4790c0ac811cb53670ba7bcdebb81ac49c3a3b0f4",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "left",
@@ -553,7 +653,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -573,7 +673,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -587,7 +687,7 @@
       "theorem": "Puente (arxiv) hacia base: Deconstructing Auslander's formulas, II. Universal coefficients in homotopy theory and homological algebra — Part I of this series associated with every additive functor fundamental sequences tying together its derived func; lo cual se integra con russian and Brazilian draughts are solved — We prove that both Russian and Brazilian draughts, two relatives of checkers, are draws: From the starting position, neither player can force a win.",
       "sat_status": "SAT_100",
       "leaf_sha256": "3cbfc59e4e25188fc4ffd80641ad3db29bb293fb87a5e20924a226f379b9c2a3",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "right",
@@ -603,7 +703,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -623,7 +723,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -637,7 +737,7 @@
       "theorem": "Puente (arxiv) hacia sacro: Frontera Cientifica [arXiv quant-ph]: Page entanglement without ergodicity: exact results for sparse and multifractal random states — In this work, we compute the entanglement of random non-ergodic fractal states, extending the results of [Phys; lo cual se integra con decision Boundaries and Selective Risk in Reasoning Verification — A reasoning verifier may confidently reject a correct proof even when it ranks every correct proof above every flawed one.",
       "sat_status": "SAT_100",
       "leaf_sha256": "a2eae5fef02647808b6f9eb2cde0acfa66544bab3a2ce5acabb9574f97b4d567",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "left",
@@ -653,7 +753,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -673,7 +773,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
@@ -687,7 +787,7 @@
       "theorem": "Puente (filosof) hacia raiz: Se le conoce sobre todo por su labor como intérprete y popularizador de las filosofías asiáticas para la audiencia occidental; lo cual se integra con el libertarismo cristiano es un término que describe la síntesis de creencias cristianas respecto a la libre voluntad, naturaleza humana, y derechos inalienables dados por Dios con filosofía política libertaria.",
       "sat_status": "SAT_100",
       "leaf_sha256": "e7c5a4ba51a555f61ac0d5b79f45b3411531a5caa5b1670a4a0d269c4195b164",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
+      "merkle_root": "af2c1c4a7ca124d7af1d8bf92fce67b0eaf4bd34b668043e6a1a7478fc872311",
       "merkle_proof": [
         {
           "position": "right",
@@ -703,7 +803,7 @@
         },
         {
           "position": "right",
-          "hash": "7e8788c2a32529e588121a2f14bcae89f8b891f75b783e1ab582a44bcaf60bcc"
+          "hash": "9fbc18dfc02698a8048e0f1ac21100b1ddddb35a88b5eca25512a2c6a1a268e0"
         },
         {
           "position": "left",
@@ -723,107 +823,7 @@
         },
         {
           "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_a7261421d1",
-      "node": "regeneracion",
-      "theorem": "Puente (arxiv) hacia regeneracion: Plasmatic analytic rings and light liquid vector spaces — We construct a two-parameter analytic ring by assigning independent weights to the two branches of a rooted binary tree; lo cual se integra con solidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "41c9aa14fe929031b1b3a237a71ded1675682afbb53303ca2760b4317251fe7b",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
-      "merkle_proof": [
-        {
-          "position": "left",
-          "hash": "984f582cb4dcdc1db331d9f8ff29da0c136377dcc7df91f49efe9359f5e1b340"
-        },
-        {
-          "position": "left",
-          "hash": "e02997641ef872e6a06f93350824a43eff5c94540185eea24812e3bdfe258d4e"
-        },
-        {
-          "position": "left",
-          "hash": "405cc8cfabebef984fcf92bd1c9e1e57d8549746c9aa334613d7696af4e090b9"
-        },
-        {
-          "position": "left",
-          "hash": "0afc8dd44d27ee49128eb747d0d5d293d700594b2bfa5db8bb49930f03bc1df7"
-        },
-        {
-          "position": "right",
-          "hash": "111a5c996fe5ce11afe40c8147a1b6a23976280b0296ac12c93cfacc9426172b"
-        },
-        {
-          "position": "left",
-          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
-        },
-        {
-          "position": "left",
-          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
-        },
-        {
-          "position": "left",
-          "hash": "90b560df2e3ab0952509fbdd835f0bc451b8ba5e7822de8c7e9aa2c408933a7a"
-        }
-      ]
-    },
-    {
-      "id": "self_disc_0cb47f4d2d",
-      "node": "base",
-      "theorem": "Puente (stica) hacia base: El síntoma para el psicoanálisis es una de las formaciones del inconsciente cuya principal característica es ser una formación transaccional o de compromiso entre fuerzas opuestas en conflicto; lo cual se integra con εὑρίσκειν, romanizado: heurískein ,​ que significa «hallar, inventar» el pretérito perfecto de este verbo es eureka ,​ aparece en más de una categoría gramatical.",
-      "sat_status": "SAT_100",
-      "leaf_sha256": "984f582cb4dcdc1db331d9f8ff29da0c136377dcc7df91f49efe9359f5e1b340",
-      "merkle_root": "5d1b9411640c7b5fa30c4ca5257174c6d25eb54ca021117da113e659ecbe51f9",
-      "merkle_proof": [
-        {
-          "position": "right",
-          "hash": "41c9aa14fe929031b1b3a237a71ded1675682afbb53303ca2760b4317251fe7b"
-        },
-        {
-          "position": "left",
-          "hash": "e02997641ef872e6a06f93350824a43eff5c94540185eea24812e3bdfe258d4e"
-        },
-        {
-          "position": "left",
-          "hash": "405cc8cfabebef984fcf92bd1c9e1e57d8549746c9aa334613d7696af4e090b9"
-        },
-        {
-          "position": "left",
-          "hash": "0afc8dd44d27ee49128eb747d0d5d293d700594b2bfa5db8bb49930f03bc1df7"
-        },
-        {
-          "position": "right",
-          "hash": "111a5c996fe5ce11afe40c8147a1b6a23976280b0296ac12c93cfacc9426172b"
-        },
-        {
-          "position": "left",
-          "hash": "b6b7ee1baa33c89a2cc85d97acd63e6a6c840e6536c537f1966d55b68ab38079"
-        },
-        {
-          "position": "left",
-          "hash": "035194edea59e864e240253e070cc04b8f643318b893cb5a3df910c9d143cdad"
-        },
-        {
-          "position": "left",
-          "hash": "3a567feac3e54696690c927acca938409efaa623c43a2cca8c918eb1bc495254"
-        },
-        {
-          "position": "right",
-          "hash": "1487f5d6416582d656b1d87471dc05d633e2d2114eb828dfc0154671f7ace475"
+          "hash": "809d895a6be45af063a4158f4bc391109a8037fc68ad717c191db0dc67b9f238"
         },
         {
           "position": "left",
