@@ -1,9 +1,9 @@
 {
   "shard": "2_regeneracion",
   "harmonic_hz": 285,
-  "count": 43,
-  "merkle_root": "c674d7e30708df839e16e50f32e7f2b9302acc2477030b2c90b391d9c1a8372e",
-  "updated_utc": "2027-01-02T01:43:40.324664+00:00",
+  "count": 44,
+  "merkle_root": "26b73a737918f41de23d46474b22493b17485e0e4c4e87e9f98fa277944f6ace",
+  "updated_utc": "2027-01-02T02:30:52.174354+00:00",
   "axioms": [
     {
       "id": "self_disc_f2b643a1e7",
@@ -305,6 +305,13 @@
       "theorem": "Puente (arxiv) hacia regeneracion: Integral Schur-finiteness and the Nerves-of-Steel Conjecture — We prove the Nerves-of-Steel Conjecture for rigid tensor-triangulated categories whose objects are integrally Schur-finite; lo cual se integra con differential Spectra of Felke's Permutation and Related APN Power Functions in Odd Characteristic — Let $n\\ge 5$ be odd, $q=3^n$ and $m=\\frac{n+1}{2}$.",
       "sat": "SAT_100",
       "sha256": "5047a0f9a34fde00b9c2849aff527b829b86234c37040dd7d6031aeb14d72b9e"
+    },
+    {
+      "id": "self_disc_a7261421d1",
+      "node": "regeneracion",
+      "theorem": "Puente (arxiv) hacia regeneracion: Plasmatic analytic rings and light liquid vector spaces — We construct a two-parameter analytic ring by assigning independent weights to the two branches of a rooted binary tree; lo cual se integra con solidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation — Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform m.",
+      "sat": "SAT_100",
+      "sha256": "41c9aa14fe929031b1b3a237a71ded1675682afbb53303ca2760b4317251fe7b"
     }
   ]
 }
